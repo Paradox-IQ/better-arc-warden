@@ -4,7 +4,7 @@ Better Arc Warden (Patch 7.42) for Umbrella Dota 2: dual-body Main + Clone combo
 
 Better Arc Warden (Патч 7.42) для Umbrella (Dota 2): комбо Мейн + Клон, гибридный Автофарм и Сплитпуш по TTL, Телохранитель, Авто-притяжка рун, настраиваемый HUD и встроенное автообновление.
 
-Latest Version: **v1.0.0** (`634472` bytes, SHA-256 `F1C74C32C62D`)
+Latest Version: **v1.0.1** (`637460` bytes, SHA-256 `50786DFE0606`)
 
 ---
 
@@ -12,7 +12,7 @@ Latest Version: **v1.0.0** (`634472` bytes, SHA-256 `F1C74C32C62D`)
 
 | Resource | Link |
 | --- | --- |
-| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.0.0](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
+| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.0.1](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
 | **Raw Mirror / Зеркало (Raw)** | [GitHub Raw](https://raw.githubusercontent.com/Paradox-IQ/better-arc-warden/main/arc_pro.lua) |
 | **Feature Guide / Описание функций** | [Русский](FEATURES.md) \| [English](FEATURES_EN.md) |
 | **Changelog / История обновлений** | [CHANGELOG.md](CHANGELOG.md) |
@@ -42,7 +42,21 @@ Latest Version: **v1.0.0** (`634472` bytes, SHA-256 `F1C74C32C62D`)
 
 ---
 
-## What's New in v1.0.0 / Что нового в v1.0.0
+## What's New in v1.0.1 / Что нового в v1.0.1
+
+### Русский
+- Фикс срыва Bloodthorn и других 0-cp предметов в режиме Рейдж: шифт-очередь бурста больше не отменяется ранним кастом Tempest Double или скиллов до тика сервера (спасибо expmyhead за репорт!)
+- Поведение Bloodthorn в массовой драке теперь по умолчанию совпадает с основным режимом (Сразу ради DPS больше не сбрасывается скрыто в Цепочку при 2+ врагах рядом)
+- Манекен в Пробе героя больше не засчитывается вторым вражеским героем для режима массовой драки Bloodthorn
+
+### English
+- Fixed Bloodthorn and other 0-cp burst items getting cancelled in Rage mode by early Tempest Double / spell casts before the server tick completes (thanks expmyhead for the report!)
+- Bloodthorn Teamfight Behavior now defaults to Same as Main Mode so Instant DPS is no longer silently overridden back to Chain when 2+ enemies are nearby
+- Demo Hero Target Dummy is no longer counted as an extra enemy hero for Bloodthorn teamfight detection
+
+---
+
+## Previous: v1.0.0
 
 ### Русский
 - Полный релиз Better Arc Warden v1.0.0: комбо Мейн+Клон, гибридный Автофарм, Телохранитель, Руны и полный HUD

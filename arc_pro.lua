@@ -1399,25 +1399,34 @@ local K = {
 	SCRIPT_TITLE = "Better Arc Warden",
 	DB_KEY = "arc_pro",
 	FINGERPRINT_KEY = "arc_group_main",
-	VERSION = "v1.0.0",
+	VERSION = "v1.0.1",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Полный релиз Better Arc Warden v1.0.0: комбо Мейн+Клон, гибридный Автофарм, Телохранитель, Руны и полный HUD",
-			"Умный пропуск Spark в лейт-АА (Блинк+Блуторн / уровень / минута) с авто-исключением под Гост, Астрал, Эул и добивание",
-			"Гибридный Автофарм и Сплитпуш клона: пачки + ближайший лес по TTL, учет урона Spark по дальникам, ТП, деагро вышек и спарк в вражеский ТП",
-			"Телохранитель (блок хука Pudge, переката Earth Spirit, стрелы Mirana, Hookshot, Sharpshooter), Авто-Мидас, Авто-Сейв, Прощальный дар и Авто-притяжка рун",
-			"Кликабельные бейджи инвентаря (ВКЛ/ВЫКЛ), Панель биндов, 6 слотов клона в HUD, точки и кольца притяжки рун и таймер рун у курсора",
+			"Фикс срыва Bloodthorn и других 0-cp предметов в режиме Рейдж: шифт-очередь бурста больше не отменяется ранним кастом Tempest Double или скиллов до тика сервера (спасибо expmyhead за репорт!)",
+			"Поведение Bloodthorn в массовой драке теперь по умолчанию совпадает с основным режимом (Сразу ради DPS больше не сбрасывается скрыто в Цепочку при 2+ врагах рядом)",
+			"Манекен в Пробе героя больше не засчитывается вторым вражеским героем для режима массовой драки Bloodthorn",
 		},
 		en = {
-			"Full Better Arc Warden v1.0.0 release: dual-body combo, hybrid Auto-Farm, Bodyguard Blocker, Runes and full HUD suite",
-			"Smart Late-Game Spark Skip (Blink+Bloodthorn / level / minute) while still firing vs Ethereal, traps, out-of-range and lethal targets",
-			"Hybrid TTL-aware Clone Auto-Farm & Split-Push: lane waves + opportunistic jungle camps, exact ranged-creep Spark math, BoT TP, tower de-aggro and enemy TP Spark watch",
-			"Bodyguard Blocker (Pudge Hook, Earth Spirit Roll, Mirana Arrow, Clockwerk Hookshot, Hoodwink Sharpshooter), Auto-Midas, Auto-Save, Before-Death Gift and Auto Rune Pull",
-			"Clickable 6-slot Inventory Item Badges, Keybinds Panel, live Clone 6-slot HUD icons, Rune Field Helper spots/rings and subtle cursor rune countdown",
+			"Fixed Bloodthorn and other 0-cp burst items getting cancelled in Rage mode by early Tempest Double / spell casts before the server tick completes (thanks expmyhead for the report!)",
+			"Bloodthorn Teamfight Behavior now defaults to Same as Main Mode so Instant DPS is no longer silently overridden back to Chain when 2+ enemies are nearby",
+			"Demo Hero Target Dummy is no longer counted as an extra enemy hero for Bloodthorn teamfight detection",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.0.1",
+			ru = {
+				"Фикс срыва Bloodthorn и других 0-cp предметов в режиме Рейдж: шифт-очередь бурста больше не отменяется ранним кастом Tempest Double или скиллов до тика сервера (спасибо expmyhead за репорт!)",
+				"Поведение Bloodthorn в массовой драке теперь по умолчанию совпадает с основным режимом (Сразу ради DPS больше не сбрасывается скрыто в Цепочку при 2+ врагах рядом)",
+				"Манекен в Пробе героя больше не засчитывается вторым вражеским героем для режима массовой драки Bloodthorn",
+			},
+			en = {
+				"Fixed Bloodthorn and other 0-cp burst items getting cancelled in Rage mode by early Tempest Double / spell casts before the server tick completes (thanks expmyhead for the report!)",
+				"Bloodthorn Teamfight Behavior now defaults to Same as Main Mode so Instant DPS is no longer silently overridden back to Chain when 2+ enemies are nearby",
+				"Demo Hero Target Dummy is no longer counted as an extra enemy hero for Bloodthorn teamfight detection",
+			},
+		},
 		{
 			ver = "v1.0.0",
 			ru = {
@@ -2532,7 +2541,7 @@ do
 	ui.bt_hex_mode:Icon("\u{f135}")
 	ui.bt_hex_mode:ToolTip("arc_bt_hex_mode_tip")
 	local g_bt = ui.bt_hex_mode:Gear("arc_gear_bt")
-	ui.bt_teamfight = g_bt:Combo("arc_bt_teamfight", { "arc_bttf_same", "arc_bttf_chain", "arc_bttf_save" }, 1)
+	ui.bt_teamfight = g_bt:Combo("arc_bt_teamfight", { "arc_bttf_same", "arc_bttf_chain", "arc_bttf_save" }, 0)
 	ui.bt_teamfight:Icon("\u{f0c0}")
 	ui.bt_teamfight:ToolTip("arc_bt_teamfight_tip")
 	ui.bt_reserve_hex = g_bt:Switch("arc_bt_reserve_hex", true, "\u{f3ed}")
@@ -5361,7 +5370,7 @@ function H.cfg_schema()
 		{ k = "vch", w = "vis_clone_head", t = "b", def = true },
 		{ k = "vrm", w = "vis_rune_remind", t = "b", def = true },
 		{ k = "bthm", w = "bt_hex_mode", t = "i", def = 0, min = 0, max = 5 },
-		{ k = "bttf", w = "bt_teamfight", t = "i", def = 1, min = 0, max = 2 },
+		{ k = "bttf", w = "bt_teamfight", t = "i", def = 0, min = 0, max = 2 },
 		{ k = "btrh", w = "bt_reserve_hex", t = "b", def = true },
 		{ k = "btcd", w = "bt_check_dispel", t = "b", def = true },
 		{ k = "btes", w = "bt_extend_sil", t = "b", def = true },
@@ -6368,6 +6377,37 @@ function H.check_order_ack(u, now)
 		elseif p.tag == "linken" and cb.linken_reserve_target == p.target and (cb.linken_reserve_seq or 0) == (p.seq or 0) then
 			cb.linken_reserve_until = 0
 		end
+		if p.prev_reserves then
+			local mp_now = NPC.GetMana(u) or 0
+			for ri = 1, #p.prev_reserves do
+				local pr = p.prev_reserves[ri]
+				local fired = false
+				if pr.ab and Entity.IsAbility(pr.ab) then
+					if Ability.IsInAbilityPhase(pr.ab) then
+						fired = true
+					else
+						local pcd = Ability.GetCooldown(pr.ab) or 0
+						local pch = H.get_charges_typed(pr.ab, pr.is_item)
+						local pmp = (pr.mp_cost and pr.mp_cost > 0 and pr.mp_before and mp_now <= pr.mp_before - pr.mp_cost * 0.6)
+						if pcd > (pr.cd_before or 0) + 0.05 or (pcd > 0 and (pr.cd_before or 0) <= 0)
+							or (pr.ch_before and pch and pch < pr.ch_before)
+							or pmp
+						then
+							fired = true
+						end
+					end
+				end
+				if not fired then
+					if pr.tag == "cc" and cb.cc_reserve_target == pr.target and (cb.cc_reserve_seq or 0) == (pr.seq or 0) then
+						cb.cc_reserve_until = 0
+					elseif pr.tag == "sil" and cb.sil_reserve_target == pr.target and (cb.sil_reserve_seq or 0) == (pr.seq or 0) then
+						cb.sil_reserve_until = 0
+					elseif pr.tag == "linken" and cb.linken_reserve_target == pr.target and (cb.linken_reserve_seq or 0) == (pr.seq or 0) then
+						cb.linken_reserve_until = 0
+					end
+				end
+			end
+		end
 		if p.key and s.backoff then
 			s.backoff[p.key] = now + (p.saw_phase and 0.12 or 0.25)
 		end
@@ -6600,30 +6640,51 @@ function H.mark_cast_order(u, ab, now, is_imm, tag, target, cast_pos, is_zero_cp
 			s.instant_cnt = (s.instant_cnt or 0) + 1
 		end
 		s.last_at = now
-		if turn > 0.03 then
-			local turn_wait = turn + math.min(0.06, ping) + (is_rage and 0.01 or 0.02)
-			s.next_at = math.max(s.next_at or 0, now + turn_wait)
-			if ab and not s.pending then
-				s.pending = {
-					ab = ab,
-					key = key,
-					seq = seq,
-					is_item = is_item,
-					sent_at = now,
-					cd_before = cd_before,
-					ch_before = ch_before,
-					mp_before = mp_before,
-					mp_cost = mp_cost,
-					free_at = now + turn_wait,
-					deadline = now + turn + ping * 2 + 0.16 + legit_pad,
-					saw_phase = false,
-					tag = tag,
-					target = target,
-					is_turn_burst = true,
-				}
+		local burst_wait = math.max(is_rage and 0.042 or 0.050, turn + math.min(0.06, ping) + (is_rage and 0.018 or 0.028))
+		s.next_at = math.max(s.next_at or 0, now + burst_wait)
+		if ab and (turn > 0.03 or s.instant_cnt >= 2 or not s.pending) then
+			local prev_p = s.pending
+			local prev_reserves = nil
+			if prev_p then
+				if prev_p.prev_reserves then
+					prev_reserves = {}
+					for ri = 1, #prev_p.prev_reserves do
+						prev_reserves[ri] = prev_p.prev_reserves[ri]
+					end
+				end
+				if prev_p.tag == "cc" or prev_p.tag == "sil" or prev_p.tag == "linken" then
+					if not prev_reserves then prev_reserves = {} end
+					prev_reserves[#prev_reserves + 1] = {
+						ab = prev_p.ab,
+						is_item = prev_p.is_item,
+						tag = prev_p.tag,
+						target = prev_p.target,
+						seq = prev_p.seq,
+						cd_before = prev_p.cd_before,
+						ch_before = prev_p.ch_before,
+						mp_before = prev_p.mp_before,
+						mp_cost = prev_p.mp_cost,
+					}
+				end
 			end
-		else
-			s.next_at = math.max(s.next_at or 0, now + (is_rage and 0.015 or 0.035))
+			s.pending = {
+				ab = ab,
+				key = key,
+				seq = seq,
+				is_item = is_item,
+				sent_at = now,
+				cd_before = cd_before,
+				ch_before = ch_before,
+				mp_before = mp_before,
+				mp_cost = mp_cost,
+				free_at = math.max(prev_p and prev_p.free_at or 0, now + burst_wait),
+				deadline = math.max(prev_p and prev_p.deadline or 0, now + turn + ping * 2 + 0.18 + legit_pad),
+				saw_phase = false,
+				tag = tag,
+				target = target,
+				is_turn_burst = true,
+				prev_reserves = prev_reserves,
+			}
 		end
 		s.last_seq = seq
 		return seq
@@ -7608,12 +7669,15 @@ function H.bubble_stay_pos(u, target_pos, atk_r, now, is_clone, force_stay, e)
 	return nil, false, false
 end
 
-function H.count_enemies_near(x, y, rad, include_summons)
+function H.count_enemies_near(x, y, rad, include_summons, skip_dummy)
 	local n = 0
 	local elist = state.enemy_list
 	for i = 1, #elist do
 		local e = elist[i]
-		if e and (include_summons or not e.is_summon) and H.dist2d_xy(x, y, e.x, e.y) <= rad then
+		if e and (include_summons or not e.is_summon)
+			and ((not skip_dummy) or e.uname ~= "npc_dota_hero_target_dummy")
+			and H.dist2d_xy(x, y, e.x, e.y) <= rad
+		then
 			n = n + 1
 		end
 	end
@@ -9266,10 +9330,10 @@ function H.should_cast_bloodthorn(u, partner, e, now, is_clone)
 	end
 	local cb = state.combat
 	local hex_active = (e.cc_rem or 0) > 0.30 or (cb.cc_reserve_target == e.ent and now < (cb.cc_reserve_until or 0))
-	local is_tf = H.count_enemies_near(e.x, e.y, 1100) >= 2
+	local is_tf = H.count_enemies_near(e.x, e.y, 1100, false, true) >= 2
 	local eff_mode = bt_mode
 	if is_tf then
-		local tf = ui.bt_teamfight and ui.bt_teamfight:Get() or 1
+		local tf = ui.bt_teamfight and ui.bt_teamfight:Get() or 0
 		if tf == 2 and hex_active then
 			H.trace_decision(u, "bt", e.ent, "SKIP", "tf_save", now)
 			return false
@@ -16203,6 +16267,12 @@ end
 function script.OnScriptsLoaded()
 	H.upd_dedup_on_load()
 	H.cfg_init()
+	if H.upd_kv_get("mig_bttf_101", "") ~= "1" then
+		if ui.bt_teamfight and ui.bt_teamfight:Get() == 1 then
+			ui.bt_teamfight:Set(0)
+		end
+		H.upd_kv_set("mig_bttf_101", "1")
+	end
 	H.upd_refresh_ui()
 end
 

@@ -1,5 +1,17 @@
 # Changelog / История обновлений
 
+## v1.0.1
+
+### Русский
+- Фикс срыва Bloodthorn и других 0-cp предметов в режиме Рейдж: шифт-очередь бурста больше не отменяется ранним кастом Tempest Double или скиллов до тика сервера (спасибо expmyhead за репорт!)
+- Поведение Bloodthorn в массовой драке теперь по умолчанию совпадает с основным режимом (Сразу ради DPS больше не сбрасывается скрыто в Цепочку при 2+ врагах рядом)
+- Манекен в Пробе героя больше не засчитывается вторым вражеским героем для режима массовой драки Bloodthorn
+
+### English
+- Fixed Bloodthorn and other 0-cp burst items getting cancelled in Rage mode by early Tempest Double / spell casts before the server tick completes (thanks expmyhead for the report!)
+- Bloodthorn Teamfight Behavior now defaults to Same as Main Mode so Instant DPS is no longer silently overridden back to Chain when 2+ enemies are nearby
+- Demo Hero Target Dummy is no longer counted as an extra enemy hero for Bloodthorn teamfight detection
+
 ## v1.0.0
 
 ### Русский

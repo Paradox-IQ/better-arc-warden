@@ -8,7 +8,7 @@
 
 ## Quick Start
 
-1. Download [Better Arc Warden v1.0.0](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) and place it into Umbrella's `scripts` folder.
+1. Download [Better Arc Warden v1.0.1](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) and place it into Umbrella's `scripts` folder.
 2. **Disable Umbrella's built-in Arc Warden script** so order issuers do not conflict.
 3. Open menu: `Heroes -> Arc Pro`.
 4. Bind your Main+Clone combo key, optional standalone Clone combo key, and any utility binds (Auto-Farm, Double Field, Escape Push, Save Me).
@@ -22,7 +22,7 @@
 - **Smart Spark Wraith:** trajectory-based interception math, **corridor stagger** (second Spark lands behind the first rather than overshooting on stops), edge-of-cast-range firing, creep avoidance, anti-strafe, **Smart Late-Game Spark Skip** (auto-overrides vs Ethereal/Ghost, Astral, Eul, traps, and lethal hits), and slow-extend casting on fleeing targets.
 - **Bloodthorn under Hex (6 modes + gear options):**
   - Chain (default), Lethal Only, Anti-Evasion, Adaptive, Instant DPS, Manual Only.
-  - Extra options: teamfight handling, reserve second Hex for another target, enemy dispel check, extend silence with second Bloodthorn, and skip already-doomed targets.
+  - Extra options: teamfight handling (defaults to Same as main mode), reserve second Hex for another target, enemy dispel check, extend silence with second Bloodthorn, and skip already-doomed targets.
 - **Blade Mail (2 modes):** `Full Stop` (blocks attacks and spells into active Blade Mail) and `Smart` (evaluates HP, incoming damage, barriers, and remaining Clone TTL), plus an option for Clone to ignore Blade Mail.
 - **Items & checks:** auto Linken's Sphere breaker, cluster Gleipnir, Ethereal Blade sync, flexible Blink / Hurricane Pike / Manta Style controls (including Manta field behavior and post-fight push), BKB and Lotus Orb respect.
 - **Patch 7.42 Neutral Artifacts:** supports all 19 active neutral items in the current patch (Brick, Metamorphic Mandible, Idol of Scree'Auk, Witchbane, Riftshadow Prism, Demonicon, Fallen Sky, Psychic Headband, Crippling Crossbow, Polliwog Charm, Mana Draught, etc.) with zero removed legacy items.
