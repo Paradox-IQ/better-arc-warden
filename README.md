@@ -4,7 +4,7 @@ Better Arc Warden (Patch 7.42) for Umbrella Dota 2: dual-body Main + Clone combo
 
 Better Arc Warden (Патч 7.42) для Umbrella (Dota 2): комбо Мейн + Клон, гибридный Автофарм и Сплитпуш по TTL, Телохранитель, Авто-притяжка рун, настраиваемый HUD и встроенное автообновление.
 
-Latest Version: **v1.0.1** (`637460` bytes, SHA-256 `50786DFE0606`)
+Latest Version: **v1.1.0** (`799498` bytes, SHA-256 `74E2AE604F45C4539F69F09B2AF7D5F7D3B12065A64BEAAADE874DAF945B3AE6`)
 
 ---
 
@@ -12,7 +12,7 @@ Latest Version: **v1.0.1** (`637460` bytes, SHA-256 `50786DFE0606`)
 
 | Resource | Link |
 | --- | --- |
-| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.0.1](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
+| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.1.0](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
 | **Raw Mirror / Зеркало (Raw)** | [GitHub Raw](https://raw.githubusercontent.com/Paradox-IQ/better-arc-warden/main/arc_pro.lua) |
 | **Feature Guide / Описание функций** | [Русский](FEATURES.md) \| [English](FEATURES_EN.md) |
 | **Changelog / История обновлений** | [CHANGELOG.md](CHANGELOG.md) |
@@ -25,9 +25,12 @@ Latest Version: **v1.0.1** (`637460` bytes, SHA-256 `50786DFE0606`)
 - **RU:** Обязательно **отключите встроенный скрипт Arc Warden** в Umbrella, чтобы не было конфликтов ордеров.
 - **EN:** Make sure to **disable Umbrella's built-in Arc Warden script** to avoid order conflicts.
 
-> **Beta / Ранний релиз (v1.0.0):**
-> - **RU:** Это первая публичная версия, скрипт пока в активной разработке и местами сыроват - баги и странное поведение точно найдутся. Пожалуйста, сообщайте о любых проблемах в тему с клипом и логом (`debug.log` после выхода из Dota 2 или лог подробного режима из меню).
-> - **EN:** This is the first public release and is still early/raw - bugs and quirks are expected. Please report any issues with a clip and your `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
+- Для автоматического старта на фарм выберите **Поведение клона -> Автофарм**. В режиме "Сопровождать" клон остаётся у героя. Если оставляете Midas модулю Umbrella, включите **Только внешний Мидас**.
+- For automatic farming, select **Clone Idle Behavior -> Auto Push and Farm**. Escort keeps the clone nearby. If Umbrella handles Midas, turn on **Use external Midas only**.
+
+> **Beta / Публичный тест (v1.1.0):**
+> - **RU:** Скрипт всё ещё активно развивается - баги и странное поведение могут встречаться. Пожалуйста, сообщайте о любых проблемах в тему с клипом и логом (`debug.log` после выхода из Dota 2 или лог подробного режима из меню).
+> - **EN:** The script is still in active development - bugs and quirks may appear. Please report any issues with a clip and your `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 
 ---
 
@@ -42,15 +45,35 @@ Latest Version: **v1.0.1** (`637460` bytes, SHA-256 `50786DFE0606`)
 
 ---
 
-## What's New in v1.0.1 / Что нового в v1.0.1
+## What's New in v1.1.0 / Что нового в v1.1.0
 
 ### Русский
-- Фикс срыва Bloodthorn и других 0-cp предметов в режиме Рейдж: шифт-очередь бурста больше не отменяется ранним кастом Tempest Double или скиллов до тика сервера (спасибо expmyhead за репорт!)
+- Настройте призыв клона для разных действий. Для повторного призыва есть отдельный переключатель.
+- Улучшены цепочки Hex и Bloodthorn, прерывания и выбор предметов героя и клона.
+- Уточнены двойной купол, прогноз Spark и выбор точки для Gleipnir.
+- Клон лучше оценивает ТП на фарме. Иллюзии Манты пробуют обойти препятствия и слушаются ручных команд.
+- Выбирайте способности для перехвата и способ применения Midas. Уточнена совместная работа с Kill Stealer.
+- Обновлены панели, таймеры, метки и показ рун. Переписаны 219 подсказок на русском и английском.
+
+### English
+- Control when the clone can be summoned. Repeated summons have a separate switch.
+- Improved Hex and Bloodthorn timing, interrupts and item use across the hero and clone.
+- Refined double Magnetic Field placement, Spark prediction and Gleipnir targeting.
+- The clone plans farming teleports more carefully. Manta illusions try detours and respect manual orders.
+- Choose which spells to intercept and how to handle Midas. Improved coordination with Kill Stealer.
+- Updated panels, timers, markers and rune guides. Rewrote 219 tooltips in both English and Russian.
+
+---
+
+## Previous: v1.0.1
+
+### Русский
+- Фикс срыва Bloodthorn и других 0-cp предметов в режиме Рейдж: шифт-очередь бурста больше не отменяется ранним кастом Tempest Double или скиллов до тика сервера
 - Поведение Bloodthorn в массовой драке теперь по умолчанию совпадает с основным режимом (Сразу ради DPS больше не сбрасывается скрыто в Цепочку при 2+ врагах рядом)
 - Манекен в Пробе героя больше не засчитывается вторым вражеским героем для режима массовой драки Bloodthorn
 
 ### English
-- Fixed Bloodthorn and other 0-cp burst items getting cancelled in Rage mode by early Tempest Double / spell casts before the server tick completes (thanks expmyhead for the report!)
+- Fixed Bloodthorn and other 0-cp burst items getting cancelled in Rage mode by early Tempest Double / spell casts before the server tick completes
 - Bloodthorn Teamfight Behavior now defaults to Same as Main Mode so Instant DPS is no longer silently overridden back to Chain when 2+ enemies are nearby
 - Demo Hero Target Dummy is no longer counted as an extra enemy hero for Bloodthorn teamfight detection
 

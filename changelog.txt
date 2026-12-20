@@ -1,10 +1,25 @@
+[v1.1.0]
+ru:
+- Настройте призыв клона для разных действий. Для повторного призыва есть отдельный переключатель.
+- Улучшены цепочки Hex и Bloodthorn, прерывания и выбор предметов героя и клона.
+- Уточнены двойной купол, прогноз Spark и выбор точки для Gleipnir.
+- Клон лучше оценивает ТП на фарме. Иллюзии Манты пробуют обойти препятствия и слушаются ручных команд.
+- Выбирайте способности для перехвата и способ применения Midas. Уточнена совместная работа с Kill Stealer.
+- Обновлены панели, таймеры, метки и показ рун. Переписаны 219 подсказок на русском и английском.
+en:
+- Control when the clone can be summoned. Repeated summons have a separate switch.
+- Improved Hex and Bloodthorn timing, interrupts and item use across the hero and clone.
+- Refined double Magnetic Field placement, Spark prediction and Gleipnir targeting.
+- The clone plans farming teleports more carefully. Manta illusions try detours and respect manual orders.
+- Choose which spells to intercept and how to handle Midas. Improved coordination with Kill Stealer.
+- Updated panels, timers, markers and rune guides. Rewrote 219 tooltips in both English and Russian.
 [v1.0.1]
 ru:
-- Фикс срыва Bloodthorn и других 0-cp предметов в режиме Рейдж: шифт-очередь бурста больше не отменяется ранним кастом Tempest Double или скиллов до тика сервера (спасибо expmyhead за репорт!)
+- Фикс срыва Bloodthorn и других 0-cp предметов в режиме Рейдж: шифт-очередь бурста больше не отменяется ранним кастом Tempest Double или скиллов до тика сервера
 - Поведение Bloodthorn в массовой драке теперь по умолчанию совпадает с основным режимом (Сразу ради DPS больше не сбрасывается скрыто в Цепочку при 2+ врагах рядом)
 - Манекен в Пробе героя больше не засчитывается вторым вражеским героем для режима массовой драки Bloodthorn
 en:
-- Fixed Bloodthorn and other 0-cp burst items getting cancelled in Rage mode by early Tempest Double / spell casts before the server tick completes (thanks expmyhead for the report!)
+- Fixed Bloodthorn and other 0-cp burst items getting cancelled in Rage mode by early Tempest Double / spell casts before the server tick completes
 - Bloodthorn Teamfight Behavior now defaults to Same as Main Mode so Instant DPS is no longer silently overridden back to Chain when 2+ enemies are nearby
 - Demo Hero Target Dummy is no longer counted as an extra enemy hero for Bloodthorn teamfight detection
 [v1.0.0]

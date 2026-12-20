@@ -310,434 +310,601 @@ local qLocalization = (function()
 end)()
 local localization = qLocalization.new({
 	en = {
-		arc_group_main = "Core and Combo",
-		arc_group_field = "Field and Sparks",
-		arc_group_items = "Arsenal and Tactics",
+		arc_group_main = "Combo",
+		arc_group_field = "Magnetic Field and Spark",
+		arc_group_items = "Items",
 		arc_group_update = "Auto Update",
 		arc_group_farm = "Auto Farm and Split Push",
 		arc_group_utility = "Saves, Runes and Utility",
-		arc_group_hud = "HUD and Theme",
-		arc_group_world = "World Visuals",
+		arc_group_hud = "Panels and theme",
+		arc_group_world = "Map and timers",
 		arc_group_presets = "Profiles",
 		arc_group_share = "Export and Import",
 		arc_enable = "Enable",
-		arc_enable_tip = "Master switch for Better Arc Warden.",
-		arc_gear_extra = "Extra Settings",
-		arc_debug = "Debug Log",
-		arc_debug_tip = "Records combat and state telemetry to debug.log and memory buffer.",
-		arc_trace = "Debug Combat Trace",
-		arc_trace_tip = "Logs CAST/SKIP decision changes to debug.log (zero overhead when off).",
-		arc_debug_dump = "Save Debug Log",
-		arc_debug_dump_tip = "Writes telemetry and last 500 events to scripts/arc_pro_debug.log.",
-		arc_manual_pause = "Manual Click Pause",
-		arc_manual_pause_tip = "Pauses automated Clone orders after you manually command the Clone.",
-		arc_umbrella_synergy = "Last Hit Helper Synergy",
-		arc_umbrella_synergy_tip = "Yields idle actions while Umbrella Last Hit Helper key is held.",
-		arc_ks_warn = "Disable Arc Warden in Kill Stealer",
-		arc_ks_warn_tip = "Umbrella General -> Kill Stealer is enabled. Turn off Arc Warden skills and\nattack-steal calculation there so it does not cancel attacks in combo.",
-		arc_combo_key = "Combo Key",
-		arc_combo_key_tip = "Hold to run synchronized Main + Tempest Double combo.",
-		arc_combo_key_mode = "Combo Key Style",
-		arc_combo_key_mode_tip = "Hold keeps combo active while held. Capture locks one visible target on press until kill, timeout, range limit, re-press, or manual move.",
-		arc_ckm_capture = "Capture (Lock)",
+		arc_enable_tip = "Turn on Arc Pro for Arc Warden.\nSet the hero and clone combo keys below.\nOpen the gear for manual control and logs.",
+		arc_gear_extra = "Manual control and diagnostics",
+		arc_debug = "Detailed log",
+		arc_debug_tip = "Records fights and mode changes in debug.log.\nSearch for MANTA to see who made each\nillusion and where it was sent.",
+		arc_trace = "Combat decisions",
+		arc_trace_tip = "Look for TRACE in debug.log to see why\nthe hero or clone tried a spell or item (CAST)\nor skipped it (SKIP).",
+		arc_debug_dump = "Save log",
+		arc_debug_dump_tip = "Saves combo settings and up to 500 events\nto scripts/arc_pro_debug.log. Enable logging\nor combat decisions first to collect events.",
+		arc_manual_pause = "Manual pause",
+		arc_manual_pause_tip = "Set the pause after a manual order to your\nclone or selected illusions. A new combo\nor save ends the clone's pause early.\nEach illusion has its own timer.",
+		arc_ks_warn = "Kill Stealer is on",
+		arc_ks_warn_tip = "Umbrella's Kill Stealer is on. You can keep it.\nIf both scripts cast on the same enemy,\nturn off Clone Finisher in Arc Pro.\nUmbrella will still finish enemies.",
+		arc_combo_key = "Hero combo",
+		arc_combo_key_tip = "Start the hero's combo. A nearby clone can\njoin the fight, even if you disable R here.\nOpen the gear to choose Hold or Lock.",
+		arc_gear_lnk = "Linken’s Sphere",
+		arc_gear_sol = "Solar Crest",
+		arc_gear_wake = "Nightmare",
+		arc_sup_when = "When",
+		arc_sup_near = "Enemy nearby",
+		arc_sup_combo = "Combo only",
+		arc_sup_either = "Combo or nearby",
+		arc_sup_when_tip = "Combo or nearby needs either condition.\nCombo only limits support to combos.\nEnemy nearby requires an enemy in range\neven during a combo.",
+		arc_sup_radius = "Enemies near hero",
+		arc_sup_radius_tip = "Set how close an enemy must be to your hero\nto trigger support. The clone still needs\nto be in range to use the item.",
+		arc_wake_extra = "Approach distance",
+		arc_wake_extra_tip = "Set how far the clone can walk to wake your\nhero. At 0, it only tries if your hero is\nalready in attack range.",
+		arc_gear_manta = "Manta and illusions",
+		arc_item_view_tip = "Show one group of settings or all of them.\nHidden rules still work.",
+		arc_hud_x_tip = "Move the panel horizontally.\n0% puts it at the left edge of the screen.\n100% puts it at the right edge.",
+		arc_hud_y_tip = "Move the panel vertically.\n0% puts it at the top of the screen.\n100% puts it at the bottom.",
+		arc_rune_cursor_tip = "Show the rune countdown beside the cursor.\nIt hides while typing or using the menu\nand does not move the camera.",
+		arc_cp_vitals = "Health and mana",
+		arc_cp_vitals_tip = "Show the clone's health and mana bars.\nThe lifetime timer stays visible either way.",
+		arc_cp_items = "Item slots",
+		arc_cp_items_tip = "Show the clone's six main inventory slots\nwith cooldowns and charges.\nHiding the row keeps item settings intact.",
+		arc_kb_icons = "Action icons",
+		arc_kb_icons_tip = "Show icons beside Arc Pro hotkeys.\nTurn off for a text-only list.",
+		arc_kb_modes = "Input modes",
+		arc_kb_modes_tip = "Show how each Arc Pro key works.\nIf space runs out, the mode label hides first.",
+		arc_kb_m_hold = "Hold",
+		arc_kb_m_toggle = "Toggle",
+		arc_kb_m_lock = "Lock",
+		arc_toast_scale = "Card size",
+		arc_toast_scale_tip = "Resize notifications and their click areas.\nBoth panels keep their own scale.",
+		arc_gear_toast = "Notifications",
+		arc_hud_blocked = "UNAVAILABLE",
+		arc_hud_r_manual = "MANUAL R",
+		arc_hud_short_title = "CLONE",
+		arc_hud_farm_pause = "PAUSED",
+		arc_hud_hp_fmt = "HP %d",
+		arc_hud_mp_fmt = "MP %d",
+		arc_hud_fd_route = "Route",
+		arc_k_combo = "Combo",
+		arc_k_clone = "Clone combo",
+		arc_k_field = "Double field",
+		arc_k_farm = "Farm",
+		arc_k_save = "Protect hero",
+		arc_k_retreat = "Escape",
+		arc_hud_hints = "Panel hints",
+		arc_hud_hints_tip = "Hover for 0.45 s to see the action or key mode.\nHints hide while dragging or using the menu.",
+		arc_hint_on = "Left-click to start farming",
+		arc_hint_off = "Left-click to pause farming",
+		arc_hint_ctrl = "Ctrl + drag to move the panel",
+		arc_hint_drag = "Drag to move the panel",
+		arc_hint_focus = "Left-click to focus the clone",
+		arc_hint_capture = "Press to lock a target",
+		arc_hint_toggle = "Press to toggle",
+		arc_hint_hold = "Hold to activate",
+		arc_hint_route_show = "Click to show farm routes",
+		arc_hint_route_hide = "Click to hide farm routes",
+		arc_hint_lane_solo = "Select only this lane",
+		arc_hint_lane_manual = "Automatic lane selection will turn off",
+		arc_hint_lane_add = "Add this lane to the route",
+		arc_hint_lane_drop = "Remove this lane from the route",
+		arc_hint_auto_on = "Let the clone choose a lane",
+		arc_hint_auto_off = "Return to manual lane selection",
+		arc_hint_forest_on = "Include jungle camps",
+		arc_hint_forest_off = "Skip jungle camps",
+		arc_td_policy = "Summon rules",
+		arc_td_policy_tip = "Custom follows each action's R setting.\nNo blocks prevents summons for interceptions.\nManual leaves all summons to you. You can\nuse a living clone in every mode.",
+		arc_td_rules = "Custom",
+		arc_td_noblock = "No blocks",
+		arc_td_manual = "Manual",
+		arc_td_gear = "Summon permissions",
+		arc_td_main = "R in main combo",
+		arc_td_main_tip = "Let the hero use R in both Hold and Lock.\nThis also switches the R icon in Abilities.\nAn existing clone can join either way.",
+		arc_td_field = "Double Field key",
+		arc_td_field_tip = "Let the Two fields key summon a clone with R.\nIf there's no clone and R is off, the hero\ncan still place one field.",
+		arc_td_save = "Save key",
+		arc_td_save_tip = "Let the Save hero key summon a clone with R.\nAutomatic saves at low HP still need a clone\nthat's already alive.",
+		arc_td_notify = "Show reason for R",
+		arc_td_notify_tip = "See why Arc Pro tried to use R. Turn on HUD\nnotifications to see the message. It appears\nwhen the order is sent, even if R fails.",
+		arc_td_repeat = "Summon again",
+		arc_td_repeat_tip = "Keep Toggle on to summon another clone when\nR is ready, even without a target. With repeat\noff, only one summon is allowed in the first\n0.6 seconds after you toggle the combo on.",
+		arc_td_order = "R order sent",
+		arc_td_block = "Projectile intercept",
+		arc_td_roll = "Roll intercept",
+		arc_td_push = "Double push",
+		arc_td_capture = "Target capture",
+		arc_td_verified = "Confirm before summon",
+		arc_td_verified_tip = "Spend R only for a recognized projectile\nor when Earth Spirit is casting or rolling.\nAn existing clone can still block a spell\nbased on its path alone.",
+		arc_combo_key_mode = "Input",
+		arc_combo_key_mode_tip = "Hold to fight or tap to lock one visible enemy.\nTap again or give a manual order to cancel.\nThe lock ends if time runs out or the target\ndies, goes too far or stays out of sight.",
+		arc_ckm_capture = "Lock",
 		arc_capture_ttl = "Capture Duration",
-		arc_capture_ttl_tip = "Maximum duration of one Capture lock before auto-cancel.",
-		arc_capture_range = "Capture Max Range",
-		arc_capture_range_tip = "Cancels Capture lock if target moves farther than this distance from your active bodies.",
+		arc_capture_ttl_tip = "Choose how long to lock onto one enemy.\nWhen time runs out, press the hero combo\nkey again to pick a target.",
+		arc_capture_range = "Lock range",
+		arc_capture_range_tip = "The target must start within the hero's range.\nIf the hero is dead, the clone sets the range.\nEither can then maintain the lock. A clone\nunder manual control does not count.",
 		arc_hud_capture_tag = "LOCK",
 		arc_bind_combo_name = "Arc Pro: Combo",
 		arc_gear_combo = "Main Combo Options",
-		arc_clone_combo_key = "Clone Combo Key",
-		arc_clone_combo_key_tip = "Run combat with Tempest Double independently.",
+		arc_clone_combo_key = "Clone combo",
+		arc_clone_combo_key_tip = "Fight with the clone while you steer the hero.\nOpen the gear to choose how the key works\nand whether it can summon a clone with R.",
 		arc_bind_clone_combo_name = "Arc Pro: Clone Combo",
 		arc_gear_clone_combo = "Clone Combo Options",
-		arc_clone_key_mode = "Clone Key Style",
-		arc_clone_key_mode_tip = "Hold keeps Clone fighting while held. Toggle locks Clone onto the target.",
+		arc_clone_key_mode = "Input",
+		arc_clone_key_mode_tip = "Hold the key to fight until you release it.\nWith Toggle, press once to start and again\nto stop. The clone can switch targets.",
 		arc_ckm_hold = "Hold",
 		arc_ckm_toggle = "Toggle",
-		arc_clone_spawn_for_combo = "Summon Clone for Clone Key",
-		arc_clone_spawn_for_combo_tip = "Automatically casts Tempest Double if dead when pressing Clone Combo.",
-		arc_clone_after_combo = "Clone Linger After Combo",
-		arc_clone_after_combo_tip = "Clone continues fighting your last target for N seconds after releasing Combo.",
-		arc_clone_move_cursor = "Move Clone to Cursor if No Target",
-		arc_clone_move_cursor_tip = "Moves Clone toward cursor while holding Clone Combo without a target.",
-		arc_clone_auto_fight = "Clone Auto-Engage Nearby",
-		arc_clone_auto_fight_tip = "Clone automatically fights nearby enemy heroes without pressing Combo.",
-		arc_clone_auto_radius = "Auto-Engage Radius",
-		arc_clone_auto_radius_tip = "Maximum range around Clone or Hero for automatic Clone combat.",
-		arc_target_mode = "Target Selection",
-		arc_target_mode_tip = "How target is chosen when starting combo.",
+		arc_clone_spawn_for_combo = "Summon on this key",
+		arc_clone_spawn_for_combo_tip = "This key can summon a clone without a target.\nTurn off to control an existing clone only.\nThe hero combo has a separate R switch.",
+		arc_clone_after_combo = "After main combo",
+		arc_clone_after_combo_tip = "Choose how long the clone stays on the same\ntarget after you release the hero combo key.\nSet to 0 to skip the extra chase.",
+		arc_clone_move_cursor = "Follow cursor without target",
+		arc_clone_move_cursor_tip = "During a clone combo with no target,\nthe clone follows your cursor. In Toggle mode,\npress the key again to stop following.",
+		arc_clone_auto_fight = "Auto-fight nearby",
+		arc_clone_auto_fight_tip = "An idle clone fights nearby enemies without\na key press. Farming has its own combat rules.",
+		arc_clone_auto_radius = "Auto-fight range",
+		arc_clone_auto_radius_tip = "The clone looks for enemies in this radius.\nIt can reach 350 farther for the last combo\ntarget or 450 farther if the enemy is also\nwithin this radius of the hero.",
+		arc_target_mode = "Target",
+		arc_target_mode_tip = "Cursor lock keeps your first target. Switch\nlets you point at another. You can also pick\nthe closest enemy or one with low HP. Priority\nweighs distance, HP and channeling.",
 		arc_gear_target = "Target and Vision",
-		arc_tm_cursor_lock = "Cursor Locked",
-		arc_tm_cursor_switch = "Cursor Switching",
-		arc_tm_nearest = "Nearest Hero",
-		arc_tm_lowest = "Lowest HP",
-		arc_tm_situational = "Combat Priority",
+		arc_tm_cursor_lock = "Cursor lock",
+		arc_tm_cursor_switch = "Switch",
+		arc_tm_nearest = "Nearest",
+		arc_tm_lowest = "Low HP",
+		arc_tm_situational = "Priority",
 		arc_target_radius = "Target Search Radius",
-		arc_target_radius_tip = "Maximum cursor search radius to acquire a target.",
-		arc_combo_mode = "Execution Style",
-		arc_combo_mode_tip = "Standard: balanced. Legit: humanized delays. Rage: fastest fast-order cadence.",
+		arc_target_radius_tip = "Cursor modes search around your pointer.\nNearest and Low HP add 600 with a minimum\nradius of 1600 around the attacker. Priority\nadds 180 at the cursor and checks 1250 nearby.",
+		arc_combo_mode = "Tempo",
+		arc_combo_mode_tip = "Switching tempo resets the order gap to 50 ms\nin Standard, 125 ms in Legit or 22 ms in Rage.\nOnly Legit turns on Humanizer and disables\nFast Orders. The other modes do the reverse.",
 		arc_cm_std = "Standard",
-		arc_cm_legit = "Legit (Humanizer)",
-		arc_cm_rage = "Rage (Max Speed)",
-		arc_gear_timing = "Cadence and Safety",
-		arc_order_gap = "Per-Unit Order Gap",
-		arc_order_gap_tip = "Minimum delay between orders sent to the same body.",
+		arc_cm_legit = "Legit",
+		arc_cm_rage = "Rage",
+		arc_gear_timing = "Timing and protection",
+		arc_order_gap = "Order gap",
+		arc_order_gap_tip = "Set the usual delay between orders. The hero\nand clone each have their own timer. Legit\nuses at least 95 ms and Rage at least 16 ms.",
 		arc_fast_orders = "Fast Orders",
-		arc_fast_orders_tip = "Bypasses internal delay queues for instant combo responsiveness.",
+		arc_fast_orders_tip = "Chain instant items in a combo, up to two\nat once in Standard or three in Rage.\nBlink and Legit mode skip these quick chains.",
 		arc_humanizer_safe = "Humanizer Safe Target",
-		arc_humanizer_safe_tip = "Checks Humanizer.IsSafeTarget before off-camera offensive casts.",
-		arc_hold_first = "Hold-First Opener",
-		arc_hold_first_tip = "Prioritizes Hex, Atos or Gleipnir before Flux and Spark to prevent BKB.",
-		arc_cc_chain = "Coordinated CC Chain",
-		arc_cc_chain_tip = "Main and Clone chain disables and silences without overlapping durations.",
-		arc_respect_bkb = "Respect Debuff Immunity",
-		arc_respect_bkb_tip = "Skips non-piercing spells and items on BKB, Rage, Blade Fury and Repel.",
-		arc_respect_lotus = "Respect Lotus and Counterspell",
-		arc_respect_lotus_tip = "Avoids single-target spells into active Lotus Orb or Counterspell.",
+		arc_humanizer_safe_tip = "Skip spells and items aimed at an enemy\nif Humanizer flags that target as unsafe.\nGround spells don't need this check.",
+		arc_hold_first = "Control first",
+		arc_hold_first_tip = "Try to pin down or silence the enemy before\ndealing damage. Ready items like Hex, Atos\nand Orchid move up in the combo.",
+		arc_cc_chain = "Chain disables",
+		arc_cc_chain_tip = "The hero and clone take turns disabling\nand silencing the target. Interrupting\na channel takes priority over Atos or Gleipnir.",
+		arc_respect_bkb = "Debuff immunity",
+		arc_respect_bkb_tip = "Save spells and items that can't pierce BKB,\nRage or similar protection. Spark can be\nplaced early to hit as the protection ends.",
+		arc_respect_lotus = "Targeted spell protection",
+		arc_respect_lotus_tip = "Avoid spells and items that Lotus Orb,\nCounterspell or Mirror Shield could reflect.\nSet exceptions under Item Conditions.",
 		arc_respect_bm = "Respect Blade Mail",
-		arc_respect_bm_tip = "Holds attacks and damage spells against active Blade Mail (configure Full Stop or Smart mode in gear).",
+		arc_respect_bm_tip = "Avoid attacks and damaging spells that would\nhurt you through Blade Mail. Use the gear\nto choose Full stop or Smart and set clone rules.",
 		arc_gear_bm = "Blade Mail Options",
-		arc_bm_mode = "Blade Mail Behavior",
-		arc_bm_mode_tip = "Full Stop: stops all attacks and damage spells while Blade Mail is active (Hex/Atos/saves still work). Smart: evaluates HP, barriers and incoming damage.",
-		arc_bmm_stop = "Full Stop (No Attacks)",
-		arc_bmm_smart = "Smart (HP and Barriers)",
+		arc_bm_mode = "Blade Mail",
+		arc_bm_mode_tip = "Full stop holds attacks and damage spells.\nHex, Atos and saves still work. Smart checks\nshields and incoming damage. The hero needs\nover 16% HP left and more than 180 HP.",
+		arc_bmm_stop = "Full stop",
+		arc_bmm_smart = "Smart",
 		arc_bm_clone_ignore = "Clone Ignores Blade Mail",
-		arc_bm_clone_ignore_tip = "Allows Tempest Double to keep attacking and nuking into Blade Mail while Main holds fire.",
-		arc_flux_skip_muted = "Skip Flux Near Enemy Allies",
-		arc_flux_skip_muted_tip = "Skips Flux when victim has a living ally within 225u (casts anyway for Linken break).",
-		arc_flux_scep_stack = "Stack Scepter Flux for Burst",
-		arc_flux_scep_stack_tip = "Casts both Main and Clone Flux immediately even with Aghanim Scepter for max burst instead of chaining silences.",
-		arc_target_summons = "Focus Heavy Summons",
-		arc_target_summons_tip = "Allows combo to target Lone Druid Spirit Bear, Warlock Golem, Brewmaster Split, Visage Familiars and Beastmaster summons (Venge Scepter ghost is always targeted).",
-		arc_abilities_main = "Combo Abilities",
-		arc_abilities_main_tip = "Enabled abilities and their priority order (drag to reorder).",
-		arc_td_spawn_mode = "Tempest Double Spawn",
-		arc_td_spawn_mode_tip = "Where Tempest Double spawns during combo.",
-		arc_td_opt = "Optimal Attack Range",
-		arc_td_near_me = "Near Hero",
-		arc_td_near_tgt = "Closer to Target",
+		arc_bm_clone_ignore_tip = "Let the clone attack and cast into Blade Mail.\nSmart normally wants over 12% HP left unless\nthe clone can finish the kill or has 2.5 s\nor less to live. Hero rules stay the same.",
+		arc_flux_skip_muted = "Wait for isolation",
+		arc_flux_skip_muted_tip = "Hold Flux if an ally of the target is nearby,\neven a creep. Arc Pro checks 232 units\nfor a 225-unit radius. Breaking Linken's\ncan still use Flux if allowed.",
+		arc_flux_scep_stack = "Double Flux with Scepter",
+		arc_flux_scep_stack_tip = "With Scepter, let the hero and clone cast\nFlux together for faster damage. Turn this\noff and use Chain disables to keep the enemy\nsilenced longer with the second Flux.",
+		arc_target_summons = "Target summons",
+		arc_target_summons_tip = "Adds Spirit Bear, Warlock golems, Brewlings,\nVisage Familiars, boars and hawks within 2600\nof your hero. Venge's Scepter ghost remains\na possible target with this option off.",
+		arc_abilities_main = "Abilities",
+		arc_abilities_main_tip = "Click to choose spells for the hero and clone.\nDrag icons to set their order. The R icon\nand the hero combo's R switch control summons\nin that combo only.",
+		arc_td_spawn_mode = "Spawn point",
+		arc_td_spawn_mode_tip = "Choose where to summon the clone in a combo.\nIt can appear by the hero, closer to the enemy\nor in attack range. With no target it always\nappears by the hero.",
+		arc_td_opt = "Attack range",
+		arc_td_near_me = "By hero",
+		arc_td_near_tgt = "By target",
 		arc_orbwalk = "Orbwalker and Kiting",
-		arc_orbwalk_tip = "Smooth hit-and-run between shots without cancelling attack windup.",
+		arc_orbwalk_tip = "The hero and clone step closer or back away\nbetween shots to keep your chosen distance.\nHolding position in a field takes priority.",
 		arc_gear_orbwalk = "Orbwalk Options",
 		arc_keep_dist = "Preferred Attack Distance",
-		arc_keep_dist_tip = "Target distance as percentage of attack range while kiting.",
+		arc_keep_dist_tip = "Set the preferred distance between shots\nas a percentage of attack range. Higher values\nkeep the hero and clone farther from the enemy.",
 		arc_move_cursor_no_target = "Move to Cursor Without Target",
-		arc_move_cursor_no_target_tip = "Walks Hero toward cursor while holding Combo Key with no enemy in range.",
-		arc_double_first = "Dynamic Clone Priority",
-		arc_double_first_tip = "Runs Clone before Hero when Clone can land a stun or interrupt faster.",
+		arc_move_cursor_no_target_tip = "With no target, hold the hero combo key\nto move towards the cursor. If the hero dies,\nthe clone follows the cursor instead.",
+		arc_double_first = "Clone priority",
+		arc_double_first_tip = "The faster interrupt goes first. If timing is\nclose, the clone can use its item first when\nit's nearer to the enemy or about to expire.",
 		arc_aoe_escape = "Evade Enemy AoE Zones",
-		arc_aoe_escape_tip = "Steps out of lethal enemy ground zones (Static Storm, Smoke Screen, Pit of Malice, Macropyre, Acid Spray) while fighting.",
-		arc_dfield_key = "Double Magnetic Field Key",
-		arc_dfield_key_tip = "Hold or press to place overlapping Double Magnetic Field and stay inside.",
+		arc_aoe_escape_tip = "Try to leave hazards like Static Storm even\nwith kiting off. Stay put while rooted,\nimmune to debuffs or in the centre of two\noverlapping fields.",
+		arc_dfield_key = "Two fields",
+		arc_dfield_key_tip = "Hold to place two fields that overlap\nright under your hero. With no clone alive,\nthe hero uses R if allowed, or casts one field.",
 		arc_bind_dfield_name = "Arc Pro: Double Field",
-		arc_dfield_auto = "Smart Double Magnetic Field",
-		arc_dfield_auto_tip = "Proactively sets up overlapping Double Field before a dangerous melee carry jumps in or under multi-enemy physical pressure.",
+		arc_dfield_auto = "Auto double field",
+		arc_dfield_auto_tip = "In a combo, a clone within 880 helps place\ntwo fields against enemies with strong attacks.\nEnemies with MKB do not count. This also stops\nwhile your hero is silenced by Bloodthorn.",
 		arc_gear_dfield = "Magnetic Field Geometry",
-		arc_dfield_enemies = "Auto Double Field Min Enemies",
-		arc_dfield_enemies_tip = "How many dangerous physical enemies nearby (<=520u) trigger Double Field automatically (proactive solo melee carry threat and Omnislash/Duel trigger separately).",
-		arc_dfield_overlap = "Double Field Overlap Radius",
-		arc_dfield_overlap_tip = "Half-width of shared safe lens (3-25u makes melee and ranged hits miss).",
-		arc_dfield_omnislash = "Auto Edge-Field vs Omnislash and Duel",
-		arc_dfield_omnislash_tip = "Places defensive edge-bubble instantly against Juggernaut Omnislash or Duel.",
-		arc_dfield_stay = "Stay Inside Own Magnetic Field",
-		arc_dfield_stay_tip = "Main and Clone actively hold position inside active single or double bubbles.",
-		arc_field_mode = "Single Field Style",
-		arc_field_mode_tip = "How single Magnetic Field is positioned in combat.",
-		arc_fm_auto = "Smart Auto",
-		arc_fm_edge = "Edge-Stand Defensive",
-		arc_fm_off = "Max-Uptime Offensive",
-		arc_fm_seq = "Sequential 100% Uptime",
+		arc_dfield_enemies = "Enemies for two",
+		arc_dfield_enemies_tip = "Set how many threats trigger two fields.\nMelee threats count within 520, ranged within 420.\nOne strong melee enemy can be enough.\nDuel and Omnislash have their own rule.",
+		arc_dfield_overlap = "Overlap per Field",
+		arc_dfield_overlap_tip = "Higher values give your hero more room\nto stand inside both fields at once.\nAt 3, the shared strip is 6 units wide.",
+		arc_dfield_omnislash = "Duel and Omnislash",
+		arc_dfield_omnislash_tip = "Responds to Duel or Omnislash with two fields\nif possible. Otherwise, a single field puts\nthe hero just inside the edge.\nWorks even with auto double field off.",
+		arc_dfield_stay = "Stay in field",
+		arc_dfield_stay_tip = "The hero tries to stay where both fields\noverlap. A nearby clone can fight freely.\nWith one field, both try to stay inside.",
+		arc_field_mode = "One field",
+		arc_field_mode_tip = "Edge helps keep enemies outside the field.\nInside gives you room to chase and attack.\nAuto favors Edge when enemies get close.\nIn sequence allows a new field with 0.55 s left.",
+		arc_fm_auto = "Auto",
+		arc_fm_edge = "Edge",
+		arc_fm_off = "Inside",
+		arc_fm_seq = "In sequence",
 		arc_field_edge_margin = "Edge-Stand Inner Margin",
-		arc_field_edge_margin_tip = "Distance inside the bubble rim when standing on the edge against melee.",
-		arc_field_no_waste = "No-Waste Field Check",
-		arc_field_no_waste_tip = "Avoids dropping Field at max chase range where target can step away.",
-		arc_spark_smart = "Smart Spark Wraith",
-		arc_spark_smart_tip = "Creep-avoiding geometry, anti-strafe damping and guaranteed trap timings.",
+		arc_field_edge_margin_tip = "Set how far back to stand from the edge.\nA larger gap lets you move farther\nwithout stepping out of the field.",
+		arc_field_no_waste = "Check chase before Field",
+		arc_field_no_waste_tip = "Skips a single field if you cannot catch\nand hit a fleeing enemy from inside it.\nEdge mode and double fields are unaffected.",
+		arc_spark_smart = "Smart Spark",
+		arc_spark_smart_tip = "Aims Spark ahead of moving enemies.\nUse the gear to adjust how it handles\ncreeps, sharp turns and trapped targets.",
 		arc_gear_spark = "Spark Wraith Solver",
 		arc_spark_avoid_creeps = "Avoid Creep Block",
-		arc_spark_avoid_creeps_tip = "Offsets Spark around target so the hero is closer to center than any creep.",
-		arc_spark_strict_creeps = "Strict Creep Skip",
-		arc_spark_strict_creeps_tip = "Skips Spark when no creep-free offset exists and target is not lethal.",
-		arc_spark_lead = "Prediction Lead",
-		arc_spark_lead_tip = "Velocity prediction multiplier for moving targets.",
-		arc_spark_anti_strafe = "Anti-Strafe Damping",
-		arc_spark_anti_strafe_tip = "Reduces over-leading when enemy is turning or zig-zagging.",
-		arc_spark_traps = "Guaranteed Trap Timings",
-		arc_spark_traps_tip = "Times Spark onto Eul, Astral, Disruption and incoming TP landings.",
-		arc_spark_stagger = "Stagger Double Sparks",
-		arc_spark_stagger_tip = "Offsets Clone Spark slightly from Hero Spark to blanket escape paths.",
-		arc_spark_skip_late = "Skip Spark in Late-Game AA",
-		arc_spark_skip_late_tip = "Skips Spark in attack range once Blink + Bloodthorn (or level/minute) is online so 0.3s cast does not lose DPS. Still casts vs Ethereal, Ghost, traps, out of range or lethal.",
-		arc_spark_skip_lvl = "Skip Spark After Level",
-		arc_spark_skip_lvl_tip = "Hero level from which close-range Spark is skipped (0 = item check only).",
-		arc_spark_skip_min = "Skip Spark After Minute",
-		arc_spark_skip_min_tip = "Match minute from which close-range Spark is skipped (0 = disabled).",
-		arc_spark_skip_dist = "Skip Spark Below Dist (Late)",
-		arc_spark_skip_dist_tip = "Max distance inside which late-game AA skips Spark (0 = full attack range). Beyond this distance Spark is cast even in late-game.",
-		arc_spark_chase_slow = "Spark to Slow Fleeing Target",
-		arc_spark_chase_slow_tip = "Even in late-game AA, casts Spark from mid-range (~52% attack range) when an uncontrolled enemy runs away, extending slow to prevent escape.",
-		arc_fog_memory = "Fog-of-War Spark Memory",
-		arc_fog_memory_tip = "Seconds to remember and throw vision/damage Spark after target steps into trees or fog.",
-		arc_use_items = "Combat Items",
-		arc_use_items_tip = "Items used in Main and Clone combo (drag to change priority).",
+		arc_spark_avoid_creeps_tip = "Looks for a spot where the chosen target\nwill be closer to Spark than nearby creeps.",
+		arc_spark_strict_creeps = "Skip near creeps",
+		arc_spark_strict_creeps_tip = "Skips Spark if creeps block every spot.\nStill tries to finish the target if its HP\nis at most 110% of Spark damage.",
+		arc_spark_lead = "Lead distance",
+		arc_spark_lead_tip = "At 100%, Spark aims where the enemy should be\nwhen it activates. At 95%, it aims a bit closer.\nAt 0%, it aims at the current position.",
+		arc_spark_anti_strafe = "Adjust on turns",
+		arc_spark_anti_strafe_tip = "Aims Spark closer to the enemy on sharp turns\nor zigzags so it is less likely to overshoot.",
+		arc_spark_traps = "Disable and TP timing",
+		arc_spark_traps_tip = "Times Spark to catch enemies as Eul, Tornado,\nAstral or Disruption ends. A separate check\nskips Spark if the enemy will TP away first.",
+		arc_spark_stagger = "Stagger Sparks",
+		arc_spark_stagger_tip = "If two Sparks would land almost together\nwithin 1.15 s, the second moves closer\nto the running target to cover more of its path.",
+		arc_spark_skip_late = "Prefer attacks late",
+		arc_spark_skip_late_tip = "Favors attacks with Blink and Bloodthorn\nor from a set level or minute. In attack range,\nBloodthorn and 1.2 s of control or silence also\nqualify. Keeps Spark for traps and kills.",
+		arc_spark_skip_lvl = "From level",
+		arc_spark_skip_lvl_tip = "From this level on, attacks take priority\nover Spark. Set to 0 to ignore level only.",
+		arc_spark_skip_min = "From minute",
+		arc_spark_skip_min_tip = "From this minute on, attacks take priority\nover Spark. Set to 0 to ignore match time only.",
+		arc_spark_skip_dist = "Attack priority range",
+		arc_spark_skip_dist_tip = "Set the distance at which attacks take priority\nover Spark. At 0, use attack range plus 35.\nAny other value sets the full distance.",
+		arc_spark_chase_slow = "Slow in pursuit",
+		arc_spark_chase_slow_tip = "Lets Spark slow an enemy who is getting away\neven when attacks take priority. Checks when\nyou last cast Spark and how much longer Spark\nand Flux will slow the enemy.",
+		arc_fog_memory = "Spark in fog",
+		arc_fog_memory_tip = "Choose how long to pursue a hidden enemy\nand try to reveal them with Spark. At 0,\nthe chase stops, but Lock can still wait\n0.95 seconds for the enemy to reappear.",
+		arc_use_items = "Combat items",
+		arc_use_items_tip = "Select combat items for the hero and clone.\nDrag icons to change their shared priority.\nExpand the grid under Item Conditions.",
 		arc_linken_pop = "Linken Breaker",
-		arc_linken_pop_tip = "Abilities and items allowed to break enemy Linken Sphere.",
-		arc_item_rules = "Item Conditions and Tactics",
-		arc_item_rules_tip = "Fine-tune Blink, Pike, Manta, BKB, Ethereal Blade and active neutral items.",
+		arc_linken_pop_tip = "Set the order for breaking Linken's by dragging\nthe icons. Enabled neutral items go first.\nReflection checks and the manual Bloodthorn\nsetting still apply.",
+		arc_item_rules = "Item conditions",
+		arc_item_rules_tip = "Open the gear to choose when to use BKB,\nSatanic, movement and attack items.\nYou can also set exceptions for Lotus.",
 		arc_gear_items = "Item Tactics",
-		arc_blink_mode = "Blink Dagger Mode",
-		arc_blink_mode_tip = "Controls Blink gap-close during combo.",
-		arc_bm_safe = "Smart Safe",
+		arc_item_view = "Filter",
+		arc_iv_all = "All",
+		arc_iv_survival = "Survival",
+		arc_iv_mobility = "Mobility",
+		arc_iv_attack = "Offense",
+		arc_iv_reflect = "Reflections",
+		arc_item_expanded = "Expand item grid",
+		arc_item_expanded_tip = "Shows all combat item icons on the main page.\nYour selection and item order stay the same.",
+		arc_bkb_low = "Emergency BKB at HP",
+		arc_bkb_low_tip = "Uses BKB at or below this HP percentage\nif at least one enemy is nearby. Set to 0\nto disable only the low HP trigger.",
+		arc_bkb_radius = "BKB enemy radius",
+		arc_bkb_radius_tip = "Sets how far the hero and clone each look\nfor enemies. Both BKB rules use this radius.",
+		arc_sat_low = "Satanic at HP",
+		arc_sat_low_tip = "Uses Satanic at or below this HP percentage\nif you can attack and a target is within\nattack range plus 80. Set to 0 to disable.",
+		arc_harpoon_min = "Harpoon range",
+		arc_harpoon_min_tip = "In a combo, Harpoon pulls enemies from this\ndistance up to its cast range. If the enemy\nis closer, Harpoon stays ready.",
+		arc_lotus_block = "Block against Lotus",
+		arc_lotus_block_tip = "Checked items are blocked against Lotus\nin combos and when breaking Linken's.\nUncheck an item to risk a reflection.\nTargeted spells and neutrals stay protected.",
+		arc_guard_counter = "Avoid Counterspell",
+		arc_guard_counter_tip = "Blocks targeted spells and items against\nan active Counterspell, even if you allowed\nthem against Lotus.",
+		arc_guard_mirror = "Avoid Mirror Shield",
+		arc_guard_mirror_tip = "Avoids targeting enemies while Mirror Shield\ncan reflect a spell or item. This also covers\nany items you allowed against Lotus.",
+		arc_timer_stack = "Separate overlapping timers",
+		arc_timer_stack_tip = "Move overlapping field and spark timers\nto a free row when possible. A line points\nback to the original position.",
+		arc_timer_style = "Timer style",
+		arc_ts_theme = "Umbrella",
+		arc_ts_dark = "Graphite",
+		arc_ts_min = "Compact",
+		arc_timer_style_tip = "Theme uses Umbrella colours. Graphite uses\na dark background. Both show field and spark\nicons when available. Compact hides the icons.",
+		arc_blink_mode = "Blink",
+		arc_blink_mode_tip = "Safe avoids towers and groups of 3 or more\nunless the target has 35% HP or less.\nAggressive jumps closer. The inventory toggle\nkeeps your mode or picks Safe if Blink was off.",
+		arc_bm_safe = "Safe",
 		arc_bm_aggr = "Aggressive",
 		arc_bm_clone = "Clone Only",
 		arc_bm_off = "Off",
-		arc_blink_td_relay = "Long-Range Blink + Clone Relay",
-		arc_blink_td_relay_tip = "When target is very far, Main Blinks max range then spawns Tempest Double even further forward while throwing Sparks.",
-		arc_pike_mode = "Hurricane Pike Mode",
-		arc_pike_mode_tip = "When to use Hurricane Pike automatically in fights.",
-		arc_pm_both = "Offense and Disengage",
-		arc_pm_save = "Disengage Only",
+		arc_blink_td_relay = "Blink with clone",
+		arc_blink_td_relay_tip = "To catch a distant enemy, the hero can Blink\nnearly the full distance, then use R to put\nthe clone even closer to the target.\nRequires permission to use R in a combo.",
+		arc_pike_mode = "Pike",
+		arc_pike_mode_tip = "Disengage pushes melee enemies within 220.\nBelow 35% HP, it pushes any enemy within 265.\nBoth also lets you use Pike offensively\nagainst melee enemies within 235.",
+		arc_pm_both = "Both",
+		arc_pm_save = "Disengage",
 		arc_pm_manual = "Disabled",
-		arc_manta_mode = "Manta Style Logic",
-		arc_manta_mode_tip = "Adaptive dispels roots and silences first, then splits for damage.",
+		arc_manta_mode = "Manta",
+		arc_manta_mode_tip = "Dispel saves Manta for a root, silence\nor disarm. Adaptive and Damage also let you\nuse Manta for damage in combos.\nFarming uses separate rules.",
 		arc_mm_auto = "Adaptive",
-		arc_mm_dispel = "Dispel Only",
-		arc_mm_off = "Always Split",
+		arc_mm_dispel = "Dispel",
+		arc_mm_off = "Damage",
 		arc_mm_disabled = "Off",
-		arc_manta_main = "Use Manta on Main Hero",
-		arc_manta_main_tip = "Allow Main Arc Warden to pop Manta offensively in combo (turn off to save Main Manta strictly for dispel/Dodger while Clone still uses Manta).",
-		arc_manta_in_field = "Move Illusions Into Magnetic Field",
-		arc_manta_in_field_tip = "Steps nearby Manta illusions straight inside active Magnetic Field without wasting DPS.",
-		arc_manta_idle_push = "Send Idle Manta Illusions to Push",
-		arc_manta_idle_push_tip = "After a fight ends, sends free Manta illusions to farm nearby creeps or attack-move down the nearest lane.",
+		arc_manta_main = "Hero split for damage",
+		arc_manta_main_tip = "Lets the hero use Manta for damage in combos.\nTurn it off to save Manta for dispels.\nThe clone can still use it for damage.",
+		arc_manta_in_field = "Enter the field",
+		arc_manta_in_field_tip = "Moves nearby illusions into an active field\nif they can attack from it. In a combo,\nManta for damage can wait up to 0.35 s\nfor a field that is ready to cast.",
+		arc_manta_idle_push = "Push after combat",
+		arc_manta_idle_push_tip = "Idle illusions push the lane, attack enemies\nand try to go around obstacles. Your orders\npause this for the selected illusions.",
 		arc_bkb_enemies = "BKB Minimum Enemies",
-		arc_bkb_enemies_tip = "Minimum nearby enemies for offensive BKB (0 = off, emergency save stays active).",
-		arc_eblade_sync = "Sync Burst to Ethereal Blade",
-		arc_eblade_sync_tip = "Holds Dagon and Shiva on both bodies while E-Blade projectile is in flight.",
-		arc_use_neutrals = "Smart Active Neutral Items",
-		arc_use_neutrals_tip = "Automatically uses supported active neutral items (save, chase, escape, burst, mana).",
-		arc_bt_hex_mode = "Bloodthorn Under Hex",
-		arc_bt_hex_mode_tip = "Controls Bloodthorn usage while target is Hexed or Hex is pending.",
-		arc_btm_chain = "Chain (After Hex)",
-		arc_btm_lethal = "Lethal Only",
-		arc_btm_evasion = "Anti-Evasion",
+		arc_bkb_enemies_tip = "Uses BKB when at least this many enemies\nare nearby. Set to 0 to ignore the count.\nBKB can still trigger at low HP.",
+		arc_eblade_sync = "Wait for Ethereal",
+		arc_eblade_sync_tip = "Dagon and Shiva wait while Ethereal Blade\nis flying to the target. Even with this off,\nthe hero and clone avoid sending a second\nEthereal Blade at the same target.",
+		arc_use_neutrals = "Neutral items",
+		arc_use_neutrals_tip = "Uses supported neutral items automatically\nto deal damage, chase, escape, restore mana\nor stay alive.",
+		arc_bt_hex_mode = "Bloodthorn",
+		arc_bt_hex_mode_tip = "Use Bloodthorn after Hex, right away or by hand.\nLethal allows an early cast for a kill.\nEvasion checks for misses during Hex.\nAdaptive uses either condition.",
+		arc_btm_chain = "After Hex",
+		arc_btm_lethal = "Lethal",
+		arc_btm_evasion = "Evasion",
 		arc_btm_adapt = "Adaptive",
-		arc_btm_dps = "Instant DPS",
-		arc_btm_manual = "Manual Only",
+		arc_btm_dps = "Burst",
+		arc_btm_manual = "Manual",
 		arc_gear_bt = "Bloodthorn Options",
-		arc_bt_teamfight = "Teamfight Behavior",
-		arc_bt_teamfight_tip = "Overrides Bloodthorn mode when two or more enemy heroes are nearby.",
-		arc_bttf_same = "Same as Duel",
-		arc_bttf_chain = "Chain in Teamfight",
-		arc_bttf_save = "Save in Teamfight",
+		arc_bt_teamfight = "Team fight",
+		arc_bt_teamfight_tip = "Applies with at least 2 enemy heroes within\n1100 of the target, counting the target.\nKeep your mode, switch to After Hex or save\nBloodthorn while Hex is active or incoming.",
+		arc_bttf_same = "Same",
+		arc_bttf_chain = "After Hex",
+		arc_bttf_save = "Save",
 		arc_bt_reserve_hex = "Reserve 2nd Hex for Threat",
-		arc_bt_reserve_hex_tip = "In teamfights, saves second Hex for another enemy channel or threat instead of overlapping.",
-		arc_bt_check_dispel = "Account for Enemy Dispel",
-		arc_bt_check_dispel_tip = "Checks ready enemy dispel before chaining Bloodthorn right after Hex.",
-		arc_bt_extend_sil = "Extend Silence with 2nd BT",
-		arc_bt_extend_sil_tip = "Allows chaining another Bloodthorn or Orchid right after the first silence expires.",
-		arc_bt_skip_dying = "Save BT if Target Dying",
-		arc_bt_skip_dying_tip = "Skips Bloodthorn when confirmed incoming damage already kills the target.",
+		arc_bt_reserve_hex_tip = "In a fight with 2+ enemies within 1100,\nuse Hex to interrupt a second enemy if control\non the main target lasts over 0.35 s.\nBoth units must be alive and Hex enabled.",
+		arc_bt_check_dispel = "Check dispel",
+		arc_bt_check_dispel_tip = "In After Hex mode, if the enemy can dispel\nthe silence, Bloodthorn waits for the hero\nor clone to use an available Hex.",
+		arc_bt_extend_sil = "Repeat silence",
+		arc_bt_extend_sil_tip = "Lets Orchid or Bloodthorn silence the target\nagain as soon as the first silence ends.\nTurn off to wait 1.5 s on that target.\nHex and team fight rules still apply.",
+		arc_bt_skip_dying = "Skip dying target",
+		arc_bt_skip_dying_tip = "Save Bloodthorn if damage due in the next\n0.75 s is at least 108% of the target's\nremaining HP.",
 		arc_bt_min_gain = "Min Expected Damage Gain",
-		arc_bt_min_gain_tip = "Minimum estimated damage gain required for Anti-Evasion or Adaptive BT under Hex.",
-		arc_cluster_gleipnir = "Cluster Gleipnir",
-		arc_cluster_gleipnir_tip = "Shifts Gleipnir center to catch multiple heroes while always hitting the main target.",
-		arc_escape_push_key = "Pike Escape Key",
-		arc_escape_push_key_tip = "Pushes Hero toward fountain or cursor with Pike/Force Staff (and chains Clone push if enabled).",
+		arc_bt_min_gain_tip = "Sets how much extra damage Bloodthorn must\nadd during Hex against at least 20% evasion.\nAdaptive can still use it to secure a kill\neven if the extra damage falls short.",
+		arc_cluster_gleipnir = "Group Gleipnir",
+		arc_cluster_gleipnir_tip = "Aims Gleipnir to root extra enemies while\nkeeping the main target's predicted position\ninside the area.",
+		arc_escape_push_key = "Pike retreat",
+		arc_escape_push_key_tip = "Hold to escape with Pike or Force Staff.\nA nearby clone can push the hero too,\nthen try to slow the pursuer. Release the key\nand hold again for another escape.",
 		arc_bind_epush_name = "Arc Pro: Pike Escape",
 		arc_gear_escape = "Pike Escape Options",
 		arc_escape_use_ult = "Summon Clone for 2x Push",
-		arc_escape_use_ult_tip = "Automatically summons Tempest Double for a double Pike escape if Clone is not alive.",
+		arc_escape_use_ult_tip = "If no clone is alive and you have Pike\nor Force Staff, the hero can spend R\nfor a second push. Manual mode blocks this.",
 		arc_escape_to_fountain = "Aim Toward Fountain",
-		arc_escape_to_fountain_tip = "Turns Hero toward own fountain before pushing (off = push toward cursor).",
-		arc_farm_key = "Auto Push and Farm Key",
-		arc_farm_key_tip = "Toggle autonomous Clone wave push and jungle farm.",
+		arc_escape_to_fountain_tip = "Face your fountain before the push, then keep\nrunning towards it. Turn off to escape towards\nyour cursor instead.",
+		arc_farm_key = "Auto farm",
+		arc_farm_key_tip = "Press to send your clone farming right away.\nPress again to return to its idle settings.\nThis key never spends R.",
 		arc_bind_farm_name = "Arc Pro: Auto Farm",
-		arc_idle_mode = "Clone Idle Behavior",
-		arc_idle_mode_tip = "What Clone does when no combo key is active.",
+		arc_idle_mode = "Idle clone",
+		arc_idle_mode_tip = "Choose what an idle clone does. It can wait\nfor orders, follow your hero or start farming\nafter the delay you set.",
 		arc_gear_idle = "Idle and Runes",
 		arc_im_manual = "Manual",
-		arc_im_escort = "Escort Hero",
+		arc_im_escort = "Escort",
 		arc_im_farm = "Auto Push and Farm",
-		arc_idle_delay = "Auto-Start Idle Delay",
-		arc_idle_delay_tip = "Seconds Clone stands idle before starting autonomous push or farm.",
+		arc_idle_delay = "Start delay",
+		arc_idle_delay_tip = "Set how long the clone waits before farming\nor checking for camps in Escort mode.\nManual orders restart the wait.",
 		arc_farm_lane_mode = "Lane Priority",
-		arc_farm_lane_mode_tip = "How Clone selects which lane to push.",
-		arc_flm_smart = "Smart Best Value",
-		arc_flm_max = "Most Pushed Lane",
-		arc_flm_min = "Least Pushed Lane",
-		arc_flm_def = "Base Defense First",
+		arc_farm_lane_mode_tip = "Smart weighs gold and travel distance.\nAdvanced favors waves near the enemy base.\nReceding favors waves near your base.\nDefend gives those waves even more priority.",
+		arc_flm_smart = "Smart",
+		arc_flm_max = "Advanced",
+		arc_flm_min = "Receding",
+		arc_flm_def = "Defend",
 		arc_farm_jungle = "Farm Neutral Camps",
-		arc_farm_jungle_tip = "Clears nearby neutral camps between lane waves.",
+		arc_farm_jungle_tip = "The clone can clear nearby camps between\nwaves or on its way to a lane.",
 		arc_gear_jungle = "Jungle Options",
 		arc_farm_ancients = "Include Ancient Camps",
-		arc_farm_ancients_tip = "Allows Clone to farm Ancient camps when high enough level.",
+		arc_farm_ancients_tip = "Once your hero reaches level 13, the clone\ncan farm Ancients, including in Escort mode.",
 		arc_farm_tp = "Use Teleport in Farm",
-		arc_farm_tp_tip = "Teleports Clone to distant waves when net travel time saved is positive.",
+		arc_farm_tp_tip = "The clone can TP to a distant lane to save\ntime. It skips the TP if an enemy is within\n1300 of the clone.",
 		arc_gear_tp = "Teleport Options",
 		arc_farm_tp_bot_only = "Only With Boots of Travel",
-		arc_farm_tp_bot_only_tip = "Restricts Clone farm TP until Boots of Travel 1 or 2 are owned.",
+		arc_farm_tp_bot_only_tip = "The clone needs Boots of Travel of either\nlevel to TP while farming. Turn this off\nto allow a regular TP Scroll.",
 		arc_farm_tp_auto = "Auto Best Lane",
-		arc_farm_tp_auto_tip = "Automatically picks the safest high-value lane (disables manual lane checkboxes below).",
-		arc_farm_tp_early_own = "Protect Ally Lanes Early",
-		arc_farm_tp_early_own_tip = "Before 14 min, Auto TP stays on your own/Mid lane; before 22 min, avoids TPing onto lanes where an allied hero is already farming.",
+		arc_farm_tp_auto_tip = "The clone chooses a lane for farming and TP.\nTurn this off to pick the lanes yourself.",
+		arc_farm_tp_early_own = "Own lane first",
+		arc_farm_tp_early_own_tip = "Before minute 14, the clone only teleports\nto your lane, or mid if your lane is unknown.\nUntil minute 22, it also avoids landing\nwithin 1850 of an allied hero.",
 		arc_farm_tp_top = "Top Lane",
-		arc_farm_tp_top_tip = "Allow Clone to teleport to Top lane.",
+		arc_farm_tp_top_tip = "Let the clone choose top for farming and TP.",
 		arc_farm_tp_mid = "Mid Lane",
-		arc_farm_tp_mid_tip = "Allow Clone to teleport to Mid lane.",
+		arc_farm_tp_mid_tip = "Let the clone choose mid for farming and TP.",
 		arc_farm_tp_bot = "Bot Lane",
-		arc_farm_tp_bot_tip = "Allow Clone to teleport to Bot lane.",
+		arc_farm_tp_bot_tip = "Let the clone choose bottom for farming and TP.",
 		arc_farm_tp_min_ttl = "Minimum Clone TTL for TP",
-		arc_farm_tp_min_ttl_tip = "Minimum remaining Clone lifetime seconds required to start a TP.",
+		arc_farm_tp_min_ttl_tip = "Set the minimum time left on the clone for TP.\nIf the wave is known, the clone also checks\nthat it can get there and fire a shot.",
 		arc_farm_tower_push = "Siege Enemy Towers",
-		arc_farm_tower_push_tip = "Pushes unguarded enemy towers with waves (saves Magnetic Field for towers and heroes).",
+		arc_farm_tower_push_tip = "The clone attacks exposed towers, barracks\nand the Ancient. It can go in without allied\ncreeps if it can deal enough damage.",
 		arc_gear_siege = "Tower and Wave Options",
 		arc_farm_tower_deaggro = "Auto Tower De-Aggro",
-		arc_farm_tower_deaggro_tip = "Drops enemy tower aggro onto allied creeps automatically.",
+		arc_farm_tower_deaggro_tip = "If a tower targets the clone, it tries\nto shift fire to an allied creep or illusion.\nIt can use W for cover if that fails.",
 		arc_farm_tp_spark = "Spark on Enemy Tower TP",
-		arc_farm_tp_spark_tip = "Drops Spark Wraith on incoming enemy TP at pushed tower and retreats.",
+		arc_farm_tp_spark_tip = "The clone can place Spark where an enemy\nis about to TP if Spark is allowed for farming.\nWith retreat on, the clone backs off\nif the landing spot is within 1150.",
 		arc_farm_fight_1v1 = "Engage Winnable Threats",
-		arc_farm_fight_1v1_tip = "Clone fights back during split-push when threat evaluator says the skirmish is winnable (including weak supports).",
+		arc_farm_fight_1v1_tip = "The clone can fight several enemies with enough\nHP and damage. When retreat is off, it takes\nrisky fights too.",
 		arc_farm_last_stand = "Last Stand When Trapped",
-		arc_farm_last_stand_tip = "If Clone cannot escape alive or is about to expire naturally, dumps full combo instead of running.",
+		arc_farm_last_stand_tip = "If the clone is trapped, it uses its combo.\nIt may also fight in its last 3 seconds\nif it can survive long enough.",
 		arc_farm_retreat_gank = "Smart Danger Response",
-		arc_farm_retreat_gank_tip = "Evaluates incoming DPS, escape tools and remaining TTL to decide whether to fight, retreat or last-stand.",
+		arc_farm_retreat_gank_tip = "The clone can retreat from enemies within\n1250, using Blink or Glimmer if ready.\nIt weighs HP, incoming damage and time left.",
 		arc_gear_gank = "Threat Response",
 		arc_farm_spark_ranged = "Smart Ranged Creep Spark Math",
-		arc_farm_spark_ranged_tip = "Computes exact Spark + attack damage on ranged creeps and switches target immediately once kill is guaranteed.",
-		arc_farm_auto_rune = "Clone Auto-Pickup Runes",
-		arc_farm_auto_rune_tip = "Clone automatically detours to grab nearby runes for permanent Runic Infusion stats.",
-		arc_escort_camp = "Escort Near Camp Farm",
-		arc_escort_camp_tip = "In Escort mode, clears a nearby safe neutral camp while Main Hero is safe and Clone is idle.",
-		arc_escort_camp_rad = "Escort Camp Radius",
-		arc_escort_camp_rad_tip = "Maximum distance from Main Hero for safe camp farming during Escort.",
-		arc_farm_usage = "Farm Spells and Items",
-		arc_farm_usage_tip = "Spells and items Clone may use while clearing waves and camps.",
-		arc_save_me_key = "Clone Save Me Key",
-		arc_save_me_key_tip = "Hold to make Clone cast defensive items onto Main Hero.",
+		arc_farm_spark_ranged_tip = "The clone uses Spark and attacks to finish\nranged creeps and flagbearers. It switches\ntargets if damage on the way is enough.",
+		arc_farm_auto_rune = "Collect runes",
+		arc_farm_auto_rune_tip = "The clone collects runes while farming if no\nenemy is within 1000 of the rune. It can use W\nif allowed. Display only stops both actions.",
+		arc_escort_camp = "Nearby camps",
+		arc_escort_camp_tip = "In Escort mode, the clone can clear a camp\nif it has time to get back and no enemies\nare within 1400 of you or the clone.",
+		arc_escort_camp_rad = "Camp range",
+		arc_escort_camp_rad_tip = "Set how far from your hero the clone looks\nfor neutral creeps in Escort mode.",
+		arc_farm_usage = "Farm tools",
+		arc_farm_usage_tip = "Pick the clone's items and spells for farming.\nIf you use external Midas, Arc Pro ignores\nthe Midas icon here.",
+		arc_save_me_key = "Save hero",
+		arc_save_me_key_tip = "Hold to have the clone protect your hero\nwith the selected items. If no clone is alive,\nthe key can spend R when Summon rules allow it.",
 		arc_bind_save_name = "Arc Pro: Save Me",
-		arc_save_auto = "Auto Clone Save",
-		arc_save_auto_tip = "Clone automatically casts defensive items when Main Hero HP drops low.",
+		arc_save_auto = "Low HP rescue items",
+		arc_save_auto_tip = "A living clone uses items in range to protect\nyour hero at low HP. It never spends R.\nManual control of the clone pauses auto save.",
 		arc_gear_save = "Save Options",
 		arc_save_hp_pct = "Auto Save HP Threshold",
-		arc_save_hp_pct_tip = "Main Hero HP percentage below which Clone casts save items.",
+		arc_save_hp_pct_tip = "At this HP or lower, help if damage is coming\nor an enemy is within 900. With no threat,\nhelp only outside the fountain at up to 65%\nof this threshold (26% HP for a 40% setting).",
 		arc_save_items = "Save Items",
-		arc_save_items_tip = "Items Clone can cast onto Main Hero (drag to prioritize).",
+		arc_save_items_tip = "Choose items for automatic saves and the save\nkey. Drag an item to the front of the list\nto have the clone try it first.",
 		arc_auto_midas_main = "Auto Midas (Hero)",
-		arc_auto_midas_main_tip = "Automatically uses Hand of Midas on highest XP creep near Main Hero.",
+		arc_auto_midas_main_tip = "Outside a combo, the hero uses Midas\non nearby creeps, favouring higher XP.\nIt waits 0.65 s after your orders and pauses\nwhile Last Hit Helper is active.",
 		arc_auto_midas_clone = "Auto Midas (Clone)",
-		arc_auto_midas_clone_tip = "Automatically uses Hand of Midas on highest XP creep near Clone.",
-		arc_clone_support = "Clone Support and Dispel",
-		arc_clone_support_tip = "Auto Linken transfer, Solar Crest buff and Nightmare wake-up.",
+		arc_auto_midas_clone_tip = "Outside a combo, the clone uses Midas\non nearby creeps. Farm tools can allow Midas\ntoo. External Midas disables both.",
+		arc_clone_support = "Clone support",
+		arc_clone_support_tip = "A living clone can protect your hero or break\nNightmare. Neither action spends R. Low HP\nrescue and the parting gift work separately.",
 		arc_gear_support = "Support Settings",
-		arc_auto_linken = "Auto Linken Transfer",
-		arc_auto_linken_tip = "Clone transfers Linken Sphere onto Main Hero when in range.",
-		arc_auto_solar = "Auto Solar Crest Helper",
-		arc_auto_solar_tip = "Uses Clone Solar Crest onto Main Hero in combat.",
+		arc_auto_linken = "Auto Linken’s",
+		arc_auto_linken_tip = "The clone shares Linken's Sphere when your\nhero is in range and has no spell block.\nIt can replace a block an enemy just broke.",
+		arc_auto_solar = "Solar Crest",
+		arc_auto_solar_tip = "The clone uses Solar Crest on your hero\nwhen in range if the effect is missing.\nOther actions can still use Solar Crest.",
 		arc_before_death = "Before-Death Clone Gift",
-		arc_before_death_tip = "Casts Mjollnir, Linken, Solar, Glimmer or Manta right before Clone expires.",
-		arc_auto_unsleep = "Auto Unsleep (Nightmare)",
-		arc_auto_unsleep_tip = "Clone attacks sleeping Main Hero to break Bane Nightmare when safe.",
-		arc_clone_ks = "Clone Killsteal (Dagon / Spark)",
-		arc_clone_ks_tip = "Clone finishes low-HP killable enemies with Dagon or Spark Wraith.",
-		arc_rune_pull = "Auto Rune Pull (Magnetic Field)",
-		arc_rune_pull_tip = "Uses Magnetic Field rune pull radius to secure nearby runes safely.",
-		arc_gear_rune = "Rune Helper and Alerts",
-		arc_rune_click_cast = "Interactive Rune Pull Marker",
-		arc_rune_click_cast_tip = "Shows dynamic Magnetic Field cast markers near active runes and casts Field on click.",
-		arc_rune_alt_only = "Pull Markers Only on Alt",
-		arc_rune_alt_only_tip = "Displays dynamic rune pull markers only while holding Alt.",
-		arc_rune_cutoff_min = "Hide Pull Markers After Min",
-		arc_rune_cutoff_min_tip = "Hides rune pull markers after this match minute (0 = always shown).",
-		arc_rune_remind_sec = "Rune Spawn Alert Lead",
-		arc_rune_remind_sec_tip = "Seconds before Power, Water or Bounty rune spawn to show countdown.",
-		arc_anti_init = "Bodyguard and Anti-Initiation",
-		arc_anti_init_tip = "Blocks Meat Hook, Rolling Boulder, Sacred Arrow, Hookshot and Sharpshooter with Clone or Tempest Double.",
+		arc_before_death_tip = "The clone can use items in its last 1.85 s\nor below 22% HP with an enemy within 900.\nIt can give your hero Linken's or Solar Crest\neven with regular support off.",
+		arc_auto_unsleep = "Break Nightmare",
+		arc_auto_unsleep_tip = "Once invulnerability ends, the clone attacks\nyour hero to break Bane's Nightmare.\nThe clone may fall asleep in your place.",
+		arc_clone_ks = "Clone Finisher",
+		arc_clone_ks_tip = "A free clone finishes enemies with Dagon\nor Spark. It skips a target if incoming damage\nin the next 0.35 s is at least 108% of its HP.\nThis only controls Arc Pro.",
+		arc_rune_pull = "Automatic rune pull",
+		arc_rune_pull_tip = "Outside a combo, your hero or a free clone\ncan pull a rune closer with W. A farming clone\nuses its own rune settings. Display only\nprevents all automatic pulls.",
+		arc_gear_rune = "Rune reminders",
+		arc_rune_click_cast = "Cast W on click",
+		arc_rune_click_cast_tip = "Left-click the marker to cast a ready W.\nThe rune must be visible. Predictions cannot\ntrigger casts. Display only blocks clicks too.",
+		arc_rune_alt_only = "Line and icon only with Alt",
+		arc_rune_alt_only_tip = "Hold Alt to see the line and marker and use\nclick-to-cast if enabled. Rings remain visible\nwhen you release Alt.",
+		arc_rune_cutoff_min = "Hide after",
+		arc_rune_cutoff_min_tip = "At this game minute, hide the line and marker\nand stop accepting clicks on the marker.\nSet 0 for no limit. Rings are unaffected.",
+		arc_rune_remind_sec = "Advance notice",
+		arc_rune_remind_sec_tip = "Set how many seconds before water, power\nor bounty runes spawn to start reminders.\nThis applies to the timer and the side card.",
+		arc_anti_init = "Bodyguard",
+		arc_anti_init_tip = "The clone tries to block incoming spells.\nPick the spells it should intercept and decide\nwhether to allow R for this.",
+		arc_ai_spells = "Spells",
+		arc_ai_spells_tip = "Choose which spells the clone can intercept.\nTurn off an icon to skip that spell entirely,\neven when R is available.",
+		arc_midas_external = "Use external Midas only",
+		arc_midas_external_tip = "Enable Midas in Umbrella for both units.\nWith this on, Arc Pro skips Midas entirely,\neven while the clone farms.",
+		arc_hud_edit = "Arrange panels",
+		arc_hud_edit_tip = "With the menu open, drag panels outside it\nwith Ctrl + left click, or use X and Y.\nPanel buttons are inactive while editing.",
+		arc_hud_place = "Panel positions",
+		arc_hud_px = "Clone X",
+		arc_hud_py = "Clone Y",
+		arc_hud_bx = "Hotkeys X",
+		arc_hud_by = "Hotkeys Y",
+		arc_timer_size = "Digits",
+		arc_timer_size_tip = "Set the text size in pixels for field, spark,\nclone and rune timers.",
+		arc_timer_alpha = "Background opacity",
+		arc_timer_alpha_tip = "Change only the timer background opacity.\nAt 100% the background is solid.\nDigits and rings keep their colours.",
+		arc_rune_cursor = "Countdown at cursor",
+		arc_rune_card = "Rune side card",
+		arc_rune_card_tip = "Show one card per spawn event. Requires side\nnotifications. Right-click to dismiss it.\nPredictions do not move the camera.",
+		arc_life_fmt = "Life %.1fs",
+		arc_farm_in = "Farm in %.1fs",
+		arc_hud_wait_farm = "Seeking farm",
 		arc_gear_anti_init = "Bodyguard Settings",
-		arc_ai_hook = "Block Pudge Meat Hook",
-		arc_ai_hook_tip = "Steps live Clone or spawns Tempest Double onto incoming Meat Hook trajectory.",
-		arc_ai_hook_allies = "Save Allies From Hook",
-		arc_ai_hook_allies_tip = "Intercepts enemy hooks flying toward nearby teammates as well.",
-		arc_ai_roll = "Block Earth Spirit Roll",
-		arc_ai_roll_tip = "Body-blocks Earth Spirit Rolling Boulder with Clone or Tempest Double.",
+		arc_ai_hook = "Meat Hook",
+		arc_ai_hook_tip = "The clone steps into the path of Meat Hook.\nIf no clone is alive, your hero can use R\nto block the hook when summoning is allowed.",
+		arc_ai_hook_allies = "Protect allies",
+		arc_ai_hook_allies_tip = "The clone can intercept Meat Hook for allies\nwithin 1450 of your hero. It only blocks\nother spells for your own hero.",
+		arc_ai_roll = "Roll",
+		arc_ai_roll_tip = "Block Earth Spirit as he rolls toward your\nhero, rolls away or both. To stop an escape,\nEarth Spirit must be within 1050 of your hero.",
 		arc_air_off = "Off",
-		arc_air_in = "Rolling At Us",
-		arc_air_out = "Escaping Only",
-		arc_air_both = "Both Directions",
-		arc_ai_skillshots = "Block Arrow / Hookshot / Shot",
-		arc_ai_skillshots_tip = "Intercepts Mirana Sacred Arrow, Clockwerk Hookshot and Hoodwink Sharpshooter.",
-		arc_ai_use_ult = "Allow Tempest Double Cast",
-		arc_ai_use_ult_tip = "Spawns Tempest Double to block if no Clone is nearby (turn off to use live Clone only).",
+		arc_air_in = "Incoming",
+		arc_air_out = "Escape",
+		arc_air_both = "Both",
+		arc_ai_skillshots = "Other projectiles",
+		arc_ai_skillshots_tip = "Let the clone block Sacred Arrow, Hookshot\nand Sharpshooter for your hero. Only spells\nselected above count.",
+		arc_ai_use_ult = "Allow R to block",
+		arc_ai_use_ult_tip = "With Custom summon rules and no living clone,\nyour hero can use R to block even outside\ncombo if the clone can appear in time.\nTurn off to use only a living clone.",
 		arc_ui_style = "HUD Style",
-		arc_ui_style_tip = "Visual style synced with Umbrella Menu.Style palette and blur.",
+		arc_ui_style_tip = "Choose a look for both panels.\nColours follow the Umbrella theme.\nMap rings have their own style.",
 		arc_st_min = "Minimal",
 		arc_st_cls = "Classic",
 		arc_st_glow = "Glow",
 		arc_st_arc = "Arcane",
 		arc_hide_under_menu = "Hide HUD Under Menu",
-		arc_hide_under_menu_tip = "Hides script panels while Umbrella menu is open.",
-		arc_hud_ctrl_drag = "Require Ctrl to Drag HUD",
-		arc_hud_ctrl_drag_tip = "Prevents accidental dragging of HUD panels in teamfights.",
-		arc_clone_panel = "Clone Status Panel",
-		arc_clone_panel_tip = "Shows Clone state, remaining lifetime bar, HP/MP and item cooldowns.",
+		arc_hide_under_menu_tip = "Hide panels, item badges and notifications\nwhile the Umbrella menu is open.\nLayout editing still shows enabled panels.\nMap markers remain visible.",
+		arc_hud_ctrl_drag = "Require Ctrl to drag",
+		arc_hud_ctrl_drag_tip = "Drag with Ctrl + left click. Click the clone\npanel body to focus the camera on a live clone.\nTurn off to drag with the left button alone.",
+		arc_clone_panel = "Clone panel",
+		arc_clone_panel_tip = "Shows the clone's action and time left.\nWithout a clone, shows when R is ready.\nClick Farm to pause or resume farming.",
 		arc_gear_cpanel = "Clone Panel Options",
 		arc_clone_panel_scale = "Panel Scale",
-		arc_clone_panel_scale_tip = "Scale percentage of Clone Status Panel.",
-		arc_hud_farm_ctrl = "Farm Route Drawer",
-		arc_hud_farm_ctrl_tip = "Adds an optional expandable strip under the Clone panel to toggle Auto, Top, Mid, Bot and Jungle farming in one click.",
-		arc_kb_panel = "Keybinds Panel",
-		arc_kb_panel_tip = "Shows active Arc Pro binds and selected Umbrella binds.",
-		arc_gear_kbpanel = "Keybinds Options",
-		arc_kb_only_active = "Show Active Only",
-		arc_kb_only_active_tip = "Displays only currently held or toggled binds.",
-		arc_kb_umbrella = "Include Umbrella Binds",
-		arc_kb_umbrella_tip = "Also tracks built-in Umbrella Last Hit and utility binds.",
-		arc_kb_scale = "Keybinds Scale",
-		arc_kb_scale_tip = "Scale percentage of Keybinds Panel.",
-		arc_inv_badges = "Inventory Item Badges",
-		arc_inv_badges_tip = "Clickable ON/OFF badges over the 6 lower-HUD inventory slots.",
-		arc_gear_inv = "Inventory Badge Options",
+		arc_clone_panel_scale_tip = "Resize the clone panel, including its text,\nbars, icons and buttons.",
+		arc_hud_farm_ctrl = "Farm routes",
+		arc_hud_farm_ctrl_tip = "Expand the bar below the clone panel.\nPick lanes yourself or enable Auto.\nToggle jungle farming separately.",
+		arc_kb_panel = "Hotkeys",
+		arc_kb_panel_tip = "Show assigned Arc Pro hotkeys.\nUse the gear to add Umbrella hotkeys,\nfilter the list or resize the panel.",
+		arc_gear_kbpanel = "Hotkey panel",
+		arc_kb_only_active = "Active only",
+		arc_kb_only_active_tip = "Keep held keys, active toggles and locks.\nWhile editing the layout, the panel shows\nall assigned keys.",
+		arc_kb_umbrella = "Umbrella shortcuts",
+		arc_kb_umbrella_tip = "Add hotkeys from supported Umbrella modules.\nKill Stealer and Dodger keys open panels.\nThey do not indicate a spell cast.",
+		arc_kb_scale = "Scale",
+		arc_kb_scale_tip = "Resize the hotkey panel and its contents.\nThe clone panel keeps its own size.",
+		arc_inv_badges = "Inventory marks",
+		arc_inv_badges_tip = "Click a badge in the hero or clone inventory\nto toggle automatic use of that item.\nThe click does not cast the item.",
+		arc_gear_inv = "Inventory marks",
 		arc_inv_ctrl = "Require Ctrl for Inventory Click",
-		arc_inv_ctrl_tip = "Requires holding Ctrl while clicking inventory badges to toggle items.",
-		arc_hud_toasts = "Clickable Side Toasts",
-		arc_hud_toasts_tip = "Compact notifications on right edge (LMB jumps camera, RMB dismisses).",
-		arc_vis_spark = "Spark Wraith Timers and Rings",
-		arc_vis_spark_tip = "Draws Spark Wraith activation rings and live countdown timers.",
-		arc_vis_field = "Magnetic Field and Double Lens",
-		arc_vis_field_tip = "Draws active Magnetic Field rings, timers and Double-Field safe lens.",
-		arc_vis_rune_ring = "Rune Pull Capture Ring",
-		arc_vis_rune_ring_tip = "Shows Magnetic Field rune pull range around Hero when runes are active.",
-		arc_vis_target = "Target Lock and Tether",
-		arc_vis_target_tip = "Highlights combo target with a ring and tether lines from Main and Clone.",
-		arc_vis_clone_head = "Clone Overhead and Cursor Alerts",
-		arc_vis_clone_head_tip = "Shows Clone mode above Clone and off-camera threat alerts near cursor.",
+		arc_inv_ctrl_tip = "Require Ctrl + left click on an item badge\nto change automatic use.\nA plain click leaves the setting alone.",
+		arc_hud_toasts = "Notifications",
+		arc_hud_toasts_tip = "Right-click a notification to dismiss it.\nLeft-click to move the camera if the event\nhas a known location.",
+		arc_vis_spark = "Spark Wraith",
+		arc_vis_spark_tip = "Show Spark Wraith on the map.\nUse the gear to choose its trigger radius,\ntimer or both.",
+		arc_vis_field = "Magnetic Field",
+		arc_vis_field_tip = "Show Magnetic Field on the map.\nUse the gear to choose the radius and timer.\nThe overlap marker is part of the radius.",
+		arc_vis_rune_ring = "Rune pull radius",
+		arc_vis_rune_ring_tip = "The ring is centred on the rune. Its radius\ndepends on your Magnetic Field level.\nThe line and marker work without the ring.",
+		arc_rune_view_only = "Runes • display only",
+		arc_rune_view_only_tip = "Keep rune guides and reminders. Disable casts\nby click, automatic pulls and farm detours\nfor runes. Your settings are preserved.",
+		arc_vis_target = "Combo target",
+		arc_vis_target_tip = "Highlight the current combo target.\nChoose the marker, colour and connecting lines\nin the gear menu.",
+		arc_vis_clone_head = "Clone status",
+		arc_vis_clone_head_tip = "Show the clone's mode and remaining lifetime.\nUse the gear to place it above the health bar,\nby the cursor or in both places.",
+		arc_vis_radius = "Radius",
+		arc_vis_radius_tip = "Draw the radius on the map.\nTurn off to hide the ring and keep the timer.",
+		arc_gear_clone_mark = "Clone indicator",
+		arc_clone_above = "Above clone",
+		arc_clone_above_tip = "Show the indicator above the clone's health.\nThe cursor indicator has its own switch.",
+		arc_clone_cursor = "At cursor",
+		arc_clone_cursor_tip = "Show the clone status by the cursor even\nwhen the clone is off screen. It hides while\ntyping or using menus and pop-ups.",
+		arc_clone_lift = "Gap above bar",
+		arc_clone_lift_tip = "Raise the indicator by this many pixels\nto clear other bars above the clone.",
+		arc_clone_mini = "Icon and time",
+		arc_clone_mini_tip = "The number shows seconds of life left.\nA portrait shows the target, a glove means\nfarming and a field means double field.",
+		arc_target_lines = "Tether lines",
+		arc_target_lines_tip = "Draw a line to the target from each unit\nparticipating in the combo.",
+		arc_target_mark = "Marker",
+		arc_target_mark_tip = "Choose a ring, crosshair or arrows under\nthe target. Hiding the marker keeps lines\nand the lock label available.",
+		arc_mark_ring = "Ring",
+		arc_mark_sight = "Crosshair",
+		arc_mark_arrows = "Arrows",
+		arc_mark_none = "Off",
+		arc_target_tint = "Custom color",
+		arc_target_tint_tip = "Use your own colour for the marker and lines.\nTurn off to restore the theme colour.",
+		arc_target_rgb = "Marker color",
+		arc_rfx_native0 = "Dota • Solid",
+		arc_rfx_native1 = "Dota • Solid Glow",
+		arc_rfx_native2 = "Dota • Dotted",
+		arc_rfx_native3 = "Dota • Fade",
+		arc_rfx_native4 = "Dota • Fade Dynamic",
+		arc_rfx_native5 = "Dota • Dust",
+		arc_rfx_native6 = "Dota • Fog",
+		arc_rfx_native7 = "Dota • Classic",
 		arc_vis_rune_remind = "Rune Spawn Reminder",
-		arc_vis_rune_remind_tip = "Alerts before upcoming Water, Power and Bounty runes.",
+		arc_vis_rune_remind_tip = "Warn before runes spawn. Use the gear to set\nthe lead time and choose a cursor timer,\na side notification or both.",
 		arc_cfg_profile = "Profile",
-		arc_cfg_profile_tip = "Select a built-in preset (Standard, Legit, Rage) or saved user profile.",
+		arc_cfg_profile_tip = "Select Standard, Legit, Rage or a saved profile.\nPress Load Profile to apply your choice.",
 		arc_pre_std = "Standard",
 		arc_pre_legit = "Legit",
 		arc_pre_rage = "Rage",
 		arc_cfg_load = "Load Profile",
-		arc_cfg_load_tip = "Applies the selected profile without changing your hotkeys.",
+		arc_cfg_load_tip = "Replace current settings with the selected\nprofile. Your hotkeys stay assigned.",
 		arc_cfg_save = "Save to Selected",
-		arc_cfg_save_tip = "Overwrites the selected user profile with current settings.",
+		arc_cfg_save_tip = "Overwrite the selected personal profile\nwith your current settings.\nBuilt-in profiles are protected.",
 		arc_cfg_name = "New Profile Name",
-		arc_cfg_name_tip = "Enter a name for a new profile and click Save As.",
+		arc_cfg_name_tip = "Enter a name and press Save As New.\nBuilt-in names are reserved.",
 		arc_cfg_save_as = "Save As New",
-		arc_cfg_save_as_tip = "Creates a new profile from current settings.",
+		arc_cfg_save_as_tip = "Save the current settings as a new profile.\nIf the name is taken, a suffix is added.",
 		arc_cfg_delete = "Delete Profile",
-		arc_cfg_delete_tip = "Deletes the selected custom profile (built-in presets are protected).",
+		arc_cfg_delete_tip = "Immediately delete the selected personal\nprofile. Current settings stay in effect.\nBuilt-in profiles cannot be deleted.",
 		arc_cfg_reset = "Reset to Standard",
-		arc_cfg_reset_tip = "Resets all combat, farm and visual settings to Standard preset.",
+		arc_cfg_reset_tip = "Apply Standard now. Your hotkeys and saved\nprofiles are kept.",
 		arc_cfg_status_lbl = "Ready",
 		arc_cfg_code = "Share Code (AWP2/AWP1)",
-		arc_cfg_code_tip = "Paste an AWP2 or AWP1 code to import, or export your profile including priority lists.",
+		arc_cfg_code_tip = "Paste an AWP2 or AWP1 code here to import.\nAfter export, copy the code from this field.",
 		arc_cfg_export = "Export Code",
-		arc_cfg_export_tip = "Generates a compact AWP2 share code with all 5 priority lists and CRC16.",
+		arc_cfg_export_tip = "Generate an AWP2 code from the current settings\nand five priority lists. Copy the code from\nthe text field to share it.",
 		arc_cfg_import = "Import Code",
-		arc_cfg_import_tip = "Validates CRC16 and imports AWP2 or legacy AWP1 code safely.",
+		arc_cfg_import_tip = "Check and apply the code now. Personal profiles\nare saved as new copies. Built-in names are\nprotected. AWP1 keeps your current lists.",
 		arc_cfg_st_loaded = "Loaded: %s",
 		arc_cfg_st_saved = "Saved: %s",
 		arc_cfg_st_deleted = "Deleted: %s",
@@ -748,14 +915,14 @@ local localization = qLocalization.new({
 		arc_cfg_st_bad_code = "Invalid or corrupted share code",
 		arc_cfg_st_partial = "Imported (lists kept): %s",
 		arc_cfg_st_renamed = "Imported as copy: %s",
-		arc_hud_no_mana = "NO MP",
-		arc_hud_not_learned = "NO R",
+		arc_hud_no_mana = "LOW MANA",
+		arc_hud_not_learned = "R UNLEARNED",
 		arc_hud_mode_farm_paused = "FARM PAUSED",
 		arc_hud_sec_int_fmt = "%ds",
 		arc_kb_more = "+%d more",
 		arc_toast_log_fail = "Failed to save debug log",
 		arc_hud_clone_title = "TEMPEST DOUBLE",
-		arc_hud_ready = "READY",
+		arc_hud_ready = "R READY",
 		arc_hud_cd_fmt = "CD %.0fs",
 		arc_hud_sec_fmt = "%.1fs",
 		arc_hud_mode_farm_on = "FARM ON",
@@ -767,11 +934,38 @@ local localization = qLocalization.new({
 		arc_hud_fd_bot = "BOT",
 		arc_hud_fd_jgl = "JGL",
 		arc_hud_fd_off = "OFF",
-		arc_hud_st_dead = "DEAD",
+		arc_hud_st_dead = "NO CLONE",
 		arc_hud_st_idle = "IDLE",
 		arc_hud_st_combo = "COMBO",
 		arc_hud_st_farm = "AUTO FARM",
 		arc_hud_st_dfield = "DOUBLE FIELD",
+		arc_vis_ring_fx = "Ring style",
+		arc_vis_ring_fx_tip = "Set the ring style for fields, sparks,\nrunes and targets. If Umbrella cannot display\na game effect, the ring uses a glow.",
+		arc_rfx_def = "Default",
+		arc_rfx_thin = "Thin Line",
+		arc_rfx_glow = "Glow",
+		arc_rfx_dash = "Dashed",
+		arc_rfx_dbl = "Double",
+		arc_rfx_part = "Dota • Selection",
+		arc_gear_vis_spark = "Spark Visuals",
+		arc_gear_vis_field = "Field Visuals",
+		arc_gear_vis_rune = "Rune guides and clicks",
+		arc_gear_vis_target = "Target Lock Visuals",
+		arc_vis_spark_fx = "Ring Effect",
+		arc_vis_field_fx = "Ring Effect",
+		arc_vis_rune_fx = "Ring Effect",
+		arc_vis_target_fx = "Ring Effect",
+		arc_vis_fx_ov_tip = "Choose a style for this ring only.\nSelect Default to follow the global style.",
+		arc_vis_spark_timer = "Countdown",
+		arc_vis_spark_timer_tip = "Tenths of a second count down to activation.\nAfter that, whole seconds show how long\nthe spark can still trigger.",
+		arc_vis_field_timer = "Countdown",
+		arc_vis_field_timer_tip = "Show seconds left in the centre of the field.\nIf you use the Umbrella timer, you can hide\nthis one and keep the ring.",
+		arc_vis_rune_line = "Show Pull Line",
+		arc_vis_rune_line_tip = "Draw a line from the suggested field centre\nto a visible rune within reach.",
+		arc_vis_rune_icon = "Magnetic Field marker",
+		arc_vis_rune_icon_tip = "The icon shows where to cast W to pull a rune.\nThe number shows seconds until W is ready.\nCasting by click has its own switch.",
+		arc_vis_rune_fog = "Remember seen runes",
+		arc_vis_rune_fog_tip = "In fog, show the last known rune positions\nand predicted bounty rune spots.\nA ring does not guarantee a rune is there.",
 		arc_hud_st_push = "PUSH",
 		arc_hud_st_manual = "MANUAL",
 		arc_hud_st_retreat = "RETREAT",
@@ -782,8 +976,8 @@ local localization = qLocalization.new({
 		arc_hud_lens_lbl = "SAFE LENS",
 		arc_badge_on = "ON",
 		arc_badge_off = "OFF",
-		arc_kb_hdr = "KEYBINDS",
-		arc_kb_empty = "No binds assigned",
+		arc_kb_hdr = "HOTKEYS",
+		arc_kb_empty = "No hotkeys set",
 		arc_kb_sec_arc = "ARC PRO",
 		arc_kb_sec_umb = "UMBRELLA",
 		arc_kb_st_hold = "HOLD",
@@ -793,8 +987,8 @@ local localization = qLocalization.new({
 		arc_kb_u_block = "Creep Blocker",
 		arc_kb_u_lasthit = "Last Hit Helper",
 		arc_kb_u_stack = "Auto Stack",
-		arc_kb_u_dodger = "Dodger Panel",
-		arc_kb_u_ks = "Kill Stealer",
+		arc_kb_u_dodger = "Dodger panel",
+		arc_kb_u_ks = "Kill Stealer panel",
 		arc_kb_u_smoke = "Instant Smoke",
 		arc_kb_u_blink = "Blink Spam",
 		arc_kb_u_ill_j = "Illusions Jungle",
@@ -809,17 +1003,17 @@ local localization = qLocalization.new({
 		arc_toast_log_saved = "Debug log saved",
 		arc_toast_log_empty = "Debug buffer is empty",
 		arc_upd_mode = "Mode",
-		arc_upd_mode_tip = "Ask: shows update card. Auto: installs silently in main menu. Off: manual only.",
+		arc_upd_mode_tip = "Ask me lets you review updates first.\nAuto installs them and reloads in the menu.\nOff leaves only manual checks.",
 		arc_upd_m_ask = "Ask me",
 		arc_upd_m_auto = "Auto",
 		arc_upd_m_off = "Off",
 		arc_upd_status_lbl = "v1.0.0",
 		arc_upd_check = "Check / Update",
-		arc_upd_check_tip = "Check GitHub for a newer version and open the update card.",
+		arc_upd_check_tip = "Check for a new version now. If one is\navailable, you can review it before installing.",
 		arc_upd_changelog = "What's New",
-		arc_upd_changelog_tip = "Open a compact summary of changes for this version.",
+		arc_upd_changelog_tip = "See what changed in your version of Arc Pro.",
 		arc_upd_reload = "Reload Scripts",
-		arc_upd_reload_tip = "Reload Umbrella scripts now to apply the update.",
+		arc_upd_reload_tip = "Reload all Umbrella scripts now to apply\nthe update, even during a match.",
 		arc_upd_st_idle = "%s (latest)",
 		arc_upd_st_checking = "%s (checking...)",
 		arc_upd_st_downloading = "Downloading %s...",
@@ -849,434 +1043,601 @@ local localization = qLocalization.new({
 		arc_upd_toast_dedup_lock = "[Arc Pro] Found %d duplicate file(s) in scripts/. Remove extra copies manually.",
 	},
 	ru = {
-		arc_group_main = "Основа и Комбо",
-		arc_group_field = "Купол и Спарки",
-		arc_group_items = "Арсенал и Тактика",
+		arc_group_main = "Комбо",
+		arc_group_field = "Купол и Spark",
+		arc_group_items = "Предметы",
 		arc_group_update = "Автообновление",
 		arc_group_farm = "Автофарм и Сплитпуш",
 		arc_group_utility = "Сейв, Руны и Утилиты",
-		arc_group_hud = "HUD и Тема",
-		arc_group_world = "Мировые визуалы",
+		arc_group_hud = "Панели и тема",
+		arc_group_world = "Метки и таймеры",
 		arc_group_presets = "Профили",
 		arc_group_share = "Экспорт и Импорт",
 		arc_enable = "Включить",
-		arc_enable_tip = "Главный переключатель Better Arc Warden.",
-		arc_gear_extra = "Дополнительно",
-		arc_debug = "Подробный лог",
-		arc_debug_tip = "Пишет диагностику комбо и состояний в debug.log и кольцевой буфер.",
-		arc_trace = "Трасса боевки (Combat Trace)",
-		arc_trace_tip = "Пишет CAST/SKIP причины в debug.log только при смене решения (0 нагрузки при выкл).",
-		arc_debug_dump = "Сохранить debug-лог",
-		arc_debug_dump_tip = "Сохраняет телеметрию и до 500 последних событий в scripts/arc_pro_debug.log.",
-		arc_manual_pause = "Пауза после ручного клика",
-		arc_manual_pause_tip = "Приостанавливает автологику клона после ручного приказа игрока.",
-		arc_umbrella_synergy = "Синергия с Last Hit Helper",
-		arc_umbrella_synergy_tip = "Уступает действия при зажатой клавише встроенного Last Hit Helper.",
-		arc_ks_warn = "Отключите Arc Warden в Kill Stealer",
-		arc_ks_warn_tip = "Включен встроенный General -> Kill Stealer. Отключите там скиллы Арка и\nподсчет стила с руки, чтобы не сбивались тычки в комбо.",
-		arc_combo_key = "Клавиша комбо",
-		arc_combo_key_tip = "Удерживайте для синхронного комбо Мейна и Клона.",
-		arc_combo_key_mode = "Режим клавиши комбо",
-		arc_combo_key_mode_tip = "Удержание: комбо работает пока клавиша зажата. Захват: фиксирует одну видимую цель по нажатию до убийства, таймера, дистанции, повторного нажатия или ручного клика.",
-		arc_ckm_capture = "Захват (цель)",
+		arc_enable_tip = "Включает Arc Pro для Arc Warden.\nНиже назначьте клавиши комбо героя и клона.\nВ шестерёнке можно настроить паузу и журнал.",
+		arc_gear_extra = "Управление и диагностика",
+		arc_debug = "Подробный журнал",
+		arc_debug_tip = "Пишет события боя и смену режимов в debug.log.\nПо метке MANTA видно, кто создал иллюзию\nи куда её отправили.",
+		arc_trace = "Решения в бою",
+		arc_trace_tip = "По метке TRACE в debug.log видно, почему\nгерой или клон попытался применить предмет\nили способность (CAST) или пропустил их (SKIP).",
+		arc_debug_dump = "Сохранить журнал",
+		arc_debug_dump_tip = "Сохраняет настройки комбо и до 500 событий\nв scripts/arc_pro_debug.log. Сначала включите\nподробный журнал или запись решений в бою.",
+		arc_manual_pause = "Ручная пауза",
+		arc_manual_pause_tip = "Сколько времени клон и выбранные иллюзии\nостаются под вашим управлением после приказа.\nНовое комбо или спасение снимет паузу с клона.\nУ каждой иллюзии свой таймер.",
+		arc_ks_warn = "Килл-стилер включён",
+		arc_ks_warn_tip = "Kill Stealer в Umbrella можно оставить включённым.\nЕсли оба скрипта тратят умения на одну цель,\nотключите Добивание клоном в Arc Pro.\nВ Umbrella добивание продолжит работать.",
+		arc_combo_key = "Комбо героя",
+		arc_combo_key_tip = "Запускает комбо героя. Клон поблизости может\nпомочь, даже если здесь выключить R.\nВ шестерёнке выберите удержание или захват.",
+		arc_gear_lnk = "Передача Линки",
+		arc_gear_sol = "Щит Solar Crest",
+		arc_gear_wake = "Сон Bane",
+		arc_sup_when = "Когда",
+		arc_sup_near = "Враг рядом",
+		arc_sup_combo = "Только комбо",
+		arc_sup_either = "Комбо или враг",
+		arc_sup_when_tip = "Клон может помочь в комбо или при враге рядом.\nМожно ограничить помощь только комбо\nили всегда требовать врага рядом с героем.",
+		arc_sup_radius = "Враги у героя",
+		arc_sup_radius_tip = "Задайте радиус поиска врагов вокруг героя.\nКлон по-прежнему должен быть достаточно\nблизко к герою, чтобы применить предмет.",
+		arc_wake_extra = "Дистанция подхода",
+		arc_wake_extra_tip = "На какое расстояние клон может подойти,\nчтобы разбудить героя. При 0 он снимет сон,\nтолько если герой уже в радиусе атаки.",
+		arc_gear_manta = "Манта и иллюзии",
+		arc_item_view_tip = "Показывает один раздел настроек или все сразу.\nСкрытые правила продолжают действовать.",
+		arc_hud_x_tip = "Двигает панель по горизонтали.\nПри 0% панель у левого края экрана,\nпри 100% у правого.",
+		arc_hud_y_tip = "Двигает панель по вертикали.\nПри 0% панель у верхнего края экрана,\nпри 100% у нижнего.",
+		arc_rune_cursor_tip = "Показывает отсчёт у курсора, пока закрыто\nменю и вы не вводите текст.\nКамера остаётся на месте.",
+		arc_cp_vitals = "Здоровье и мана",
+		arc_cp_vitals_tip = "Показывает здоровье и ману клона.\nЕсли скрыть полосы, таймер жизни останется.",
+		arc_cp_items = "Предметы",
+		arc_cp_items_tip = "Показывает шесть основных слотов клона,\nзаряды и время до готовности предметов.\nСкрытие строки сохраняет настройки предметов.",
+		arc_kb_icons = "Иконки действий",
+		arc_kb_icons_tip = "Добавляет значки к клавишам Arc Pro.\nВыключите, чтобы оставить только текст.",
+		arc_kb_modes = "Режимы клавиш",
+		arc_kb_modes_tip = "Показывает режим каждой клавиши Arc Pro.\nЕсли места мало, первым скрывается режим.",
+		arc_kb_m_hold = "Держать",
+		arc_kb_m_toggle = "Вкл/выкл",
+		arc_kb_m_lock = "Захват",
+		arc_toast_scale = "Масштаб карточек",
+		arc_toast_scale_tip = "Меняет размер уведомлений и области клика.\nМасштаб обеих панелей остаётся прежним.",
+		arc_gear_toast = "Уведомления",
+		arc_hud_blocked = "НЕДОСТУПНО",
+		arc_hud_r_manual = "R ВРУЧНУЮ",
+		arc_hud_short_title = "КЛОН",
+		arc_hud_farm_pause = "ПАУЗА",
+		arc_hud_hp_fmt = "HP %d",
+		arc_hud_mp_fmt = "MP %d",
+		arc_hud_fd_route = "Маршрут",
+		arc_k_combo = "Комбо",
+		arc_k_clone = "Комбо клона",
+		arc_k_field = "Два купола",
+		arc_k_farm = "Фарм",
+		arc_k_save = "Защита",
+		arc_k_retreat = "Отход",
+		arc_hud_hints = "Подсказки панелей",
+		arc_hud_hints_tip = "Наведите курсор на 0,45 с, чтобы увидеть\nдействие или режим клавиши. При переносе\nи в открытом меню подсказки скрыты.",
+		arc_hint_on = "ЛКМ включит фарм",
+		arc_hint_off = "ЛКМ приостановит фарм",
+		arc_hint_ctrl = "Ctrl + ЛКМ для переноса панели",
+		arc_hint_drag = "Зажмите ЛКМ для переноса панели",
+		arc_hint_focus = "ЛКМ перенесёт камеру к клону",
+		arc_hint_capture = "Нажатие захватывает цель",
+		arc_hint_toggle = "Нажатие переключает режим",
+		arc_hint_hold = "Работает при удержании",
+		arc_hint_route_show = "ЛКМ откроет выбор маршрута",
+		arc_hint_route_hide = "ЛКМ свернёт выбор маршрута",
+		arc_hint_lane_solo = "Оставить только эту линию",
+		arc_hint_lane_manual = "Автовыбор линии отключится",
+		arc_hint_lane_add = "Добавить линию в маршрут",
+		arc_hint_lane_drop = "Убрать линию из маршрута",
+		arc_hint_auto_on = "Поручить выбор линии клону",
+		arc_hint_auto_off = "Вернуться к ручному выбору линий",
+		arc_hint_forest_on = "Добавить лесные лагеря",
+		arc_hint_forest_off = "Пропускать лесные лагеря",
+		arc_td_policy = "Призыв клона",
+		arc_td_policy_tip = "Режим По правилам учитывает разрешения\nкаждой функции. Без блока запрещает призыв\nдля перехвата. Вручную оставляет призыв за вами.\nЖивым клоном можно управлять во всех режимах.",
+		arc_td_rules = "По правилам",
+		arc_td_noblock = "Без блока",
+		arc_td_manual = "Вручную",
+		arc_td_gear = "Разрешения на призыв",
+		arc_td_main = "R в основном комбо",
+		arc_td_main_tip = "Разрешает R и при удержании, и при захвате.\nЗаодно переключает значок R в способностях.\nЖивой клон может помочь в любом случае.",
+		arc_td_field = "Клавиша двух куполов",
+		arc_td_field_tip = "Клавиша двух куполов может призвать клона\nчерез R. Если призыв выключен и клона нет,\nгерой может поставить один купол.",
+		arc_td_save = "Клавиша спасения",
+		arc_td_save_tip = "Клавиша спасения героя может призвать клона\nчерез R. Для автоматического спасения при\nнизком HP по-прежнему нужен живой клон.",
+		arc_td_notify = "Показывать причину R",
+		arc_td_notify_tip = "Показывает, зачем Arc Pro пытается применить R.\nВключите уведомления HUD. Сообщение появится\nпри отправке приказа, даже если R не сработает.",
+		arc_td_repeat = "Повторный призыв",
+		arc_td_repeat_tip = "В режиме Вкл/выкл клон может появиться снова,\nкак только R готова, даже без цели. Без повтора\nпризвать клона можно лишь раз за первые 0,6 с\nпосле включения комбо.",
+		arc_td_order = "Отправлен приказ R",
+		arc_td_block = "Перехват снаряда",
+		arc_td_roll = "Перехват переката",
+		arc_td_push = "Двойной толчок",
+		arc_td_capture = "Захват цели",
+		arc_td_verified = "Проверка до призыва",
+		arc_td_verified_tip = "Для призыва через R нужно распознать снаряд\nили заметить замах либо перекат Earth Spirit.\nЖивому клону достаточно видеть траекторию.",
+		arc_combo_key_mode = "Клавиша",
+		arc_combo_key_mode_tip = "Удерживайте клавишу для боя или нажмите один\nраз для захвата. Повторный клик или ваш приказ\nснимает захват. Он также спадёт по таймеру\nили при потере цели.",
+		arc_ckm_capture = "Захват",
 		arc_capture_ttl = "Время захвата",
-		arc_capture_ttl_tip = "Максимальное время удержания одного захвата цели до автосброса.",
-		arc_capture_range = "Макс. дистанция захвата",
-		arc_capture_range_tip = "Сбрасывает захват, если цель ушла дальше указанной дистанции от ваших живых тел.",
+		arc_capture_ttl_tip = "Задайте время захвата одной цели в секундах.\nКогда время выйдет, снова нажмите клавишу\nкомбо, чтобы выбрать цель.",
+		arc_capture_range = "Дальность захвата",
+		arc_capture_range_tip = "Сначала цель должна быть в радиусе героя\nили клона, если герой погиб. Дальше достаточно\nлюбого из них рядом с целью. Клон на ручном\nуправлении не учитывается.",
 		arc_hud_capture_tag = "ЗАХВАТ",
 		arc_bind_combo_name = "Arc Pro: Комбо",
 		arc_gear_combo = "Параметры основного комбо",
-		arc_clone_combo_key = "Клавиша комбо клона",
-		arc_clone_combo_key_tip = "Запускает комбо только для Tempest Double.",
+		arc_clone_combo_key = "Комбо клона",
+		arc_clone_combo_key_tip = "Клон ведёт бой, а вы управляете героем.\nВ шестерёнке выберите режим клавиши\nи решите, можно ли ей призывать клона.",
 		arc_bind_clone_combo_name = "Arc Pro: Комбо клона",
 		arc_gear_clone_combo = "Настройки комбо клона",
-		arc_clone_key_mode = "Режим клавиши клона",
-		arc_clone_key_mode_tip = "Удержание: клон бьет пока зажата клавиша. Переключатель: фиксирует цель.",
+		arc_clone_key_mode = "Клавиша",
+		arc_clone_key_mode_tip = "Удерживайте клавишу, пока нужен бой.\nВ режиме Вкл/выкл нажмите раз для начала\nи ещё раз для остановки. Во время боя\nклон может менять цели.",
 		arc_ckm_hold = "Удержание",
-		arc_ckm_toggle = "Переключатель",
-		arc_clone_spawn_for_combo = "Призывать клона по клавише",
-		arc_clone_spawn_for_combo_tip = "Автоматически призывает Tempest Double при нажатии комбо клона.",
-		arc_clone_after_combo = "Добивание клоном после комбо",
-		arc_clone_after_combo_tip = "Клон продолжает бить цель указанное время после отпускания клавиши комбо.",
-		arc_clone_move_cursor = "Вести клона к курсору без цели",
-		arc_clone_move_cursor_tip = "Двигает клона к курсору, если при зажатой клавише нет цели рядом.",
-		arc_clone_auto_fight = "Клон сам атакует врагов рядом",
-		arc_clone_auto_fight_tip = "Клон автоматически вступает в бой с врагами поблизости без нажатия комбо.",
-		arc_clone_auto_radius = "Радиус авто-боя клона",
-		arc_clone_auto_radius_tip = "Максимальная дистанция, на которой клон сам атакует ближайшего врага.",
-		arc_target_mode = "Выбор цели",
-		arc_target_mode_tip = "Принцип захвата врага при запуске комбо.",
+		arc_ckm_toggle = "Вкл/выкл",
+		arc_clone_spawn_for_combo = "Призыв этой клавишей",
+		arc_clone_spawn_for_combo_tip = "Эта клавиша может призвать клона даже без цели.\nВыключите, чтобы управлять только живым клоном.\nДля комбо героя есть отдельная настройка R.",
+		arc_clone_after_combo = "После основного комбо",
+		arc_clone_after_combo_tip = "Сколько ещё секунд клон будет атаковать ту же\nцель, когда вы отпустите клавишу комбо героя.\nЗначение 0 отключает продление комбо.",
+		arc_clone_move_cursor = "К курсору без цели",
+		arc_clone_move_cursor_tip = "Без цели клон идёт к курсору, пока активно\nего комбо. В режиме Вкл/выкл нажмите клавишу\nещё раз, чтобы остановить его.",
+		arc_clone_auto_fight = "Автобой рядом",
+		arc_clone_auto_fight_tip = "Свободный клон сам нападает на врагов рядом.\nВо время фарма действуют свои правила боя.",
+		arc_clone_auto_radius = "Радиус автобоя",
+		arc_clone_auto_radius_tip = "Клон ищет врагов в этом радиусе от себя.\nДля последней цели комбо добавляет 350.\nЕсли враг в таком же радиусе от героя,\nклон может заметить его на 450 дальше.",
+		arc_target_mode = "Цель",
+		arc_target_mode_tip = "Фиксация держит первую цель. Смена позволяет\nнавести курсор на другую. Можно выбрать\nближайшего врага или цель с низким HP.\nПриоритет учитывает дистанцию, HP и касты.",
 		arc_gear_target = "Цель и Вижн",
-		arc_tm_cursor_lock = "У курсора (фиксация)",
-		arc_tm_cursor_switch = "У курсора (смена)",
-		arc_tm_nearest = "Ближайший враг",
-		arc_tm_lowest = "Меньше всего HP",
-		arc_tm_situational = "Боевой приоритет",
+		arc_tm_cursor_lock = "Фиксация",
+		arc_tm_cursor_switch = "Смена",
+		arc_tm_nearest = "Ближний",
+		arc_tm_lowest = "Меньше HP",
+		arc_tm_situational = "Приоритет",
 		arc_target_radius = "Радиус поиска цели",
-		arc_target_radius_tip = "Максимальный радиус захвата цели вокруг курсора.",
-		arc_combo_mode = "Стиль исполнения",
-		arc_combo_mode_tip = "Стандарт: баланс. Легит: плавные паузы. Рейдж: максимальная скорость.",
+		arc_target_radius_tip = "У курсора действует выбранный радиус.\nБлижний и Меньше HP добавляют 600\nи ищут минимум на 1600 вокруг атакующего.\nПриоритет даёт +180 у курсора и 1250 вокруг.",
+		arc_combo_mode = "Темп",
+		arc_combo_mode_tip = "Смена темпа меняет паузу между приказами.\nСтандарт даёт 50 мс, Легит 125 мс, Рейдж 22 мс.\nТолько Легит включает проверку Humanizer\nи отключает быстрые приказы.",
 		arc_cm_std = "Стандарт",
-		arc_cm_legit = "Легит (Хуманайзер)",
-		arc_cm_rage = "Рейдж (Макс скорость)",
-		arc_gear_timing = "Тайминги и Защита",
-		arc_order_gap = "Пауза приказов на тело",
-		arc_order_gap_tip = "Минимальный интервал между приказами одному юниту.",
+		arc_cm_legit = "Легит",
+		arc_cm_rage = "Рейдж",
+		arc_gear_timing = "Приказы и защита",
+		arc_order_gap = "Интервал приказов",
+		arc_order_gap_tip = "Задайте паузу между приказами. У героя и клона\nтаймеры отдельные. В режиме Легит пауза\nне меньше 95 мс, в режиме Рейдж не меньше 16 мс.",
 		arc_fast_orders = "Быстрые приказы",
-		arc_fast_orders_tip = "Убирает лишние задержки очереди для мгновенного прокаста.",
+		arc_fast_orders_tip = "В комбо можно сразу применить до двух\nмгновенных предметов в режиме Стандарт\nили до трёх в режиме Рейдж. Это не работает\nс Blink и в режиме Легит.",
 		arc_humanizer_safe = "Проверка Humanizer",
-		arc_humanizer_safe_tip = "Учитывает Humanizer.IsSafeTarget перед атакующими кастами.",
-		arc_hold_first = "Сначала контроль (Hold-First)",
-		arc_hold_first_tip = "Дает Hex, Atos или Gleipnir до Flux и Spark, не давая нажать BKB.",
-		arc_cc_chain = "Цепочка контроля Мейн+Клон",
-		arc_cc_chain_tip = "Синхронизирует станы, хексы и сайленсы двух тел без наложения.",
-		arc_respect_bkb = "Учет иммунитета к эффектам",
-		arc_respect_bkb_tip = "Не тратит не-пробивающие скиллы и предметы в BKB, Rage, Blade Fury и Repel.",
-		arc_respect_lotus = "Учет Lotus и Counterspell",
-		arc_respect_lotus_tip = "Не кидает направленные скиллы в активный Lotus Orb или Counterspell.",
-		arc_respect_bm = "Учет Blade Mail",
-		arc_respect_bm_tip = "Останавливает атаки и урон в активный Blade Mail (выбор режима Полный стоп или Умный в шестеренке).",
+		arc_humanizer_safe_tip = "Если Humanizer отклонит цель, герой и клон\nпропустят направленные на неё заклинания\nи предметы. Заклинаний по области это не касается.",
+		arc_hold_first = "Сначала контроль",
+		arc_hold_first_tip = "В начале комбо герой и клон стараются\nзадержать врага или наложить молчание.\nВ приоритете Hex, Atos, Orchid и другие\nпредметы для контроля.",
+		arc_cc_chain = "Цепочка контроля",
+		arc_cc_chain_tip = "Герой и клон по очереди применяют контроль\nи молчание. Если враг читает заклинание,\nважнее прервать его, чем дать Atos или Gleipnir.",
+		arc_respect_bkb = "Защита от эффектов",
+		arc_respect_bkb_tip = "Бережёт способности и предметы, которые\nне пробивают BKB, Rage и похожую защиту.\nSpark можно поставить заранее, чтобы попасть\nпо врагу в момент окончания защиты.",
+		arc_respect_lotus = "Защита от отражения",
+		arc_respect_lotus_tip = "Учитывает отражение от Lotus, Counterspell\nи Mirror Shield. Выберите исключения для Lotus\nв условиях предметов.",
+		arc_respect_bm = "Учитывать Blade Mail",
+		arc_respect_bm_tip = "Защищает от ответного урона Blade Mail.\nВ шестерёнке выберите полный стоп или умный\nрежим и настройте исключение для клона.",
 		arc_gear_bm = "Настройки Blade Mail",
-		arc_bm_mode = "Поведение против Blade Mail",
-		arc_bm_mode_tip = "Полный стоп: полностью прекращает тычки и уронные скиллы в активный Blade Mail (Hex/Atos/сейвы работают). Умный: считает HP, барьеры и входящий урон.",
-		arc_bmm_stop = "Полный стоп (не бить)",
-		arc_bmm_smart = "Умный (по HP и щитам)",
+		arc_bm_mode = "Blade Mail",
+		arc_bm_mode_tip = "Полный стоп сдерживает атаки и заклинания\nс уроном. Hex, Atos и спасение доступны. Умный\nрежим учитывает щиты и входящий урон. У героя\nдолжно остаться больше 16% HP и больше 180 HP.",
+		arc_bmm_stop = "Полный стоп",
+		arc_bmm_smart = "Умный",
 		arc_bm_clone_ignore = "Клон игнорирует Blade Mail",
-		arc_bm_clone_ignore_tip = "Разрешает клону продолжать бить и прокастить в Blade Mail, пока Мейн ждет окончания возвратки.",
-		arc_flux_skip_muted = "Пропуск Flux рядом с союзником врага",
-		arc_flux_skip_muted_tip = "Не тратит Flux, если в 225u от цели есть ее союзник (для сбития Линки все равно кидает).",
-		arc_flux_scep_stack = "Стакать Flux со Scepter сразу",
-		arc_flux_scep_stack_tip = "Кидает оба Flux сразу даже с Аганимом ради максимального урона вместо продления сайленса.",
-		arc_target_summons = "Фокус жирных саммонов",
-		arc_target_summons_tip = "Разрешает бить комбой медведя Lone Druid, големов Warlock, панд Brewmaster, птиц Visage и саммонов Beastmaster (призрак Venge с Аганимом фокусится всегда).",
-		arc_abilities_main = "Способности в комбо",
-		arc_abilities_main_tip = "Активные скиллы и их приоритет (перетаскивайте иконки).",
-		arc_td_spawn_mode = "Позиция призыва клона",
-		arc_td_spawn_mode_tip = "Куда призывать Tempest Double в комбо.",
-		arc_td_opt = "Оптимальная дистанция атаки",
-		arc_td_near_me = "Рядом с героем",
-		arc_td_near_tgt = "Ближе к цели",
+		arc_bm_clone_ignore_tip = "Клон игнорирует Blade Mail. Для героя правила\nпрежние. Обычно умный режим бережёт 12% HP\nклона, кроме случаев, когда он может добить\nврага или исчезнет через 2,5 с либо раньше.",
+		arc_flux_skip_muted = "Flux по одиночной цели",
+		arc_flux_skip_muted_tip = "Бережёт Flux, если рядом с целью её союзник,\nдаже крип. Радиус Flux равен 225, скрипт\nпроверяет 232 с запасом. Для сбития Линки\nFlux всё ещё доступен, если вы его разрешили.",
+		arc_flux_scep_stack = "Два Flux с Аганимом",
+		arc_flux_scep_stack_tip = "С Аганимом герой и клон могут дать два Flux\nсразу, чтобы быстрее нанести урон. Для более\nдолгого молчания оставьте эту опцию выключенной\nи включите цепочку контроля.",
+		arc_target_summons = "Атаковать призывных",
+		arc_target_summons_tip = "В радиусе 2600 от героя комбо может выбрать\nмедведя, големов Warlock, панд, птиц Visage,\nкабанов и ястребов Beastmaster. Призрак Venge\nс Аганимом доступен и без этой галочки.",
+		arc_abilities_main = "Способности",
+		arc_abilities_main_tip = "Нажмите на значки, чтобы выбрать способности\nдля героя и клона. Перетащите их, чтобы задать\nпорядок. Значок R и настройка R у клавиши героя\nуправляют призывом только в основном комбо.",
+		arc_td_spawn_mode = "Точка призыва",
+		arc_td_spawn_mode_tip = "В комбо клон может появиться рядом с героем,\nближе к врагу или на дистанции атаки.\nБез цели клон появится у героя.",
+		arc_td_opt = "Для атаки",
+		arc_td_near_me = "У героя",
+		arc_td_near_tgt = "У цели",
 		arc_orbwalk = "Орбволкер и кайт",
-		arc_orbwalk_tip = "Плавный шаг между тычками без срыва анимации замаха.",
+		arc_orbwalk_tip = "Герой и клон сближаются с целью или отходят\nмежду выстрелами, чтобы держать дистанцию.\nВо время боя в куполе важнее остаться внутри.",
 		arc_gear_orbwalk = "Настройки орбволка",
 		arc_keep_dist = "Дистанция кайта",
-		arc_keep_dist_tip = "Желаемая дистанция до цели в процентах от дальности атаки.",
+		arc_keep_dist_tip = "Выберите дистанцию до врага в процентах\nот дальности атаки. Чем больше значение,\nтем дальше герой и клон держатся от цели.",
 		arc_move_cursor_no_target = "Идти к курсору без цели",
-		arc_move_cursor_no_target_tip = "Ведет героя к курсору, пока зажата клавиша комбо без цели.",
-		arc_double_first = "Приоритет быстрого клона",
-		arc_double_first_tip = "Клон действует раньше мейна, если быстрее сбивает ченнел или дает Hex.",
+		arc_move_cursor_no_target_tip = "Без цели герой идёт к курсору, пока вы держите\nклавишу основного комбо. Если герой погиб,\nк курсору идёт клон.",
+		arc_double_first = "Приоритет клона",
+		arc_double_first_tip = "Первым действует тот, кто быстрее прервёт врага.\nЕсли разница мала, клон может применить предмет\nпервым, когда он ближе или скоро исчезнет.",
 		arc_aoe_escape = "Выход из опасных AoE-зон",
-		arc_aoe_escape_tip = "Отводит героя из опасных вражеских зон (Static Storm, Smoke Screen, Pit of Malice, Macropyre, Acid Spray) во время боя.",
-		arc_dfield_key = "Клавиша двойного купола",
-		arc_dfield_key_tip = "Ставит двойной пересекающийся купол и удерживает обоих внутри.",
+		arc_aoe_escape_tip = "В бою герой и клон пытаются выйти из зон вроде\nStatic Storm даже без кайта. Они не отступают\nв корнях, под защитой от эффектов или в центре\nпересечения двух куполов.",
+		arc_dfield_key = "Два купола",
+		arc_dfield_key_tip = "Зажмите клавишу, чтобы поставить два купола.\nОни пересекутся прямо под героем.\nЕсли клона нет, герой использует R, когда\nпризыв разрешён. Иначе поставит один купол.",
 		arc_bind_dfield_name = "Arc Pro: Двойной купол",
-		arc_dfield_auto = "Авто двойной купол",
-		arc_dfield_auto_tip = "Заранее ставит двойной купол до залета опасного мили-керри (Блинк, Гарпун, сближение) или при давлении нескольких физиков.",
+		arc_dfield_auto = "Два купола автоматически",
+		arc_dfield_auto_tip = "В комбо клон в пределах 880 помогает поставить\nдва купола против врагов с сильными атаками.\nВраги с MKB не в счёт. Пока на герое висит\nBloodthorn, это правило не срабатывает.",
 		arc_gear_dfield = "Геометрия купола",
-		arc_dfield_enemies = "Врагов для авто 2x-купола",
-		arc_dfield_enemies_tip = "Сколько опасных физиков рядом (<=520u) нужно для авто-двойного купола (опасный мили-керри с прыжком и Omnislash/Duel срабатывают заранее отдельно).",
-		arc_dfield_overlap = "Радиус пересечения двойного купола",
-		arc_dfield_overlap_tip = "Ширина общей зоны (3-25u дает максимальное уклонение даже вплотную).",
-		arc_dfield_omnislash = "Авто-купол от Omnislash и Duel",
-		arc_dfield_omnislash_tip = "Ставит краевой купол против ульты Juggernaut и Legion Commander.",
-		arc_dfield_stay = "Держаться внутри своего купола",
-		arc_dfield_stay_tip = "Мейн и клон стараются не выходить из активного одиночного или двойного купола.",
-		arc_field_mode = "Стиль одиночного купола",
-		arc_field_mode_tip = "Как выбирать центр одиночного Magnetic Field в бою.",
-		arc_fm_auto = "Умный авто",
-		arc_fm_edge = "Стояние на границе (защита)",
-		arc_fm_off = "Макс время внутри (атака)",
-		arc_fm_seq = "Последовательно 100% аптайм",
+		arc_dfield_enemies = "Врагов для двух",
+		arc_dfield_enemies_tip = "Задаёт число опасных врагов для двух куполов.\nДля ближнего боя радиус 520, для дальнего 420.\nХватит и одного сильного врага ближнего боя.\nУ Duel и Omnislash своё правило.",
+		arc_dfield_overlap = "Глубина перекрытия",
+		arc_dfield_overlap_tip = "Чем больше значение, тем проще герою\nоставаться в обоих куполах сразу.\nПри значении 3 ширина общей зоны равна 6.",
+		arc_dfield_omnislash = "Duel и Omnislash",
+		arc_dfield_omnislash_tip = "При Duel или Omnislash герой и клон пробуют\nпоставить два купола. Если не вышло, герой\nставит один и остаётся у края. Работает,\nдаже если автоустановка двух куполов отключена.",
+		arc_dfield_stay = "Оставаться в куполе",
+		arc_dfield_stay_tip = "Герой старается держаться там, где купола\nпересекаются. Клон рядом может бить отдельно.\nЕсли купол один, оба стараются быть внутри.",
+		arc_field_mode = "Один купол",
+		arc_field_mode_tip = "На краю проще оставить врага вне купола.\nВнутри больше места для погони и атак.\nАвто выбирает край, если враг близко.\nПо очереди разрешает смену за 0,55 с до конца.",
+		arc_fm_auto = "Авто",
+		arc_fm_edge = "На краю",
+		arc_fm_off = "Внутри",
+		arc_fm_seq = "По очереди",
 		arc_field_edge_margin = "Запас от края купола",
-		arc_field_edge_margin_tip = "Отступ внутрь от границы купола при защитном стоянии на краю.",
-		arc_field_no_waste = "Не сливать купол на краю файта",
-		arc_field_no_waste_tip = "Не ставит купол на пределе дальности, если враг убегает за один шаг.",
-		arc_spark_smart = "Умный Spark Wraith",
-		arc_spark_smart_tip = "Обход крипов, защита от стрейфа и точные тайминги под Eul/Astral/TP.",
+		arc_field_edge_margin_tip = "Задаёт отступ от края купола внутрь.\nЧем он больше, тем меньше риск случайно\nвыйти из купола при движении.",
+		arc_field_no_waste = "Проверять погоню",
+		arc_field_no_waste_tip = "Не тратит купол в погоне, если из него\nне получится достать врага атакой.\nВ режиме На краю и для двух куполов\nпроверка не действует.",
+		arc_spark_smart = "Умный Spark",
+		arc_spark_smart_tip = "Ставит Spark на пути бегущей цели.\nВ шестерёнке можно настроить обход крипов,\nпоправку на повороты и ловушки.",
 		arc_gear_spark = "Алгоритм спарков",
 		arc_spark_avoid_creeps = "Обход крипов",
-		arc_spark_avoid_creeps_tip = "Смещает спарк вбок от цели, чтобы герой был ближе к центру, чем крипы.",
-		arc_spark_strict_creeps = "Строгий пропуск при крипах",
-		arc_spark_strict_creeps_tip = "Не кидает спарк, если все точки перекрыты крипами и цель не умирает.",
-		arc_spark_lead = "Сила упреждения",
-		arc_spark_lead_tip = "Коэффициент предикта для движущейся цели.",
-		arc_spark_anti_strafe = "Анти-стрейф демпфер",
-		arc_spark_anti_strafe_tip = "Снижает упреждение при резких разворотах цели, чтобы спарк не улетал мимо.",
-		arc_spark_traps = "Тайминги под контроль и TP",
-		arc_spark_traps_tip = "Кидает спарк точно под приземление Eul, Astral, Disruption и вражеского TP.",
-		arc_spark_stagger = "Разносить спарки мейна и клона",
-		arc_spark_stagger_tip = "Сдвигает второй спарк по траектории отхода, а не в одну и ту же точку.",
-		arc_spark_skip_late = "Пропуск Spark в лейт-АА",
-		arc_spark_skip_late_tip = "В дальности атаки пропускает Spark при Блинке + Блуторне (или после уровня/минуты), чтобы 0.3с каст не крал DPS. В Гост/Астрал/Эул/вне радиуса/на добивание все равно кидает.",
-		arc_spark_skip_lvl = "Пропуск Spark после уровня",
-		arc_spark_skip_lvl_tip = "Уровень героя, после которого Spark в дальности атаки пропускается (0 = только по слотам).",
-		arc_spark_skip_min = "Пропуск Spark после минуты",
-		arc_spark_skip_min_tip = "Минута матча, после которой Spark в дальности атаки пропускается (0 = выкл).",
-		arc_spark_skip_dist = "Не кидать Spark ближе (лейт)",
-		arc_spark_skip_dist_tip = "Дистанция, ближе которой в лейт-АА Spark пропускается (0 = вся дальность атаки). Дальше этого порога Spark кидается всегда.",
-		arc_spark_chase_slow = "Spark в догонку (продление замедления)",
-		arc_spark_chase_slow_tip = "Даже в лейт-АА кидает Spark со средней дистанции (~52% дальности атаки), когда враг без контроля начинает убегать, чтобы продлить замедление и не отпустить.",
-		arc_fog_memory = "Память цели в тумане (Spark)",
-		arc_fog_memory_tip = "Сколько секунд помнить цель после ухода в туман/деревья и кидать туда Spark на вижн и урон.",
+		arc_spark_avoid_creeps_tip = "Ставит Spark так, чтобы выбранный враг\nоказался к нему ближе, чем крипы.",
+		arc_spark_strict_creeps = "Пропуск у крипов",
+		arc_spark_strict_creeps_tip = "Пропускает Spark, если везде мешают крипы.\nВсё же пробует добить цель, если её HP\nне превышает 110% от урона Spark.",
+		arc_spark_lead = "Упреждение",
+		arc_spark_lead_tip = "При 100% Spark ждёт врага там, где он должен\nоказаться к моменту срабатывания.\nПри 95% точка чуть ближе, при 0% Spark\nставится прямо под целью.",
+		arc_spark_anti_strafe = "Поправка на поворот",
+		arc_spark_anti_strafe_tip = "Ставит Spark чуть ближе к цели, если она\nрезко меняет направление или бежит зигзагом.",
+		arc_spark_traps = "Контроль и ТП",
+		arc_spark_traps_tip = "Ставит Spark к концу Eul, Tornado, Astral\nили Disruption. Если враг успеет уйти на ТП,\nSpark пропускается даже без этой настройки.",
+		arc_spark_stagger = "Спарки по очереди",
+		arc_spark_stagger_tip = "При повторе в течение 1,15 с второй Spark\nсдвигается ближе к бегущей цели, если точки\nпочти совпадают. Так проще перекрыть путь.",
+		arc_spark_skip_late = "Атаки вместо Spark",
+		arc_spark_skip_late_tip = "Атаки важнее с Blink и Bloodthorn, с нужного\nуровня или минуты. В радиусе атаки хватит\nBloodthorn и контроля или безмолвия от 1,2 с.\nSpark остаётся для ловушек и добивания.",
+		arc_spark_skip_lvl = "С уровня",
+		arc_spark_skip_lvl_tip = "С этого уровня атаки важнее Spark.\nПри 0 не учитывается только уровень.",
+		arc_spark_skip_min = "С минуты",
+		arc_spark_skip_min_tip = "С этой минуты матча атаки важнее Spark.\nПри 0 не учитывается только время матча.",
+		arc_spark_skip_dist = "Радиус приоритета",
+		arc_spark_skip_dist_tip = "Задаёт расстояние, на котором атаки могут\nзаменить Spark. При 0 берётся дальность\nатаки + 35. Другое число задаёт весь радиус.",
+		arc_spark_chase_slow = "Замедлять в погоне",
+		arc_spark_chase_slow_tip = "Замедляет быстро убегающую цель с помощью\nSpark, даже если атаки важнее. Учитывает,\nкогда вы применяли Spark и сколько ещё\nпродлятся замедления от Spark и Flux.",
+		arc_fog_memory = "Память в тумане",
+		arc_fog_memory_tip = "Сколько секунд идти за целью в туман\nи искать её с помощью Spark. При 0 погони\nне будет, но захват может продержаться 0,95 с.",
 		arc_use_items = "Боевые предметы",
-		arc_use_items_tip = "Предметы в комбо мейна и клона (перетаскивайте для приоритета).",
+		arc_use_items_tip = "Выберите предметы для героя и клона.\nПеретащите иконки, чтобы задать общий порядок.\nРаскрыть сетку можно в условиях предметов.",
 		arc_linken_pop = "Сбитие Линки",
-		arc_linken_pop_tip = "Скиллы и предметы, которыми можно сбивать Linken Sphere.",
-		arc_item_rules = "Условия и тактика предметов",
-		arc_item_rules_tip = "Тонкая настройка Blink, Pike, Manta, BKB, Ethereal Blade и активных нейтралок.",
+		arc_linken_pop_tip = "Задайте отдельный порядок сбития Линки.\nВключённые нейтралки идут первыми. Защита\nот отражения и ручной режим Bloodthorn\nпродолжают действовать.",
+		arc_item_rules = "Условия предметов",
+		arc_item_rules_tip = "В шестерёнке выберите, когда применять BKB,\nSatanic и предметы для движения и атаки.\nЗдесь же можно задать исключения для Lotus.",
 		arc_gear_items = "Тактика предметов",
-		arc_blink_mode = "Режим Blink Dagger",
-		arc_blink_mode_tip = "Как использовать Блинк для сокращения дистанции в комбо.",
-		arc_bm_safe = "Умный безопасный",
+		arc_item_view = "Фильтр",
+		arc_iv_all = "Все",
+		arc_iv_survival = "Защита",
+		arc_iv_mobility = "Движение",
+		arc_iv_attack = "Атака",
+		arc_iv_reflect = "Отражение",
+		arc_item_expanded = "Раскрыть сетку предметов",
+		arc_item_expanded_tip = "Показывает все иконки боевых предметов\nна главной странице. Выбор и порядок\nпредметов сохраняются.",
+		arc_bkb_low = "Экстренное BKB при HP",
+		arc_bkb_low_tip = "Включает BKB при этом проценте HP или ниже,\nесли поблизости есть хотя бы один враг.\nПри 0 отключается только проверка HP.",
+		arc_bkb_radius = "Радиус врагов для BKB",
+		arc_bkb_radius_tip = "Герой и клон считают врагов в этом радиусе\nвокруг себя. Радиус общий для обоих условий BKB.",
+		arc_sat_low = "Satanic при HP",
+		arc_sat_low_tip = "Включает Satanic при этом проценте HP и ниже.\nНужна возможность атаковать и цель в пределах\nдальности атаки + 80. При 0 не срабатывает.",
+		arc_harpoon_min = "Дистанция Harpoon",
+		arc_harpoon_min_tip = "В комбо Harpoon не тратится, если враг\nближе указанной дистанции. Максимальное\nрасстояние зависит от дальности применения.",
+		arc_lotus_block = "Не применять в Lotus",
+		arc_lotus_block_tip = "Отметьте предметы, которые нельзя применять\nпо врагу под Lotus в комбо и при сбитии Линки.\nСнимите отметку, если готовы рискнуть.\nЗаклинания и нейтралки останутся под защитой.",
+		arc_guard_counter = "Учитывать Counterspell",
+		arc_guard_counter_tip = "Не даёт применять направленные заклинания\nи предметы по врагу с активным Counterspell.\nИсключения для Lotus здесь не действуют.",
+		arc_guard_mirror = "Учитывать Mirror Shield",
+		arc_guard_mirror_tip = "Пока Mirror Shield готов к отражению, герой\nи клон не применяют по врагу направленные\nзаклинания и предметы, даже разрешённые\nпротив Lotus.",
+		arc_timer_stack = "Разносить таймеры",
+		arc_timer_stack_tip = "Если таймеры куполов и спарков перекрылись,\nцифры сдвинутся на свободную строку.\nЛиния укажет на место купола или спарка.",
+		arc_timer_style = "Таймеры",
+		arc_ts_theme = "Umbrella",
+		arc_ts_dark = "Графит",
+		arc_ts_min = "Компактный",
+		arc_timer_style_tip = "Тема берёт цвета Umbrella, графит даёт тёмный\nфон. Оба стиля показывают доступные значки\nкупола и спарка. Компактный стиль их скрывает.",
+		arc_blink_mode = "Blink",
+		arc_blink_mode_tip = "Безопасный режим избегает башен и групп\nот 3 врагов, пока у цели больше 35% HP.\nАгрессивный прыгает ближе. Клик в инвентаре\nсохраняет режим или меняет Выкл на Безопасно.",
+		arc_bm_safe = "Безопасно",
 		arc_bm_aggr = "Агрессивный",
 		arc_bm_clone = "Только клон",
 		arc_bm_off = "Выкл",
-		arc_blink_td_relay = "Дальний каскад Блинк + Клон",
-		arc_blink_td_relay_tip = "Если цель далеко, Мейн блинкуется на максимум, сразу призывает Клона еще ближе к врагу и накидывает Спарки вдогонку.",
-		arc_pike_mode = "Режим Hurricane Pike",
-		arc_pike_mode_tip = "Когда автоматически применять Пику в бою.",
-		arc_pm_both = "Атака и разрыв",
-		arc_pm_save = "Только разрыв",
+		arc_blink_td_relay = "Blink с клоном",
+		arc_blink_td_relay_tip = "Чтобы догнать далёкую цель, герой может\nпрыгнуть с Blink почти на всю дальность\nи призвать клона ещё ближе к врагу.\nДля этого нужно разрешить R в комбо.",
+		arc_pike_mode = "Pike",
+		arc_pike_mode_tip = "Для отхода Пика отталкивает врага ближнего\nбоя в пределах 220. Если у вас меньше 35% HP,\nподойдёт любой враг в пределах 265. Для атаки\nПика работает по врагам ближнего боя до 235.",
+		arc_pm_both = "Оба",
+		arc_pm_save = "Отход",
 		arc_pm_manual = "Выкл",
-		arc_manta_mode = "Логика Manta Style",
-		arc_manta_mode_tip = "Адаптивный режим сначала снимает рут/сайленс, затем жмет в урон.",
+		arc_manta_mode = "Manta",
+		arc_manta_mode_tip = "Диспел бережёт Манту для снятия корней,\nбезмолвия и обезоруживания. Режимы Адаптивный\nи В урон разрешают её и для атак в комбо.\nДля фарма действуют отдельные настройки.",
 		arc_mm_auto = "Адаптивный",
-		arc_mm_dispel = "Только диспел",
-		arc_mm_off = "Всегда в урон",
+		arc_mm_dispel = "Диспел",
+		arc_mm_off = "В урон",
 		arc_mm_disabled = "Выкл",
-		arc_manta_main = "Жать Манту на основном герое",
-		arc_manta_main_tip = "Разрешает Мейну жать Manta в атаку (выкл = беречь Манту мейна только под диспел/Доджер, пока клон жмет сам).",
-		arc_manta_in_field = "Заводить иллюзии Манты в купол",
-		arc_manta_in_field_tip = "Коротким шагом заводит ближайших иллюзий Manta в активный купол без потери ДПС.",
-		arc_manta_idle_push = "Отправлять свободных иллюзий Manta пушить",
-		arc_manta_idle_push_tip = "После боя отправляет свободных иллюзий Manta добивать ближайших крипов или пушить ближайшую линию.",
+		arc_manta_main = "Манта героя в урон",
+		arc_manta_main_tip = "Разрешает герою применять Манту для урона\nв комбо. Если выключить, герой всё ещё может\nснять эффекты, а клон может бить с иллюзиями.",
+		arc_manta_in_field = "Зайти в купол",
+		arc_manta_in_field_tip = "Заводит иллюзии в ближайший купол,\nесли оттуда можно атаковать. В комбо Манта\nдля урона может подождать до 0,35 с,\nесли купол готов к применению.",
+		arc_manta_idle_push = "Пуш после боя",
+		arc_manta_idle_push_tip = "Свободные иллюзии идут по линии, атакуют\nближайших врагов и пробуют обойти препятствия.\nПосле вашего приказа выбранные иллюзии\nвременно перестают действовать сами.",
 		arc_bkb_enemies = "Мин. врагов для BKB",
-		arc_bkb_enemies_tip = "Минимум врагов рядом для боевого BKB (0 = выкл, экстренный сейв работает).",
-		arc_eblade_sync = "Синхронизация с Ethereal Blade",
-		arc_eblade_sync_tip = "Придерживает Dagon и Shiva на обоих телах до прилета снаряда E-Blade.",
-		arc_use_neutrals = "Умные активные нейтралки",
-		arc_use_neutrals_tip = "Автоматически применяет поддерживаемые активные нейтралки (сейв, догнать, эскейп, урон, мана).",
-		arc_bt_hex_mode = "Bloodthorn под Hex",
-		arc_bt_hex_mode_tip = "Управляет расходом Bloodthorn, пока цель в Hex или Hex уже летит.",
-		arc_btm_chain = "Цепочка (после Hex)",
-		arc_btm_lethal = "Только добивание",
-		arc_btm_evasion = "Против уклонений",
-		arc_btm_adapt = "Адаптивный",
-		arc_btm_dps = "Сразу ради DPS",
-		arc_btm_manual = "Только вручную",
+		arc_bkb_enemies_tip = "Включает BKB, когда рядом хотя бы столько\nврагов. При 0 остаётся только условие по HP.",
+		arc_eblade_sync = "Ждать Ethereal",
+		arc_eblade_sync_tip = "Пока Ethereal Blade летит в цель, Dagon\nи Shiva ждут. Даже если отключить эту опцию,\nгерой и клон не отправят второй Ethereal\nв ту же цель.",
+		arc_use_neutrals = "Нейтральные предметы",
+		arc_use_neutrals_tip = "Автоматически применяет подходящие нейтралки,\nчтобы нанести урон, догнать врага, спастись\nили восстановить ману.",
+		arc_bt_hex_mode = "Bloodthorn",
+		arc_bt_hex_mode_tip = "Bloodthorn можно дать после Hex, сразу\nили вручную. Добивание проверяет, хватит ли\nурона для убийства. Уклонение учитывает риск\nпромаха. Адаптивно проверяет оба условия.",
+		arc_btm_chain = "После Hex",
+		arc_btm_lethal = "Добивание",
+		arc_btm_evasion = "Уклонение",
+		arc_btm_adapt = "Адаптивно",
+		arc_btm_dps = "Сразу",
+		arc_btm_manual = "Вручную",
 		arc_gear_bt = "Параметры Bloodthorn",
-		arc_bt_teamfight = "Поведение в массовой драке",
-		arc_bt_teamfight_tip = "Переопределяет режим Bloodthorn, когда рядом два или более вражеских героя.",
-		arc_bttf_same = "Как в дуэли",
-		arc_bttf_chain = "Цепочка в драке",
-		arc_bttf_save = "Беречь в драке",
+		arc_bt_teamfight = "В драке",
+		arc_bt_teamfight_tip = "Если в радиусе 1100 от цели есть хотя бы два\nвражеских героя, включая цель, можно оставить\nсвой режим, выбрать После Hex или поберечь\nBloodthorn, пока Hex применяется или действует.",
+		arc_bttf_same = "Как обычно",
+		arc_bttf_chain = "После Hex",
+		arc_bttf_save = "Беречь",
 		arc_bt_reserve_hex = "Беречь второй Hex",
-		arc_bt_reserve_hex_tip = "В массовой драке оставляет второй Hex под другой канал или угрозу вместо наложения.",
-		arc_bt_check_dispel = "Учитывать диспел врага",
-		arc_bt_check_dispel_tip = "Проверяет готовый диспел цели перед цепочкой Bloodthorn сразу после Hex.",
-		arc_bt_extend_sil = "Продлевать тишину вторым BT",
-		arc_bt_extend_sil_tip = "Разрешает давать второй Bloodthorn или Orchid после окончания первой тишины.",
-		arc_bt_skip_dying = "Беречь BT, если цель гибнет",
-		arc_bt_skip_dying_tip = "Не тратит Bloodthorn, если подтвержденный входящий урон уже добивает цель.",
+		arc_bt_reserve_hex_tip = "Если в радиусе 1100 от цели есть второй враг,\nHex может сбить ему заклинание. На первой\nцели нужно больше 0,35 с контроля. Включите\nHex в предметах. Герой и клон должны быть живы.",
+		arc_bt_check_dispel = "Учитывать развеивание",
+		arc_bt_check_dispel_tip = "Если враг может снять безмолвие, в режиме\nПосле Hex герой или клон сначала применит\nготовый Hex, а потом Bloodthorn.",
+		arc_bt_extend_sil = "Повтор безмолвия",
+		arc_bt_extend_sil_tip = "Разрешает повторить безмолвие от Orchid\nили Bloodthorn сразу после первого. Если\nвыключить, для этой цели будет пауза 1,5 с.\nПравила Hex и командного боя сохраняются.",
+		arc_bt_skip_dying = "Пропуск, если цель гибнет",
+		arc_bt_skip_dying_tip = "Бережёт Bloodthorn, если за ближайшие 0,75 с\nцель и так получит урон не меньше 108%\nот оставшихся HP.",
 		arc_bt_min_gain = "Мин. прибавка урона",
-		arc_bt_min_gain_tip = "Минимальный ожидаемый прирост урона для режимов Против уклонений и Адаптивный.",
-		arc_cluster_gleipnir = "Кластерный Gleipnir",
-		arc_cluster_gleipnir_tip = "Сдвигает центр Gleipnir, чтобы зацепить несколько врагов без потери главной цели.",
+		arc_bt_min_gain_tip = "Задаёт минимальную прибавку урона от Bloodthorn\nво время Hex, если уклонение врага от 20%.\nВ адаптивном режиме для добивания хватит\nи меньшей прибавки.",
+		arc_cluster_gleipnir = "Gleipnir по группе",
+		arc_cluster_gleipnir_tip = "Gleipnir старается поймать сразу нескольких\nврагов, учитывая, где окажется основная цель\nк моменту срабатывания.",
 		arc_escape_push_key = "Отход Пикой",
-		arc_escape_push_key_tip = "Толкает героя Пикой/Форсом к фонтану или курсору (и цепляет второй отскок клоном).",
+		arc_escape_push_key_tip = "Зажмите клавишу, чтобы уйти на Пике или Форсе.\nКлон рядом тоже может толкнуть героя,\nа затем замедлить преследователя.\nДля повтора отпустите клавишу и зажмите снова.",
 		arc_bind_epush_name = "Arc Pro: Отход Пикой",
 		arc_gear_escape = "Настройки отхода Пикой",
 		arc_escape_use_ult = "Призывать клона для 2x-отскока",
-		arc_escape_use_ult_tip = "Если клон мертв, автоматически призывает Tempest Double для второго толчка и замедления погони.",
+		arc_escape_use_ult_tip = "Если клона нет, а у героя есть Пика или Форс,\nгерой может использовать R для второго толчка.\nВ ручном режиме призыва R не тратится.",
 		arc_escape_to_fountain = "Разворот к фонтану",
-		arc_escape_to_fountain_tip = "Автоматически разворачивает героя в сторону своей базы (выкл = толкать к курсору).",
-		arc_farm_key = "Клавиша автофарма",
-		arc_farm_key_tip = "Включает и выключает автономный сплитпуш и фарм клоном.",
+		arc_escape_to_fountain_tip = "Герой разворачивается к своему фонтану\nперед толчком и продолжает бежать к нему.\nЕсли выключить, герой направится к курсору.",
+		arc_farm_key = "Автофарм",
+		arc_farm_key_tip = "Нажмите, чтобы сразу отправить клона фармить.\nНажмите ещё раз, чтобы вернуть прежний режим.\nКлавиша не тратит R.",
 		arc_bind_farm_name = "Arc Pro: Автофарм",
-		arc_idle_mode = "Поведение клона",
-		arc_idle_mode_tip = "Что делает клон, когда не зажаты клавиши комбо.",
+		arc_idle_mode = "Клон без дел",
+		arc_idle_mode_tip = "Выберите, что делать свободному клону.\nОн может ждать команды, идти за героем\nили начать фармить после заданной паузы.",
 		arc_gear_idle = "Простой и Руны",
-		arc_im_manual = "Ручное",
-		arc_im_escort = "Сопровождать",
+		arc_im_manual = "Вручную",
+		arc_im_escort = "Рядом",
 		arc_im_farm = "Автофарм",
-		arc_idle_delay = "Задержка авто-старта",
-		arc_idle_delay_tip = "Через сколько секунд простоя клон сам переходит к фарму.",
+		arc_idle_delay = "Задержка старта",
+		arc_idle_delay_tip = "Задайте паузу перед автофармом или поиском\nлагеря в режиме Рядом. После ручной команды\nотсчёт начнётся заново.",
 		arc_farm_lane_mode = "Выбор линии",
-		arc_farm_lane_mode_tip = "Как клон выбирает лучшую линию для пуша.",
-		arc_flm_smart = "Умный (выгода)",
-		arc_flm_max = "Самая дальняя",
-		arc_flm_min = "Ближайшая",
-		arc_flm_def = "Защита базы",
+		arc_farm_lane_mode_tip = "Выгода учитывает золото и путь до волны.\nДальняя ведёт клона ближе к базе врага.\nБлижняя даёт приоритет волнам у своей базы.\nЗащита ещё сильнее повышает их приоритет.",
+		arc_flm_smart = "Выгода",
+		arc_flm_max = "Дальняя",
+		arc_flm_min = "Ближняя",
+		arc_flm_def = "Защита",
 		arc_farm_jungle = "Фарм леса",
-		arc_farm_jungle_tip = "Зачищает ближайшие лесные кемпы, пока нет выгодной волны.",
+		arc_farm_jungle_tip = "Клон может зачищать ближние лагеря между\nволнами крипов или по пути на линию.",
 		arc_gear_jungle = "Настройки леса",
 		arc_farm_ancients = "Фармить Древних",
-		arc_farm_ancients_tip = "Разрешает клону заходить на эншентов при достаточном уровне.",
+		arc_farm_ancients_tip = "С 13-го уровня героя клон может фармить\nдревних крипов, в том числе в режиме Рядом.",
 		arc_farm_tp = "ТП в фарме",
-		arc_farm_tp_tip = "Телепортирует клона на дальние волны при реальной экономии времени.",
+		arc_farm_tp_tip = "Клон может сделать ТП на дальнюю линию,\nчтобы сэкономить время. Если в радиусе 1300\nот клона есть враг, клон не тратит ТП.",
 		arc_gear_tp = "Настройки ТП",
 		arc_farm_tp_bot_only = "Только с Boots of Travel",
-		arc_farm_tp_bot_only_tip = "Не тратит обычный свиток ТП до покупки Тревелов.",
+		arc_farm_tp_bot_only_tip = "Для ТП на фарме клону нужны Boots of Travel\nлюбого уровня. Выключите, чтобы разрешить\nобычный свиток ТП.",
 		arc_farm_tp_auto = "Авто-выбор линии",
-		arc_farm_tp_auto_tip = "Сам выбирает лучшую безопасную линию (отключает ручные галочки ниже).",
-		arc_farm_tp_early_own = "Не забирать чужие лайны вначале",
-		arc_farm_tp_early_own_tip = "До 14 минуты Авто-ТП идет только на твою линию (Мид); до 22 минуты не мешает союзным героям на чужих лайнах.",
+		arc_farm_tp_auto_tip = "Клон сам выбирает линию для фарма и ТП.\nВыключите, чтобы выбрать линии вручную.",
+		arc_farm_tp_early_own = "Сначала своя линия",
+		arc_farm_tp_early_own_tip = "До 14-й минуты клон делает ТП только на вашу\nлинию. Пока она не определена, летит в мид.\nДо 22-й минуты также избегает ТП в радиусе\n1850 от союзных героев.",
 		arc_farm_tp_top = "Линия Топ",
-		arc_farm_tp_top_tip = "Разрешить клону ТП на Топ.",
+		arc_farm_tp_top_tip = "Разрешает клону выбрать топ для фарма и ТП.",
 		arc_farm_tp_mid = "Линия Мид",
-		arc_farm_tp_mid_tip = "Разрешить клону ТП на Мид.",
+		arc_farm_tp_mid_tip = "Разрешает клону выбрать мид для фарма и ТП.",
 		arc_farm_tp_bot = "Линия Бот",
-		arc_farm_tp_bot_tip = "Разрешить клону ТП на Бот.",
+		arc_farm_tp_bot_tip = "Разрешает клону выбрать бот для фарма и ТП.",
 		arc_farm_tp_min_ttl = "Мин. время жизни для ТП",
-		arc_farm_tp_min_ttl_tip = "Сколько секунд жизни должно оставаться у клона перед ТП.",
+		arc_farm_tp_min_ttl_tip = "Задайте, сколько секунд жизни нужно клону\nдля ТП. Если известно, где волна, он проверит,\nуспеет ли подойти и выстрелить.",
 		arc_farm_tower_push = "Пуш вышек",
-		arc_farm_tower_push_tip = "Бьет открытые вышки с пачкой (купол бережет для вышек и героев, не тратит на крипов).",
+		arc_farm_tower_push_tip = "Клон атакует открытые вышки, казармы и трон.\nМожет пойти без союзных крипов, если успеет\nнанести достаточно урона.",
 		arc_gear_siege = "Вышки и Крипы",
 		arc_farm_tower_deaggro = "Авто-деагро вышки",
-		arc_farm_tower_deaggro_tip = "Сбрасывает агр вышки на союзного крипа при фокусе клона.",
+		arc_farm_tower_deaggro_tip = "Если вышка бьёт клона, он пытается перевести\nогонь на союзного крипа или иллюзию.\nЕсли не выходит, может укрыться под W.",
 		arc_farm_tp_spark = "Спарк в ТП врага на вышку",
-		arc_farm_tp_spark_tip = "Ставит спарк в точку прилета врага на пушимую вышку и отходит.",
+		arc_farm_tp_spark_tip = "Клон ставит Spark в точку ТП врага, если\nSpark разрешён для фарма. Если включён отход,\nклон отступает при ТП в радиусе 1150.",
 		arc_farm_fight_1v1 = "Боевой ответ по угрозе",
-		arc_farm_fight_1v1_tip = "Клон принимает бой при сплитпуше, если оценка урона и выживаемости в его пользу (включая слабых саппортов).",
+		arc_farm_fight_1v1_tip = "Клон может дать бой даже нескольким врагам,\nесли хватает HP и урона. При выключенном\nотходе он вступает и в рискованные бои.",
 		arc_farm_last_stand = "Биться до конца, если не уйти",
-		arc_farm_last_stand_tip = "Если клон точно не успеет уйти живым или скоро исчезнет сам, он отдает весь прокаст вместо бегства.",
+		arc_farm_last_stand_tip = "Если клону не уйти, он применяет комбо.\nВ последние 3 секунды он тоже может вступить\nв бой, если успеет нанести урон.",
 		arc_farm_retreat_gank = "Оценка угрозы и отход",
-		arc_farm_retreat_gank_tip = "Оценивает входящий урон, сейвы и остаток времени жизни клона: драться, отступать или биться до конца.",
+		arc_farm_retreat_gank_tip = "Если враг в радиусе 1250, клон решает,\nпора ли отойти. Учитывает HP, урон и время\nдо исчезновения. Для отхода может применить\nBlink или Glimmer.",
 		arc_gear_gank = "Реакция на врагов",
 		arc_farm_spark_ranged = "Умный Spark по дальнику",
-		arc_farm_spark_ranged_tip = "Считает точный урон Spark + тычек по дальнику и сразу переключает клона, когда добивание гарантировано.",
-		arc_farm_auto_rune = "Авто-подбор рун клоном",
-		arc_farm_auto_rune_tip = "Клон сам забирает ближайшие руны для постоянных статов Runic Infusion.",
-		arc_escort_camp = "Ближний лес в Эскорте",
-		arc_escort_camp_tip = "В режиме Сопровождения зачищает ближайший безопасный кемп, пока герой в безопасности и клон свободен.",
-		arc_escort_camp_rad = "Радиус кемпа в Эскорте",
-		arc_escort_camp_rad_tip = "Максимальное расстояние от основного героя для безопасного кемпа в Эскорте.",
-		arc_farm_usage = "Скиллы и предметы в фарме",
-		arc_farm_usage_tip = "Что клону разрешено жать по пачкам крипов и вышкам.",
-		arc_save_me_key = "Клон, спаси меня",
-		arc_save_me_key_tip = "Клон применяет защитные предметы на основного героя.",
+		arc_farm_spark_ranged_tip = "Клон добивает дальних крипов и знаменосцев\nс помощью Spark и обычных атак. Если урона\nуже хватит, переключается на другую цель.",
+		arc_farm_auto_rune = "Подбирать руны",
+		arc_farm_auto_rune_tip = "Клон подбирает руны на фарме, если в радиусе\n1000 от руны нет врагов. Может притянуть руну\nс помощью W, если это разрешено. При показе\nрун без действий клон их пропускает.",
+		arc_escort_camp = "Ближний лес",
+		arc_escort_camp_tip = "Когда клон идёт за героем, он может зачистить\nлагерь, если успеет вернуться. В радиусе 1400\nот героя и клона не должно быть врагов.",
+		arc_escort_camp_rad = "Радиус поиска",
+		arc_escort_camp_rad_tip = "Задайте радиус поиска лесных крипов вокруг\nгероя, пока клон его сопровождает.",
+		arc_farm_usage = "Для фарма",
+		arc_farm_usage_tip = "Выберите предметы и способности для фарма\nклоном. Если Мидасом управляет Umbrella,\nего значок здесь не действует.",
+		arc_save_me_key = "Спасти героя",
+		arc_save_me_key_tip = "Удерживайте, чтобы клон защитил героя\nвыбранными предметами. Если клона нет,\nклавиша может потратить R, когда это\nразрешено в настройках призыва.",
 		arc_bind_save_name = "Arc Pro: Спаси меня",
-		arc_save_auto = "Автосейв клоном",
-		arc_save_auto_tip = "Клон сам кидает сейвы на мейна при падении здоровья.",
+		arc_save_auto = "Сейв предметами по HP",
+		arc_save_auto_tip = "При низком HP героя живой клон помогает\nпредметами, если хватает дальности.\nАвтосейв не тратит R и отключается на время\nручного управления клоном.",
 		arc_gear_save = "Настройки сейва",
 		arc_save_hp_pct = "Порог HP автосейва",
-		arc_save_hp_pct_tip = "Процент здоровья мейна, ниже которого срабатывает автосейв.",
+		arc_save_hp_pct_tip = "При этом HP и ниже клон помогает, если герою\nгрозит урон или враг в радиусе 900. Без угрозы\nнужно быть вне фонтана и иметь не больше 65%\nот порога. При пороге 40% это 26% HP.",
 		arc_save_items = "Предметы сейва",
-		arc_save_items_tip = "Какие предметы клон кидает на мейна (перетаскивайте для приоритета).",
+		arc_save_items_tip = "Выберите предметы для автосейва и спасения\nпо клавише. Перетащите предмет в начало\nсписка, чтобы клон попробовал его первым.",
 		arc_auto_midas_main = "Авто-Мидас (Герой)",
-		arc_auto_midas_main_tip = "Автоматически жмет Hand of Midas в самого жирного по опыту крипа.",
+		arc_auto_midas_main_tip = "Вне комбо герой тратит Мидас на крипа рядом,\nза которого дадут больше опыта. Ждёт 0,65 с\nпосле вашей команды и не мешает работе\nLast Hit Helper.",
 		arc_auto_midas_clone = "Авто-Мидас (Клон)",
-		arc_auto_midas_clone_tip = "Клон сам жмет Hand of Midas в лучшего крипа рядом.",
-		arc_clone_support = "Поддержка и диспел клона",
-		arc_clone_support_tip = "Авто-передача Linken, бафф Solar Crest и снятие сна Bane.",
+		arc_auto_midas_clone_tip = "Вне комбо клон применяет Мидас на крипа рядом.\nНа фарме его можно разрешить и в списке\nпредметов. Внешний Мидас отключает оба способа.",
+		arc_clone_support = "Поддержка клоном",
+		arc_clone_support_tip = "Живой клон может защитить героя или снять\nсон без траты R. Автосейв по HP и прощальный\nдар настраиваются отдельно.",
 		arc_gear_support = "Настройки поддержки",
-		arc_auto_linken = "Авто-передача Linken",
-		arc_auto_linken_tip = "Клон автоматически вешает Linken Sphere на основного героя.",
-		arc_auto_solar = "Помощник Solar Crest",
-		arc_auto_solar_tip = "Клон вешает Solar Crest на основного героя в бою.",
+		arc_auto_linken = "Авто-Линка",
+		arc_auto_linken_tip = "Клон передаёт Линку, если герой в радиусе\nприменения и у него нет блока заклинаний.\nМожет дать её сразу после снятия защиты.",
+		arc_auto_solar = "Solar Crest",
+		arc_auto_solar_tip = "Клон даёт герою Solar Crest, если хватает\nдальности и эффект ещё не действует. Клон\nможет потратить предмет и на другие действия.",
 		arc_before_death = "Прощальный дар клона",
-		arc_before_death_tip = "Перед исчезновением клон вешает Mjollnir, Linken, Solar, Glimmer или жмет Manta.",
-		arc_auto_unsleep = "Авто-пробуждение (Nightmare)",
-		arc_auto_unsleep_tip = "Клон атакует спящего основного героя, чтобы сбить сон Bane.",
-		arc_clone_ks = "Авто-добивание клоном",
-		arc_clone_ks_tip = "Клон добивает лоу-ХП врагов Дагоном или Spark Wraith.",
-		arc_rune_pull = "Притяжка рун",
-		arc_rune_pull_tip = "Притягивает ближайшую руну радиусом Magnetic Field, когда безопасно.",
-		arc_gear_rune = "Помощник рун и таймеры",
-		arc_rune_click_cast = "Кликабельный маркер притяжки",
-		arc_rune_click_cast_tip = "Показывает динамическую точку притяжки у активных рун и ставит купол по клику.",
-		arc_rune_alt_only = "Маркеры рун только по Alt",
-		arc_rune_alt_only_tip = "Показывает маркеры притяжки рун только при зажатом Alt.",
-		arc_rune_cutoff_min = "Скрывать маркеры после мин",
-		arc_rune_cutoff_min_tip = "Скрывает маркеры притяжки рун после указанной минуты (0 = всегда показывать).",
-		arc_rune_remind_sec = "Упреждение таймера рун",
-		arc_rune_remind_sec_tip = "За сколько секунд до появления руны силы, воды или богатства предупреждать.",
-		arc_anti_init = "Телохранитель",
-		arc_anti_init_tip = "Перехватывает хук Пуджа, перекат Земли, стрелу Мираны, хукшот Клока и выстрел Худвинк клоном или ультой.",
+		arc_before_death_tip = "Клон помогает герою за 1,85 с до исчезновения\nили когда у клона меньше 22% HP и в радиусе\n900 есть враг. Может дать Линку или Solar Crest\nдаже при выключенной поддержке.",
+		arc_auto_unsleep = "Снять сон Bane",
+		arc_auto_unsleep_tip = "Когда пройдёт неуязвимость, клон ударит героя,\nчтобы снять сон Bane. После удара клон может\nсам уснуть вместо героя.",
+		arc_clone_ks = "Добивание клоном",
+		arc_clone_ks_tip = "Свободный клон добивает Дагоном или Spark.\nПропускает цель, если за 0,35 с она и так\nполучит урон не меньше 108% от оставшихся HP.\nНастройка влияет только на Arc Pro.",
+		arc_rune_pull = "Автопритяжка рун",
+		arc_rune_pull_tip = "Вне комбо герой или свободный клон может\nпритянуть руну с помощью W. На фарме у клона\nсвои настройки. Режим показа отключает\nавтоматическое притяжение рун.",
+		arc_gear_rune = "Напоминания о рунах",
+		arc_rune_click_cast = "Ставить W кликом",
+		arc_rune_click_cast_tip = "Нажмите ЛКМ по метке, когда W готова.\nРуна должна быть видна. По памяти и в режиме\nтолько для показа купол не ставится.",
+		arc_rune_alt_only = "Линия и иконка по Alt",
+		arc_rune_alt_only_tip = "Удерживайте Alt для линии, метки и клика,\nесли он разрешён. Отпустите Alt, чтобы скрыть\nподсказки. Кольца останутся видны.",
+		arc_rune_cutoff_min = "Скрыть после",
+		arc_rune_cutoff_min_tip = "С этой минуты матча пропадут линия и метка.\nПрименить W по метке уже нельзя.\nПри 0 ограничения нет. Кольца остаются.",
+		arc_rune_remind_sec = "Напомнить за",
+		arc_rune_remind_sec_tip = "Задаёт, за сколько секунд до рун воды, силы\nи богатства появятся таймер и уведомление.",
+		arc_anti_init = "Перехват клоном",
+		arc_anti_init_tip = "Клон пытается принять удар на себя. Выберите,\nкакие способности он будет перехватывать\nи можно ли тратить на это R.",
+		arc_ai_spells = "Угрозы",
+		arc_ai_spells_tip = "Выберите, какие способности перехватывать.\nЕсли убрать значок, клон пропустит эту\nспособность и R на неё не потратится.",
+		arc_midas_external = "Только внешний Мидас",
+		arc_midas_external_tip = "Включите Мидас для героя и клона в Umbrella.\nС этой настройкой Arc Pro не использует\nМидас даже на фарме.",
+		arc_hud_edit = "Расставить панели",
+		arc_hud_edit_tip = "Пока меню открыто, двигайте панели вне меню\nс Ctrl + ЛКМ или ползунками X и Y.\nКнопки панелей в этом режиме не работают.",
+		arc_hud_place = "Позиции панелей",
+		arc_hud_px = "Клон X",
+		arc_hud_py = "Клон Y",
+		arc_hud_bx = "Клавиши X",
+		arc_hud_by = "Клавиши Y",
+		arc_timer_size = "Размер цифр",
+		arc_timer_size_tip = "Размер цифр в пикселях для таймеров купола,\nспарка, клона и рун.",
+		arc_timer_alpha = "Плотность фона",
+		arc_timer_alpha_tip = "Меняет прозрачность фона таймеров.\nПри 100% фон полностью непрозрачный.\nЦвет цифр и колец остаётся прежним.",
+		arc_rune_cursor = "Таймер у курсора",
+		arc_rune_card = "Карточка руны сбоку",
+		arc_rune_card_tip = "Одна карточка на событие. Включите боковые\nуведомления. ПКМ закрывает карточку.\nДля прогноза камера остаётся на месте.",
+		arc_life_fmt = "Жизнь %.1fс",
+		arc_farm_in = "Фарм через %.1fс",
+		arc_hud_wait_farm = "Поиск фарма",
 		arc_gear_anti_init = "Настройки телохранителя",
-		arc_ai_hook = "Блок хука Pudge",
-		arc_ai_hook_tip = "Подставляет живого клона или призывает Tempest Double на траекторию Meat Hook.",
-		arc_ai_hook_allies = "Спасать союзников от хука",
-		arc_ai_hook_allies_tip = "Перехватывает вражеские хуки, летящие и в тиммейтов рядом.",
-		arc_ai_roll = "Блок переката Earth Spirit",
-		arc_ai_roll_tip = "Перекрывает Rolling Boulder клоном или призывом Tempest Double.",
+		arc_ai_hook = "Хук Pudge",
+		arc_ai_hook_tip = "Клон встаёт на пути хука Pudge. Если клона\nнет и призыв разрешён, герой может потратить\nR на перехват летящего хука.",
+		arc_ai_hook_allies = "Прикрывать союзников",
+		arc_ai_hook_allies_tip = "Клон также защищает от хука Pudge союзников\nв радиусе 1450 от вашего героя. От других\nспособностей прикрывает только героя.",
+		arc_ai_roll = "Перекат",
+		arc_ai_roll_tip = "Клон может остановить перекат Earth Spirit\nк герою, от героя или в обе стороны.\nПри побеге враг должен быть в радиусе\n1050 от героя.",
 		arc_air_off = "Выкл",
-		arc_air_in = "Катится на нас",
-		arc_air_out = "Только побег",
-		arc_air_both = "В обе стороны",
-		arc_ai_skillshots = "Блок Arrow / Hookshot / Shot",
-		arc_ai_skillshots_tip = "Перехватывает Sacred Arrow Мираны, Hookshot Клока и Sharpshooter Худвинк.",
-		arc_ai_use_ult = "Призывать Tempest Double",
-		arc_ai_use_ult_tip = "Тратит ульт для блока, если живой клон не успевает (выкл = только живым клоном).",
+		arc_air_in = "На нас",
+		arc_air_out = "Побег",
+		arc_air_both = "Оба",
+		arc_ai_skillshots = "Другие снаряды",
+		arc_ai_skillshots_tip = "Клон прикрывает героя от Sacred Arrow,\nHookshot и Sharpshooter. Отметьте нужные\nспособности в списке выше.",
+		arc_ai_use_ult = "Призыв для блока",
+		arc_ai_use_ult_tip = "В режиме По правилам герой может потратить R\nна перехват даже вне комбо, если клона нет\nи он успеет появиться. Выключите, чтобы\nблокировать только живым клоном.",
 		arc_ui_style = "Стиль HUD",
-		arc_ui_style_tip = "Оформление панелей с синхронизацией темы и блюра Umbrella.",
+		arc_ui_style_tip = "Задаёт стиль панелей клона и клавиш.\nЦвета зависят от темы Umbrella.\nСтиль колец на карте выбирается отдельно.",
 		arc_st_min = "Минимализм",
 		arc_st_cls = "Классика",
 		arc_st_glow = "Свечение",
 		arc_st_arc = "Энергия Арка",
 		arc_hide_under_menu = "Скрывать HUD под меню",
-		arc_hide_under_menu_tip = "Прячет панели скрипта, пока открыто меню Umbrella.",
-		arc_hud_ctrl_drag = "Перетаскивание через Ctrl",
-		arc_hud_ctrl_drag_tip = "Защита от случайного смещения панелей в замесе.",
-		arc_clone_panel = "Панель статуса клона",
-		arc_clone_panel_tip = "Показывает состояние, таймер жизни, HP/MP и КД предметов клона.",
+		arc_hide_under_menu_tip = "Пока открыто меню Umbrella, скрывает панели,\nметки предметов и уведомления. При настройке\nположения включённые панели видны.\nМетки на карте остаются.",
+		arc_hud_ctrl_drag = "Перенос с Ctrl",
+		arc_hud_ctrl_drag_tip = "Перетаскивайте панели с Ctrl + ЛКМ.\nКлик по фону панели покажет живого клона.\nВыключите, чтобы двигать панели одной ЛКМ.",
+		arc_clone_panel = "Панель клона",
+		arc_clone_panel_tip = "Показывает действие и остаток жизни клона.\nЕсли клона нет, видно, когда будет готова R.\nНажмите кнопку фарма для паузы и ещё раз\nдля продолжения.",
 		arc_gear_cpanel = "Настройки панели клона",
 		arc_clone_panel_scale = "Масштаб панели",
-		arc_clone_panel_scale_tip = "Размер панели статуса клона в процентах.",
-		arc_hud_farm_ctrl = "Панель маршрута фарма",
-		arc_hud_farm_ctrl_tip = "Добавляет опциональную раскрывающуюся полоску под панелью клона для переключения Авто, Топ, Мид, Бот и Леса в один клик.",
-		arc_kb_panel = "Панель биндов",
-		arc_kb_panel_tip = "Показывает активные клавиши Arc Pro и встроенные бинды Umbrella.",
-		arc_gear_kbpanel = "Настройки панели биндов",
+		arc_clone_panel_scale_tip = "Меняет размер панели клона вместе с текстом,\nполосами, значками и кнопками.",
+		arc_hud_farm_ctrl = "Маршрут фарма",
+		arc_hud_farm_ctrl_tip = "Раскройте строку под панелью клона.\nВыберите линии вручную или включите авто.\nФарм леса включается отдельно.",
+		arc_kb_panel = "Панель клавиш",
+		arc_kb_panel_tip = "Показывает назначенные клавиши Arc Pro.\nВ шестерёнке можно добавить клавиши Umbrella,\nвыбрать фильтр и размер панели.",
+		arc_gear_kbpanel = "Панель клавиш",
 		arc_kb_only_active = "Только активные",
-		arc_kb_only_active_tip = "Показывать только зажатые или включенные бинды.",
-		arc_kb_umbrella = "Показывать бинды Umbrella",
-		arc_kb_umbrella_tip = "Отображать также Last Hit Helper и другие бинды чита.",
-		arc_kb_scale = "Масштаб биндов",
-		arc_kb_scale_tip = "Размер панели биндов в процентах.",
-		arc_inv_badges = "Бейджи инвентаря",
-		arc_inv_badges_tip = "Кликабельные метки ВКЛ/ВЫКЛ поверх 6 слотов инвентаря.",
-		arc_gear_inv = "Настройки бейджей",
+		arc_kb_only_active_tip = "Оставляет зажатые клавиши, включённые режимы\nи захват цели. Пока вы расставляете панели,\nвидны все назначенные клавиши.",
+		arc_kb_umbrella = "Клавиши Umbrella",
+		arc_kb_umbrella_tip = "Добавляет клавиши модулей Umbrella.\nУ Kill Stealer и Dodger это клавиши панелей.\nПо ним нельзя судить о применении умений.",
+		arc_kb_scale = "Масштаб",
+		arc_kb_scale_tip = "Меняет размер панели клавиш и её содержимого.\nРазмер панели клона остаётся прежним.",
+		arc_inv_badges = "Метки в инвентаре",
+		arc_inv_badges_tip = "Нажмите метку в инвентаре героя или клона,\nчтобы включить или выключить автоприменение.\nСам клик не расходует предмет.",
+		arc_gear_inv = "Метки в инвентаре",
 		arc_inv_ctrl = "Клик по слоту через Ctrl",
-		arc_inv_ctrl_tip = "Переключать предмет по слоту инвентаря только при зажатом Ctrl.",
-		arc_hud_toasts = "Кликабельные уведомления",
-		arc_hud_toasts_tip = "Компактные карточки справа (ЛКМ переносит камеру, ПКМ скрывает).",
-		arc_vis_spark = "Таймеры и кольца спарков",
-		arc_vis_spark_tip = "Рисует радиусы активации и обратный отсчет Spark Wraith.",
-		arc_vis_field = "Купола и зона двойного купола",
-		arc_vis_field_tip = "Показывает радиус, таймер купола и безопасную линзу двойного купола.",
-		arc_vis_rune_ring = "Кольцо притяжки рун",
-		arc_vis_rune_ring_tip = "Показывает радиус притяжки рун Magnetic Field вокруг героя.",
-		arc_vis_target = "Подсветка захвата цели",
-		arc_vis_target_tip = "Подсветка текущей цели комбо и линии наведения от мейна и клона.",
-		arc_vis_clone_head = "Статус над клоном и у курсора",
-		arc_vis_clone_head_tip = "Показывает режим над клоном и предупреждения у курсора вне экрана.",
+		arc_inv_ctrl_tip = "Для смены режима предмета нажмите Ctrl + ЛКМ\nпо метке. Обычный клик настройку не изменит.",
+		arc_hud_toasts = "Уведомления",
+		arc_hud_toasts_tip = "ПКМ закрывает уведомление.\nЛКМ переводит камеру к событию, если известно,\nгде оно произошло.",
+		arc_vis_spark = "Спарки",
+		arc_vis_spark_tip = "Отмечает спарки на карте. В шестерёнке\nможно включить радиус срабатывания, таймер\nили оба индикатора.",
+		arc_vis_field = "Купола",
+		arc_vis_field_tip = "Отмечает купол на карте. В шестерёнке\nотдельно включаются радиус и таймер.\nВключите радиус, чтобы видеть зону пересечения\nдвух куполов.",
+		arc_vis_rune_ring = "Радиус притяжки рун",
+		arc_vis_rune_ring_tip = "Кольцо вокруг руны показывает радиус притяжки\nна текущем уровне купола. Линия и метка\nработают и без кольца.",
+		arc_rune_view_only = "Руны · только показ",
+		arc_rune_view_only_tip = "Оставляет подсказки и напоминания о рунах.\nБлокирует W по клику и автопритяжку. Клон\nна фарме пропускает руны. Настройки сохранятся.",
+		arc_vis_target = "Цель комбо",
+		arc_vis_target_tip = "Выделяет текущую цель комбо.\nВ шестерёнке выберите метку, цвет и линии\nот героя и клона к цели.",
+		arc_vis_clone_head = "Статус клона",
+		arc_vis_clone_head_tip = "Показывает режим и остаток жизни клона.\nМетка может быть над полосой здоровья,\nу курсора или сразу в обоих местах.",
+		arc_vis_radius = "Радиус",
+		arc_vis_radius_tip = "Показывает радиус на карте.\nМожно убрать кольцо и оставить таймер.",
+		arc_gear_clone_mark = "Индикатор клона",
+		arc_clone_above = "Над клоном",
+		arc_clone_above_tip = "Показывает метку над здоровьем клона.\nМетка у курсора включается отдельно.",
+		arc_clone_cursor = "У курсора",
+		arc_clone_cursor_tip = "У курсора виден статус клона, даже если клон\nза пределами экрана. Метка скрыта в меню,\nпри вводе текста и во всплывающих окнах.",
+		arc_clone_lift = "Отступ над HP",
+		arc_clone_lift_tip = "Поднимает метку над клоном на заданное число\nпикселей, чтобы её не закрывали другие полосы.",
+		arc_clone_mini = "Иконка и время",
+		arc_clone_mini_tip = "Число показывает остаток жизни в секундах.\nПортрет указывает на цель, перчатка на фарм,\nкупол на установку двух полей.",
+		arc_target_lines = "Линии к цели",
+		arc_target_lines_tip = "Проводит линию к цели от героя и клона.\nЛиния есть только у участника комбо.",
+		arc_target_mark = "Метка",
+		arc_target_mark_tip = "Выберите кольцо, прицел или стрелки под целью.\nЛинии и подпись захвата можно оставить,\nдаже если убрать метку.",
+		arc_mark_ring = "Кольцо",
+		arc_mark_sight = "Прицел",
+		arc_mark_arrows = "Стрелки",
+		arc_mark_none = "Выкл.",
+		arc_target_tint = "Свой цвет",
+		arc_target_tint_tip = "Задаёт свой цвет метки и линий к цели.\nВыключите, чтобы вернуть цвет темы.",
+		arc_target_rgb = "Цвет метки",
+		arc_rfx_native0 = "Dota · линия",
+		arc_rfx_native1 = "Dota · сияние",
+		arc_rfx_native2 = "Dota · точки",
+		arc_rfx_native3 = "Dota · затухание",
+		arc_rfx_native4 = "Dota · перелив",
+		arc_rfx_native5 = "Dota · пыль",
+		arc_rfx_native6 = "Dota · туман",
+		arc_rfx_native7 = "Dota · классика",
 		arc_vis_rune_remind = "Напоминание о рунах",
-		arc_vis_rune_remind_tip = "Предупреждает до появления рун воды, силы и богатства.",
+		arc_vis_rune_remind_tip = "Предупреждает о скором появлении рун.\nВ шестерёнке задайте время и выберите таймер\nу курсора, карточку сбоку или оба варианта.",
 		arc_cfg_profile = "Профиль",
-		arc_cfg_profile_tip = "Выберите встроенный пресет (Standard, Legit, Rage) или свой профиль.",
+		arc_cfg_profile_tip = "Выберите Standard, Legit, Rage или свой профиль.\nДля применения нажмите Загрузить профиль.",
 		arc_pre_std = "Стандарт",
 		arc_pre_legit = "Легит",
 		arc_pre_rage = "Рейдж",
 		arc_cfg_load = "Загрузить профиль",
-		arc_cfg_load_tip = "Применяет выбранный профиль без сброса ваших биндов.",
+		arc_cfg_load_tip = "Заменяет текущие настройки выбранным профилем.\nНазначенные клавиши сохраняются.",
 		arc_cfg_save = "Сохранить в выбранный",
-		arc_cfg_save_tip = "Перезаписывает выбранный пользовательский профиль текущими настройками.",
+		arc_cfg_save_tip = "Записывает текущие настройки поверх выбранного\nличного профиля. Встроенные профили защищены.",
 		arc_cfg_name = "Имя нового профиля",
-		arc_cfg_name_tip = "Введите имя и нажмите Сохранить как новый.",
+		arc_cfg_name_tip = "Введите имя и нажмите Сохранить как новый.\nИмена встроенных профилей заняты.",
 		arc_cfg_save_as = "Сохранить как новый",
-		arc_cfg_save_as_tip = "Создает новый профиль из текущих настроек.",
+		arc_cfg_save_as_tip = "Создаёт профиль из текущих настроек.\nЕсли имя занято, скрипт подберёт новое.",
 		arc_cfg_delete = "Удалить профиль",
-		arc_cfg_delete_tip = "Удаляет выбранный пользовательский профиль (встроенные защищены).",
+		arc_cfg_delete_tip = "Сразу удаляет выбранный личный профиль.\nТекущие настройки продолжат действовать.\nВстроенные профили удалить нельзя.",
 		arc_cfg_reset = "Сбросить на Standard",
-		arc_cfg_reset_tip = "Возвращает все боевые, фарм и визуальные настройки к Standard.",
+		arc_cfg_reset_tip = "Сразу применяет Standard.\nВаши клавиши и сохранённые профили останутся.",
 		arc_cfg_status_lbl = "Готово",
 		arc_cfg_code = "Код профиля (AWP2/AWP1)",
-		arc_cfg_code_tip = "Вставьте код AWP2 или AWP1 для импорта или скопируйте экспортированный со списками.",
+		arc_cfg_code_tip = "Вставьте сюда код AWP2 или AWP1 для импорта.\nПосле экспорта скопируйте код из этого поля.",
 		arc_cfg_export = "Экспорт кода",
-		arc_cfg_export_tip = "Генерирует компактный код AWP2 со всеми 5 списками приоритетов и проверкой CRC16.",
+		arc_cfg_export_tip = "Создаёт код AWP2 из текущих настроек\nи пяти списков приоритетов. Скопируйте код\nиз поля, чтобы передать настройки.",
 		arc_cfg_import = "Импорт кода",
-		arc_cfg_import_tip = "Проверяет CRC16 и безопасно импортирует код AWP2 или старый AWP1.",
+		arc_cfg_import_tip = "Проверяет код и сразу применяет настройки.\nЛичный профиль сохранится как новый.\nВстроенные профили защищены. При импорте\nAWP1 текущие списки останутся на месте.",
 		arc_cfg_st_loaded = "Загружен: %s",
 		arc_cfg_st_saved = "Сохранен: %s",
 		arc_cfg_st_deleted = "Удален: %s",
@@ -1287,14 +1648,14 @@ local localization = qLocalization.new({
 		arc_cfg_st_bad_code = "Неверный или поврежденный код профиля",
 		arc_cfg_st_partial = "Импорт (списки сохранены): %s",
 		arc_cfg_st_renamed = "Импортирован как копия: %s",
-		arc_hud_no_mana = "МАЛО MP",
-		arc_hud_not_learned = "НЕТ R",
+		arc_hud_no_mana = "МАЛО МАНЫ",
+		arc_hud_not_learned = "R НЕ ИЗУЧЕНА",
 		arc_hud_mode_farm_paused = "ФАРМ ПАУЗА",
 		arc_hud_sec_int_fmt = "%dс",
 		arc_kb_more = "еще %d",
 		arc_toast_log_fail = "Ошибка записи debug-лога",
 		arc_hud_clone_title = "КЛОН",
-		arc_hud_ready = "ГОТОВ",
+		arc_hud_ready = "R ГОТОВА",
 		arc_hud_cd_fmt = "КД %.0fс",
 		arc_hud_sec_fmt = "%.1fс",
 		arc_hud_mode_farm_on = "ФАРМ ВКЛ",
@@ -1306,11 +1667,38 @@ local localization = qLocalization.new({
 		arc_hud_fd_bot = "БОТ",
 		arc_hud_fd_jgl = "ЛЕС",
 		arc_hud_fd_off = "ВЫКЛ",
-		arc_hud_st_dead = "МЕРТВ",
+		arc_hud_st_dead = "НЕТ КЛОНА",
 		arc_hud_st_idle = "ОЖИДАНИЕ",
 		arc_hud_st_combo = "КОМБО",
 		arc_hud_st_farm = "АВТОФАРМ",
 		arc_hud_st_dfield = "2X КУПОЛ",
+		arc_vis_ring_fx = "Кольца",
+		arc_vis_ring_fx_tip = "Задаёт стиль колец купола, спарка, рун и цели.\nЕсли игровой эффект Umbrella недоступен,\nвместо него появится свечение.",
+		arc_rfx_def = "По умолчанию",
+		arc_rfx_thin = "Тонкая линия",
+		arc_rfx_glow = "Свечение",
+		arc_rfx_dash = "Пунктир",
+		arc_rfx_dbl = "Двойное",
+		arc_rfx_part = "Dota · выделение",
+		arc_gear_vis_spark = "Настройки спарков",
+		arc_gear_vis_field = "Настройки купола",
+		arc_gear_vis_rune = "Руны · подсказки и клик",
+		arc_gear_vis_target = "Настройки захвата цели",
+		arc_vis_spark_fx = "Эффект кольца",
+		arc_vis_field_fx = "Эффект кольца",
+		arc_vis_rune_fx = "Эффект кольца",
+		arc_vis_target_fx = "Эффект кольца",
+		arc_vis_fx_ov_tip = "Меняет вид только этого кольца.\nПункт По умолчанию возвращает общий стиль.",
+		arc_vis_spark_timer = "Таймер",
+		arc_vis_spark_timer_tip = "До активации спарка видны десятые доли секунды.\nЗатем идёт отсчёт в целых секундах\nдо исчезновения спарка.",
+		arc_vis_field_timer = "Таймер",
+		arc_vis_field_timer_tip = "В центре купола видно, сколько секунд осталось.\nЕсли хватает таймера Umbrella, этот можно\nвыключить и оставить кольцо.",
+		arc_vis_rune_line = "Линия притяжки",
+		arc_vis_rune_line_tip = "Соединяет место для купола с видимой руной,\nесли её можно притянуть.",
+		arc_vis_rune_icon = "Метка Magnetic Field",
+		arc_vis_rune_icon_tip = "Значок показывает, куда поставить купол,\nчтобы притянуть руну. Число показывает,\nсколько секунд ждать до готовности W.\nКлик для применения включается отдельно.",
+		arc_vis_rune_fog = "Память рун",
+		arc_vis_rune_fog_tip = "В тумане видны последние позиции замеченных\nрун и ожидаемые места появления рун богатства.\nКольцо не гарантирует, что руна ещё там.",
 		arc_hud_st_push = "ПУШ",
 		arc_hud_st_manual = "РУЧНОЙ",
 		arc_hud_st_retreat = "ОТХОД",
@@ -1321,8 +1709,8 @@ local localization = qLocalization.new({
 		arc_hud_lens_lbl = "ЗОНА 2X",
 		arc_badge_on = "ВКЛ",
 		arc_badge_off = "ВЫКЛ",
-		arc_kb_hdr = "БИНДЫ",
-		arc_kb_empty = "Бинды не назначены",
+		arc_kb_hdr = "КЛАВИШИ",
+		arc_kb_empty = "Нет назначенных клавиш",
 		arc_kb_sec_arc = "ARC PRO",
 		arc_kb_sec_umb = "UMBRELLA",
 		arc_kb_st_hold = "ЗАЖАТ",
@@ -1332,8 +1720,8 @@ local localization = qLocalization.new({
 		arc_kb_u_block = "Блок крипов",
 		arc_kb_u_lasthit = "Ластхит хелпер",
 		arc_kb_u_stack = "Авто-стак",
-		arc_kb_u_dodger = "Доджер",
-		arc_kb_u_ks = "Киллстилер",
+		arc_kb_u_dodger = "Панель доджера",
+		arc_kb_u_ks = "Панель Килл-стилера",
 		arc_kb_u_smoke = "Быстрый смок",
 		arc_kb_u_blink = "Спам блинка",
 		arc_kb_u_ill_j = "Иллюзии в лес",
@@ -1348,17 +1736,17 @@ local localization = qLocalization.new({
 		arc_toast_log_saved = "Debug-лог сохранен",
 		arc_toast_log_empty = "Буфер лога пуст",
 		arc_upd_mode = "Режим",
-		arc_upd_mode_tip = "Спрашивать: показывает карточку. Авто: ставит сам в меню. Выкл: вручную.",
+		arc_upd_mode_tip = "В режиме Авто скрипт сам ставит обновления\nи перезапускается в меню. Можно включить\nзапрос перед установкой или проверять\nобновления только вручную.",
 		arc_upd_m_ask = "Спрашивать",
 		arc_upd_m_auto = "Авто",
 		arc_upd_m_off = "Выкл",
 		arc_upd_status_lbl = "v1.0.0",
 		arc_upd_check = "Проверить / Обновить",
-		arc_upd_check_tip = "Проверить новую версию на GitHub и открыть карточку обновления.",
+		arc_upd_check_tip = "Проверьте, вышла ли новая версия Arc Pro.\nПеред установкой можно посмотреть изменения.",
 		arc_upd_changelog = "Что нового",
-		arc_upd_changelog_tip = "Открыть краткий список изменений текущей версии.",
+		arc_upd_changelog_tip = "Изменения в установленной версии Arc Pro.",
 		arc_upd_reload = "Перезагрузить скрипты",
-		arc_upd_reload_tip = "Перезагрузить скрипты Umbrella для применения обновления.",
+		arc_upd_reload_tip = "Сразу перезапускает все скрипты Umbrella,\nчтобы применить обновление даже в матче.",
 		arc_upd_st_idle = "%s (последняя)",
 		arc_upd_st_checking = "%s (проверка...)",
 		arc_upd_st_downloading = "Скачивание %s...",
@@ -1395,34 +1783,60 @@ local L = localization.Get
 local K = {
 	HERO_NAME = "npc_dota_hero_arc_warden",
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_arc_warden_png.vtex_c",
+	RING_PARTICLES = { "Solid", "Solid Glow", "Dotted", "Fade", "Fade Dynamic", "Dust", "Fog", "Dota" },
 	TAB_NAME = "Arc Pro",
 	SCRIPT_TITLE = "Better Arc Warden",
 	DB_KEY = "arc_pro",
 	FINGERPRINT_KEY = "arc_group_main",
-	VERSION = "v1.0.1",
+	VERSION = "v1.1.0",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Фикс срыва Bloodthorn и других 0-cp предметов в режиме Рейдж: шифт-очередь бурста больше не отменяется ранним кастом Tempest Double или скиллов до тика сервера (спасибо expmyhead за репорт!)",
-			"Поведение Bloodthorn в массовой драке теперь по умолчанию совпадает с основным режимом (Сразу ради DPS больше не сбрасывается скрыто в Цепочку при 2+ врагах рядом)",
-			"Манекен в Пробе героя больше не засчитывается вторым вражеским героем для режима массовой драки Bloodthorn",
+			"Настройте призыв клона для разных действий. Для повторного призыва есть отдельный переключатель.",
+			"Улучшены цепочки Hex и Bloodthorn, прерывания и выбор предметов героя и клона.",
+			"Уточнены двойной купол, прогноз Spark и выбор точки для Gleipnir.",
+			"Клон лучше оценивает ТП на фарме. Иллюзии Манты пробуют обойти препятствия и слушаются ручных команд.",
+			"Выбирайте способности для перехвата и способ применения Midas. Уточнена совместная работа с Kill Stealer.",
+			"Обновлены панели, таймеры, метки и показ рун. Переписаны 219 подсказок на русском и английском.",
 		},
 		en = {
-			"Fixed Bloodthorn and other 0-cp burst items getting cancelled in Rage mode by early Tempest Double / spell casts before the server tick completes (thanks expmyhead for the report!)",
-			"Bloodthorn Teamfight Behavior now defaults to Same as Main Mode so Instant DPS is no longer silently overridden back to Chain when 2+ enemies are nearby",
-			"Demo Hero Target Dummy is no longer counted as an extra enemy hero for Bloodthorn teamfight detection",
+			"Control when the clone can be summoned. Repeated summons have a separate switch.",
+			"Improved Hex and Bloodthorn timing, interrupts and item use across the hero and clone.",
+			"Refined double Magnetic Field placement, Spark prediction and Gleipnir targeting.",
+			"The clone plans farming teleports more carefully. Manta illusions try detours and respect manual orders.",
+			"Choose which spells to intercept and how to handle Midas. Improved coordination with Kill Stealer.",
+			"Updated panels, timers, markers and rune guides. Rewrote 219 tooltips in both English and Russian.",
 		},
 	},
 	CHANGELOG_HISTORY = {
 		{
+			ver = "v1.1.0",
+			ru = {
+				"Настройте призыв клона для разных действий. Для повторного призыва есть отдельный переключатель.",
+				"Улучшены цепочки Hex и Bloodthorn, прерывания и выбор предметов героя и клона.",
+				"Уточнены двойной купол, прогноз Spark и выбор точки для Gleipnir.",
+				"Клон лучше оценивает ТП на фарме. Иллюзии Манты пробуют обойти препятствия и слушаются ручных команд.",
+				"Выбирайте способности для перехвата и способ применения Midas. Уточнена совместная работа с Kill Stealer.",
+				"Обновлены панели, таймеры, метки и показ рун. Переписаны 219 подсказок на русском и английском.",
+			},
+			en = {
+				"Control when the clone can be summoned. Repeated summons have a separate switch.",
+				"Improved Hex and Bloodthorn timing, interrupts and item use across the hero and clone.",
+				"Refined double Magnetic Field placement, Spark prediction and Gleipnir targeting.",
+				"The clone plans farming teleports more carefully. Manta illusions try detours and respect manual orders.",
+				"Choose which spells to intercept and how to handle Midas. Improved coordination with Kill Stealer.",
+				"Updated panels, timers, markers and rune guides. Rewrote 219 tooltips in both English and Russian.",
+			},
+		},
+		{
 			ver = "v1.0.1",
 			ru = {
-				"Фикс срыва Bloodthorn и других 0-cp предметов в режиме Рейдж: шифт-очередь бурста больше не отменяется ранним кастом Tempest Double или скиллов до тика сервера (спасибо expmyhead за репорт!)",
+				"Фикс срыва Bloodthorn и других 0-cp предметов в режиме Рейдж: шифт-очередь бурста больше не отменяется ранним кастом Tempest Double или скиллов до тика сервера",
 				"Поведение Bloodthorn в массовой драке теперь по умолчанию совпадает с основным режимом (Сразу ради DPS больше не сбрасывается скрыто в Цепочку при 2+ врагах рядом)",
 				"Манекен в Пробе героя больше не засчитывается вторым вражеским героем для режима массовой драки Bloodthorn",
 			},
 			en = {
-				"Fixed Bloodthorn and other 0-cp burst items getting cancelled in Rage mode by early Tempest Double / spell casts before the server tick completes (thanks expmyhead for the report!)",
+				"Fixed Bloodthorn and other 0-cp burst items getting cancelled in Rage mode by early Tempest Double / spell casts before the server tick completes",
 				"Bloodthorn Teamfight Behavior now defaults to Same as Main Mode so Instant DPS is no longer silently overridden back to Chain when 2+ enemies are nearby",
 				"Demo Hero Target Dummy is no longer counted as an extra enemy hero for Bloodthorn teamfight detection",
 			},
@@ -1456,6 +1870,9 @@ local K = {
 	UPD_CHECK_SEC = 1800,
 	DAGON_NAMES = { "item_dagon_5", "item_dagon_4", "item_dagon_3", "item_dagon_2", "item_dagon" },
 	BLINK_NAMES = { "item_swift_blink", "item_overwhelming_blink", "item_arcane_blink", "item_blink" },
+	HEX_MODS = {
+		modifier_sheepstick_debuff = true, modifier_lion_voodoo = true, modifier_shadow_shaman_voodoo = true,
+	},
 	HARD_CC_MODS = {
 		"modifier_sheepstick_debuff",
 		"modifier_lion_voodoo",
@@ -1665,7 +2082,7 @@ local K = {
 		},
 		it = {
 			w = "use_items",
-			expanded = true,
+			expanded = false,
 			rows = {
 				{ "item_sheepstick", "panorama/images/items/sheepstick_png.vtex_c", true },
 				{ "item_bloodthorn", "panorama/images/items/bloodthorn_png.vtex_c", true },
@@ -2328,6 +2745,9 @@ do
 	ui.enable = g_main:Switch("arc_enable", true, "\u{f011}")
 	ui.enable:ToolTip("arc_enable_tip")
 	local g_extra = ui.enable:Gear("arc_gear_extra")
+	ui.manual_pause = g_extra:Slider("arc_manual_pause", 0.0, 20.0, 4.0, "%.1f s")
+	ui.manual_pause:Icon("\u{f256}")
+	ui.manual_pause:ToolTip("arc_manual_pause_tip")
 	ui.debug = g_extra:Switch("arc_debug", false, "\u{f188}")
 	ui.debug:ToolTip("arc_debug_tip")
 	ui.trace = g_extra:Switch("arc_trace", false, "\u{f120}")
@@ -2335,15 +2755,6 @@ do
 	ui.debug_dump = g_extra:Button("arc_debug_dump", function() end)
 	ui.debug_dump:Icon("\u{f0c7}")
 	ui.debug_dump:ToolTip("arc_debug_dump_tip")
-	ui.manual_pause = g_extra:Slider("arc_manual_pause", 0.0, 20.0, 4.0, "%.1f s")
-	ui.manual_pause:Icon("\u{f256}")
-	ui.manual_pause:ToolTip("arc_manual_pause_tip")
-	ui.umbrella_synergy = g_extra:Switch("arc_umbrella_synergy", true, "\u{f0c1}")
-	ui.umbrella_synergy:ToolTip("arc_umbrella_synergy_tip")
-
-	ui.ks_warn = g_main:Label("arc_ks_warn", "\u{f05a}")
-	ui.ks_warn:ToolTip("arc_ks_warn_tip")
-	ui.ks_warn:Visible(false)
 
 	ui.combo_key = g_main:Bind("arc_combo_key", Enum.ButtonCode.KEY_NONE, "\u{f0e7}")
 	ui.combo_key:ToolTip("arc_combo_key_tip")
@@ -2352,6 +2763,9 @@ do
 	ui.combo_key_mode = g_cmb:Combo("arc_combo_key_mode", { "arc_ckm_hold", "arc_ckm_capture" }, 0)
 	ui.combo_key_mode:Icon("\u{f023}")
 	ui.combo_key_mode:ToolTip("arc_combo_key_mode_tip")
+	ui.td_main = g_cmb:Switch("arc_td_main", true)
+	ui.td_main:ToolTip("arc_td_main_tip")
+	if type(ui.td_main.Image) == "function" then ui.td_main:Image("panorama/images/spellicons/arc_warden_tempest_double_png.vtex_c") end
 	ui.capture_ttl = g_cmb:Slider("arc_capture_ttl", 2.0, 10.0, 5.0, "%.1f s")
 	ui.capture_ttl:Icon("\u{f017}")
 	ui.capture_ttl:ToolTip("arc_capture_ttl_tip")
@@ -2375,6 +2789,8 @@ do
 	ui.clone_key_mode:ToolTip("arc_clone_key_mode_tip")
 	ui.clone_spawn_for_combo = g_cc:Switch("arc_clone_spawn_for_combo", true, "\u{f0e7}")
 	ui.clone_spawn_for_combo:ToolTip("arc_clone_spawn_for_combo_tip")
+	ui.td_repeat = g_cc:Switch("arc_td_repeat", false)
+	ui.td_repeat:ToolTip("arc_td_repeat_tip")
 	ui.clone_after_combo = g_cc:Slider("arc_clone_after_combo", 0.0, 8.0, 3.0, "%.1f s")
 	ui.clone_after_combo:Icon("\u{f017}")
 	ui.clone_after_combo:ToolTip("arc_clone_after_combo_tip")
@@ -2417,6 +2833,7 @@ do
 	ui.respect_bkb = g_tim:Switch("arc_respect_bkb", true, "\u{f132}")
 	ui.respect_bkb:ToolTip("arc_respect_bkb_tip")
 	ui.respect_lotus = g_tim:Switch("arc_respect_lotus", true, "\u{f2f1}")
+	if type(ui.respect_lotus.Image) == "function" then ui.respect_lotus:Image("panorama/images/items/lotus_orb_png.vtex_c") end
 	ui.respect_lotus:ToolTip("arc_respect_lotus_tip")
 	ui.respect_bm = g_tim:Switch("arc_respect_bm", true, "\u{f71c}")
 	ui.respect_bm:ToolTip("arc_respect_bm_tip")
@@ -2431,9 +2848,21 @@ do
 	ui.flux_scep_stack = g_tim:Switch("arc_flux_scep_stack", false, "\u{f0e7}")
 	ui.flux_scep_stack:ToolTip("arc_flux_scep_stack_tip")
 
+	ui.td_policy = g_main:Combo("arc_td_policy", { "arc_td_rules", "arc_td_noblock", "arc_td_manual" }, 0)
+	ui.td_policy:ToolTip("arc_td_policy_tip")
+	if type(ui.td_policy.Image) == "function" then ui.td_policy:Image("panorama/images/spellicons/arc_warden_tempest_double_png.vtex_c") end
+	local g_td = ui.td_policy:Gear("arc_td_gear")
+	ui.td_field = g_td:Switch("arc_td_field", true)
+	ui.td_field:ToolTip("arc_td_field_tip")
+	if type(ui.td_field.Image) == "function" then ui.td_field:Image("panorama/images/spellicons/arc_warden_magnetic_field_png.vtex_c") end
+	ui.td_save = g_td:Switch("arc_td_save", true, "\u{f0fa}")
+	ui.td_save:ToolTip("arc_td_save_tip")
+	ui.td_notify = g_td:Switch("arc_td_notify", false, "\u{f0f3}")
+	ui.td_notify:ToolTip("arc_td_notify_tip")
 	ui.abilities_main = g_main:MultiSelect("arc_abilities_main", K.MS_DEFAULTS.am.rows, true)
 	ui.abilities_main:DragAllowed(true)
 	ui.abilities_main:ToolTip("arc_abilities_main_tip")
+	if type(ui.abilities_main.Icon) == "function" then ui.abilities_main:Icon("\u{f0d0}") end
 
 	ui.orbwalk = g_main:Switch("arc_orbwalk", false, "\u{f70c}")
 	ui.orbwalk:ToolTip("arc_orbwalk_tip")
@@ -2448,6 +2877,7 @@ do
 	ui.dfield_key:ToolTip("arc_dfield_key_tip")
 	ui.dfield_key:Properties(L("arc_bind_dfield_name"))
 	ui.dfield_auto = g_field:Switch("arc_dfield_auto", true, "\u{f132}")
+	if type(ui.dfield_auto.Image) == "function" then ui.dfield_auto:Image("panorama/images/spellicons/arc_warden_magnetic_field_png.vtex_c") end
 	ui.dfield_auto:ToolTip("arc_dfield_auto_tip")
 	local g_df = ui.dfield_auto:Gear("arc_gear_dfield")
 	ui.field_mode = g_df:Combo("arc_field_mode", { "arc_fm_auto", "arc_fm_edge", "arc_fm_off", "arc_fm_seq" }, 0)
@@ -2461,15 +2891,17 @@ do
 	ui.dfield_enemies = g_df:Slider("arc_dfield_enemies", 1, 5, 2, "%d")
 	ui.dfield_enemies:Icon("\u{f0c0}")
 	ui.dfield_enemies:ToolTip("arc_dfield_enemies_tip")
-	ui.dfield_overlap = g_df:Slider("arc_dfield_overlap", 0, 25, 3, "%d")
+	ui.dfield_overlap = g_df:Slider("arc_dfield_overlap", 2, 25, 3, "%d")
 	ui.dfield_overlap:Icon("\u{f1ce}")
 	ui.dfield_overlap:ToolTip("arc_dfield_overlap_tip")
 	ui.dfield_omnislash = g_df:Switch("arc_dfield_omnislash", true, "\u{f71c}")
 	ui.dfield_omnislash:ToolTip("arc_dfield_omnislash_tip")
 	ui.dfield_stay = g_df:Switch("arc_dfield_stay", true, "\u{f3c5}")
 	ui.dfield_stay:ToolTip("arc_dfield_stay_tip")
+	if type(ui.dfield_stay.Image) == "function" then ui.dfield_stay:Image("panorama/images/spellicons/arc_warden_magnetic_field_png.vtex_c") end
 
 	ui.spark_smart = g_field:Switch("arc_spark_smart", true, "\u{f0eb}")
+	if type(ui.spark_smart.Image) == "function" then ui.spark_smart:Image("panorama/images/spellicons/arc_warden_spark_wraith_png.vtex_c") end
 	ui.spark_smart:ToolTip("arc_spark_smart_tip")
 	local g_sp = ui.spark_smart:Gear("arc_gear_spark")
 	ui.spark_avoid_creeps = g_sp:Switch("arc_spark_avoid_creeps", true, "\u{f05b}")
@@ -2499,66 +2931,115 @@ do
 	ui.spark_chase_slow = g_sp:Switch("arc_spark_chase_slow", true, "\u{f70c}")
 	ui.spark_chase_slow:ToolTip("arc_spark_chase_slow_tip")
 
-	ui.use_items = g_items:MultiSelect("arc_use_items", K.MS_DEFAULTS.it.rows, true)
+	local function item_image(w, name)
+		if type(w.Image) == "function" then w:Image("panorama/images/items/" .. name .. "_png.vtex_c") end
+	end
+	ui.use_items = g_items:MultiSelect("arc_use_items", K.MS_DEFAULTS.it.rows, K.MS_DEFAULTS.it.expanded)
 	ui.use_items:DragAllowed(true)
 	ui.use_items:ToolTip("arc_use_items_tip")
+	item_image(ui.use_items, "sheepstick")
 
 	ui.linken_pop = g_items:MultiSelect("arc_linken_pop", K.MS_DEFAULTS.lp.rows, false)
 	ui.linken_pop:DragAllowed(true)
 	ui.linken_pop:ToolTip("arc_linken_pop_tip")
+	item_image(ui.linken_pop, "sphere")
 
 	ui.item_rules_lbl = g_items:Label("arc_item_rules", "\u{f1de}")
 	ui.item_rules_lbl:ToolTip("arc_item_rules_tip")
 	local g_ir = ui.item_rules_lbl:Gear("arc_gear_items")
+	ui.item_view = g_ir:Combo("arc_item_view", { "arc_iv_all", "arc_iv_survival", "arc_iv_mobility", "arc_iv_attack", "arc_iv_reflect" }, 0)
+	ui.item_view:ToolTip("arc_item_view_tip")
+	ui.item_view:Icon("\u{f0b0}")
+	ui.bkb_enemies = g_ir:Slider("arc_bkb_enemies", 0, 5, 2, "%d")
+	item_image(ui.bkb_enemies, "black_king_bar")
+	ui.bkb_enemies:ToolTip("arc_bkb_enemies_tip")
+	ui.bkb_low = g_ir:Slider("arc_bkb_low", 0, 100, 40, "%d%%")
+	item_image(ui.bkb_low, "black_king_bar")
+	ui.bkb_low:ToolTip("arc_bkb_low_tip")
+	ui.bkb_radius = g_ir:Slider("arc_bkb_radius", 350, 1400, 760, "%d")
+	item_image(ui.bkb_radius, "black_king_bar")
+	ui.bkb_radius:ToolTip("arc_bkb_radius_tip")
 	ui.blink_mode = g_ir:Combo("arc_blink_mode", { "arc_bm_safe", "arc_bm_aggr", "arc_bm_clone", "arc_bm_off" }, 0)
-	ui.blink_mode:Icon("\u{f0e7}")
+	item_image(ui.blink_mode, "blink")
 	ui.blink_mode:ToolTip("arc_blink_mode_tip")
-	ui.blink_td_relay = g_ir:Switch("arc_blink_td_relay", true, "\u{f24d}")
+	ui.blink_td_relay = g_ir:Switch("arc_blink_td_relay", true)
+	item_image(ui.blink_td_relay, "blink")
 	ui.blink_td_relay:ToolTip("arc_blink_td_relay_tip")
 	ui.pike_mode = g_ir:Combo("arc_pike_mode", { "arc_pm_both", "arc_pm_save", "arc_pm_manual" }, 0)
-	ui.pike_mode:Icon("\u{f70c}")
+	item_image(ui.pike_mode, "hurricane_pike")
 	ui.pike_mode:ToolTip("arc_pike_mode_tip")
 	ui.manta_mode = g_ir:Combo("arc_manta_mode", { "arc_mm_auto", "arc_mm_dispel", "arc_mm_off", "arc_mm_disabled" }, 0)
-	ui.manta_mode:Icon("\u{f0c0}")
+	item_image(ui.manta_mode, "manta")
 	ui.manta_mode:ToolTip("arc_manta_mode_tip")
-	ui.manta_main = g_ir:Switch("arc_manta_main", true, "\u{f007}")
+	local g_mt = ui.manta_mode:Gear("arc_gear_manta")
+	ui.manta_main = g_mt:Switch("arc_manta_main", true, "\u{f007}")
+
 	ui.manta_main:ToolTip("arc_manta_main_tip")
-	ui.manta_in_field = g_ir:Switch("arc_manta_in_field", true, "\u{f3ed}")
+	ui.manta_in_field = g_mt:Switch("arc_manta_in_field", true, "\u{f1db}")
+	if type(ui.manta_in_field.Image) == "function" then ui.manta_in_field:Image("panorama/images/spellicons/arc_warden_magnetic_field_png.vtex_c") end
 	ui.manta_in_field:ToolTip("arc_manta_in_field_tip")
-	ui.manta_idle_push = g_ir:Switch("arc_manta_idle_push", true, "\u{f061}")
+	ui.manta_idle_push = g_mt:Switch("arc_manta_idle_push", true, "\u{f101}")
+
 	ui.manta_idle_push:ToolTip("arc_manta_idle_push_tip")
-	ui.bkb_enemies = g_ir:Slider("arc_bkb_enemies", 0, 5, 2, "%d")
-	ui.bkb_enemies:Icon("\u{f132}")
-	ui.bkb_enemies:ToolTip("arc_bkb_enemies_tip")
-	ui.eblade_sync = g_ir:Switch("arc_eblade_sync", true, "\u{f0e7}")
+	ui.sat_low = g_ir:Slider("arc_sat_low", 0, 100, 45, "%d%%")
+	item_image(ui.sat_low, "satanic")
+	ui.sat_low:ToolTip("arc_sat_low_tip")
+	ui.harpoon_min = g_ir:Slider("arc_harpoon_min", 0, 700, 320, "%d")
+	item_image(ui.harpoon_min, "harpoon")
+	ui.harpoon_min:ToolTip("arc_harpoon_min_tip")
+	ui.eblade_sync = g_ir:Switch("arc_eblade_sync", true)
+	item_image(ui.eblade_sync, "ethereal_blade")
 	ui.eblade_sync:ToolTip("arc_eblade_sync_tip")
 	ui.use_neutrals = g_ir:Switch("arc_use_neutrals", true, "\u{f6d5}")
 	ui.use_neutrals:ToolTip("arc_use_neutrals_tip")
-	ui.cluster_gleipnir = g_ir:Switch("arc_cluster_gleipnir", true, "\u{f0c0}")
+	ui.cluster_gleipnir = g_ir:Switch("arc_cluster_gleipnir", true)
+	item_image(ui.cluster_gleipnir, "gungir")
 	ui.cluster_gleipnir:ToolTip("arc_cluster_gleipnir_tip")
+	K.lotus_ids = { "item_sheepstick", "item_bloodthorn", "item_orchid", "item_abyssal_blade", "item_nullifier", "item_rod_of_atos", "item_ethereal_blade", "item_dagon_5", "item_diffusal_blade", "item_disperser", "item_harpoon", "item_hurricane_pike", "item_force_staff", "item_cyclone" }
+	K.lotus_set = {}
+	local reflect_rows = {}
+	for i, id in ipairs(K.lotus_ids) do
+		K.lotus_set[id] = true
+		reflect_rows[i] = { id, "panorama/images/items/" .. id:sub(6) .. "_png.vtex_c", true }
+	end
+	ui.lotus_block = g_ir:MultiSelect("arc_lotus_block", reflect_rows, false)
+	ui.lotus_block:DragAllowed(false)
+	ui.lotus_block:ToolTip("arc_lotus_block_tip")
+	item_image(ui.lotus_block, "lotus_orb")
+	ui.guard_counter = g_ir:Switch("arc_guard_counter", true)
+	ui.guard_counter:ToolTip("arc_guard_counter_tip")
+	if type(ui.guard_counter.Image) == "function" then ui.guard_counter:Image("panorama/images/spellicons/antimage_counterspell_png.vtex_c") end
+	ui.guard_mirror = g_ir:Switch("arc_guard_mirror", true)
+	ui.guard_mirror:ToolTip("arc_guard_mirror_tip")
+	item_image(ui.guard_mirror, "mirror_shield")
+	ui.item_expanded = g_ir:Switch("arc_item_expanded", false)
+	ui.item_expanded:ToolTip("arc_item_expanded_tip")
 
 	ui.bt_hex_mode = g_items:Combo("arc_bt_hex_mode", { "arc_btm_chain", "arc_btm_lethal", "arc_btm_evasion", "arc_btm_adapt", "arc_btm_dps", "arc_btm_manual" }, 0)
-	ui.bt_hex_mode:Icon("\u{f135}")
+	item_image(ui.bt_hex_mode, "bloodthorn")
 	ui.bt_hex_mode:ToolTip("arc_bt_hex_mode_tip")
 	local g_bt = ui.bt_hex_mode:Gear("arc_gear_bt")
 	ui.bt_teamfight = g_bt:Combo("arc_bt_teamfight", { "arc_bttf_same", "arc_bttf_chain", "arc_bttf_save" }, 0)
 	ui.bt_teamfight:Icon("\u{f0c0}")
 	ui.bt_teamfight:ToolTip("arc_bt_teamfight_tip")
-	ui.bt_reserve_hex = g_bt:Switch("arc_bt_reserve_hex", true, "\u{f3ed}")
+	ui.bt_reserve_hex = g_bt:Switch("arc_bt_reserve_hex", true)
+	item_image(ui.bt_reserve_hex, "sheepstick")
 	ui.bt_reserve_hex:ToolTip("arc_bt_reserve_hex_tip")
 	ui.bt_check_dispel = g_bt:Switch("arc_bt_check_dispel", true, "\u{f0e2}")
 	ui.bt_check_dispel:ToolTip("arc_bt_check_dispel_tip")
-	ui.bt_extend_sil = g_bt:Switch("arc_bt_extend_sil", true, "\u{f0c1}")
+	ui.bt_extend_sil = g_bt:Switch("arc_bt_extend_sil", true)
+	item_image(ui.bt_extend_sil, "orchid")
 	ui.bt_extend_sil:ToolTip("arc_bt_extend_sil_tip")
 	ui.bt_skip_dying = g_bt:Switch("arc_bt_skip_dying", true, "\u{f54c}")
 	ui.bt_skip_dying:ToolTip("arc_bt_skip_dying_tip")
 	ui.bt_min_gain = g_bt:Slider("arc_bt_min_gain", 0, 500, 120, "%d")
-	ui.bt_min_gain:Icon("\u{f0e7}")
+	item_image(ui.bt_min_gain, "bloodthorn")
 	ui.bt_min_gain:ToolTip("arc_bt_min_gain_tip")
 
 	ui.escape_push_key = g_items:Bind("arc_escape_push_key", Enum.ButtonCode.KEY_NONE, "\u{f70c}")
 	ui.escape_push_key:ToolTip("arc_escape_push_key_tip")
 	ui.escape_push_key:Properties(L("arc_bind_epush_name"))
+	item_image(ui.escape_push_key, "hurricane_pike")
 	local g_esc = ui.escape_push_key:Gear("arc_gear_escape")
 	ui.escape_use_ult = g_esc:Switch("arc_escape_use_ult", true, "\u{f24d}")
 	ui.escape_use_ult:ToolTip("arc_escape_use_ult_tip")
@@ -2643,8 +3124,9 @@ do
 	ui.farm_fight_1v1:ToolTip("arc_farm_fight_1v1_tip")
 	ui.farm_last_stand = g_gk:Switch("arc_farm_last_stand", true, "\u{f54c}")
 	ui.farm_last_stand:ToolTip("arc_farm_last_stand_tip")
-	ui.farm_usage = g_farm:MultiSelect("arc_farm_usage", K.MS_DEFAULTS.fu.rows, true)
+	ui.farm_usage = g_farm:MultiSelect("arc_farm_usage", K.MS_DEFAULTS.fu.rows, false)
 	ui.farm_usage:ToolTip("arc_farm_usage_tip")
+	item_image(ui.farm_usage, "mjollnir")
 
 	ui.save_me_key = g_util:Bind("arc_save_me_key", Enum.ButtonCode.KEY_NONE, "\u{f0fa}")
 	ui.save_me_key:ToolTip("arc_save_me_key_tip")
@@ -2658,33 +3140,66 @@ do
 	ui.save_items = g_sv:MultiSelect("arc_save_items", K.MS_DEFAULTS.sv.rows, true)
 	ui.save_items:DragAllowed(true)
 	ui.save_items:ToolTip("arc_save_items_tip")
+	ui.clone_support_lbl = g_util:Label("arc_clone_support", "\u{f3ed}")
+	ui.clone_support_lbl:ToolTip("arc_clone_support_tip")
+	local g_sup = ui.clone_support_lbl:Gear("arc_gear_support")
+	ui.auto_linken = g_sup:Switch("arc_auto_linken", true, "\u{f3ed}")
+	ui.auto_linken:ToolTip("arc_auto_linken_tip")
+	item_image(ui.auto_linken, "sphere")
+	local g_lnk = ui.auto_linken:Gear("arc_gear_lnk")
+	ui.linken_when = g_lnk:Combo("arc_sup_when", { "arc_sup_either", "arc_sup_combo", "arc_sup_near" }, 0)
+	ui.linken_when:ToolTip("arc_sup_when_tip")
+	ui.linken_radius = g_lnk:Slider("arc_sup_radius", 400, 2000, 1500, "%d")
+	ui.linken_radius:ToolTip("arc_sup_radius_tip")
+	ui.auto_solar = g_sup:Switch("arc_auto_solar", true, "\u{f185}")
+	ui.auto_solar:ToolTip("arc_auto_solar_tip")
+	item_image(ui.auto_solar, "solar_crest")
+	local g_sol = ui.auto_solar:Gear("arc_gear_sol")
+	ui.solar_when = g_sol:Combo("arc_sup_when", { "arc_sup_either", "arc_sup_combo", "arc_sup_near" }, 0)
+	ui.solar_when:ToolTip("arc_sup_when_tip")
+	ui.solar_radius = g_sol:Slider("arc_sup_radius", 400, 2000, 1500, "%d")
+	ui.solar_radius:ToolTip("arc_sup_radius_tip")
+	ui.auto_unsleep = g_sup:Switch("arc_auto_unsleep", true, "\u{f186}")
+	if type(ui.auto_unsleep.Image) == "function" then ui.auto_unsleep:Image("panorama/images/spellicons/bane_nightmare_png.vtex_c") end
+	ui.auto_unsleep:ToolTip("arc_auto_unsleep_tip")
+	local g_wake = ui.auto_unsleep:Gear("arc_gear_wake")
+	ui.wake_extra = g_wake:Slider("arc_wake_extra", 0, 260, 260, "%d")
+	ui.wake_extra:ToolTip("arc_wake_extra_tip")
 	ui.anti_init = g_util:Switch("arc_anti_init", true, "\u{f132}")
 	ui.anti_init:ToolTip("arc_anti_init_tip")
+	if type(ui.anti_init.Image) == "function" then ui.anti_init:Image("panorama/images/spellicons/pudge_meat_hook_png.vtex_c") end
 	local g_ai = ui.anti_init:Gear("arc_gear_anti_init")
+	K.blocker_ids = { "pudge_meat_hook", "earth_spirit_rolling_boulder", "mirana_arrow", "rattletrap_hookshot", "hoodwink_sharpshooter" }
+	ui.ai_spells = g_ai:MultiSelect("arc_ai_spells", {
+		{ "pudge_meat_hook", "panorama/images/spellicons/pudge_meat_hook_png.vtex_c", true },
+		{ "earth_spirit_rolling_boulder", "panorama/images/spellicons/earth_spirit_rolling_boulder_png.vtex_c", true },
+		{ "mirana_arrow", "panorama/images/spellicons/mirana_arrow_png.vtex_c", true },
+		{ "rattletrap_hookshot", "panorama/images/spellicons/rattletrap_hookshot_png.vtex_c", true },
+		{ "hoodwink_sharpshooter", "panorama/images/spellicons/hoodwink_sharpshooter_png.vtex_c", true },
+	}, true)
+	ui.ai_spells:DragAllowed(false)
+	ui.ai_spells:ToolTip("arc_ai_spells_tip")
 	ui.ai_hook = g_ai:Switch("arc_ai_hook", true, "\u{f132}")
 	ui.ai_hook:ToolTip("arc_ai_hook_tip")
+	if type(ui.ai_hook.Image) == "function" then ui.ai_hook:Image("panorama/images/spellicons/pudge_meat_hook_png.vtex_c") end
 	ui.ai_hook_allies = g_ai:Switch("arc_ai_hook_allies", true, "\u{f0c0}")
 	ui.ai_hook_allies:ToolTip("arc_ai_hook_allies_tip")
 	ui.ai_roll = g_ai:Combo("arc_ai_roll", { "arc_air_off", "arc_air_in", "arc_air_out", "arc_air_both" }, 1)
 	ui.ai_roll:Icon("\u{f111}")
 	ui.ai_roll:ToolTip("arc_ai_roll_tip")
+	if type(ui.ai_roll.Image) == "function" then ui.ai_roll:Image("panorama/images/spellicons/earth_spirit_rolling_boulder_png.vtex_c") end
 	ui.ai_skillshots = g_ai:Switch("arc_ai_skillshots", true, "\u{f05b}")
 	ui.ai_skillshots:ToolTip("arc_ai_skillshots_tip")
 	ui.ai_use_ult = g_ai:Switch("arc_ai_use_ult", true, "\u{f24d}")
 	ui.ai_use_ult:ToolTip("arc_ai_use_ult_tip")
+	if type(ui.ai_use_ult.Image) == "function" then ui.ai_use_ult:Image("panorama/images/spellicons/arc_warden_tempest_double_png.vtex_c") end
+	ui.td_verified = g_ai:Switch("arc_td_verified", false)
+	ui.td_verified:ToolTip("arc_td_verified_tip")
 	ui.rune_pull = g_util:Switch("arc_rune_pull", false, "\u{f0e7}")
 	ui.rune_pull:ToolTip("arc_rune_pull_tip")
-	local g_rp = ui.rune_pull:Gear("arc_gear_rune")
-	ui.rune_click_cast = g_rp:Switch("arc_rune_click_cast", true, "\u{f245}")
-	ui.rune_click_cast:ToolTip("arc_rune_click_cast_tip")
-	ui.rune_alt_only = g_rp:Switch("arc_rune_alt_only", false, "\u{f11c}")
-	ui.rune_alt_only:ToolTip("arc_rune_alt_only_tip")
-	ui.rune_cutoff_min = g_rp:Slider("arc_rune_cutoff_min", 0, 60, 20, "%d m")
-	ui.rune_cutoff_min:Icon("\u{f017}")
-	ui.rune_cutoff_min:ToolTip("arc_rune_cutoff_min_tip")
-	ui.rune_remind_sec = g_rp:Slider("arc_rune_remind_sec", 5, 30, 15, "%d s")
-	ui.rune_remind_sec:Icon("\u{f0f3}")
-	ui.rune_remind_sec:ToolTip("arc_rune_remind_sec_tip")
+	ui.midas_external = g_util:Switch("arc_midas_external", true, "\u{f08e}")
+	ui.midas_external:ToolTip("arc_midas_external_tip")
+	item_image(ui.midas_external, "hand_of_midas")
 	ui.auto_midas_main = g_util:Switch("arc_auto_midas_main", true, "\u{f51e}")
 	ui.auto_midas_main:ToolTip("arc_auto_midas_main_tip")
 	ui.auto_midas_clone = g_util:Switch("arc_auto_midas_clone", true, "\u{f51e}")
@@ -2693,15 +3208,11 @@ do
 	ui.before_death:ToolTip("arc_before_death_tip")
 	ui.clone_ks = g_util:Switch("arc_clone_ks", true, "\u{f71c}")
 	ui.clone_ks:ToolTip("arc_clone_ks_tip")
-	ui.clone_support_lbl = g_util:Label("arc_clone_support", "\u{f3ed}")
-	ui.clone_support_lbl:ToolTip("arc_clone_support_tip")
-	local g_sup = ui.clone_support_lbl:Gear("arc_gear_support")
-	ui.auto_linken = g_sup:Switch("arc_auto_linken", true, "\u{f3ed}")
-	ui.auto_linken:ToolTip("arc_auto_linken_tip")
-	ui.auto_solar = g_sup:Switch("arc_auto_solar", true, "\u{f185}")
-	ui.auto_solar:ToolTip("arc_auto_solar_tip")
-	ui.auto_unsleep = g_sup:Switch("arc_auto_unsleep", true, "\u{f186}")
-	ui.auto_unsleep:ToolTip("arc_auto_unsleep_tip")
+	item_image(ui.clone_ks, "dagon_5")
+	ui.ks_warn = g_util:Label("arc_ks_warn", "\u{f05a}")
+	ui.ks_warn:ToolTip("arc_ks_warn_tip")
+	ui.ks_warn:Visible(false)
+
 
 	local p_vis = tab:Create("Panel Settings")
 	local g_hud = p_vis:Create("arc_group_hud", Enum.GroupSide.Left)
@@ -2710,16 +3221,28 @@ do
 	ui.ui_style = g_hud:Combo("arc_ui_style", { "arc_st_min", "arc_st_cls", "arc_st_glow", "arc_st_arc" }, 2)
 	ui.ui_style:Icon("\u{f53f}")
 	ui.ui_style:ToolTip("arc_ui_style_tip")
-	ui.hide_under_menu = g_hud:Switch("arc_hide_under_menu", true, "\u{f070}")
-	ui.hide_under_menu:ToolTip("arc_hide_under_menu_tip")
-	ui.hud_ctrl_drag = g_hud:Switch("arc_hud_ctrl_drag", true, "\u{f047}")
-	ui.hud_ctrl_drag:ToolTip("arc_hud_ctrl_drag_tip")
+	ui.hud_edit = g_hud:Switch("arc_hud_edit", false, "\u{f0b2}")
+	ui.hud_edit:ToolTip("arc_hud_edit_tip")
+	local g_pos = ui.hud_edit:Gear("arc_hud_place")
+	ui.hud_px = g_pos:Slider("arc_hud_px", 0, 100, 2, "%d%%")
+	ui.hud_px:ToolTip("arc_hud_x_tip")
+	ui.hud_py = g_pos:Slider("arc_hud_py", 0, 100, 42, "%d%%")
+	ui.hud_py:ToolTip("arc_hud_y_tip")
+	ui.hud_bx = g_pos:Slider("arc_hud_bx", 0, 100, 2, "%d%%")
+	ui.hud_bx:ToolTip("arc_hud_x_tip")
+	ui.hud_by = g_pos:Slider("arc_hud_by", 0, 100, 56, "%d%%")
+	ui.hud_by:ToolTip("arc_hud_y_tip")
 	ui.clone_panel = g_hud:Switch("arc_clone_panel", true, "\u{f2d0}")
+	if type(ui.clone_panel.Image) == "function" then ui.clone_panel:Image("panorama/images/spellicons/arc_warden_tempest_double_png.vtex_c") end
 	ui.clone_panel:ToolTip("arc_clone_panel_tip")
 	local g_cp = ui.clone_panel:Gear("arc_gear_cpanel")
 	ui.clone_panel_scale = g_cp:Slider("arc_clone_panel_scale", 75, 150, 100, "%d%%")
 	ui.clone_panel_scale:Icon("\u{f065}")
 	ui.clone_panel_scale:ToolTip("arc_clone_panel_scale_tip")
+	ui.cp_vitals = g_cp:Switch("arc_cp_vitals", true, "\u{f21e}")
+	ui.cp_vitals:ToolTip("arc_cp_vitals_tip")
+	ui.cp_items = g_cp:Switch("arc_cp_items", true, "\u{f466}")
+	ui.cp_items:ToolTip("arc_cp_items_tip")
 	ui.hud_farm_ctrl = g_hud:Switch("arc_hud_farm_ctrl", false, "\u{f279}")
 	ui.hud_farm_ctrl:ToolTip("arc_hud_farm_ctrl_tip")
 	ui.kb_panel = g_hud:Switch("arc_kb_panel", true, "\u{f11c}")
@@ -2732,6 +3255,10 @@ do
 	ui.kb_scale = g_kb:Slider("arc_kb_scale", 75, 150, 100, "%d%%")
 	ui.kb_scale:Icon("\u{f065}")
 	ui.kb_scale:ToolTip("arc_kb_scale_tip")
+	ui.kb_icons = g_kb:Switch("arc_kb_icons", true, "\u{f03e}")
+	ui.kb_icons:ToolTip("arc_kb_icons_tip")
+	ui.kb_modes = g_kb:Switch("arc_kb_modes", true, "\u{f11c}")
+	ui.kb_modes:ToolTip("arc_kb_modes_tip")
 	ui.inv_badges = g_hud:Switch("arc_inv_badges", true, "\u{f552}")
 	ui.inv_badges:ToolTip("arc_inv_badges_tip")
 	local g_ib = ui.inv_badges:Gear("arc_gear_inv")
@@ -2739,19 +3266,110 @@ do
 	ui.inv_ctrl:ToolTip("arc_inv_ctrl_tip")
 	ui.hud_toasts = g_hud:Switch("arc_hud_toasts", true, "\u{f0f3}")
 	ui.hud_toasts:ToolTip("arc_hud_toasts_tip")
-
+	local g_toast = ui.hud_toasts:Gear("arc_gear_toast")
+	ui.toast_scale = g_toast:Slider("arc_toast_scale", 75, 150, 100, "%d%%")
+	ui.toast_scale:ToolTip("arc_toast_scale_tip")
+	ui.hide_under_menu = g_hud:Switch("arc_hide_under_menu", true, "\u{f070}")
+	ui.hide_under_menu:ToolTip("arc_hide_under_menu_tip")
+	ui.hud_ctrl_drag = g_hud:Switch("arc_hud_ctrl_drag", true, "\u{f047}")
+	ui.hud_ctrl_drag:ToolTip("arc_hud_ctrl_drag_tip")
+	ui.hud_hints = g_hud:Switch("arc_hud_hints", true, "\u{f059}")
+	ui.hud_hints:ToolTip("arc_hud_hints_tip")
+	local fx_opts = { "arc_rfx_def", "arc_rfx_thin", "arc_rfx_glow", "arc_rfx_dash", "arc_rfx_dbl", "arc_rfx_part", "arc_rfx_native0", "arc_rfx_native1", "arc_rfx_native2", "arc_rfx_native3", "arc_rfx_native4", "arc_rfx_native5", "arc_rfx_native6", "arc_rfx_native7" }
+	ui.vis_ring_fx = g_world:Combo("arc_vis_ring_fx", { "arc_rfx_thin", "arc_rfx_glow", "arc_rfx_dash", "arc_rfx_dbl", "arc_rfx_part", "arc_rfx_native0", "arc_rfx_native1", "arc_rfx_native2", "arc_rfx_native3", "arc_rfx_native4", "arc_rfx_native5", "arc_rfx_native6", "arc_rfx_native7" }, 1)
+	ui.vis_ring_fx:Icon("\u{f1ce}")
+	ui.vis_ring_fx:ToolTip("arc_vis_ring_fx_tip")
 	ui.vis_spark = g_world:Switch("arc_vis_spark", true, "\u{f0eb}")
+	if type(ui.vis_spark.Image) == "function" then ui.vis_spark:Image("panorama/images/spellicons/arc_warden_spark_wraith_png.vtex_c") end
 	ui.vis_spark:ToolTip("arc_vis_spark_tip")
+	local g_vsp = ui.vis_spark:Gear("arc_gear_vis_spark")
+	ui.vis_spark_radius = g_vsp:Switch("arc_vis_radius", true, "\u{f1ce}")
+	ui.vis_spark_radius:ToolTip("arc_vis_radius_tip")
+	ui.vis_spark_fx = g_vsp:Combo("arc_vis_spark_fx", fx_opts, 0)
+	ui.vis_spark_fx:Icon("\u{f1ce}")
+	ui.vis_spark_fx:ToolTip("arc_vis_fx_ov_tip")
+	ui.vis_spark_timer = g_vsp:Switch("arc_vis_spark_timer", true, "\u{f017}")
+	ui.vis_spark_timer:ToolTip("arc_vis_spark_timer_tip")
 	ui.vis_field = g_world:Switch("arc_vis_field", true, "\u{f3ed}")
+	if type(ui.vis_field.Image) == "function" then ui.vis_field:Image("panorama/images/spellicons/arc_warden_magnetic_field_png.vtex_c") end
 	ui.vis_field:ToolTip("arc_vis_field_tip")
-	ui.vis_rune_ring = g_world:Switch("arc_vis_rune_ring", true, "\u{f1ce}")
-	ui.vis_rune_ring:ToolTip("arc_vis_rune_ring_tip")
+	local g_vfl = ui.vis_field:Gear("arc_gear_vis_field")
+	ui.vis_field_radius = g_vfl:Switch("arc_vis_radius", true, "\u{f1ce}")
+	ui.vis_field_radius:ToolTip("arc_vis_radius_tip")
+	ui.vis_field_fx = g_vfl:Combo("arc_vis_field_fx", fx_opts, 0)
+	ui.vis_field_fx:Icon("\u{f1ce}")
+	ui.vis_field_fx:ToolTip("arc_vis_fx_ov_tip")
+	ui.vis_field_timer = g_vfl:Switch("arc_vis_field_timer", true, "\u{f017}")
+	ui.vis_field_timer:ToolTip("arc_vis_field_timer_tip")
 	ui.vis_target = g_world:Switch("arc_vis_target", true, "\u{f05b}")
 	ui.vis_target:ToolTip("arc_vis_target_tip")
+	local g_vtg = ui.vis_target:Gear("arc_gear_vis_target")
+	ui.vis_target_mark = g_vtg:Combo("arc_target_mark", { "arc_mark_ring", "arc_mark_sight", "arc_mark_arrows", "arc_mark_none" }, 0)
+	ui.vis_target_mark:ToolTip("arc_target_mark_tip")
+	ui.vis_target_fx = g_vtg:Combo("arc_vis_target_fx", fx_opts, 0)
+	ui.vis_target_fx:Icon("\u{f1ce}")
+	ui.vis_target_fx:ToolTip("arc_vis_fx_ov_tip")
+	ui.vis_target_lines = g_vtg:Switch("arc_target_lines", true, "\u{f0c1}")
+	ui.vis_target_lines:ToolTip("arc_target_lines_tip")
+	ui.vis_target_tint = g_vtg:Switch("arc_target_tint", false, "\u{f53f}")
+	ui.vis_target_tint:ToolTip("arc_target_tint_tip")
+	ui.vis_target_rgb = g_vtg:ColorPicker("arc_target_rgb", Color(255, 190, 85, 255))
+	if type(ui.vis_target_rgb.HideAlphaBar) == "function" then ui.vis_target_rgb:HideAlphaBar(true) end
 	ui.vis_clone_head = g_world:Switch("arc_vis_clone_head", true, "\u{f05a}")
+	if type(ui.vis_clone_head.Image) == "function" then ui.vis_clone_head:Image("panorama/images/spellicons/arc_warden_tempest_double_png.vtex_c") end
 	ui.vis_clone_head:ToolTip("arc_vis_clone_head_tip")
+	local g_vcl = ui.vis_clone_head:Gear("arc_gear_clone_mark")
+	ui.clone_above = g_vcl:Switch("arc_clone_above", true, "\u{f062}")
+	ui.clone_above:ToolTip("arc_clone_above_tip")
+	ui.clone_lift = g_vcl:Slider("arc_clone_lift", 0, 100, 12, "%d px")
+	ui.clone_lift:ToolTip("arc_clone_lift_tip")
+	ui.clone_cursor = g_vcl:Switch("arc_clone_cursor", false, "\u{f245}")
+	ui.clone_cursor:ToolTip("arc_clone_cursor_tip")
+	ui.clone_mini = g_vcl:Switch("arc_clone_mini", false, "\u{f2f2}")
+	ui.clone_mini:ToolTip("arc_clone_mini_tip")
+	ui.rune_view_only = g_world:Switch("arc_rune_view_only", false, "\u{f06e}")
+	ui.rune_view_only:ToolTip("arc_rune_view_only_tip")
+	ui.vis_rune_ring = g_world:Switch("arc_vis_rune_ring", true, "\u{f1ce}")
+	ui.vis_rune_ring:ToolTip("arc_vis_rune_ring_tip")
+	local g_vrn = ui.vis_rune_ring:Gear("arc_gear_vis_rune")
+	ui.vis_rune_fx = g_vrn:Combo("arc_vis_rune_fx", fx_opts, 0)
+	ui.vis_rune_fx:Icon("\u{f1ce}")
+	ui.vis_rune_fx:ToolTip("arc_vis_fx_ov_tip")
+	ui.vis_rune_line = g_vrn:Switch("arc_vis_rune_line", true, "\u{f0c1}")
+	ui.vis_rune_line:ToolTip("arc_vis_rune_line_tip")
+	ui.vis_rune_icon = g_vrn:Switch("arc_vis_rune_icon", true, "\u{f245}")
+	ui.vis_rune_icon:ToolTip("arc_vis_rune_icon_tip")
+	if type(ui.vis_rune_icon.Image) == "function" then ui.vis_rune_icon:Image("panorama/images/spellicons/arc_warden_magnetic_field_png.vtex_c") end
+	ui.vis_rune_fog = g_vrn:Switch("arc_vis_rune_fog", true, "\u{f06e}")
+	ui.vis_rune_fog:ToolTip("arc_vis_rune_fog_tip")
+	ui.rune_click_cast = g_vrn:Switch("arc_rune_click_cast", true, "\u{f245}")
+	ui.rune_click_cast:ToolTip("arc_rune_click_cast_tip")
+	ui.rune_alt_only = g_vrn:Switch("arc_rune_alt_only", false, "\u{f11c}")
+	ui.rune_alt_only:ToolTip("arc_rune_alt_only_tip")
+	ui.rune_cutoff_min = g_vrn:Slider("arc_rune_cutoff_min", 0, 60, 20, "%d m")
+	ui.rune_cutoff_min:Icon("\u{f017}")
+	ui.rune_cutoff_min:ToolTip("arc_rune_cutoff_min_tip")
 	ui.vis_rune_remind = g_world:Switch("arc_vis_rune_remind", true, "\u{f017}")
 	ui.vis_rune_remind:ToolTip("arc_vis_rune_remind_tip")
+	local g_rp = ui.vis_rune_remind:Gear("arc_gear_rune")
+	ui.rune_remind_sec = g_rp:Slider("arc_rune_remind_sec", 5, 30, 15, "%d s")
+	ui.rune_remind_sec:Icon("\u{f0f3}")
+	ui.rune_remind_sec:ToolTip("arc_rune_remind_sec_tip")
+	ui.rune_cursor = g_rp:Switch("arc_rune_cursor", true)
+	ui.rune_cursor:ToolTip("arc_rune_cursor_tip")
+	ui.rune_card = g_rp:Switch("arc_rune_card", true)
+	ui.rune_card:ToolTip("arc_rune_card_tip")
+
+	ui.timer_style = g_world:Combo("arc_timer_style", { "arc_ts_theme", "arc_ts_dark", "arc_ts_min" }, 0)
+	ui.timer_style:ToolTip("arc_timer_style_tip")
+	ui.timer_style:Icon("\u{f017}")
+	ui.timer_stack = g_world:Switch("arc_timer_stack", true)
+	ui.timer_stack:ToolTip("arc_timer_stack_tip")
+	ui.timer_stack:Icon("\u{f5fd}")
+	ui.timer_size = g_world:Slider("arc_timer_size", 10, 18, 12, "%d px")
+	ui.timer_size:ToolTip("arc_timer_size_tip")
+	ui.timer_alpha = g_world:Slider("arc_timer_alpha", 65, 100, 100, "%d%%")
+	ui.timer_alpha:ToolTip("arc_timer_alpha_tip")
 
 	local p_cfg = tab:Create("Configs")
 	local g_pre = p_cfg:Create("arc_group_presets", Enum.GroupSide.Left)
@@ -2842,8 +3460,8 @@ local state = {
 		names = {},
 	},
 	toasts = {},
-	ks_check_at = 0,
-	ks_widget = nil,
+	ks_check_at = nil,
+	ks_cast_until = 0,
 	is_hero_active = false,
 	was_enabled = false,
 	capture_wait_up = false,
@@ -2899,14 +3517,15 @@ local state = {
 		cc_reserve_until = 0,
 		cc_reserve_target = nil,
 		cc_reserve_seq = 0,
+		cc_reserve_hex = false,
+		cc_reserve_root = false,
 		sil_reserve_until = 0,
 		sil_reserve_target = nil,
 		sil_reserve_seq = 0,
 		linken_reserve_until = 0,
 		linken_reserve_target = nil,
 		linken_reserve_seq = 0,
-		eblade_land_at = 0,
-		eblade_target = nil,
+		flights = {},
 		bt_relay_until = 0,
 		bt_relay_target = nil,
 		last_spark_at = 0,
@@ -2986,6 +3605,11 @@ local state = {
 		rune_pull_spots = {},
 		last_rune_toast_key = nil,
 		rune_spot_captured = false,
+		known_runes = {},
+		bounty_spawners = {},
+		spawners_scanned_at = -999,
+		spawners_scanned_ok = false,
+		spawners_tries = 0,
 	},
 	blocker = {
 		roster_at = -999,
@@ -3051,7 +3675,6 @@ local R = {
 	inv_down = nil,
 	inv_last_at = 0,
 	inv_last_w = nil,
-	last_blink_mode = 0,
 	scr_w = 1920,
 	scr_h = 1080,
 	key_names = nil,
@@ -3064,6 +3687,10 @@ local R = {
 	kb_entries_at = -999,
 	kb_anim = nil,
 	rune_spot_hits = {},
+	fx_particles = {},
+	fx_frame = 0,
+	fix_w = nil,
+	fix_w_lang = nil,
 }
 
 local function refresh_disabled()
@@ -3072,19 +3699,31 @@ local function refresh_disabled()
 	ui.trace:Disabled(not on)
 	ui.debug_dump:Disabled(not on)
 	ui.manual_pause:Disabled(not on)
-	ui.umbrella_synergy:Disabled(not on)
 	ui.combo_key:Disabled(not on)
 	ui.combo_key_mode:Disabled(not on)
 	local cap_on = on and ui.combo_key_mode:Get() == 1
 	ui.capture_ttl:Disabled(not cap_on)
 	ui.capture_range:Disabled(not cap_on)
+	ui.capture_ttl:Visible(ui.combo_key_mode:Get() == 1)
+	ui.capture_range:Visible(ui.combo_key_mode:Get() == 1)
 	ui.clone_combo_key:Disabled(not on)
 	ui.clone_key_mode:Disabled(not on)
-	ui.clone_spawn_for_combo:Disabled(not on)
-	ui.clone_after_combo:Disabled(not on)
+	local can_spawn = on and ui.td_policy:Get() ~= 2
+	local toggle = ui.clone_key_mode:Get() == 1
+	ui.td_policy:Disabled(not on)
+	ui.td_main:Disabled(not can_spawn)
+	ui.td_field:Disabled(not can_spawn)
+	ui.td_save:Disabled(not can_spawn)
+	ui.td_notify:Disabled(not (can_spawn and ui.hud_toasts:Get()))
+	ui.clone_spawn_for_combo:Disabled(not can_spawn)
+	ui.td_repeat:Visible(toggle and ui.clone_spawn_for_combo:Get())
+	ui.td_repeat:Disabled(not (toggle and can_spawn and ui.clone_spawn_for_combo:Get()))
+	ui.clone_after_combo:Visible(ui.combo_key_mode:Get() == 0)
+	ui.clone_after_combo:Disabled(not on or cap_on)
 	ui.clone_move_cursor:Disabled(not on)
 	ui.clone_auto_fight:Disabled(not on)
 	ui.clone_auto_radius:Disabled(not (on and ui.clone_auto_fight:Get()))
+	ui.clone_auto_radius:Visible(ui.clone_auto_fight:Get())
 	ui.target_mode:Disabled(not on)
 	ui.target_radius:Disabled(not on)
 	ui.combo_mode:Disabled(not on)
@@ -3103,7 +3742,7 @@ local function refresh_disabled()
 	ui.flux_scep_stack:Disabled(not on)
 	ui.target_summons:Disabled(not on)
 	ui.abilities_main:Disabled(not on)
-	ui.td_spawn_mode:Disabled(not on)
+	ui.td_spawn_mode:Disabled(not can_spawn)
 	ui.orbwalk:Disabled(not on)
 	local ow = on and ui.orbwalk:Get()
 	ui.keep_dist:Disabled(not ow)
@@ -3113,6 +3752,7 @@ local function refresh_disabled()
 	ui.dfield_key:Disabled(not on)
 	ui.dfield_auto:Disabled(not on)
 	ui.dfield_enemies:Disabled(not (on and ui.dfield_auto:Get()))
+	ui.dfield_enemies:Visible(ui.dfield_auto:Get())
 	ui.dfield_overlap:Disabled(not on)
 	ui.dfield_omnislash:Disabled(not on)
 	ui.dfield_stay:Disabled(not on)
@@ -3133,15 +3773,52 @@ local function refresh_disabled()
 	ui.spark_skip_min:Disabled(not ssl)
 	ui.spark_skip_dist:Disabled(not ssl)
 	ui.spark_chase_slow:Disabled(not ssl)
+	ui.spark_strict_creeps:Visible(ui.spark_avoid_creeps:Get())
+	local late = ui.spark_skip_late:Get()
+	ui.spark_skip_lvl:Visible(late)
+	ui.spark_skip_min:Visible(late)
+	ui.spark_skip_dist:Visible(late)
+	ui.spark_chase_slow:Visible(late)
 	ui.fog_memory:Disabled(not on)
 	ui.use_items:Disabled(not on)
 	ui.linken_pop:Disabled(not on)
 	ui.item_rules_lbl:Disabled(not on)
+	ui.item_view:Disabled(not on)
+	ui.item_expanded:Disabled(not on)
+	ui.timer_style:Disabled(not on)
+	ui.timer_stack:Disabled(not on)
+	local section = ui.item_view:Get()
+	ui.bkb_enemies:Visible(section == 0 or section == 1)
+	ui.bkb_low:Visible(section == 0 or section == 1)
+	ui.bkb_radius:Visible(section == 0 or section == 1)
+	ui.sat_low:Visible(section == 0 or section == 1)
+	ui.blink_mode:Visible(section == 0 or section == 2)
+	ui.blink_td_relay:Visible(section == 0 or section == 2)
+	ui.pike_mode:Visible(section == 0 or section == 2)
+	ui.harpoon_min:Visible(section == 0 or section == 2)
+	ui.manta_mode:Visible(section == 0 or section == 3)
+	ui.manta_main:Visible(section == 0 or section == 3)
+	ui.manta_in_field:Visible(section == 0 or section == 3)
+	ui.manta_idle_push:Visible(section == 0 or section == 3)
+	ui.eblade_sync:Visible(section == 0 or section == 3)
+	ui.cluster_gleipnir:Visible(section == 0 or section == 3)
+	ui.use_neutrals:Visible(section == 0 or section == 3)
+	ui.lotus_block:Visible(section == 0 or section == 4)
+	ui.guard_counter:Visible(section == 0 or section == 4)
+	ui.guard_mirror:Visible(section == 0 or section == 4)
+	ui.bkb_low:Disabled(not on)
+	ui.bkb_radius:Disabled(not on)
+	ui.sat_low:Disabled(not on)
+	ui.harpoon_min:Disabled(not on)
+	local reflect = on and ui.respect_lotus:Get()
+	ui.lotus_block:Disabled(not reflect)
+	ui.guard_counter:Disabled(not reflect)
+	ui.guard_mirror:Disabled(not reflect)
 	ui.blink_mode:Disabled(not on)
 	ui.blink_td_relay:Disabled(not (on and ui.blink_mode:Get() ~= 3))
 	ui.pike_mode:Disabled(not on)
 	ui.manta_mode:Disabled(not on)
-	ui.manta_main:Disabled(not (on and ui.manta_mode:Get() ~= 3))
+	ui.manta_main:Disabled(not (on and (ui.manta_mode:Get() == 0 or ui.manta_mode:Get() == 2)))
 	ui.manta_in_field:Disabled(not on)
 	ui.manta_idle_push:Disabled(not on)
 	ui.bkb_enemies:Disabled(not on)
@@ -3152,20 +3829,28 @@ local function refresh_disabled()
 	local bt_on = on and ui.bt_hex_mode:Get() ~= 5
 	local btm = ui.bt_hex_mode:Get()
 	ui.bt_teamfight:Disabled(not bt_on)
-	ui.bt_reserve_hex:Disabled(not bt_on)
+	ui.bt_reserve_hex:Disabled(not on)
 	ui.bt_check_dispel:Disabled(not bt_on)
-	ui.bt_extend_sil:Disabled(not bt_on)
+	ui.bt_extend_sil:Disabled(not on)
 	ui.bt_skip_dying:Disabled(not bt_on)
 	ui.bt_min_gain:Disabled(not (bt_on and (btm == 2 or btm == 3)))
+	ui.bt_min_gain:Visible(btm == 2 or btm == 3)
+	ui.bt_teamfight:Visible(btm ~= 5)
+	ui.bt_check_dispel:Visible(btm ~= 5)
+	ui.bt_skip_dying:Visible(btm ~= 5)
 	ui.escape_push_key:Disabled(not on)
-	ui.escape_use_ult:Disabled(not on)
+	ui.escape_use_ult:Disabled(not can_spawn)
 	ui.escape_to_fountain:Disabled(not on)
 	ui.farm_key:Disabled(not on)
 	ui.idle_mode:Disabled(not on)
-	ui.idle_delay:Disabled(not on)
+	ui.idle_delay:Disabled(not (on and (ui.idle_mode:Get() == 2 or (ui.idle_mode:Get() == 1 and ui.escort_camp:Get()))))
 	local esc_on = on and ui.idle_mode:Get() == 1
 	ui.escort_camp:Disabled(not esc_on)
 	ui.escort_camp_rad:Disabled(not (esc_on and ui.escort_camp:Get()))
+	local escort = ui.idle_mode:Get() == 1
+	ui.escort_camp:Visible(escort)
+	ui.escort_camp_rad:Visible(escort and ui.escort_camp:Get())
+	ui.idle_delay:Visible(ui.idle_mode:Get() == 2 or (escort and ui.escort_camp:Get()))
 	ui.farm_lane_mode:Disabled(not on)
 	ui.farm_jungle:Disabled(not on)
 	ui.farm_ancients:Disabled(not (on and ui.farm_jungle:Get()))
@@ -3179,6 +3864,11 @@ local function refresh_disabled()
 	ui.farm_tp_mid:Disabled(not ftp_man)
 	ui.farm_tp_bot:Disabled(not ftp_man)
 	ui.farm_tp_min_ttl:Disabled(not ftp)
+	local lane_auto = ui.farm_tp_auto:Get()
+	ui.farm_tp_early_own:Visible(lane_auto)
+	ui.farm_tp_top:Visible(not lane_auto)
+	ui.farm_tp_mid:Visible(not lane_auto)
+	ui.farm_tp_bot:Visible(not lane_auto)
 	ui.farm_tower_push:Disabled(not on)
 	ui.farm_tower_deaggro:Disabled(not on)
 	ui.farm_tp_spark:Disabled(not on)
@@ -3186,62 +3876,158 @@ local function refresh_disabled()
 	ui.farm_last_stand:Disabled(not on)
 	ui.farm_retreat_gank:Disabled(not on)
 	ui.farm_spark_ranged:Disabled(not on)
-	ui.farm_auto_rune:Disabled(not on)
+	ui.rune_view_only:Disabled(not on)
+	local rune_actions = on and not ui.rune_view_only:Get()
+	ui.farm_auto_rune:Disabled(not rune_actions)
 	ui.farm_usage:Disabled(not on)
 	ui.save_me_key:Disabled(not on)
 	ui.save_auto:Disabled(not on)
 	local sv = on and ui.save_auto:Get()
 	ui.save_hp_pct:Disabled(not sv)
 	ui.save_items:Disabled(not on)
-	ui.auto_midas_main:Disabled(not on)
-	ui.auto_midas_clone:Disabled(not on)
+	ui.midas_external:Disabled(not on)
+	local own_midas = not ui.midas_external:Get()
+	ui.auto_midas_main:Visible(own_midas)
+	ui.auto_midas_clone:Visible(own_midas)
+	ui.auto_midas_main:Disabled(not on or not own_midas)
+	ui.auto_midas_clone:Disabled(not on or not own_midas)
 	ui.clone_support_lbl:Disabled(not on)
 	ui.auto_linken:Disabled(not on)
 	ui.auto_solar:Disabled(not on)
 	ui.before_death:Disabled(not on)
 	ui.auto_unsleep:Disabled(not on)
+	ui.linken_when:Disabled(not (on and ui.auto_linken:Get()))
+	ui.linken_radius:Disabled(not (on and ui.auto_linken:Get() and ui.linken_when:Get() ~= 1))
+	ui.solar_when:Disabled(not (on and ui.auto_solar:Get()))
+	ui.solar_radius:Disabled(not (on and ui.auto_solar:Get() and ui.solar_when:Get() ~= 1))
+	ui.wake_extra:Disabled(not (on and ui.auto_unsleep:Get()))
+	ui.linken_radius:Visible(ui.linken_when:Get() ~= 1)
+	ui.solar_radius:Visible(ui.solar_when:Get() ~= 1)
 	ui.clone_ks:Disabled(not on)
-	ui.rune_pull:Disabled(not on)
-	ui.rune_click_cast:Disabled(not on)
-	ui.rune_alt_only:Disabled(not (on and ui.rune_click_cast:Get()))
-	ui.rune_cutoff_min:Disabled(not (on and ui.rune_click_cast:Get()))
-	ui.rune_remind_sec:Disabled(not on)
+	if not on or not ui.clone_ks:Get() then ui.ks_warn:Visible(false) end
+	state.ks_check_at = nil
+	ui.rune_pull:Disabled(not rune_actions)
+	ui.rune_click_cast:Disabled(not (rune_actions and ui.vis_rune_icon:Get()))
+	local guide_on = on and (ui.vis_rune_icon:Get() or ui.vis_rune_line:Get())
+	ui.rune_alt_only:Disabled(not guide_on)
+	ui.rune_cutoff_min:Disabled(not guide_on)
+	local guide = ui.vis_rune_icon:Get() or ui.vis_rune_line:Get()
+	ui.rune_alt_only:Visible(guide)
+	ui.rune_cutoff_min:Visible(guide)
+	ui.rune_click_cast:Visible(ui.vis_rune_icon:Get() and not ui.rune_view_only:Get())
+	local remind = on and ui.vis_rune_remind:Get()
+	ui.rune_remind_sec:Disabled(not remind)
+	ui.rune_cursor:Disabled(not remind)
+	ui.rune_card:Disabled(not (remind and ui.hud_toasts:Get()))
 	ui.anti_init:Disabled(not on)
 	local ai_on = on and ui.anti_init:Get()
-	ui.ai_hook:Disabled(not ai_on)
-	ui.ai_hook_allies:Disabled(not (ai_on and ui.ai_hook:Get()))
-	ui.ai_roll:Disabled(not ai_on)
-	ui.ai_skillshots:Disabled(not ai_on)
-	ui.ai_use_ult:Disabled(not ai_on)
+	ui.ai_spells:Disabled(not ai_on)
+	local hook = ui.ai_spells:Get(K.blocker_ids[1])
+	local roll = ui.ai_spells:Get(K.blocker_ids[2])
+	local other = ui.ai_spells:Get(K.blocker_ids[3]) or ui.ai_spells:Get(K.blocker_ids[4]) or ui.ai_spells:Get(K.blocker_ids[5])
+	ui.ai_hook:Visible(hook)
+	ui.ai_hook_allies:Visible(hook and ui.ai_hook:Get())
+	ui.ai_roll:Visible(roll)
+	ui.ai_skillshots:Visible(other)
+	ui.ai_hook:Disabled(not (ai_on and hook))
+	ui.ai_hook_allies:Disabled(not (ai_on and hook and ui.ai_hook:Get()))
+	ui.ai_roll:Disabled(not (ai_on and roll))
+	ui.ai_skillshots:Disabled(not (ai_on and other))
+	local can_block = (hook and ui.ai_hook:Get()) or (roll and ui.ai_roll:Get() > 0) or (other and ui.ai_skillshots:Get())
+	ui.ai_use_ult:Disabled(not (ai_on and can_block and ui.td_policy:Get() == 0))
+	ui.td_verified:Disabled(not (ai_on and can_block and ui.td_policy:Get() == 0 and ui.ai_use_ult:Get()))
+	ui.td_verified:Visible(ui.ai_use_ult:Get() and ui.td_policy:Get() == 0 and can_block)
 	ui.ui_style:Disabled(not on)
 	ui.hide_under_menu:Disabled(not on)
+	ui.hud_edit:Disabled(not on)
+	local editing = on and ui.hud_edit:Get()
+	ui.hud_px:Disabled(not (editing and ui.clone_panel:Get()))
+	ui.hud_py:Disabled(not (editing and ui.clone_panel:Get()))
+	ui.hud_bx:Disabled(not (editing and ui.kb_panel:Get()))
+	ui.hud_by:Disabled(not (editing and ui.kb_panel:Get()))
+	ui.timer_size:Disabled(not on)
+	ui.timer_alpha:Disabled(not on)
 	ui.hud_ctrl_drag:Disabled(not on)
 	ui.clone_panel:Disabled(not on)
 	ui.clone_panel_scale:Disabled(not (on and ui.clone_panel:Get()))
+	ui.cp_vitals:Disabled(not (on and ui.clone_panel:Get()))
+	ui.cp_items:Disabled(not (on and ui.clone_panel:Get()))
+	ui.hud_hints:Disabled(not (on and (ui.clone_panel:Get() or ui.kb_panel:Get())))
 	ui.hud_farm_ctrl:Disabled(not (on and ui.clone_panel:Get()))
 	ui.kb_panel:Disabled(not on)
 	local kb = on and ui.kb_panel:Get()
 	ui.kb_only_active:Disabled(not kb)
 	ui.kb_umbrella:Disabled(not kb)
 	ui.kb_scale:Disabled(not kb)
+	ui.kb_icons:Disabled(not kb)
+	ui.kb_modes:Disabled(not kb)
 	ui.inv_badges:Disabled(not on)
 	ui.inv_ctrl:Disabled(not (on and ui.inv_badges:Get()))
 	ui.hud_toasts:Disabled(not on)
+	ui.toast_scale:Disabled(not (on and ui.hud_toasts:Get()))
+	ui.vis_ring_fx:Disabled(not on)
 	ui.vis_spark:Disabled(not on)
+	local vsp = on and ui.vis_spark:Get()
+	ui.vis_spark_radius:Disabled(not vsp)
+	ui.vis_spark_fx:Disabled(not (vsp and ui.vis_spark_radius:Get()))
+	ui.vis_spark_timer:Disabled(not vsp)
 	ui.vis_field:Disabled(not on)
+	local vfl = on and ui.vis_field:Get()
+	ui.vis_field_radius:Disabled(not vfl)
+	ui.vis_field_fx:Disabled(not (vfl and ui.vis_field_radius:Get()))
+	ui.vis_field_timer:Disabled(not vfl)
 	ui.vis_rune_ring:Disabled(not on)
+	local vrn = on and ui.vis_rune_ring:Get()
+	ui.vis_rune_fx:Disabled(not vrn)
+	ui.vis_rune_line:Disabled(not on)
+	ui.vis_rune_icon:Disabled(not on)
+	ui.vis_rune_fog:Disabled(not vrn)
 	ui.vis_target:Disabled(not on)
+	local vt, vc = on and ui.vis_target:Get(), on and ui.vis_clone_head:Get()
+	ui.vis_target_mark:Disabled(not vt)
+	ui.vis_target_fx:Visible(ui.vis_target_mark:Get() == 0)
+	ui.vis_target_fx:Disabled(not (vt and ui.vis_target_mark:Get() == 0))
+	ui.vis_target_lines:Disabled(not vt)
+	ui.vis_target_tint:Disabled(not vt)
+	ui.vis_target_rgb:Visible(ui.vis_target_tint:Get())
+	ui.vis_target_rgb:Disabled(not (vt and ui.vis_target_tint:Get()))
 	ui.vis_clone_head:Disabled(not on)
+	ui.clone_above:Disabled(not vc)
+	ui.clone_cursor:Disabled(not vc)
+	ui.clone_lift:Visible(ui.clone_above:Get())
+	ui.clone_lift:Disabled(not (vc and ui.clone_above:Get()))
+	ui.clone_mini:Disabled(not (vc and (ui.clone_above:Get() or ui.clone_cursor:Get())))
 	ui.vis_rune_remind:Disabled(not on)
 	state.binds_hero_sig = nil
 end
 
+function H.sync_td_icon(from_switch)
+	if state.cfg and state.cfg.applying then return end
+	local id = "arc_warden_tempest_double"
+	local enabled = ui.abilities_main:Get(id) == true
+	if enabled == ui.td_main:Get() then return end
+	if from_switch then ui.abilities_main:Set(id, ui.td_main:Get())
+	else ui.td_main:Set(enabled) end
+end
+ui.td_main:SetCallback(function() H.sync_td_icon(true) end)
+ui.abilities_main:SetCallback(function() H.sync_td_icon(false) end)
+ui.td_policy:SetCallback(function()
+	state.td_window = nil
+	refresh_disabled()
+end)
+ui.clone_spawn_for_combo:SetCallback(refresh_disabled)
+ui.ai_use_ult:SetCallback(refresh_disabled)
 ui.enable:SetCallback(refresh_disabled)
 ui.clone_auto_fight:SetCallback(refresh_disabled)
 ui.orbwalk:SetCallback(refresh_disabled)
 ui.dfield_auto:SetCallback(refresh_disabled)
 ui.dfield_omnislash:SetCallback(refresh_disabled)
 ui.respect_bm:SetCallback(refresh_disabled)
+ui.item_view:SetCallback(refresh_disabled)
+ui.respect_lotus:SetCallback(refresh_disabled)
+ui.item_expanded:SetCallback(function()
+	if H.sync_combat_layout then H.sync_combat_layout() end
+end)
 ui.spark_smart:SetCallback(refresh_disabled)
 ui.spark_avoid_creeps:SetCallback(refresh_disabled)
 ui.spark_skip_late:SetCallback(refresh_disabled)
@@ -3249,9 +4035,17 @@ ui.farm_jungle:SetCallback(refresh_disabled)
 ui.farm_tp:SetCallback(refresh_disabled)
 ui.farm_tp_auto:SetCallback(refresh_disabled)
 ui.save_auto:SetCallback(refresh_disabled)
+ui.auto_linken:SetCallback(refresh_disabled)
+ui.linken_when:SetCallback(refresh_disabled)
+ui.auto_solar:SetCallback(refresh_disabled)
+ui.solar_when:SetCallback(refresh_disabled)
+ui.auto_unsleep:SetCallback(refresh_disabled)
 ui.rune_click_cast:SetCallback(refresh_disabled)
 ui.anti_init:SetCallback(refresh_disabled)
 ui.ai_hook:SetCallback(refresh_disabled)
+ui.ai_spells:SetCallback(refresh_disabled)
+ui.ai_skillshots:SetCallback(refresh_disabled)
+ui.ai_roll:SetCallback(refresh_disabled)
 ui.blink_mode:SetCallback(refresh_disabled)
 ui.manta_mode:SetCallback(refresh_disabled)
 ui.bt_hex_mode:SetCallback(refresh_disabled)
@@ -3265,6 +4059,25 @@ ui.escort_camp:SetCallback(refresh_disabled)
 ui.clone_panel:SetCallback(refresh_disabled)
 ui.kb_panel:SetCallback(refresh_disabled)
 ui.inv_badges:SetCallback(refresh_disabled)
+ui.vis_spark:SetCallback(refresh_disabled)
+ui.vis_field:SetCallback(refresh_disabled)
+ui.vis_rune_ring:SetCallback(refresh_disabled)
+ui.vis_rune_icon:SetCallback(refresh_disabled)
+ui.vis_rune_line:SetCallback(refresh_disabled)
+ui.vis_rune_remind:SetCallback(refresh_disabled)
+ui.hud_toasts:SetCallback(refresh_disabled)
+ui.midas_external:SetCallback(refresh_disabled)
+ui.clone_ks:SetCallback(refresh_disabled)
+ui.hud_edit:SetCallback(refresh_disabled)
+ui.rune_view_only:SetCallback(refresh_disabled)
+ui.vis_target:SetCallback(refresh_disabled)
+ui.vis_field_radius:SetCallback(refresh_disabled)
+ui.vis_spark_radius:SetCallback(refresh_disabled)
+ui.vis_target_mark:SetCallback(refresh_disabled)
+ui.vis_target_tint:SetCallback(refresh_disabled)
+ui.vis_clone_head:SetCallback(refresh_disabled)
+ui.clone_above:SetCallback(refresh_disabled)
+ui.clone_cursor:SetCallback(refresh_disabled)
 ui.combo_key_mode:SetCallback(function()
 	state.capture = nil
 	refresh_disabled()
@@ -3272,6 +4085,9 @@ end)
 ui.clone_key_mode:SetCallback(function()
 	local is_tog = ui.clone_key_mode:Get() == 1
 	ui.clone_combo_key:Properties(L("arc_bind_clone_combo_name"), nil, is_tog)
+	state.td_window = nil
+	if type(ui.clone_combo_key.SetToggled) == "function" then ui.clone_combo_key:SetToggled(false) end
+	refresh_disabled()
 end, true)
 ui.combo_mode:SetCallback(function(w)
 	if state.cfg and state.cfg.applying then return end
@@ -3413,32 +4229,67 @@ function H.get_charges_typed(ab, is_item)
 	return nil
 end
 
-function H.available_mana(u, now)
+function H.available_mana(u, now, observed)
 	if not u then return 0 end
-	local obs = NPC.GetMana(u) or 0
+	local obs = observed or NPC.GetMana(u) or 0
 	local idx = Entity.GetIndex(u)
 	local rec = state.combat.spent_mp and state.combat.spent_mp[idx] or nil
-	if not rec then return obs end
+	if not rec or rec.owner ~= u then return obs end
 	local t_now = now or state.last_sim_now or ((GameRules and GameRules.GetGameTime) and GameRules.GetGameTime() or 0)
-	if t_now >= (rec.expire or 0) or obs < (rec.base_mp or 0) - 0.5 then
-		state.combat.spent_mp[idx] = nil
-		return obs
+	local delta = math.max(0, rec.base_mp - obs)
+	rec.base_mp = obs
+	if delta > 0 and #rec > 1 then
+		for i = 1, #rec do
+			local m = rec[i]
+			if not m.failed and m.ab and Entity.IsAbility(m.ab) then
+				local cd = Ability.GetCooldown(m.ab) or 0
+				local ch = H.get_charges_typed(m.ab, m.is_item)
+				if cd > (m.cd_before or 0) + 0.05 or (m.ch_before and ch and ch < m.ch_before) then
+					local paid = math.min(delta, m.left)
+					delta = delta - paid
+					m.left = m.left - paid
+					if delta <= 0 then break end
+				end
+			end
+		end
 	end
-	return math.max(0, obs - (rec.amt or 0))
+	local keep, reserved = 0, 0
+	for i = 1, #rec do
+		local m = rec[i]
+		if not m.failed then
+			local paid = math.min(delta, m.left)
+			delta = delta - paid
+			m.left = m.left - paid
+			if m.left > 0 and t_now < m.expire then
+				keep = keep + 1
+				rec[keep] = m
+				reserved = reserved + m.left
+			end
+		end
+	end
+	for i = keep + 1, #rec do rec[i] = nil end
+	if keep == 0 then state.combat.spent_mp[idx] = nil end
+	return math.max(0, obs - reserved)
 end
 
-function H.reserve_mana(u, cost, now)
+function H.reserve_mana(u, cost, now, seq, before)
 	if not u or not cost or cost <= 0 then return end
 	local idx = Entity.GetIndex(u)
-	if not state.combat.spent_mp then state.combat.spent_mp = {} end
-	local obs = NPC.GetMana(u) or 0
-	local cur = state.combat.spent_mp[idx]
-	local prev_amt = (cur and now < (cur.expire or 0) and obs >= (cur.base_mp or 0) - 0.5) and (cur.amt or 0) or 0
-	state.combat.spent_mp[idx] = {
-		amt = prev_amt + cost,
-		base_mp = obs,
-		expire = now + 0.35,
-	}
+	local cb = state.combat
+	if not cb.spent_mp then cb.spent_mp = {} end
+	local obs = before or NPC.GetMana(u) or 0
+	local rec = cb.spent_mp[idx]
+	if rec then
+		H.available_mana(u, now, obs)
+		rec = cb.spent_mp[idx]
+	end
+	if not rec or rec.owner ~= u then
+		rec = { owner = u, base_mp = obs }
+		cb.spent_mp[idx] = rec
+	end
+	local m = { seq = seq, cost = cost, left = cost, expire = now + 0.35 }
+	rec[#rec + 1] = m
+	return m
 end
 
 function H.is_unit_channelling(u)
@@ -3476,17 +4327,18 @@ function H.get_barriers(u)
 	return phys, magic, all
 end
 
-function H.get_incoming_dmg(u, horizon_sec, now)
+function H.get_incoming_dmg(u, horizon_sec, now, confirmed_only)
 	if not u or not Entity.IsNPC(u) or not Entity.IsAlive(u) then return 0, 0, 0 end
 	local t_now = now or state.last_sim_now or ((GameRules and GameRules.GetGameTime) and GameRules.GetGameTime() or 0)
 	local tick = (GlobalVars and GlobalVars.GetServerTick) and GlobalVars.GetServerTick() or math.floor(t_now * 30)
 	local idx = Entity.GetIndex(u)
 	local cache = state.dp_cache
 	local c = cache and cache[idx] or nil
-	if c and c.tick == tick and c.ent == u and math.abs((c.hz or 0) - horizon_sec) < 0.05 then
+	if c and c.tick == tick and c.ent == u and math.abs((c.hz or 0) - horizon_sec) < 0.05 and (not confirmed_only or c.hz == horizon_sec) then
+		if confirmed_only then return c.confirmed or 0, c.shots end
 		return c.tot, c.phys, c.mag
 	end
-	local tot, phys, mag = 0, 0, 0
+	local tot, phys, mag, confirmed, shots = 0, 0, 0, 0, nil
 	local dp = _G and _G["LIB_DAMAGE_PREDICTION"]
 	if dp and type(dp.begin_outgoing) == "function" and type(dp.collect_attacks) == "function" then
 		local hp = Entity.GetHealth(u) or 0
@@ -3500,11 +4352,17 @@ function H.get_incoming_dmg(u, horizon_sec, now)
 		local pred = dp.targets and dp.targets[u] or nil
 		if pred and type(pred.attacks) == "table" then
 			local lim = t_now + horizon_sec
+			local proj_type = dp.attack_types and dp.attack_types.proj or 5
 			for i = 1, #pred.attacks do
 				local hit = pred.attacks[i]
-				local ttd = hit and hit.time_to_damage
+				local ttd = hit and tonumber(hit.time_to_damage)
 				local dmg = hit and tonumber(hit.damage) or 0
+				if ttd and ttd > t_now and not hit.is_risk and hit.type == proj_type and hit.attacker then
+					shots = shots or {}
+					shots[#shots + 1] = hit
+				end
 				if dmg > 0 and (not ttd or (ttd > t_now and ttd <= lim)) then
+					if ttd and not hit.is_risk then confirmed = confirmed + dmg end
 					tot = tot + dmg
 					if hit.damage_type == 2 or hit.is_magic then
 						mag = mag + dmg
@@ -3537,8 +4395,9 @@ function H.get_incoming_dmg(u, horizon_sec, now)
 		end
 	end
 	if cache then
-		cache[idx] = { tick = tick, ent = u, hz = horizon_sec, tot = tot, phys = phys, mag = mag }
+		cache[idx] = { tick = tick, ent = u, hz = horizon_sec, tot = tot, phys = phys, mag = mag, confirmed = confirmed, shots = shots }
 	end
+	if confirmed_only then return confirmed, shots end
 	return tot, phys, mag
 end
 
@@ -3766,6 +4625,7 @@ function H.dump_debug_log()
 		"Better Arc Warden " .. K.VERSION .. " Debug Dump",
 		"Mode=" .. tostring(ui.combo_mode:Get()) .. " OrderGap=" .. tostring(ui.order_gap:Get()) .. "ms Fast=" .. tostring(ui.fast_orders:Get()),
 		"Hero=" .. tostring(me and NPC.GetUnitName(me) or "none") .. " Clone=" .. tostring(cl ~= nil) .. " CloneMode=" .. tostring(state.clone_mode_str),
+		"Last R order=" .. (state.td_last and string.format("%.2f %s %s clone_seen=%s", state.td_last.at, state.td_last.tag, state.td_last.detail or "", tostring(state.td_last.seen ~= nil)) or "none"),
 		"Events=" .. tostring(cnt),
 		"----------------------------------------",
 	}
@@ -3785,17 +4645,20 @@ end
 
 function H.sync_ks_warn(clk)
 	if not ui.ks_warn then return end
-	if not (Menu and Menu.Opened and Menu.Opened()) then return end
-	if (clk - (state.ks_check_at or 0)) < 0.75 then return end
+	if not (Menu and Menu.Opened and Menu.Opened()) then
+		state.ks_check_at = nil
+		return
+	end
+	if state.ks_check_at and clk >= state.ks_check_at and clk - state.ks_check_at < 0.75 then return end
 	state.ks_check_at = clk
-	if not state.ks_widget and Menu and Menu.Find then
-		state.ks_widget = Menu.Find("General", "Main", "Kill Stealer", "Main", "Main Settings", "Enable")
+	local ks = nil
+	if ui.enable:Get() and ui.clone_ks:Get() and Menu.Find then
+		ks = Menu.Find("General", "Main", "Kill Stealer", "Main", "Main Settings", "Enable")
 			or Menu.Find("General", "Main", "Kill Stealer", "Main", "Enable")
 			or Menu.Find("General", "Kill Stealer", "Main", "Main", "Enable")
 			or Menu.Find("General", "Main", "Kill Stealer", "Settings", "Enable")
 	end
-	local ks_on = state.ks_widget ~= nil and type(state.ks_widget.Get) == "function" and state.ks_widget:Get() == true
-	ui.ks_warn:Visible(ui.enable:Get() and ks_on)
+	ui.ks_warn:Visible(ks ~= nil and type(ks.Get) == "function" and ks:Get() == true)
 end
 
 function H.sync_hero_binds(me)
@@ -3824,6 +4687,8 @@ function H.sync_hero_binds(me)
 end
 
 function H.reset_match_state()
+	if R.pending_axes then H.flush_hud_axes(true) end
+	if ui.clone_key_mode:Get() == 1 and type(ui.clone_combo_key.SetToggled) == "function" then ui.clone_combo_key:SetToggled(false) end
 	state.is_hero_active = false
 	state.was_enabled = false
 	state.capture_wait_up = false
@@ -3833,6 +4698,8 @@ function H.reset_match_state()
 	state.was_in_combo = false
 	state.was_in_clone_combo = false
 	state.clone_toggle_target = nil
+	state.td_window, state.td_last, state.td_pending_until = nil, nil, nil
+	state.visual_target, state.visual_main, state.visual_clone = nil, false, false
 	state.clone_manual_until = 0
 	state.clone_ref = nil
 	state.clone_born_ref = nil
@@ -3860,6 +4727,7 @@ function H.reset_match_state()
 	state.omni = {}
 	state.enemy_tps = {}
 	state.last_user_input_at = -99
+	state.ks_cast_until, state.ks_cast_owner = 0, nil
 	state.last_user_main_at = -99
 	state.last_bg_tick = -1
 	state.last_illu_bg_tick = -1
@@ -3885,6 +4753,8 @@ function H.reset_match_state()
 		state.hud.cpanel_btn_down = false
 		state.hud.cpanel_drag = nil
 		state.hud.kb_drag = nil
+		state.hud.cpanel_x_percent, state.hud.cpanel_y_percent = nil, nil
+		state.hud.kb_x_percent, state.hud.kb_y_percent = nil, nil
 		state.hud.farm_paused_auto = false
 	end
 	if state.trace then
@@ -3899,7 +4769,13 @@ function H.reset_match_state()
 		state.util.rune_pull_spots = {}
 		state.util.last_rune_toast_key = nil
 		state.util.rune_spot_captured = false
+		state.util.known_runes = {}
+		state.util.bounty_spawners = {}
+		state.util.spawners_scanned_at = -999
+		state.util.spawners_scanned_ok = false
+		state.util.spawners_tries = 0
 	end
+	H.clear_ring_particles()
 	if state.blocker then
 		state.blocker.roster_at = -999
 		state.blocker.has_any = false
@@ -3913,6 +4789,8 @@ function H.reset_match_state()
 	R.inv_rects_at = -999
 	R.inv_rects_h = 0
 	R.inv_badge_cache = nil
+	R.clone_items, R.timer_boxes, R.toast_press, R.spark_ids = nil, nil, nil, nil
+	R.ring_world, R.kb_visible = nil, nil
 	R.inv_badge_cache_at = -999
 	R.inv_hits = {}
 	R.inv_swallow_up = false
@@ -3928,14 +4806,14 @@ function H.reset_match_state()
 	cb.cc_reserve_until = 0
 	cb.cc_reserve_target = nil
 	cb.cc_reserve_seq = 0
+	cb.cc_reserve_hex, cb.cc_reserve_root = false, false
 	cb.sil_reserve_until = 0
 	cb.sil_reserve_target = nil
 	cb.sil_reserve_seq = 0
 	cb.linken_reserve_until = 0
 	cb.linken_reserve_target = nil
 	cb.linken_reserve_seq = 0
-	cb.eblade_land_at = 0
-	cb.eblade_target = nil
+	cb.flights = {}
 	cb.bt_relay_until = 0
 	cb.bt_relay_target = nil
 	cb.last_spark_at = 0
@@ -3947,7 +4825,8 @@ function H.reset_match_state()
 	cb.dispel_cd = {}
 	cb.save_pending = {}
 	cb.dfield.active = false
-	cb.dfield.pair_sent_at = 0
+	cb.dfield.pair_sent_at = -999
+	cb.dfield.wait_since = nil
 	cb.dfield.protect_until = 0
 	cb.dfield.first_sent_at = -999
 	cb.dfield.sent_zones = {}
@@ -3974,7 +4853,7 @@ function H.ensure_render()
 	end
 	if not R.ring_20 then
 		local t = {}
-		local n = 28
+		local n = 36
 		for i = 0, n - 1 do
 			local a = (i / n) * math.pi * 2
 			t[i + 1] = { math.cos(a), math.sin(a) }
@@ -3986,10 +4865,15 @@ end
 function H.img(path)
 	if not path then return nil end
 	local h = R.imgs[path]
-	if h == nil then
-		h = Render.LoadImage(path)
-		R.imgs[path] = h
+	if h ~= nil then return h end
+	if R.img_retry and R.img_retry[path] and R.img_retry[path] > os.clock() then return nil end
+	h = Render.LoadImage(path)
+	if not h or h < 0 then
+		R.img_retry = R.img_retry or {}
+		R.img_retry[path] = os.clock() + 3
+		return nil
 	end
+	R.imgs[path] = h
 	return h
 end
 
@@ -4005,6 +4889,25 @@ function H.text_size(font, sz, txt)
 	R.tsz_cache[k] = v
 	R.tsz_count = R.tsz_count + 1
 	return v
+end
+
+function H.fit_text(font, sz, txt, width)
+	if H.text_size(font, sz, txt).x <= width then return txt end
+	local last = R.last_cut
+	if last and last.txt == txt and last.font == font and last.sz == sz and last.w == width then return last.cut end
+	local suffix = "…"
+	if H.text_size(font, sz, suffix).x > width then return "" end
+	local i = #txt
+	while i > 0 do
+		while i > 1 and txt:byte(i) >= 128 and txt:byte(i) < 192 do i = i - 1 end
+		i = i - 1
+		local cut = txt:sub(1, i) .. suffix
+		if H.text_size(font, sz, cut).x <= width then
+			R.last_cut = { txt = txt, font = font, sz = sz, w = width, cut = cut }
+			return cut
+		end
+	end
+	return suffix
 end
 
 function H.primary_color()
@@ -4160,7 +5063,7 @@ function H.push_toast(kind, title, sub, pos, hero_uname, icon_path, dur, now)
 			cur.expire_at = t_now + (dur or 4.0)
 			cur.sub = sub or cur.sub
 			if pos then cur.pos = pos end
-			return
+			return cur
 		end
 	end
 	if #list >= 3 then
@@ -4178,36 +5081,52 @@ function H.push_toast(kind, title, sub, pos, hero_uname, icon_path, dur, now)
 		expire_at = t_now + (dur or 4.0),
 		rect = nil,
 	}
+	return list[#list]
 end
 
 function H.toasts_on_key(data)
-	local list = state.toasts
-	if not list or #list == 0 or not data then return true end
-	if data.key ~= Enum.ButtonCode.KEY_MOUSE1 and data.key ~= Enum.ButtonCode.KEY_MOUSE2 then
-		return true
-	end
+	if not data or (data.key ~= Enum.ButtonCode.KEY_MOUSE1 and data.key ~= Enum.ButtonCode.KEY_MOUSE2) then return true end
+	local list = state.toasts or {}
+	local mx, my = Input.GetCursorPos()
 	if data.event == Enum.EKeyEvent.EKeyEvent_KEY_DOWN then
-		local mx, my = Input.GetCursorPos()
-		for i = 1, #list do
-			local r = list[i].rect
-			if r and mx >= r.x and mx <= r.x + r.w and my >= r.y and my <= r.y + r.h then
+		R.toast_press = nil
+		if Input.IsInputCaptured() or (Input.IsPopupOpen and Input.IsPopupOpen()) then return true end
+		for i = #list, 1, -1 do
+			local t = list[i]
+			if H.hud_contains(t.rect, mx, my) then
+				R.toast_press = { toast = t, key = data.key }
 				return false
 			end
 		end
-		return true
-	end
-	if data.event ~= Enum.EKeyEvent.EKeyEvent_KEY_UP then return true end
-	local mx, my = Input.GetCursorPos()
-	for i = #list, 1, -1 do
-		local t = list[i]
-		local r = t.rect
-		if r and mx >= r.x and mx <= r.x + r.w and my >= r.y and my <= r.y + r.h then
-			if data.key == Enum.ButtonCode.KEY_MOUSE2 then
-				table.remove(list, i)
-			elseif t.pos and Engine and type(Engine.ExecuteCommand) == "function" then
-				Engine.ExecuteCommand(string.format("dota_camera_set_lookatpos %.1f %.1f", t.pos.x, t.pos.y))
+	elseif data.event == Enum.EKeyEvent.EKeyEvent_KEY_UP then
+		local press = R.toast_press
+		if not press or press.key ~= data.key then return true end
+		R.toast_press = nil
+		if Input.IsInputCaptured() or (Input.IsPopupOpen and Input.IsPopupOpen()) then return false end
+		for i = #list, 1, -1 do
+			local t = list[i]
+			if t == press.toast and H.hud_contains(t.rect, mx, my) then
+				if data.key == Enum.ButtonCode.KEY_MOUSE2 then
+					table.remove(list, i)
+				elseif t.pos and Engine and type(Engine.ExecuteCommand) == "function" then
+					Engine.ExecuteCommand(string.format("dota_camera_set_lookatpos %.1f %.1f", t.pos.x, t.pos.y))
+				end
+				break
 			end
-			return false
+		end
+		return false
+	end
+	return true
+end
+
+function H.update_toast_lifetime(t, now)
+	if not t or now >= (t.expire_at or 0) or now < (t.at or 0) - 0.1 then return false end
+	if t.kind == "rune" then
+		if not ui.vis_rune_remind:Get() or not ui.rune_card:Get() or now >= t.spawn_at then return false end
+		local left = math.ceil(t.spawn_at - now)
+		if left ~= t.sec then
+			t.sec = left
+			t.sub = string.format(L("arc_toast_rune_sub"), left)
 		end
 	end
 	return true
@@ -4215,14 +5134,15 @@ end
 
 function H.draw_toasts(scr, now)
 	if not (ui.hud_toasts and ui.hud_toasts:Get()) then
-		state.toasts = {}
+		if #state.toasts > 0 then state.toasts = {} end
+		R.toast_press = nil
 		return
 	end
 	local list = state.toasts
 	if not list or #list == 0 then return end
 	for i = #list, 1, -1 do
 		local t = list[i]
-		if (not t) or now >= (t.expire_at or 0) or now < (t.at or 0) - 0.1 then
+		if not H.update_toast_lifetime(t, now) then
 			table.remove(list, i)
 		end
 	end
@@ -4230,8 +5150,15 @@ function H.draw_toasts(scr, now)
 	H.ensure_render()
 	local theme = H.panel_theme()
 	local accent = theme.primary
-	local tw = 198
-	local th = 38
+	local sc = H.clamp(ui.toast_scale:Get() * 0.01, 0.75, 1.50)
+	local title_sz, sub_sz = math.max(9, 11 * sc), math.max(8, 10 * sc)
+	local tw, th = 198 * sc, math.ceil(38 * sc)
+	for i = 1, #list do
+		local t = list[i]
+		local inset = 18 + (t.hero_uname and 25 * sc or 0) + (t.icon_path and 22 * sc or 0)
+		tw = math.max(tw, inset + math.max(H.text_size(R.font_b, title_sz, t.title).x, H.text_size(R.font_n, sub_sz, t.sub).x))
+	end
+	tw = math.ceil(math.min(scr.x - 26, 320 * sc, tw))
 	local base_x = math.max(12, math.floor(scr.x - tw - 14))
 	local base_y = math.floor(scr.y * 0.28)
 	for i = 1, #list do
@@ -4252,14 +5179,15 @@ function H.draw_toasts(scr, now)
 		local cur_x = base_x + 9
 		local hi = t.hero_uname and H.img("panorama/images/heroes/icons/" .. tostring(t.hero_uname) .. "_png.vtex_c") or nil
 		if hi then
-			Render.Image(hi, Vec2(cur_x, ty + 8), Vec2(20, 20), Color(255, 255, 255, a_fg), 4, Enum.DrawFlags.RoundCornersAll, Vec2(0, 0), Vec2(1, 1), 0)
-			cur_x = cur_x + 25
+			Render.Image(hi, Vec2(cur_x, ty + 8 * sc), Vec2(20 * sc, 20 * sc), Color(255, 255, 255, a_fg), 4, Enum.DrawFlags.RoundCornersAll, Vec2(0, 0), Vec2(1, 1), 0)
+			cur_x = cur_x + 25 * sc
 		end
-		Render.Text(R.font_b, 11, t.title, Vec2(cur_x, ty + 5), H.panel_alpha(theme.active_widgets_text, fade))
-		Render.Text(R.font_n, 10, t.sub, Vec2(cur_x, ty + 19), H.panel_alpha(col_k, fade * 0.92))
 		local ab_ic = t.icon_path and H.img(t.icon_path) or nil
+		local room = base_x + tw - 9 - cur_x - (ab_ic and 22 * sc or 0)
+		Render.Text(R.font_b, title_sz, H.fit_text(R.font_b, title_sz, t.title, room), Vec2(cur_x, ty + 5 * sc), H.panel_alpha(theme.active_widgets_text, fade))
+		Render.Text(R.font_n, sub_sz, H.fit_text(R.font_n, sub_sz, t.sub, room), Vec2(cur_x, ty + 19 * sc), H.panel_alpha(theme.primary_widgets_text, fade))
 		if ab_ic then
-			Render.Image(ab_ic, Vec2(base_x + tw - 24, ty + 9), Vec2(18, 18), Color(255, 255, 255, a_fg), 4, Enum.DrawFlags.RoundCornersAll, Vec2(0, 0), Vec2(1, 1), 0)
+			Render.Image(ab_ic, Vec2(base_x + tw - 24 * sc, ty + 9 * sc), Vec2(18 * sc, 18 * sc), Color(255, 255, 255, a_fg), 4, Enum.DrawFlags.RoundCornersAll, Vec2(0, 0), Vec2(1, 1), 0)
 		end
 		local bw = math.max(2, math.floor((tw - 14) * pct + 0.5))
 		H.panel_fill(base_x + 7, ty + th - 3, bw, 1.5, H.panel_alpha(col_k, fade * 0.72), 1)
@@ -5247,9 +6175,14 @@ end
 function H.cfg_schema()
 	return {
 		{ k = "mp", w = "manual_pause", t = "f", def = 4.0 },
-		{ k = "us", w = "umbrella_synergy", t = "b", def = true },
 		{ k = "ckm", w = "clone_key_mode", t = "i", def = 0 },
 		{ k = "csc", w = "clone_spawn_for_combo", t = "b", def = true },
+		{ k = "tdp", w = "td_policy", t = "i", def = 0, min = 0, max = 2 },
+		{ k = "tdf", w = "td_field", t = "b", def = true },
+		{ k = "tds", w = "td_save", t = "b", def = true },
+		{ k = "tdn", w = "td_notify", t = "b", def = false },
+		{ k = "tdr", w = "td_repeat", t = "b", def = false },
+		{ k = "tdv", w = "td_verified", t = "b", def = false },
 		{ k = "cac", w = "clone_after_combo", t = "f", def = 3.0 },
 		{ k = "cmc", w = "clone_move_cursor", t = "b", def = true },
 		{ k = "caf", w = "clone_auto_fight", t = "b", def = true },
@@ -5278,7 +6211,7 @@ function H.cfg_schema()
 		{ k = "ae", w = "aoe_escape", t = "b", def = true },
 		{ k = "dfa", w = "dfield_auto", t = "b", def = true },
 		{ k = "dfe", w = "dfield_enemies", t = "i", def = 2 },
-		{ k = "dfo", w = "dfield_overlap", t = "i", def = 3 },
+		{ k = "dfo", w = "dfield_overlap", t = "i", def = 3, min = 2, max = 25 },
 		{ k = "dfom", w = "dfield_omnislash", t = "b", def = true },
 		{ k = "dfs", w = "dfield_stay", t = "b", def = true },
 		{ k = "fm", w = "field_mode", t = "i", def = 0 },
@@ -5310,7 +6243,7 @@ function H.cfg_schema()
 		{ k = "eu", w = "escape_use_ult", t = "b", def = true },
 		{ k = "ef", w = "escape_to_fountain", t = "b", def = true },
 		{ k = "im", w = "idle_mode", t = "i", def = 1 },
-		{ k = "id", w = "idle_delay", t = "i", def = 3 },
+		{ k = "id", w = "idle_delay", t = "i", def = 3, min = 1, max = 15 },
 		{ k = "flm", w = "farm_lane_mode", t = "i", def = 0 },
 		{ k = "fj", w = "farm_jungle", t = "b", def = true },
 		{ k = "fa", w = "farm_ancients", t = "b", def = false },
@@ -5338,6 +6271,11 @@ function H.cfg_schema()
 		{ k = "as", w = "auto_solar", t = "b", def = true },
 		{ k = "bd", w = "before_death", t = "b", def = true },
 		{ k = "au", w = "auto_unsleep", t = "b", def = true },
+		{ k = "lnm", w = "linken_when", t = "i", def = 0, min = 0, max = 2 },
+		{ k = "lnr", w = "linken_radius", t = "i", def = 1500, min = 400, max = 2000 },
+		{ k = "som", w = "solar_when", t = "i", def = 0, min = 0, max = 2 },
+		{ k = "sor", w = "solar_radius", t = "i", def = 1500, min = 400, max = 2000 },
+		{ k = "wke", w = "wake_extra", t = "i", def = 260, min = 0, max = 260 },
 		{ k = "cks", w = "clone_ks", t = "b", def = true },
 		{ k = "rp", w = "rune_pull", t = "b", def = false },
 		{ k = "rcc", w = "rune_click_cast", t = "b", def = true },
@@ -5347,28 +6285,59 @@ function H.cfg_schema()
 		{ k = "ai", w = "anti_init", t = "b", def = true },
 		{ k = "aih", w = "ai_hook", t = "b", def = true },
 		{ k = "aiha", w = "ai_hook_allies", t = "b", def = true },
-		{ k = "air", w = "ai_roll", t = "i", def = 1 },
+		{ k = "air", w = "ai_roll", t = "i", def = 1, min = 0, max = 3 },
 		{ k = "ais", w = "ai_skillshots", t = "b", def = true },
 		{ k = "aiu", w = "ai_use_ult", t = "b", def = true },
+		{ k = "aif", w = "ai_spells", t = "i", def = 31, min = 0, max = 31 },
+		{ k = "lte", w = "lotus_block", t = "i", def = 16383, min = 0, max = 16383 },
+		{ k = "csafe", w = "guard_counter", t = "b", def = true },
+		{ k = "msafe", w = "guard_mirror", t = "b", def = true },
+		{ k = "bklo", w = "bkb_low", t = "i", def = 40, min = 0, max = 100 },
+		{ k = "bkr", w = "bkb_radius", t = "i", def = 760, min = 350, max = 1400 },
+		{ k = "sath", w = "sat_low", t = "i", def = 45, min = 0, max = 100 },
+		{ k = "hrmin", w = "harpoon_min", t = "i", def = 320, min = 0, max = 700 },
+		{ k = "tmsty", w = "timer_style", t = "i", def = 0, min = 0, max = 2 },
+		{ k = "tmstk", w = "timer_stack", t = "b", def = true },
 		{ k = "uis", w = "ui_style", t = "i", def = 2 },
 		{ k = "hum", w = "hide_under_menu", t = "b", def = true },
 		{ k = "hcd", w = "hud_ctrl_drag", t = "b", def = true },
 		{ k = "cp", w = "clone_panel", t = "b", def = true },
-		{ k = "cps", w = "clone_panel_scale", t = "i", def = 100 },
+		{ k = "cps", w = "clone_panel_scale", t = "i", def = 100, min = 75, max = 150 },
+		{ k = "cpv", w = "cp_vitals", t = "b", def = true },
+		{ k = "cpi", w = "cp_items", t = "b", def = true },
+		{ k = "hhp", w = "hud_hints", t = "b", def = true },
 		{ k = "hfc", w = "hud_farm_ctrl", t = "b", def = false },
 		{ k = "kbp", w = "kb_panel", t = "b", def = true },
 		{ k = "kbo", w = "kb_only_active", t = "b", def = false },
 		{ k = "kbu", w = "kb_umbrella", t = "b", def = true },
-		{ k = "kbs", w = "kb_scale", t = "i", def = 100 },
+		{ k = "kbs", w = "kb_scale", t = "i", def = 100, min = 75, max = 150 },
+		{ k = "kbi", w = "kb_icons", t = "b", def = true },
+		{ k = "kbm", w = "kb_modes", t = "b", def = true },
 		{ k = "ib", w = "inv_badges", t = "b", def = true },
 		{ k = "ic", w = "inv_ctrl", t = "b", def = false },
 		{ k = "ht", w = "hud_toasts", t = "b", def = true },
+		{ k = "hts", w = "toast_scale", t = "i", def = 100, min = 75, max = 150 },
 		{ k = "vsp", w = "vis_spark", t = "b", def = true },
 		{ k = "vf", w = "vis_field", t = "b", def = true },
 		{ k = "vrr", w = "vis_rune_ring", t = "b", def = true },
 		{ k = "vt", w = "vis_target", t = "b", def = true },
 		{ k = "vch", w = "vis_clone_head", t = "b", def = true },
+		{ k = "vfr", w = "vis_field_radius", t = "b", def = true },
+		{ k = "vsr", w = "vis_spark_radius", t = "b", def = true },
+		{ k = "vco", w = "clone_above", t = "b", def = true },
+		{ k = "vcc", w = "clone_cursor", t = "b", def = false },
+		{ k = "vcm", w = "clone_mini", t = "b", def = false },
+		{ k = "vcl", w = "clone_lift", t = "i", def = 12, min = 0, max = 100 },
+		{ k = "vtm", w = "vis_target_mark", t = "i", def = 0, min = 0, max = 3 },
+		{ k = "vtl", w = "vis_target_lines", t = "b", def = true },
+		{ k = "vtt", w = "vis_target_tint", t = "b", def = false },
+		{ k = "vtr", w = "vis_target_rgb", t = "i", def = 16760405, min = 0, max = 16777215 },
 		{ k = "vrm", w = "vis_rune_remind", t = "b", def = true },
+		{ k = "vrc", w = "rune_cursor", t = "b", def = true },
+		{ k = "vrncard", w = "rune_card", t = "b", def = true },
+		{ k = "tfs", w = "timer_size", t = "i", def = 12, min = 10, max = 18 },
+		{ k = "tbg", w = "timer_alpha", t = "i", def = 100, min = 65, max = 100 },
+		{ k = "rvonly", w = "rune_view_only", t = "b", def = false },
 		{ k = "bthm", w = "bt_hex_mode", t = "i", def = 0, min = 0, max = 5 },
 		{ k = "bttf", w = "bt_teamfight", t = "i", def = 0, min = 0, max = 2 },
 		{ k = "btrh", w = "bt_reserve_hex", t = "b", def = true },
@@ -5382,6 +6351,16 @@ function H.cfg_schema()
 		{ k = "mkm", w = "combo_key_mode", t = "i", def = 0, min = 0, max = 1 },
 		{ k = "cttl", w = "capture_ttl", t = "f", def = 5.0, min = 2.0, max = 10.0 },
 		{ k = "crng", w = "capture_range", t = "i", def = 1600, min = 900, max = 2200 },
+		{ k = "vrfx", w = "vis_ring_fx", t = "i", def = 1, min = 0, max = 12 },
+		{ k = "vsfx", w = "vis_spark_fx", t = "i", def = 0, min = 0, max = 13 },
+		{ k = "vst", w = "vis_spark_timer", t = "b", def = true },
+		{ k = "vffx", w = "vis_field_fx", t = "i", def = 0, min = 0, max = 13 },
+		{ k = "vft", w = "vis_field_timer", t = "b", def = true },
+		{ k = "vrnfx", w = "vis_rune_fx", t = "i", def = 0, min = 0, max = 13 },
+		{ k = "vrl", w = "vis_rune_line", t = "b", def = true },
+		{ k = "vri", w = "vis_rune_icon", t = "b", def = true },
+		{ k = "vrf", w = "vis_rune_fog", t = "b", def = true },
+		{ k = "vtfx", w = "vis_target_fx", t = "i", def = 0, min = 0, max = 13 },
 	}
 end
 
@@ -5424,6 +6403,17 @@ function H.cfg_capture_lists()
 		out[lk] = arr
 	end
 	return out
+end
+
+function H.sync_combat_layout()
+	local spec = K.MS_DEFAULTS.it
+	local expanded = ui.item_expanded:Get()
+	if spec.expanded == expanded then return end
+	local order = H.cfg_capture_lists()
+	if not order.it or #order.it ~= #spec.rows then return end
+	spec.expanded = expanded
+	H.cfg_apply_lists({ it = order.it })
+	ui.use_items:DragAllowed(true)
 end
 
 function H.cfg_apply_lists(lists)
@@ -5549,8 +6539,19 @@ function H.cfg_capture_current()
 	for i = 1, #schema do
 		local sc = schema[i]
 		local w = ui[sc.w]
-		if w and type(w.Get) == "function" then
-			snap[sc.k] = w:Get()
+		local ids = (sc.k == "aif" and K.blocker_ids) or (sc.k == "lte" and K.lotus_ids)
+		if ids and w then
+			local mask = 0
+			for j, id in ipairs(ids) do
+				if w:Get(id) then mask = mask + 2 ^ (j - 1) end
+			end
+			snap[sc.k] = mask
+		elseif w and type(w.Get) == "function" then
+			local val = w:Get()
+			if sc.k == "vtr" and type(val) ~= "number" then
+				val = val.r * 65536 + val.g * 256 + val.b
+			end
+			snap[sc.k] = val
 		else
 			snap[sc.k] = sc.def
 		end
@@ -5574,7 +6575,16 @@ function H.cfg_apply_snapshot(snap, lists)
 				local nv = math.floor(tonumber(val) or sc.def)
 				if sc.min and nv < sc.min then nv = sc.min end
 				if sc.max and nv > sc.max then nv = sc.max end
-				w:Set(nv)
+				local ids = (sc.k == "aif" and K.blocker_ids) or (sc.k == "lte" and K.lotus_ids)
+			if sc.k == "vtr" then
+				w:Set(Color(math.floor(nv / 65536), math.floor(nv / 256) % 256, nv % 256, 255))
+			elseif ids then
+					for j, id in ipairs(ids) do
+						w:Set(id, math.floor(nv / 2 ^ (j - 1)) % 2 == 1)
+					end
+				else
+					w:Set(nv)
+				end
 			else
 				local nv = tonumber(val) or sc.def
 				if sc.min and nv < sc.min then nv = sc.min end
@@ -5587,6 +6597,7 @@ function H.cfg_apply_snapshot(snap, lists)
 		H.cfg_apply_lists(lists)
 	end
 	state.cfg.applying = false
+	if H.sync_td_icon then H.sync_td_icon(false) end
 	refresh_disabled()
 end
 
@@ -5668,6 +6679,7 @@ function H.cfg_decode(code)
 				elseif sc.t == "i" then
 					local nv = tonumber(v)
 					if not nv or math.floor(nv) ~= nv then return nil, nil, nil, false end
+					if k == "dfo" and (nv == 0 or nv == 1) then nv = 2 end
 					if (sc.min and nv < sc.min) or (sc.max and nv > sc.max) then return nil, nil, nil, false end
 					snap[k] = nv
 				else
@@ -5950,10 +6962,14 @@ function H.update_enemies(me, now)
 		local _, yaw_deg = Entity.GetRotationPYR(h)
 		local yaw = (yaw_deg or 0) * (math.pi / 180)
 		local dt = now - (e.last_t or now)
+		if e.roll_speed then e.roll_speed = nil end
 		if dt >= 0.015 and dt <= 0.45 and e.x and not e.dormant and is_vis then
 			local rvx = (x - e.x) / dt
 			local rvy = (y - e.y) / dt
 			local rspd = math.sqrt(rvx * rvx + rvy * rvy)
+			if e.uname == "npc_dota_hero_earth_spirit" and dt <= 0.12 and rspd > 520 and rspd <= 2000 then
+				e.roll_speed, e.roll_dx, e.roll_dy = rspd, rvx / rspd, rvy / rspd
+			end
 			if (not is_running) or rspd > 1350 then
 				if (e.spd or 0) > 60 and not is_running then
 					e.stopped_at = now
@@ -6055,6 +7071,7 @@ function H.update_enemies(me, now)
 
 		local cc_rem = 0
 		local st_cc = NPC.GetStatesDuration(h, K.CC_STATE_SET, true)
+		local hex_rem = type(st_cc) == "table" and tonumber(st_cc[Enum.ModifierState.MODIFIER_STATE_HEXED]) or 0
 		if type(st_cc) == "table" then
 			for _, v in pairs(st_cc) do
 				if type(v) == "number" and v > cc_rem then cc_rem = v end
@@ -6064,10 +7081,12 @@ function H.update_enemies(me, now)
 			local m = NPC.GetModifier(h, K.HARD_CC_MODS[m_i])
 			if m then
 				local rem = (Modifier.GetDieTime(m) or 0) - now
+				if K.HEX_MODS[K.HARD_CC_MODS[m_i]] and rem > hex_rem then hex_rem = rem end
 				if rem > cc_rem then cc_rem = rem end
 			end
 		end
 		e.cc_rem = math.max(0, cc_rem)
+		e.hex_rem = math.max(0, hex_rem)
 
 		local sil_rem = 0
 		local st_sil = NPC.GetStatesDuration(h, K.SIL_STATE_SET, true)
@@ -6076,14 +7095,23 @@ function H.update_enemies(me, now)
 				if type(v) == "number" and v > sil_rem then sil_rem = v end
 			end
 		end
+		local separate_sil = 0
+		local item_sil = 0
+		if type(st_sil) == "table" then
+			local raw = tonumber(st_sil[Enum.ModifierState.MODIFIER_STATE_SILENCED]) or 0
+			if raw > e.hex_rem + 0.03 then separate_sil = raw end
+		end
 		for m_i = 1, #K.SILENCE_MODS do
 			local m = NPC.GetModifier(h, K.SILENCE_MODS[m_i])
 			if m then
 				local rem = (Modifier.GetDieTime(m) or 0) - now
 				if rem > sil_rem then sil_rem = rem end
+				if rem > separate_sil then separate_sil = rem end
+				if K.SILENCE_MODS[m_i] ~= "modifier_silence" and rem > item_sil then item_sil = rem end
 			end
 		end
 		e.sil_rem = math.max(0, sil_rem)
+		e.separate_sil_rem, e.item_sil_rem = separate_sil, item_sil
 
 		local root_rem = 0
 		local st_root = NPC.GetStatesDuration(h, K.ROOT_STATE_SET, true)
@@ -6313,14 +7341,8 @@ end
 function H.is_unit_in_cast_phase(u)
 	if not u then return false end
 	local s = H.order_slot(u)
-	if s.pending and s.pending.ab then
-		if Entity.IsAbility(s.pending.ab) then
-			if Ability.IsInAbilityPhase(s.pending.ab) then
-				return true
-			end
-		else
-			s.pending = nil
-		end
+	if s.pending and s.pending.ab and Entity.IsAbility(s.pending.ab) and Ability.IsInAbilityPhase(s.pending.ab) then
+		return true
 	end
 	local q = NPC.GetAbility(u, "arc_warden_flux")
 	if q and Entity.IsAbility(q) and Ability.IsInAbilityPhase(q) then return true end
@@ -6333,91 +7355,86 @@ function H.is_unit_in_cast_phase(u)
 	return false
 end
 
+function H.release_failed_order(cb, p, u)
+	if p.mana then p.mana.failed = true end
+	if (p.tag == "cc" or p.tag == "cc_side" or p.tag == "n_aoe") and cb.cc_reserve_target == p.target and cb.cc_reserve_seq == p.seq then
+		cb.cc_reserve_until = 0
+	elseif p.tag == "sil" and cb.sil_reserve_target == p.target and cb.sil_reserve_seq == p.seq then
+		cb.sil_reserve_until = 0
+	elseif p.tag == "linken" and cb.linken_reserve_target == p.target and cb.linken_reserve_seq == p.seq then
+		cb.linken_reserve_until = 0
+	elseif (p.tag == "eblade" or p.tag == "nullifier") and cb.flights then
+		local list = cb.flights[p.tag]
+		local rec = list and list[p.target]
+		if rec and rec.seq == p.seq and rec.actor == u then list[p.target] = nil end
+	end
+end
+
 function H.check_order_ack(u, now)
 	local s = H.order_slot(u)
 	local p = s.pending
+	if not p and not s.unconfirmed then return false end
+	local cb = state.combat
+	if cb.spent_mp and cb.spent_mp[Entity.GetIndex(u)] then H.available_mana(u, now) end
+	local function fired(r)
+		if r.mana and r.mana.left <= math.min(r.mana.cost * 0.4, math.max(2, r.mana.cost * 0.10)) then return true end
+		if not r.ab or not Entity.IsAbility(r.ab) then return false end
+		local cd = Ability.GetCooldown(r.ab) or 0
+		local ch = H.get_charges_typed(r.ab, r.is_item)
+		return cd > (r.cd_before or 0) + 0.05 or (cd > 0 and (r.cd_before or 0) <= 0)
+			or (r.ch_before and ch and ch < r.ch_before)
+	end
+	local timed_out = p and now > (p.deadline or (p.sent_at + 0.45))
+	local valid = p and p.ab and Entity.IsAbility(p.ab)
+	local phase = valid and not timed_out and Ability.IsInAbilityPhase(p.ab)
+	local accepted = valid and not phase and fired(p)
+	if p and (accepted or timed_out or not valid) and p.prev_reserves then
+		local waiting = s.unconfirmed or {}
+		for i = 1, #p.prev_reserves do
+			local r = p.prev_reserves[i]
+			r.deadline = p.deadline or (p.sent_at + 0.45)
+			waiting[#waiting + 1] = r
+		end
+		s.unconfirmed = waiting
+	end
+	if s.unconfirmed then
+		local waiting = s.unconfirmed
+		local keep = 0
+		for i = 1, #waiting do
+			local r = waiting[i]
+			if not fired(r) then
+				if now <= r.deadline and r.ab and Entity.IsAbility(r.ab) then
+					keep = keep + 1
+					waiting[keep] = r
+				elseif not (r.ab and Entity.IsAbility(r.ab) and Ability.IsInAbilityPhase(r.ab)) then
+					H.release_failed_order(cb, r, u)
+				end
+			end
+		end
+		for i = keep + 1, #waiting do waiting[i] = nil end
+		if keep == 0 then s.unconfirmed = nil end
+	end
 	if not p then return false end
-	local ab = p.ab
-	local timed_out = now > (p.deadline or (p.sent_at + 0.45))
-	if ab then
-		if not Entity.IsAbility(ab) then
-			s.pending = nil
-			return false
-		end
-		if (not timed_out) and Ability.IsInAbilityPhase(ab) then
-			p.saw_phase = true
-			return true
-		end
-		local cd = Ability.GetCooldown(ab) or 0
-		local ch = H.get_charges_typed(ab, p.is_item)
-		local mp_now = NPC.GetMana(u) or 0
-		local mp_spent = (p.mp_cost and p.mp_cost > 0 and p.mp_before and mp_now <= p.mp_before - p.mp_cost * 0.6)
-		if cd > (p.cd_before or 0) + 0.05 or (cd > 0 and (p.cd_before or 0) <= 0)
-			or (p.ch_before and ch and ch < p.ch_before)
-			or mp_spent
-		then
-			state.combat.widen = math.max(0, (state.combat.widen or 0) - 0.008)
-			if p.key and s.backoff then s.backoff[p.key] = 0 end
-			if p.is_turn_burst then
-				s.next_at = math.min(s.next_at or now, now)
-			end
-			s.pending = nil
-			return false
-		end
+	if phase then p.saw_phase = true end
+	if valid and not timed_out and not accepted then return true end
+	if accepted then
+		cb.widen = math.max(0, (cb.widen or 0) - 0.008)
+		if p.key and s.backoff then s.backoff[p.key] = 0 end
+		if p.is_turn_burst then s.next_at = math.min(s.next_at or now, now) end
+		s.pending = nil
+		return false
 	end
-	if (not timed_out) and now < (p.free_at or 0) then
-		return true
-	end
+	H.release_failed_order(cb, p, u)
 	if timed_out then
-		local cb = state.combat
-		if p.tag == "cc" and cb.cc_reserve_target == p.target and (cb.cc_reserve_seq or 0) == (p.seq or 0) then
-			cb.cc_reserve_until = 0
-		elseif p.tag == "sil" and cb.sil_reserve_target == p.target and (cb.sil_reserve_seq or 0) == (p.seq or 0) then
-			cb.sil_reserve_until = 0
-		elseif p.tag == "linken" and cb.linken_reserve_target == p.target and (cb.linken_reserve_seq or 0) == (p.seq or 0) then
-			cb.linken_reserve_until = 0
-		end
-		if p.prev_reserves then
-			local mp_now = NPC.GetMana(u) or 0
-			for ri = 1, #p.prev_reserves do
-				local pr = p.prev_reserves[ri]
-				local fired = false
-				if pr.ab and Entity.IsAbility(pr.ab) then
-					if Ability.IsInAbilityPhase(pr.ab) then
-						fired = true
-					else
-						local pcd = Ability.GetCooldown(pr.ab) or 0
-						local pch = H.get_charges_typed(pr.ab, pr.is_item)
-						local pmp = (pr.mp_cost and pr.mp_cost > 0 and pr.mp_before and mp_now <= pr.mp_before - pr.mp_cost * 0.6)
-						if pcd > (pr.cd_before or 0) + 0.05 or (pcd > 0 and (pr.cd_before or 0) <= 0)
-							or (pr.ch_before and pch and pch < pr.ch_before)
-							or pmp
-						then
-							fired = true
-						end
-					end
-				end
-				if not fired then
-					if pr.tag == "cc" and cb.cc_reserve_target == pr.target and (cb.cc_reserve_seq or 0) == (pr.seq or 0) then
-						cb.cc_reserve_until = 0
-					elseif pr.tag == "sil" and cb.sil_reserve_target == pr.target and (cb.sil_reserve_seq or 0) == (pr.seq or 0) then
-						cb.sil_reserve_until = 0
-					elseif pr.tag == "linken" and cb.linken_reserve_target == pr.target and (cb.linken_reserve_seq or 0) == (pr.seq or 0) then
-						cb.linken_reserve_until = 0
-					end
-				end
-			end
-		end
 		if p.key and s.backoff then
 			s.backoff[p.key] = now + (p.saw_phase and 0.12 or 0.25)
 		end
 		if ui.combo_mode and ui.combo_mode:Get() == 2 then
 			cb.widen = math.min(0.045, (cb.widen or 0) + 0.01)
 		end
-		s.pending = nil
-		return false
 	end
-	return true
+	s.pending = nil
+	return false
 end
 
 function H.is_immediate_ability(ab)
@@ -6457,7 +7474,6 @@ function H.queue_len()
 end
 
 function H.is_umbrella_dodger_busy(u, now)
-	if not (ui.umbrella_synergy and ui.umbrella_synergy:Get()) then return false end
 	local ds = _G and _G["DODGER_SLEEPS"]
 	if type(ds) == "table" then
 		local me = Heroes.GetLocal()
@@ -6499,6 +7515,7 @@ end
 function H.can_order(u, now, is_imm, is_zero_cp)
 	if not u or not Entity.IsNPC(u) or not Entity.IsAlive(u) then return false end
 	local is_cl = (u == state.clone_ref)
+	if is_cl and now < (state.clone_manual_until or 0) then return false end
 	if H.is_unit_channelling(u) then return false end
 	if H.is_umbrella_dodger_busy(u, now) then
 		if is_cl then H.log_dbg("Clone blocked: dodger_busy") end
@@ -6596,9 +7613,8 @@ function H.mark_cast_order(u, ab, now, is_imm, tag, target, cast_pos, is_zero_cp
 	local ch_before = pre and pre.ch_before or H.get_charges_typed(ab, is_item)
 	local mp_before = pre and pre.mp_before or (NPC.GetMana(u) or 0)
 	local mp_cost = pre and pre.mp_cost or (ab and (Ability.GetManaCost(ab) or 0) or 0)
-	if mp_cost > 0 then
-		H.reserve_mana(u, mp_cost, now)
-	end
+	local mana = mp_cost > 0 and H.reserve_mana(u, mp_cost, now, seq, mp_before) or nil
+	if mana then mana.ab, mana.is_item, mana.cd_before, mana.ch_before = ab, is_item, cd_before, ch_before end
 	if key ~= "" and s.cast_lock then
 		s.cast_lock[key] = now + 0.30
 	end
@@ -6644,28 +7660,12 @@ function H.mark_cast_order(u, ab, now, is_imm, tag, target, cast_pos, is_zero_cp
 		s.next_at = math.max(s.next_at or 0, now + burst_wait)
 		if ab and (turn > 0.03 or s.instant_cnt >= 2 or not s.pending) then
 			local prev_p = s.pending
-			local prev_reserves = nil
-			if prev_p then
-				if prev_p.prev_reserves then
-					prev_reserves = {}
-					for ri = 1, #prev_p.prev_reserves do
-						prev_reserves[ri] = prev_p.prev_reserves[ri]
-					end
-				end
-				if prev_p.tag == "cc" or prev_p.tag == "sil" or prev_p.tag == "linken" then
-					if not prev_reserves then prev_reserves = {} end
-					prev_reserves[#prev_reserves + 1] = {
-						ab = prev_p.ab,
-						is_item = prev_p.is_item,
-						tag = prev_p.tag,
-						target = prev_p.target,
-						seq = prev_p.seq,
-						cd_before = prev_p.cd_before,
-						ch_before = prev_p.ch_before,
-						mp_before = prev_p.mp_before,
-						mp_cost = prev_p.mp_cost,
-					}
-				end
+			local prev_reserves = prev_p and prev_p.prev_reserves or nil
+			if prev_p and (prev_p.mana or prev_p.tag == "cc" or prev_p.tag == "cc_side" or prev_p.tag == "n_aoe"
+				or prev_p.tag == "sil" or prev_p.tag == "linken" or prev_p.tag == "eblade" or prev_p.tag == "nullifier") then
+				if not prev_reserves then prev_reserves = {} end
+				prev_p.prev_reserves = nil
+				prev_reserves[#prev_reserves + 1] = prev_p
 			end
 			s.pending = {
 				ab = ab,
@@ -6677,6 +7677,7 @@ function H.mark_cast_order(u, ab, now, is_imm, tag, target, cast_pos, is_zero_cp
 				ch_before = ch_before,
 				mp_before = mp_before,
 				mp_cost = mp_cost,
+				mana = mana,
 				free_at = math.max(prev_p and prev_p.free_at or 0, now + burst_wait),
 				deadline = math.max(prev_p and prev_p.deadline or 0, now + turn + ping * 2 + 0.18 + legit_pad),
 				saw_phase = false,
@@ -6685,6 +7686,13 @@ function H.mark_cast_order(u, ab, now, is_imm, tag, target, cast_pos, is_zero_cp
 				is_turn_burst = true,
 				prev_reserves = prev_reserves,
 			}
+			if mana then mana.expire = math.max(mana.expire, s.pending.deadline) end
+			if prev_reserves then
+				for i = 1, #prev_reserves do
+					local m = prev_reserves[i].mana
+					if m then m.expire = math.max(m.expire, s.pending.deadline) end
+				end
+			end
 		end
 		s.last_seq = seq
 		return seq
@@ -6713,12 +7721,14 @@ function H.mark_cast_order(u, ab, now, is_imm, tag, target, cast_pos, is_zero_cp
 			ch_before = ch_before,
 			mp_before = mp_before,
 			mp_cost = mp_cost,
+			mana = mana,
 			free_at = now + wait_t,
 			deadline = now + cp + turn + ping * 2 + (cp > 0.02 and 0.24 or 0.12) + legit_pad,
 			saw_phase = false,
 			tag = tag,
 			target = target,
 		}
+		if mana then mana.expire = math.max(mana.expire, s.pending.deadline) end
 	end
 	s.last_seq = seq
 	return seq
@@ -6804,6 +7814,41 @@ function H.cast_target(u, ab, target, now, tag)
 	return true
 end
 
+function H.td_allowed(tag, now)
+	local mode = ui.td_policy:Get()
+	if mode == 2 or (state.td_pending_until and now < state.td_pending_until) then return false end
+	if state.clone_ref and Entity.IsNPC(state.clone_ref) and Entity.IsAlive(state.clone_ref) then return false end
+	if tag == "ult" then return ui.abilities_main:Get("arc_warden_tempest_double") == true end
+	if tag == "ult_cl" then
+		return ui.clone_spawn_for_combo:Get() and (ui.clone_key_mode:Get() == 0 or ui.td_repeat:Get()
+			or (state.td_window ~= nil and now <= state.td_window))
+	end
+	if tag == "ult_df" then return ui.td_field:Get() end
+	if tag == "ult_save" then return ui.td_save:Get() end
+	if tag == "ult_push" then return ui.escape_use_ult:Get() end
+	if tag == "blk_ult" or tag == "blk_roll" then return mode == 0 and ui.ai_use_ult:Get() end
+	return false
+end
+
+function H.send_td(me, ult, pos, now, tag, target, detail)
+	if not H.td_allowed(tag, now) or not pos or not H.is_ability_ready(me, ult, now) then return false end
+	if not H.cast_pos(me, ult, pos, now, tag, target) then return false end
+	state.td_window = nil
+	state.td_pending_until = now + 0.55
+	state.td_last = {at = now, tag = tag, detail = detail, target = target}
+	local why = tag .. (detail and (" / " .. detail) or "")
+	H.trace_decision(me, "tempest_double", target, "ORDER", why, now)
+	H.log_dbg("R order " .. why)
+	if ui.td_notify:Get() then
+		local reason = tag == "ult" and (state.capture and L("arc_td_capture") or L("arc_combo_key"))
+			or tag == "ult_cl" and L("arc_clone_combo_key") or tag == "ult_df" and L("arc_dfield_key")
+			or tag == "ult_save" and L("arc_save_me_key") or tag == "ult_push" and L("arc_td_push")
+			or tag == "blk_roll" and L("arc_td_roll") or L("arc_td_block")
+		H.push_toast("td", L("arc_td_order"), reason, nil, nil, "panorama/images/spellicons/arc_warden_tempest_double_png.vtex_c", 2.5, now)
+	end
+	return true
+end
+
 function H.cast_pos(u, ab, pos, now, tag, target, use_minimap)
 	if not ab or not pos then return false end
 	H.check_order_ack(u, now)
@@ -6836,10 +7881,10 @@ function H.cast_pos(u, ab, pos, now, tag, target, use_minimap)
 	return true
 end
 
-function H.move_unit(u, pos, now, force, min_int, use_minimap)
+function H.move_unit(u, pos, now, force, min_int, use_minimap, min_dist)
 	if not u or not pos then return false end
 	local upos = H.get_pos(u)
-	if upos and (not force) and H.dist2d_xy(upos.x, upos.y, pos.x, pos.y) < 28 then
+	if upos and (not force) and H.dist2d_xy(upos.x, upos.y, pos.x, pos.y) < (min_dist or 28) then
 		return false
 	end
 	if not H.can_order(u, now, false) then return false end
@@ -6953,10 +7998,10 @@ function H.enemy_has_instant_escape(e)
 	if not ab_nm then return false end
 	local ab = NPC.GetAbility(e.ent, ab_nm)
 	if not ab or (Ability.GetLevel(ab) or 0) <= 0 then return false end
-	if (Ability.GetCooldown(ab) or 0) > 0.35 then return false end
+	if (Ability.GetCooldown(ab) or 0) > math.max(0.35, e.trap_rem or 0) then return false end
 	local mc = Ability.GetManaCost(ab) or 0
 	if (NPC.GetMana(e.ent) or 0) < mc then return false end
-	return true
+	return true, math.max(0, Ability.GetCastPoint(ab) or 0)
 end
 
 function H.should_skip_spark_late(u, ab, e, now)
@@ -7050,17 +8095,8 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 		end
 		is_trap = true
 	elseif smart and ui.spark_traps and ui.spark_traps:Get() and (e.trap_rem or 0) > 0 then
-		if e.trap_rem > total_delay + 0.12 then
-			return nil
-		end
-		if e.trap_rem >= cp + 0.04 then
-			if H.enemy_has_instant_escape(e) and e.trap_rem > total_delay - 0.12 then
-				return nil
-			end
-			is_trap = true
-		else
-			return nil
-		end
+		if e.trap_rem < cp + 0.04 then return nil end
+		is_trap = true
 	elseif e.invuln then
 		return nil
 	end
@@ -7276,7 +8312,18 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 		end
 	end
 
-	return H.ground_pos(px, py)
+	local pos = H.ground_pos(px, py)
+	if is_trap and not tp_mod then
+		local tick = GlobalVars and GlobalVars.GetIntervalPerTick and GlobalVars.GetIntervalPerTick() or 0
+		if tick <= 0 or tick > 0.1 then tick = 1 / 30 end
+		local turn = math.max(0, NPC.GetTimeToFacePosition(u, pos) or 0)
+		local ready = total_delay + turn
+		local reserve = math.max(0.12, tick * 2)
+		local escape, escape_cp = H.enemy_has_instant_escape(e)
+		if escape then reserve = reserve + math.max(tick, think_pad - escape_cp) end
+		if e.trap_rem > ready + reserve then return nil end
+	end
+	return pos
 end
 
 function H.bm_safe_to_burst(u, e, exp_dmg, dmg_type, now, eff_dmg)
@@ -7429,7 +8476,7 @@ function H.find_double_lens(fields, ref_x, ref_y)
 			local min_r = math.min(r1, r2)
 			local half_w = (r1 + r2 - D) * 0.5
 			if D >= min_r * 1.45 and D < (r1 + r2 - 1.0) and half_w <= 48 then
-				local a = (r1 * r1 - r2 * r2 + D * D) / (2 * D)
+				local a = H.field_lens_axis(r1, r2, D)
 				local h2 = r1 * r1 - a * a
 				if h2 > 16 then
 					local ux, uy = dx / D, dy / D
@@ -7505,8 +8552,8 @@ function H.lens_attack_point(upos, tpos, atk_r, lens)
 	local best_x, best_y, best_d = nil, nil, 1e9
 	for i = 1, #cands do
 		local qx, qy = cands[i][1], cands[i][2]
-		if H.dist2d_xy(qx, qy, f1.x, f1.y) <= raw_r1 - 0.2
-			and H.dist2d_xy(qx, qy, f2.x, f2.y) <= raw_r2 - 0.2
+		if H.dist2d_xy(qx, qy, f1.x, f1.y) <= raw_r1 - 0.8
+			and H.dist2d_xy(qx, qy, f2.x, f2.y) <= raw_r2 - 0.8
 			and H.dist2d_xy(qx, qy, tpos.x, tpos.y) <= atk_r
 			and H.is_walkable(qx, qy)
 		then
@@ -7585,14 +8632,14 @@ function H.bubble_stay_pos(u, target_pos, atk_r, now, is_clone, force_stay, e)
 				if in_f1 and in_f2 and H.dist2d_xy(upos.x, upos.y, target_pos.x, target_pos.y) <= atk_r then
 					return nil, true, false
 				end
-				return lp, true, true
+				return lp, true, true, 0.25
 			end
 		end
 		if in_f1 and in_f2 then
 			return nil, true, false
 		end
 		if H.is_walkable(lens.mx, lens.my) then
-			return H.ground_pos(lens.mx, lens.my), true, true
+			return H.ground_pos(lens.mx, lens.my), true, true, 0.25
 		end
 		return nil, true, false
 	end
@@ -7713,10 +8760,19 @@ function H.has_omnislash_or_duel(u)
 	return nil
 end
 
+function H.field_offsets(r1, r2)
+	local depth = H.clamp(ui.dfield_overlap:Get(), 2, 25)
+	return r1 - depth, r2 - depth
+end
+
+function H.field_lens_axis(r1, r2, sep)
+	return (r1 * r1 - r2 * r2 + sep * sep) / (2 * sep)
+end
+
 function H.solve_double_field(me, clone, now)
 	local w_me = NPC.GetAbility(me, "arc_warden_magnetic_field")
 	local w_cl = clone and NPC.GetAbility(clone, "arc_warden_magnetic_field") or nil
-	if not (H.is_ability_ready(me, w_me) and H.is_ability_ready(clone, w_cl)) then
+	if not (H.is_ability_ready(me, w_me, now) and H.is_ability_ready(clone, w_cl, now)) then
 		return nil
 	end
 	local mpos = H.get_pos(me)
@@ -7727,10 +8783,7 @@ function H.solve_double_field(me, clone, now)
 	local r2 = H.ability_sv(w_cl, "radius", 300) + H.unit_aoe_bonus(clone)
 	local cr_me = H.ability_range(me, w_me, 900)
 	local cr_cl = H.ability_range(clone, w_cl, 900)
-	local ov = H.clamp(ui.dfield_overlap and ui.dfield_overlap:Get() or 3, 0, 25)
-	local ov_eff = math.max(ov, 1.5)
-	local off1 = H.clamp(r1 - ov_eff, r1 * 0.50, r1 - 1.5)
-	local off2 = H.clamp(r2 - ov_eff, r2 * 0.50, r2 - 1.5)
+	local off1, off2 = H.field_offsets(r1, r2)
 
 	local ax, ay = mpos.x, mpos.y
 
@@ -7779,7 +8832,7 @@ function H.solve_double_field(me, clone, now)
 				end
 			end
 			local align = math.abs(ux * pri_dx + uy * pri_dy)
-			sc = sc + align * 950
+			sc = sc + (1 - align) * 55
 			if sc > best_score then
 				best_score = sc
 				best_c1 = H.ground_pos(c1x, c1y)
@@ -7845,7 +8898,8 @@ function H.needs_auto_double_field(me, clone, fields, now)
 end
 
 function H.tick_double_field(me, clone, in_combo, now)
-	local key_down = ui.dfield_key and ui.dfield_key:IsDown() and not Input.IsInputCaptured()
+	if clone and now < (state.clone_manual_until or 0) then return false end
+	local key_down = ui.dfield_key and ui.dfield_key:IsDown() and not state.capture_wait_up and not Input.IsInputCaptured()
 	local mpos = H.get_pos(me)
 	if not mpos or not Entity.IsAlive(me) then return false end
 
@@ -7853,22 +8907,24 @@ function H.tick_double_field(me, clone, in_combo, now)
 	local fields = H.active_fields_list(now)
 	local want_auto = (not key_down) and in_combo and H.needs_auto_double_field(me, clone, fields, now)
 	if not (key_down or want_auto) then
+		df.wait_since = nil
 		df.active = false
 		return false
 	end
 
 	local cur_lens = H.find_double_lens(fields, mpos.x, mpos.y)
 	if cur_lens and H.dist2d_xy(mpos.x, mpos.y, cur_lens.mx, cur_lens.my) <= 340 then
+		df.wait_since = nil
 		df.active = true
 		if key_down then
 			local e_near = H.pick_target(me, mpos, state.combat.target, now)
 			local tpos = e_near and H.ground_pos(e_near.x, e_near.y) or nil
-			local p_me = H.bubble_stay_pos(me, tpos, H.attack_range(me), now, false, true)
+			local p_me, _, _, step_min = H.bubble_stay_pos(me, tpos, H.attack_range(me), now, false, true)
 			if p_me then
 				if e_near and H.bm_blocks_attack(me, e_near, now) then
 					H.bm_hold_fire(me, e_near, now, p_me, true, mpos, H.attack_range(me), H.dist2d_xy(mpos.x, mpos.y, e_near.x, e_near.y))
 				else
-					H.move_unit(me, p_me, now, false)
+					H.move_unit(me, p_me, now, false, nil, nil, step_min)
 				end
 			elseif e_near and H.bm_blocks_attack(me, e_near, now) then
 				H.bm_hold_fire(me, e_near, now, nil, true, mpos, H.attack_range(me), H.dist2d_xy(mpos.x, mpos.y, e_near.x, e_near.y))
@@ -7888,7 +8944,7 @@ function H.tick_double_field(me, clone, in_combo, now)
 		return false
 	end
 
-	if (now - (df.pair_sent_at or 0)) < 0.65 then
+	if (now - (df.pair_sent_at or -999)) < 0.65 then
 		if key_down and clone then
 			state.clone_handled_tick = (GlobalVars and GlobalVars.GetServerTick) and GlobalVars.GetServerTick() or -1
 			state.clone_in_main_combo = true
@@ -7899,11 +8955,10 @@ function H.tick_double_field(me, clone, in_combo, now)
 	if not clone then
 		if key_down then
 			local ult = NPC.GetAbility(me, "arc_warden_tempest_double")
-			if H.is_ability_ready(me, ult) and H.can_order(me, now, false) then
+			if H.td_allowed("ult_df", now) and H.is_ability_ready(me, ult, now) and H.can_order(me, now, false) then
 				local wx, wy = H.nearest_walkable_pos(mpos.x + 120, mpos.y + 60, 220)
 				local sp = wx and H.ground_pos(wx, wy) or mpos
-				H.cast_pos(me, ult, sp, now, "ult_df", nil)
-				return true
+				if H.send_td(me, ult, sp, now, "ult_df", nil) then return true end
 			end
 			local w_me = NPC.GetAbility(me, "arc_warden_magnetic_field")
 			if H.is_ability_ready(me, w_me) and H.can_order(me, now, false) then
@@ -7927,6 +8982,7 @@ function H.tick_double_field(me, clone, in_combo, now)
 
 	local sol = H.solve_double_field(me, clone, now)
 	if not sol then
+		df.wait_since = nil
 		if #fields >= 1 then
 			local f1, f1_d = nil, 1e9
 			for fi = 1, #fields do
@@ -7951,8 +9007,7 @@ function H.tick_double_field(me, clone, in_combo, now)
 					local ppos = H.get_pos(partner)
 					local cr = H.ability_range(partner, pab, 900)
 					local r2 = H.ability_sv(pab, "radius", 300) + H.unit_aoe_bonus(partner)
-					local ov = H.clamp(ui.dfield_overlap and ui.dfield_overlap:Get() or 3, 0, 25)
-					local ov_eff = math.max(ov, 1.5)
+					local off1, off2 = H.field_offsets(r1, r2)
 					local dx, dy = mpos.x - f1.x, mpos.y - f1.y
 					local d1 = math.sqrt(dx * dx + dy * dy)
 					if d1 <= r1 + 15 then
@@ -7975,15 +9030,23 @@ function H.tick_double_field(me, clone, in_combo, now)
 								ux, uy = (mpos.x - ne.x) / nd, (mpos.y - ne.y) / nd
 							end
 						end
-						local sep = math.max(r1 * 0.5 + r2 * 0.5, r1 + r2 - 2 * ov_eff)
+						local sep = off1 + off2
 						local c2x = f1.x + ux * sep
 						local c2y = f1.y + uy * sep
-						local lens_x = f1.x + ux * (sep * 0.5)
-						local lens_y = f1.y + uy * (sep * 0.5)
-						local me_ms = math.max(250, NPC.GetMoveSpeed(me) or 310)
+						local axis = H.field_lens_axis(r1, r2, sep)
+						local lens_x = f1.x + ux * axis
+						local lens_y = f1.y + uy * axis
+						local me_ms = math.max(1, NPC.GetMoveSpeed(me) or 310)
 						local walk_eta = H.dist2d_xy(mpos.x, mpos.y, lens_x, lens_y) / me_ms
 						local f1_rem = (f1.die_time or now) - now
-						if ppos and H.dist2d_xy(ppos.x, ppos.y, c2x, c2y) <= cr - 8 and walk_eta + 0.35 < f1_rem then
+						local cast_eta = H.impact_time(partner, pab, "arc_warden_magnetic_field", { x = c2x, y = c2y })
+						local ready_eta = cast_eta + walk_eta
+						if partner ~= me and NPC.IsRunning(me) then
+							local turn = NPC.GetTimeToFacePosition(me, H.ground_pos(lens_x, lens_y))
+							if turn and turn <= 0.001 then ready_eta = math.max(walk_eta, cast_eta) end
+						end
+						if ppos and H.dist2d_xy(ppos.x, ppos.y, c2x, c2y) <= cr - 8
+							and H.is_walkable(lens_x, lens_y) and ready_eta + 0.15 < f1_rem then
 							if H.cast_pos(partner, pab, H.ground_pos(c2x, c2y), now, "dfield2", nil) then
 								df.active = true
 								df.pair_sent_at = now
@@ -8012,12 +9075,14 @@ function H.tick_double_field(me, clone, in_combo, now)
 	end
 
 	if not (H.can_order(me, now, false) and H.can_order(clone, now, false)) then
+		df.wait_since = df.wait_since or now
 		if key_down then
 			state.clone_handled_tick = (GlobalVars and GlobalVars.GetServerTick) and GlobalVars.GetServerTick() or -1
 			state.clone_in_main_combo = true
 		end
 		return key_down
 	end
+	df.wait_since = nil
 	df.c1 = sol.c1
 	df.c2 = sol.c2
 	df.anchor = sol.anchor
@@ -8030,7 +9095,7 @@ function H.tick_double_field(me, clone, in_combo, now)
 		df.protect_until = now + 1.2
 		state.clone_handled_tick = (GlobalVars and GlobalVars.GetServerTick) and GlobalVars.GetServerTick() or -1
 		state.clone_in_main_combo = true
-		H.log_dbg("Double Field placed overlap=" .. tostring(ui.dfield_overlap:Get()))
+		H.log_dbg(string.format("W pair depth=%d c1=(%.0f,%.0f) c2=(%.0f,%.0f)", ui.dfield_overlap:Get(), sol.c1.x, sol.c1.y, sol.c2.x, sol.c2.y))
 	elseif c1_ok or c2_ok then
 		df.active = false
 		df.pair_sent_at = now
@@ -8039,6 +9104,23 @@ function H.tick_double_field(me, clone, in_combo, now)
 		end
 	end
 	return key_down
+end
+
+function H.field_chase_ok(u, ab, upos, e, atk_r, cx, cy, inner)
+	local dx, dy = e.x - upos.x, e.y - upos.y
+	local d = math.sqrt(dx * dx + dy * dy)
+	if d <= 1 or (e.cc_rem or 0) >= 0.4 or e.has_flux then return true end
+	local nx, ny = dx / d, dy / d
+	local speed = (e.vx or 0) * nx + (e.vy or 0) * ny
+	if speed <= 0 then return true end
+	local delay = H.impact_time(u, ab, "arc_warden_magnetic_field", {x=cx, y=cy})
+	local gap = d + speed * math.max(0, delay - (e.cc_rem or 0)) - atk_r
+	if gap <= 0 then return true end
+	local ms = NPC.GetMoveSpeed(u) or 0
+	if ms <= speed then return false end
+	local t = gap / (ms - speed)
+	if t >= H.ability_sv(ab, "duration", 4) then return false end
+	return H.dist2d_xy(upos.x + nx * ms * t, upos.y + ny * ms * t, cx, cy) <= inner
 end
 
 function H.try_single_field(u, partner, e, now)
@@ -8067,6 +9149,10 @@ function H.try_single_field(u, partner, e, now)
 		return false
 	end
 
+	local df = state.combat.dfield
+	if now - (df.pair_sent_at or -999) < 0.65 or (df.wait_since and now - df.wait_since < 0.40) then return false end
+	if state.td_pending_until and now < state.td_pending_until and state.td_last and state.td_last.tag == "ult"
+		and ui.dfield_auto:Get() then return false end
 	local fields = H.active_fields_list(now)
 	local expiring_cover = false
 	for i = 1, #fields do
@@ -8133,15 +9219,7 @@ function H.try_single_field(u, partner, e, now)
 		if dist_t > atk_r + r * 0.72 then
 			return false
 		end
-		if ui.field_no_waste and ui.field_no_waste:Get()
-			and dist_t > atk_r + 140 and (e.cc_rem or 0) < 0.4 and (not e.has_flux) and (e.spd or 0) > 480
-		then
-			local dir_x = (e.x - upos.x) / math.max(1, dist_t)
-			local dir_y = (e.y - upos.y) / math.max(1, dist_t)
-			if ((e.vx or 0) * dir_x + (e.vy or 0) * dir_y) > 360 then
-				return false
-			end
-		end
+
 	end
 
 	local gx, gy, gcnt = upos.x, upos.y, 1
@@ -8213,22 +9291,29 @@ function H.try_single_field(u, partner, e, now)
 		cy = upos.y + (dy / dl) * off
 	end
 
-	if H.dist2d_xy(upos.x, upos.y, cx, cy) > r - 18 then
+	local inner = math.max(40, r - edge_m)
+	if H.dist2d_xy(upos.x, upos.y, cx, cy) > inner then
 		local dx, dy = cx - upos.x, cy - upos.y
 		local dl = math.max(1, math.sqrt(dx * dx + dy * dy))
-		cx = upos.x + (dx / dl) * (r - 22)
-		cy = upos.y + (dy / dl) * (r - 22)
+		cx = upos.x + (dx / dl) * inner
+		cy = upos.y + (dy / dl) * inner
 	end
 
 	local cast_r = H.ability_range(u, ab, 900)
 	if H.dist2d_xy(upos.x, upos.y, cx, cy) > cast_r then
 		cx, cy = upos.x, upos.y
 	end
+	if e and not melee_threat and not close_any and not has_near_partner and fmode ~= 1
+		and ui.field_no_waste:Get() and not H.field_chase_ok(u, ab, upos, e, atk_r, cx, cy, inner) then
+		H.trace_decision(u, "field", e.ent, "SKIP", "chase_outside", now)
+		return false
+	end
 	if H.cast_pos(u, ab, H.ground_pos(cx, cy), now, "field", nil) then
 		local zones = state.combat.dfield.sent_zones or {}
 		zones[#zones + 1] = { x = cx, y = cy, r = r, at = now }
 		state.combat.dfield.sent_zones = zones
 		state.combat.dfield.first_sent_at = now
+		H.trace_decision(u, "field", e and e.ent or nil, "CAST", "single", now)
 		return true
 	end
 	return false
@@ -8381,14 +9466,18 @@ function H.solve_td_spawn_pos(me, e)
 	return H.ground_pos(best_x, best_y)
 end
 
-function H.can_target_spell(e, pierces_bkb, is_single_target, is_burst, u, exp_dmg, now, eff_dmg)
+function H.can_target_spell(e, pierces_bkb, is_single_target, is_burst, u, exp_dmg, now, eff_dmg, item_id)
 	if not e or not e.ent then return false end
 	if e.invuln then return false end
 	if (not pierces_bkb) and ui.respect_bkb:Get() and (e.debuff_immune or e.magic_immune) then
 		return false
 	end
-	if is_single_target and ui.respect_lotus:Get() and (e.lotus or e.counterspell or e.mirror) then
-		return false
+	if is_single_target and ui.respect_lotus:Get() then
+		if e.counterspell and (not ui.guard_counter or ui.guard_counter:Get()) then return false end
+		if e.mirror and (not ui.guard_mirror or ui.guard_mirror:Get()) then return false end
+		if e.lotus then
+			if not item_id or not ui.lotus_block or not K.lotus_set[item_id] or ui.lotus_block:Get(item_id) ~= false then return false end
+		end
 	end
 	if is_burst and ui.respect_bm:Get() and e.blade_mail then
 		if u then
@@ -8563,7 +9652,7 @@ function H.try_fallen_sky_combat(u, e, now, dist, is_clone)
 	local it = NPC.GetItem(u, "item_fallen_sky", true)
 	if not H.is_item_ready(u, it, now) then return false end
 	local cb = state.combat
-	if cb.cc_reserve_target == e.ent and now < (cb.cc_reserve_until or 0) then return false end
+	if not (e.channeling and cb.cc_reserve_root) and cb.cc_reserve_target == e.ent and now < (cb.cc_reserve_until or 0) then return false end
 	local cc_rem = e.cc_rem or 0
 	if cc_rem > 1.15 then return false end
 	if not is_clone and not (cc_rem >= 0.45 or e.channeling) then return false end
@@ -8583,6 +9672,8 @@ function H.try_fallen_sky_combat(u, e, now, dist, is_clone)
 	if main_ok and H.dist2d_xy(upos.x, upos.y, lx, ly) <= cr_fs and H.is_landing_safe(u, lx, ly, e.ent) then
 		if H.cast_pos(u, it, H.ground_pos(lx, ly), now, "n_aoe", e.ent) then
 			cb.cc_reserve_target = e.ent
+			cb.cc_reserve_hex = false
+			cb.cc_reserve_root = false
 			cb.cc_reserve_until = now + 0.75
 			cb.cc_reserve_seq = H.order_slot(u).last_seq or 0
 			return true
@@ -9034,7 +10125,8 @@ function H.try_smart_saves(u, e, now)
 		end
 	end
 
-	if hp_pct <= 0.45 and e and (not disarmed) and (not e.ethereal) and (not e.invuln) and (not H.bm_blocks_attack(u, e, now)) and ui.use_items:Get("item_satanic") then
+	local sat_low = ui.sat_low and ui.sat_low:Get() or 45
+	if sat_low > 0 and hp_pct <= sat_low / 100 and e and (not disarmed) and (not e.ethereal) and (not e.invuln) and (not H.bm_blocks_attack(u, e, now)) and ui.use_items:Get("item_satanic") then
 		local sat = H.find_item(u, "item_satanic")
 		if H.is_item_ready(u, sat, now) and H.dist2d_xy(upos.x, upos.y, e.x, e.y) <= H.attack_range(u) + 80 then
 			if H.cast_no_target(u, sat, now, "satanic", nil) then return true end
@@ -9045,8 +10137,9 @@ function H.try_smart_saves(u, e, now)
 		local bkb = H.find_item(u, "item_black_king_bar")
 		if H.is_item_ready(u, bkb) then
 			local min_e = ui.bkb_enemies and ui.bkb_enemies:Get() or 2
-			local near = H.count_enemies_near(upos.x, upos.y, 760)
-			local emerg = (hp_pct <= 0.40 and near >= 1)
+			local near = H.count_enemies_near(upos.x, upos.y, ui.bkb_radius and ui.bkb_radius:Get() or 760)
+			local low = ui.bkb_low and ui.bkb_low:Get() or 40
+			local emerg = (low > 0 and hp_pct <= low / 100 and near >= 1)
 			local off_ok = (min_e > 0 and near >= min_e)
 			if emerg or off_ok then
 				if H.cast_no_target(u, bkb, now, "bkb", nil) then
@@ -9066,8 +10159,9 @@ end
 
 function H.try_linken_break(u, e, now)
 	if not e or not e.linken or e.invuln then return false end
-	if ui.respect_lotus:Get() and (e.lotus or e.counterspell or e.mirror) then
-		H.trace_decision(u, "linken", e.ent, "SKIP", e.mirror and "mirror" or "lotus", now)
+	local guarded = ui.respect_lotus:Get() and (e.counterspell or e.mirror or e.lotus)
+	if guarded and ((e.counterspell and ui.guard_counter:Get()) or (e.mirror and ui.guard_mirror:Get())) then
+		H.trace_decision(u, "linken", e.ent, "SKIP", (e.counterspell and ui.guard_counter:Get()) and "counterspell" or "mirror", now)
 		return false
 	end
 	local cb = state.combat
@@ -9078,7 +10172,7 @@ function H.try_linken_break(u, e, now)
 	if not upos then return false end
 	local dist = H.dist2d_xy(upos.x, upos.y, e.x, e.y)
 	local bkb_on = ui.respect_bkb:Get() and (e.debuff_immune or e.magic_immune)
-	if (not bkb_on) and ui.use_neutrals and ui.use_neutrals:Get() then
+	if not (guarded and e.lotus) and (not bkb_on) and ui.use_neutrals and ui.use_neutrals:Get() then
 		local poppers = {
 			{ "item_psychic_headband", 650 },
 			{ "item_brick", 600 },
@@ -9105,7 +10199,9 @@ function H.try_linken_break(u, e, now)
 		local nm = list[i]
 		local pierces = (nm == "item_nullifier")
 		local disrupts_cc = (nm == "item_cyclone" or nm == "item_wind_waker" or nm == "item_force_staff" or nm == "item_hurricane_pike")
-		if (not bkb_on or pierces) and (not (e.allied_big_cc and disrupts_cc)) then
+		local manual = nm == "item_bloodthorn" and ui.bt_hex_mode:Get() == 5
+		if not manual and (not bkb_on or pierces) and not (e.allied_big_cc and disrupts_cc)
+			and (not guarded or H.can_target_spell(e, true, true, false, nil, nil, now, nil, nm)) then
 			if nm == "arc_warden_flux" then
 				local ab = NPC.GetAbility(u, "arc_warden_flux")
 				if H.is_ability_ready(u, ab, now) and dist <= H.flux_range(u, ab) then
@@ -9119,7 +10215,12 @@ function H.try_linken_break(u, e, now)
 				end
 			else
 				local it = H.find_item(u, nm)
-				local cr = (nm == "item_hurricane_pike") and (425 + (NPC.GetCastRangeBonus(u) or 0)) or H.ability_range(u, it, 800)
+				local cr = H.ability_range(u, it, 800)
+				if nm == "item_hurricane_pike" then
+					cr = H.ability_sv(it, "cast_range_enemy", 425) + (NPC.GetCastRangeBonus(u) or 0)
+				elseif nm == "item_force_staff" then
+					cr = H.ability_sv(it, "enemy_cast_range", 850) + (NPC.GetCastRangeBonus(u) or 0)
+				end
 				if H.is_item_ready(u, it, now) and dist <= cr then
 					if H.cast_target(u, it, e.ent, now, "linken") then
 						cb.linken_reserve_target = e.ent
@@ -9150,7 +10251,7 @@ function H.try_blink_gapclose(u, e, now, is_clone, partner)
 	local cr = H.ability_range(u, blink, 1200)
 	if cr <= 0 then cr = 1200 end
 	local ult = (not is_clone) and (not (partner and Entity.IsAlive(partner))) and NPC.GetAbility(u, "arc_warden_tempest_double") or nil
-	local relay_ready = (ui.blink_td_relay and ui.blink_td_relay:Get()) and ult and H.is_ability_ready(u, ult, now) and ui.abilities_main:Get("arc_warden_tempest_double")
+	local relay_ready = (ui.blink_td_relay and ui.blink_td_relay:Get()) and ult and H.is_ability_ready(u, ult, now) and H.td_allowed("ult", now)
 	local max_reach = relay_ready and (cr + 700 + atk_r * 0.80) or (cr + atk_r * 0.90)
 	if dist > max_reach then return false end
 	local desired = (bmode == 1) and (atk_r * 0.78) or (atk_r * 0.85)
@@ -9202,7 +10303,7 @@ function H.impact_time(u, ab, name, e)
 		local upos = H.get_pos(u)
 		local dist = upos and H.dist2d_xy(upos.x, upos.y, e.x, e.y) or 600
 		local def_spd = (name == "item_nullifier") and 1800 or ((name == "item_ethereal_blade" or name == "item_brick" or name == "item_crippling_crossbow") and 1400 or 1500)
-		local spd = (name == "item_rod_of_atos" or name == "item_brick" or name == "item_crippling_crossbow") and H.ability_sv(ab, "projectile_speed", def_spd) or def_spd
+		local spd = H.ability_sv(ab, "projectile_speed", def_spd)
 		dly = dly + dist / math.max(300, spd)
 	elseif name == "item_gungir" then
 		dly = dly + H.ability_sv(ab, "impact_delay", 0.30)
@@ -9246,9 +10347,9 @@ function H.try_pike_combat(u, e, now)
 	local upos = H.get_pos(u)
 	if not upos then return false end
 	local dist = H.dist2d_xy(upos.x, upos.y, e.x, e.y)
-	local cr = 425 + (NPC.GetCastRangeBonus(u) or 0)
+	local cr = H.ability_sv(pike, "cast_range_enemy", 425) + (NPC.GetCastRangeBonus(u) or 0)
 	if dist > cr then return false end
-	if not H.can_target_spell(e, false, true, false) then return false end
+	if not H.can_target_spell(e, false, true, false, nil, nil, now, nil, "item_hurricane_pike") then return false end
 	if e.linken then return false end
 	local fields = H.active_fields_list(now)
 	for fi = 1, #fields do
@@ -9295,41 +10396,122 @@ end
 
 function H.enemy_evasion(e)
 	if not e or not e.ent then return 0 end
-	local prop = 0
 	if NPC.GetModifierProperty and Enum.ModifierFunction and Enum.ModifierFunction.MODIFIER_PROPERTY_EVASION_CONSTANT then
-		prop = NPC.GetModifierProperty(e.ent, Enum.ModifierFunction.MODIFIER_PROPERTY_EVASION_CONSTANT) or 0
-	end
-	if prop >= 10 then
-		return math.min(100, prop)
+		local prop = NPC.GetModifierProperty(e.ent, Enum.ModifierFunction.MODIFIER_PROPERTY_EVASION_CONSTANT)
+		if type(prop) == "number" then return math.max(0, math.min(100, prop)) end
 	end
 	if NPC.HasModifier(e.ent, "modifier_windrunner_windrun")
-		or NPC.HasModifier(e.ent, "modifier_arc_warden_magnetic_field_evasion")
-	then
-		return 100
-	end
-	if NPC.HasModifier(e.ent, "modifier_phantom_assassin_blur_active") then
-		return 50
-	end
-	if H.find_item(e.ent, "item_butterfly") then
-		return 35
-	end
-	if H.find_item(e.ent, "item_radiance") then
-		return 15
-	end
-	return math.max(0, math.min(100, prop))
+		or NPC.HasModifier(e.ent, "modifier_arc_warden_magnetic_field_evasion") then return 100 end
+	local bf = H.find_item(e.ent, "item_butterfly")
+	local rad = H.find_item(e.ent, "item_radiance")
+	local b = bf and H.ability_sv(bf, "bonus_evasion", 30) or 0
+	local r = rad and H.ability_sv(rad, "evasion", 25) or 0
+	return 100 * (1 - (1 - b / 100) * (1 - r / 100))
 end
 
-function H.should_cast_bloodthorn(u, partner, e, now, is_clone)
+function H.bt_window_hits(actor, e, now, win, opens, ping, owner, shots)
+	local hits, early, last_release = 0, 0, 0
+	if type(shots) == "table" then
+		for i = 1, #shots do
+			local hit = shots[i]
+			if hit.attacker == actor then
+				local eta = hit.time_to_damage - now
+				if eta > 0 and eta < win then
+					if eta > opens then hits = hits + 1 else early = early + 1 end
+				end
+				if type(hit.anim_time) == "number" and hit.anim_time <= now then last_release = math.max(last_release, hit.anim_time) end
+			end
+		end
+	end
+	if not owner and (not state.clone_in_main_combo or state.combat.target ~= e.ent) then return hits, early end
+	if actor == state.clone_ref and now < (state.clone_manual_until or 0) then return hits, early end
+	if NPC.IsStunned and NPC.IsStunned(actor) then return hits, early end
+	local ms = Enum and Enum.ModifierState
+	if NPC.HasState and ms and (NPC.HasState(actor, ms.MODIFIER_STATE_DISARMED)
+		or NPC.HasState(actor, ms.MODIFIER_STATE_HEXED) or NPC.HasState(actor, ms.MODIFIER_STATE_COMMAND_RESTRICTED)
+		or NPC.HasState(actor, ms.MODIFIER_STATE_OUT_OF_GAME) or NPC.HasState(actor, ms.MODIFIER_STATE_NIGHTMARED)
+		or NPC.HasState(actor, ms.MODIFIER_STATE_FROZEN) or NPC.HasState(actor, ms.MODIFIER_STATE_FEARED)
+		or NPC.HasState(actor, ms.MODIFIER_STATE_TAUNTED)) then return hits, early end
+	if H.is_unit_channelling and H.is_unit_channelling(actor) then return hits, early end
+	if not owner and H.is_umbrella_dodger_busy and H.is_umbrella_dodger_busy(actor, now) then return hits, early end
+	if e.blade_mail and H.bm_blocks_attack(actor, e, now) then return hits, early end
+	local pos = H.get_pos(actor)
+	if not pos then return hits, early end
+	local idx = Entity.GetIndex(actor)
+	local dist = H.dist2d_xy(pos.x, pos.y, e.x, e.y)
+	local volley = state.combat.pike_volley_until
+	if dist > H.attack_range(actor) and not (volley and now < (volley[idx] or 0)) then return hits, early end
+	local order = state.orders and state.orders[idx]
+	local pending = order and order.pending
+	local free = math.max(0, (order and order.next_at or 0) - now, (pending and pending.free_at or 0) - now)
+	if not owner and H.is_unit_in_cast_phase and H.is_unit_in_cast_phase(actor)
+		and (not pending or (pending.free_at or 0) <= now) then return hits, early end
+	if free >= win then return hits, early end
+	local spa = NPC.GetSecondsPerAttack(actor, false) or 0
+	if spa <= 0 then return hits, early end
+	local speed = NPC.GetAttackProjectileSpeed and NPC.GetAttackProjectileSpeed(actor)
+	local flight = dist / (speed and speed > 0 and speed or 900)
+	if flight >= win then return hits, early end
+	local dp = _G and _G["LIB_DAMAGE_PREDICTION"]
+	local info = dp and dp.my_units_info and dp.my_units_info[actor]
+	local point = info and info.attack_point
+	if not (type(point) == "number" and point > 0 and point < spa
+		and type(info.between_attack_time) == "number" and math.abs(info.between_attack_time - spa) <= 0.01) then
+		point = (NPC.GetAttackAnimPoint and NPC.GetAttackAnimPoint(actor) or 0.3) * spa / 1.7
+	end
+	local a = state.atk and state.atk[idx]
+	local swing = dp and dp.unit_attack and dp.unit_attack[actor]
+	local ready = math.max(0, (a and a.next_ready_at or 0) - now)
+	if last_release > 0 then ready = math.max(ready, last_release + spa - point - now) end
+	local start = swing and swing.start_anim_time
+	if type(start) == "number" and start <= now then ready = math.max(ready, start + spa - now) end
+	local release = a and not a.released and a.start_at and a.start_at + point
+	if not a and type(start) == "number" and start <= now then release = start + point end
+	local same = (swing and swing.target == e.ent) or (not swing and order and order.last_atk_idx and order.last_atk_idx == Entity.GetIndex(e.ent))
+	local first, natural
+	local winding = same and not pending and release and release > now and release > last_release
+	if not owner and winding then
+		first = release - now + flight
+	else
+		local turn = owner and (opens - ping) or (NPC.GetTimeToFacePosition and NPC.GetTimeToFacePosition(actor, H.ground_pos(e.x, e.y)) or 0)
+		if owner then
+			natural = winding and (release - now + flight) or (math.max(ready, free + opens) + point + flight)
+			local cm = ui.combo_mode and ui.combo_mode:Get() or 0
+			if not state.bg_mode and cm ~= 1 and ui.fast_orders and ui.fast_orders:Get() then
+				free = math.max(free, cm == 2 and 0.042 or 0.050, turn + math.min(0.06, ping) + (cm == 2 and 0.018 or 0.028))
+			else
+				local gap = H.unit_order_gap and H.unit_order_gap(now, false) or 0.05
+				free = math.max(free, (turn > 0.03 and turn or 0) + gap + (cm == 2 and 0 or 0.015))
+			end
+			first = math.max(ready, opens, free + ping) + point + flight
+		else
+			first = math.max(ready, free + turn + ping) + point + flight
+		end
+	end
+	if actor == state.clone_ref and H.double_remaining then
+		local rem = H.double_remaining(actor, now)
+		if rem > 0 then win = math.min(win, rem + flight) end
+	end
+	local count = math.max(0, math.ceil((win - first) / spa - 1e-8))
+	local extra = natural and math.max(0, math.ceil((win - natural) / spa - 1e-8) - count) or 0
+	local before = math.min(count, math.max(0, math.floor((opens - first) / spa + 1e-8) + 1))
+	return hits + count - before, early + before, extra
+end
+
+function H.should_cast_bloodthorn(u, partner, e, now, is_clone, scheduling)
 	local bt_mode = ui.bt_hex_mode and ui.bt_hex_mode:Get() or 0
 	if bt_mode == 5 then return false end
+	local confirmed, shots
 	if ui.bt_skip_dying and ui.bt_skip_dying:Get() then
-		if H.get_incoming_dmg(e.ent, 0.75, now) >= (e.hp or 9999) * 1.08 then
+		confirmed, shots = H.get_incoming_dmg(e.ent, 0.75, now, true)
+		if confirmed >= (e.hp or 9999) * 1.08 then
 			H.trace_decision(u, "bt", e.ent, "SKIP", "dying", now)
 			return false
 		end
 	end
 	local cb = state.combat
-	local hex_active = (e.cc_rem or 0) > 0.30 or (cb.cc_reserve_target == e.ent and now < (cb.cc_reserve_until or 0))
+	local hex_left = e.hex_rem or e.cc_rem or 0
+	local hex_active = hex_left > 0 or (cb.cc_reserve_hex and cb.cc_reserve_target == e.ent and now < (cb.cc_reserve_until or 0))
 	local is_tf = H.count_enemies_near(e.x, e.y, 1100, false, true) >= 2
 	local eff_mode = bt_mode
 	if is_tf then
@@ -9350,58 +10532,62 @@ function H.should_cast_bloodthorn(u, partner, e, now, is_clone)
 			H.trace_decision(u, "bt", e.ent, "SKIP", "hex_chain", now)
 			return false
 		end
-		if ui.bt_check_dispel and ui.bt_check_dispel:Get() and H.enemy_has_ready_dispel(e) then
-			local uhex = (ui.use_items and ui.use_items:Get("item_sheepstick")) and H.find_item(u, "item_sheepstick") or nil
-			local upos = H.get_pos(u)
-			if uhex and upos and H.is_item_ready(u, uhex, now)
-				and H.dist2d_xy(upos.x, upos.y, e.x, e.y) <= H.ability_range(u, uhex, 800)
-			then
+		local held = ui.cc_chain and ui.cc_chain:Get() and not e.channeling and ((e.cc_rem or 0) > 0.18
+			or (cb.cc_reserve_target == e.ent and now < (cb.cc_reserve_until or 0)))
+		if (held or not scheduling) and ui.bt_check_dispel and ui.bt_check_dispel:Get() and ui.use_items:Get("item_sheepstick")
+			and H.enemy_has_ready_dispel(e)
+		then
+			local function has_hex(actor)
+				if not actor or not Entity.IsAlive(actor) then return false end
+				local hex = H.find_item(actor, "item_sheepstick")
+				if not hex or not H.is_item_ready(actor, hex, now) then return false end
+				local pos = H.get_pos(actor)
+				if not pos or H.dist2d_xy(pos.x, pos.y, e.x, e.y) > H.ability_range(actor, hex, 800) then return false end
+				if not scheduling then return true end
+				return not H.ability_in_backoff(actor, hex, now)
+					and H.can_target_spell(e, false, true, false, nil, nil, now, nil, "item_sheepstick")
+					and H.can_order(actor, now, H.is_immediate_ability(hex), H.is_zero_cp_item(hex))
+			end
+			if has_hex(u) or has_hex(partner) then
 				H.trace_decision(u, "bt", e.ent, "SKIP", "wait_hex_dispel", now)
 				return false
 			end
-			if partner and Entity.IsAlive(partner) then
-				local phex = (ui.use_items and ui.use_items:Get("item_sheepstick")) and H.find_item(partner, "item_sheepstick") or nil
-				local ppos = H.get_pos(partner)
-				if phex and ppos and H.is_item_ready(partner, phex, now)
-					and H.dist2d_xy(ppos.x, ppos.y, e.x, e.y) <= H.ability_range(partner, phex, 800)
-				then
-					H.trace_decision(u, "bt", e.ent, "SKIP", "wait_hex_dispel", now)
-					return false
-				end
-			end
 		end
-		return true
+		return true, true
 	end
 	if not hex_active then
 		return true
 	end
-	local win = math.min(3.0, math.max(0.9, (e.cc_rem or 0)))
-	local armor_m = math.max(0.15, NPC.GetArmorDamageMultiplier(e.ent) or 0.7)
-	local mag_m = math.max(0.1, NPC.GetMagicalArmorDamageMultiplier(e.ent) or 0.75)
-	local ev = math.min(95, H.enemy_evasion(e)) / 100
-	local spa = math.max(0.18, NPC.GetSecondsPerAttack(u, false) or 0.65)
-	local hits = math.max(1, win / spa)
-	local ev_u = H.find_item(u, "item_monkey_king_bar") and (ev * 0.2) or ev
-	local raw_u = hits * math.max(40, NPC.GetTrueDamage(u) or 60) * armor_m
-	local base_dmg = raw_u * (1 - ev_u)
-	local bt_raw = raw_u + hits * 50 * mag_m
-	if partner and Entity.IsAlive(partner) then
-		local ppos = H.get_pos(partner)
-		if ppos and H.dist2d_xy(ppos.x, ppos.y, e.x, e.y) <= H.attack_range(partner) + 120 then
-			local p_spa = math.max(0.18, NPC.GetSecondsPerAttack(partner, false) or 0.65)
-			local p_hits = math.max(1, win / p_spa)
-			local ev_p = H.find_item(partner, "item_monkey_king_bar") and (ev * 0.2) or ev
-			local raw_p = p_hits * math.max(40, NPC.GetTrueDamage(partner) or 60) * armor_m
-			base_dmg = base_dmg + raw_p * (1 - ev_p)
-			bt_raw = bt_raw + raw_p + p_hits * 50 * mag_m
+	local win = math.min(3.0, math.max(0, hex_left))
+	if win == 0 or e.ethereal or e.invuln then return false end
+	local ping = math.max(0, H.ping_out())
+	local opens = ping + math.max(0, NPC.GetTimeToFacePosition and NPC.GetTimeToFacePosition(u, H.ground_pos(e.x, e.y)) or 0)
+	if opens >= win then return false end
+	if not confirmed then confirmed, shots = H.get_incoming_dmg(e.ent, 0.75, now, true) end
+	local armor_m = math.max(0, NPC.GetArmorDamageMultiplier(e.ent) or 0.7)
+	local mag_m = math.max(0, NPC.GetMagicalArmorDamageMultiplier(e.ent) or 0.75)
+	local ev = H.enemy_evasion(e) / 100
+	local proc = H.ability_sv(H.find_item(u, "item_bloodthorn"), "proc_damage_heroes", 50)
+	local base_dmg, bt_full = 0, 0
+	for slot = 1, 2 do
+		local actor = slot == 1 and u or partner
+		if actor and (slot == 1 or (actor ~= u and Entity.IsAlive(actor))) then
+			local hits, early, extra = H.bt_window_hits(actor, e, now, win, opens, ping, slot == 1, shots)
+			if hits + early + (extra or 0) > 0 then
+				local mkb = ev > 0 and H.find_item(actor, "item_monkey_king_bar")
+				local pierce = mkb and H.clamp(H.ability_sv(mkb, "bonus_chance", 80) / 100, 0, 1) or 0
+				local miss = ev * (1 - pierce)
+				local damage = math.max(0, NPC.GetTrueDamage(actor) or 0) * armor_m
+				base_dmg = base_dmg + (hits + early + (extra or 0)) * damage * (1 - miss)
+				bt_full = bt_full + early * damage * (1 - miss) + hits * (damage + proc * mag_m)
+			end
 		end
 	end
-	local bt_full = bt_raw * 1.30
 	local gain = bt_full - base_dmg
 	local ehp = e.hp or 9999
 	local min_gain = ui.bt_min_gain and ui.bt_min_gain:Get() or 120
-	local is_lethal = (base_dmg < ehp) and (bt_full >= ehp * 1.15)
-	local is_ev = (ev >= 0.20) and (gain >= min_gain)
+	local is_lethal = (base_dmg < ehp) and (bt_full >= ehp)
+	local is_ev = (ev >= 0.20) and (gain > 0) and (gain >= min_gain)
 	if eff_mode == 1 then
 		if not is_lethal then H.trace_decision(u, "bt", e.ent, "SKIP", "not_lethal", now) end
 		return is_lethal
@@ -9416,15 +10602,24 @@ function H.should_cast_bloodthorn(u, partner, e, now, is_clone)
 	return false
 end
 
-function H.solve_gleipnir_cluster(u, it, e, imp_t)
+function H.solve_gleipnir_cluster(u, it, e, imp_t, single)
 	local upos = H.get_pos(u)
 	local t_pred = math.min(0.4, imp_t or 0.35)
 	local px0 = e.x + (e.vx or 0) * t_pred
 	local py0 = e.y + (e.vy or 0) * t_pred
-	if not upos then return px0, py0 end
+	if not upos then return nil end
 	local rad = H.ability_sv(it, "radius", 340) + H.unit_aoe_bonus(u)
 	local cr = H.ability_range(u, it, 1100)
 	local hit_r = math.max(80, rad - 15)
+	local aim_x, aim_y = px0, py0
+	local primary_d = H.dist2d_xy(upos.x, upos.y, px0, py0)
+	if primary_d > cr then
+		local step = math.max(0, cr - 10)
+		if primary_d - step > hit_r then return nil end
+		local t = step / math.max(1, primary_d)
+		aim_x, aim_y = upos.x + (px0 - upos.x) * t, upos.y + (py0 - upos.y) * t
+	end
+	if single or not state.enemy_list or #state.enemy_list <= 1 then return aim_x, aim_y end
 	local pts = { { x = px0, y = py0 } }
 	local elist = state.enemy_list
 	for i = 1, #elist do
@@ -9440,8 +10635,8 @@ function H.solve_gleipnir_cluster(u, it, e, imp_t)
 			end
 		end
 	end
-	if #pts <= 1 then return px0, py0 end
-	local cands = { { x = px0, y = py0 } }
+	if #pts <= 1 then return aim_x, aim_y end
+	local cands = { { x = aim_x, y = aim_y } }
 	for i = 1, #pts do
 		for j = i + 1, #pts do
 			local ax, ay = pts[i].x, pts[i].y
@@ -9483,19 +10678,34 @@ function H.solve_gleipnir_cluster(u, it, e, imp_t)
 			end
 		end
 	end
-	if best_hits == 0 and H.dist2d_xy(upos.x, upos.y, px0, py0) > cr then
-		local dx, dy = px0 - upos.x, py0 - upos.y
-		local d = math.max(1, math.sqrt(dx * dx + dy * dy))
-		local step = math.max(0, cr - 10)
-		local cx, cy = upos.x + (dx / d) * step, upos.y + (dy / d) * step
-		if H.dist2d_xy(cx, cy, px0, py0) <= hit_r then
-			return cx, cy
-		end
-	end
+	if best_hits == 0 then return aim_x, aim_y end
 	return best_x, best_y
 end
 
-function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner)
+function H.item_in_flight(tag, e, now)
+	local flights = state.combat.flights
+	local active = flights and flights[tag]
+	local rec = active and active[e.ent]
+	if not rec then return false end
+	if now >= rec.until_t or (tag == "eblade" and e.has_eblade) then
+		active[e.ent] = nil
+		return false
+	end
+	return true
+end
+
+function H.reserve_flight(tag, actor, e, now, eta)
+	local cb = state.combat
+	cb.flights = cb.flights or {}
+	local active = cb.flights[tag] or {}
+	for target, rec in pairs(active) do
+		if now >= rec.until_t then active[target] = nil end
+	end
+	cb.flights[tag] = active
+	active[e.ent] = { actor = actor, seq = H.order_slot(actor).last_seq, until_t = now + eta + 0.06 }
+end
+
+function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner, run_partner)
 	local is_hold = (name == "item_sheepstick" or name == "item_bloodthorn" or name == "item_orchid" or name == "item_rod_of_atos" or name == "item_gungir" or name == "item_abyssal_blade" or name == "item_nullifier")
 	if hold_only and not is_hold then return false end
 
@@ -9511,17 +10721,18 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner)
 	local ch_override = e.channeling and (name == "item_sheepstick" or name == "item_abyssal_blade" or name == "item_bloodthorn" or name == "item_orchid")
 	local cc_res = (cb.cc_reserve_target == e.ent and now < (cb.cc_reserve_until or 0))
 	local sil_res = (cb.sil_reserve_target == e.ent and now < (cb.sil_reserve_until or 0))
-	local cc_busy = ui.cc_chain:Get() and (cc_res or ((not ch_override) and (e.cc_rem or 0) > cc_thresh))
-	local sil_busy = ui.cc_chain:Get() and (sil_res or ((not ch_override) and (e.sil_rem or 0) > 0.30))
-	local ext_ok = (ui.bt_extend_sil == nil) or ui.bt_extend_sil:Get()
-	local bt_relay = ext_ok and (cb.bt_relay_target == e.ent and now < (cb.bt_relay_until or 0)) and (e.sil_rem or 0) <= 0.25 and (not sil_res)
+	if e.channeling and sil_res and ui.cc_chain:Get() and (name == "item_rod_of_atos" or name == "item_gungir") then return false end
+	local cc_busy = ui.cc_chain:Get() and ((cc_res and not (ch_override and cb.cc_reserve_root)) or ((not ch_override) and (e.cc_rem or 0) > cc_thresh))
+
 
 	if name == "item_sheepstick" then
 		if cc_busy or e.linken then return false end
-		if not H.can_target_spell(e, false, true, false) then return false end
+		if not H.can_target_spell(e, false, true, false, nil, nil, now, nil, name) then return false end
 		if dist <= H.ability_range(u, it, 800) then
 			if H.cast_target(u, it, e.ent, now, "cc") then
 				cb.cc_reserve_target = e.ent
+				cb.cc_reserve_hex = true
+				cb.cc_reserve_root = false
 				cb.cc_reserve_until = now + math.max(0.38, imp_t + 0.16)
 				cb.cc_reserve_seq = H.order_slot(u).last_seq or 0
 				return true
@@ -9529,10 +10740,12 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner)
 		end
 	elseif name == "item_abyssal_blade" then
 		if cc_busy or e.linken then return false end
-		if not H.can_target_spell(e, true, true, false) then return false end
-		if dist <= H.ability_range(u, it, 150) then
+		if not H.can_target_spell(e, true, true, false, nil, nil, now, nil, name) then return false end
+		if dist <= H.ability_range(u, it, 175) then
 			if H.cast_target(u, it, e.ent, now, "cc") then
 				cb.cc_reserve_target = e.ent
+				cb.cc_reserve_hex = false
+				cb.cc_reserve_root = false
 				cb.cc_reserve_until = now + math.max(0.38, imp_t + 0.16)
 				cb.cc_reserve_seq = H.order_slot(u).last_seq or 0
 				return true
@@ -9540,10 +10753,12 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner)
 		end
 	elseif name == "item_rod_of_atos" then
 		if cc_busy or e.linken then return false end
-		if not H.can_target_spell(e, false, true, false) then return false end
-		if dist <= H.ability_range(u, it, 1150) then
+		if not H.can_target_spell(e, false, true, false, nil, nil, now, nil, name) then return false end
+		if dist <= H.ability_range(u, it, 1100) then
 			if H.cast_target(u, it, e.ent, now, "cc") then
 				cb.cc_reserve_target = e.ent
+				cb.cc_reserve_hex = false
+				cb.cc_reserve_root = true
 				cb.cc_reserve_until = now + math.max(0.42, imp_t + 0.18)
 				cb.cc_reserve_seq = H.order_slot(u).last_seq or 0
 				return true
@@ -9552,16 +10767,13 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner)
 	elseif name == "item_gungir" then
 		if cc_busy then return false end
 		if not H.can_target_spell(e, false, false, false) then return false end
-		if dist <= H.ability_range(u, it, 1100) then
-			local px, py
-			if ui.cluster_gleipnir and ui.cluster_gleipnir:Get() then
-				px, py = H.solve_gleipnir_cluster(u, it, e, imp_t)
-			else
-				px = e.x + (e.vx or 0) * math.min(0.4, imp_t)
-				py = e.y + (e.vy or 0) * math.min(0.4, imp_t)
-			end
+		local single = not (ui.cluster_gleipnir and ui.cluster_gleipnir:Get())
+		local px, py = H.solve_gleipnir_cluster(u, it, e, imp_t, single)
+		if px and py then
 			if H.cast_pos(u, it, H.ground_pos(px, py), now, "cc", e.ent) then
 				cb.cc_reserve_target = e.ent
+				cb.cc_reserve_hex = false
+				cb.cc_reserve_root = true
 				cb.cc_reserve_until = now + math.max(0.45, imp_t + 0.18)
 				cb.cc_reserve_seq = H.order_slot(u).last_seq or 0
 				return true
@@ -9571,41 +10783,64 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner)
 		if name == "item_bloodthorn" and (ui.bt_hex_mode and ui.bt_hex_mode:Get() or 0) == 5 then
 			return false
 		end
-		if (sil_busy and not bt_relay) or e.linken then return false end
-		if not H.can_target_spell(e, false, true, false) then return false end
-		if name == "item_bloodthorn" and (not bt_relay) and (not H.should_cast_bloodthorn(u, partner, e, now, is_clone)) then
-			return false
+		if e.linken or sil_res then return false end
+		if not H.can_target_spell(e, false, true, false, nil, nil, now, nil, name) then return false end
+		local extend = ui.bt_extend_sil == nil or ui.bt_extend_sil:Get()
+		if not extend and ((e.item_sil_rem or 0) > 0 or now < (e.bt_pause_until or 0)
+			or (cb.bt_relay_target == e.ent and now < (cb.bt_relay_until or 0))) then return false end
+		local sil_left = e.sil_rem or 0
+		if name == "item_bloodthorn" and (e.hex_rem or 0) > 0 then
+			sil_left = e.separate_sil_rem or 0
 		end
-		if name == "item_bloodthorn" and bt_relay and ui.bt_skip_dying and ui.bt_skip_dying:Get()
-			and H.get_incoming_dmg(e.ent, 0.75, now) >= (e.hp or 9999) * 1.08
-		then
-			return false
-		end
+		if ui.cc_chain:Get() and not ch_override and (sil_left > 0.30 or (e.item_sil_rem or 0) > imp_t) then return false end
 		if dist <= H.ability_range(u, it, 900) then
+			if name == "item_bloodthorn" then
+				local allowed, chain = H.should_cast_bloodthorn(u, partner, e, now, is_clone, run_partner ~= nil)
+				if not allowed then return false end
+				if chain and run_partner ~= nil and ui.use_items:Get("item_sheepstick") then
+					if H.try_item_by_name(u, "item_sheepstick", e, now, true, is_clone, partner) then return true end
+					if run_partner and partner then
+						local hex = H.find_item(partner, "item_sheepstick")
+						local pos = hex and H.get_pos(partner)
+						if pos and H.dist2d_xy(pos.x, pos.y, e.x, e.y) <= H.ability_range(partner, hex, 800)
+							and H.is_item_ready(partner, hex, now) and not H.ability_in_backoff(partner, hex, now)
+							and (not cc_busy or (not cc_res and (e.cc_rem or 0) <= math.max(0.18, H.impact_time(partner, hex, "item_sheepstick", e) + 0.04)))
+							and H.can_target_spell(e, false, true, false, nil, nil, now, nil, "item_sheepstick")
+						then
+							run_partner()
+							if (cb.cc_reserve_hex and cb.cc_reserve_target == e.ent and now < (cb.cc_reserve_until or 0))
+								or (cb.sil_reserve_target == e.ent and now < (cb.sil_reserve_until or 0))
+							then return false end
+						end
+					end
+				end
+			end
 			if H.cast_target(u, it, e.ent, now, "sil") then
 				cb.sil_reserve_target = e.ent
 				cb.sil_reserve_until = now + 0.40
 				cb.sil_reserve_seq = H.order_slot(u).last_seq or 0
-				cb.bt_relay_until = 0
+				if cb.bt_relay_target == e.ent then cb.bt_relay_until = 0 end
 				return true
 			end
 		end
 	elseif name == "item_nullifier" then
-		if e.linken then return false end
-		if not H.can_target_spell(e, true, true, false) then return false end
-		if dist <= H.ability_range(u, it, 900) and not NPC.HasModifier(e.ent, "modifier_item_nullifier_mute") then
-			return H.cast_target(u, it, e.ent, now, "nullifier")
+		if e.linken or H.item_in_flight("nullifier", e, now) then return false end
+		if not H.can_target_spell(e, true, true, false, nil, nil, now, nil, name) then return false end
+		if dist <= H.ability_range(u, it, 900) and not NPC.HasModifier(e.ent, "modifier_item_nullifier_mute")
+			and H.cast_target(u, it, e.ent, now, "nullifier")
+		then
+			H.reserve_flight("nullifier", u, e, now, imp_t)
+			return true
 		end
 	elseif name == "item_ethereal_blade" then
-		if e.linken or e.has_eblade then return false end
-		local int_v = (Entity.IsHero(u) and Hero.GetIntellectTotal) and (Hero.GetIntellectTotal(u) or 100) or 100
-		local eb_dmg = (H.ability_sv(it, "blast_damage_base", 50) + int_v * 1.5) * H.unit_spell_amp(u)
+		if e.linken or e.has_eblade or H.item_in_flight("eblade", e, now) then return false end
+		local stats = (Hero.GetStrengthTotal(u) or 0) + (Hero.GetAgilityTotal(u) or 0) + (Hero.GetIntellectTotal(u) or 0)
+		local eb_dmg = (H.ability_sv(it, "blast_damage_base", 50) + stats * H.ability_sv(it, "blast_stat_multiplier", 1)) * H.unit_spell_amp(u)
 		local eb_eff = eb_dmg * (NPC.GetMagicalArmorDamageMultiplier(e.ent) or 0.75)
-		if not H.can_target_spell(e, false, true, true, u, eb_dmg, now, eb_eff) then return false end
+		if not H.can_target_spell(e, false, true, true, u, eb_dmg, now, eb_eff, name) then return false end
 		if dist <= H.ability_range(u, it, 800) then
 			if H.cast_target(u, it, e.ent, now, "eblade") then
-				cb.eblade_target = e.ent
-				cb.eblade_land_at = now + (dist / 1400) + 0.08
+				H.reserve_flight("eblade", u, e, now, H.impact_time(u, it, name, e))
 				return true
 			end
 		end
@@ -9613,33 +10848,33 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner)
 		if e.linken then return false end
 		local dag_dmg = H.ability_sv(it, "damage", 400) * H.unit_spell_amp(u)
 		local dag_eff = dag_dmg * (NPC.GetMagicalArmorDamageMultiplier(e.ent) or 0.75)
-		if not H.can_target_spell(e, false, true, true, u, dag_dmg, now, dag_eff) then return false end
-		if ui.eblade_sync:Get() and cb.eblade_target == e.ent and now < (cb.eblade_land_at or 0) and not e.has_eblade then
+		if not H.can_target_spell(e, false, true, true, u, dag_dmg, now, dag_eff, name) then return false end
+		if ui.eblade_sync:Get() and H.item_in_flight("eblade", e, now) then
 			return false
 		end
 		if dist <= H.ability_range(u, it, 800) then
 			return H.cast_target(u, it, e.ent, now, "dagon")
 		end
 	elseif name == "item_shivas_guard" then
-		local sh_dmg = H.ability_sv(it, "blast_damage", 200) * H.unit_spell_amp(u)
+		local sh_dmg = H.ability_sv(it, "blast_damage", 225) * H.unit_spell_amp(u)
 		local sh_eff = sh_dmg * (NPC.GetMagicalArmorDamageMultiplier(e.ent) or 0.75)
 		if not H.can_target_spell(e, false, false, true, u, sh_dmg, now, sh_eff) then return false end
-		if ui.eblade_sync:Get() and cb.eblade_target == e.ent and now < (cb.eblade_land_at or 0) and not e.has_eblade then
+		if ui.eblade_sync:Get() and H.item_in_flight("eblade", e, now) then
 			return false
 		end
-		if dist <= 860 then
+		if dist <= H.ability_sv(it, "blast_radius", 840) + H.unit_aoe_bonus(u) then
 			return H.cast_no_target(u, it, now, "shiva", e.ent)
 		end
 	elseif name == "item_diffusal_blade" or name == "item_disperser" then
 		if e.linken then return false end
-		if not H.can_target_spell(e, false, true, false) then return false end
+		if not H.can_target_spell(e, false, true, false, nil, nil, now, nil, name) then return false end
 		if dist <= H.ability_range(u, it, 600) and not NPC.HasModifier(e.ent, "modifier_item_diffusal_blade_slow") then
 			return H.cast_target(u, it, e.ent, now, "diffusal")
 		end
 	elseif name == "item_harpoon" then
 		if e.linken or e.allied_big_cc then return false end
-		if not H.can_target_spell(e, false, true, false) then return false end
-		if dist <= H.ability_range(u, it, 700) and dist >= 320 then
+		if not H.can_target_spell(e, false, true, false, nil, nil, now, nil, name) then return false end
+		if dist <= H.ability_range(u, it, 700) and dist >= ui.harpoon_min:Get() then
 			return H.cast_target(u, it, e.ent, now, "harpoon")
 		end
 	elseif name == "item_mjollnir" then
@@ -9722,7 +10957,41 @@ function H.is_flux_muted_target(e)
 	return false
 end
 
-function H.tick_combat_unit(u, partner, e, now, is_clone)
+function H.try_side_hex(u, partner, e, upos, now)
+	if ui.use_items:Get("item_sheepstick") and ui.bt_reserve_hex and ui.bt_reserve_hex:Get() and partner and Entity.IsAlive(partner)
+		and (e.cc_rem or 0) > 0.35 and H.count_enemies_near(e.x, e.y, 1100) >= 2
+	then
+		local hex_u = H.find_item(u, "item_sheepstick")
+		if H.is_item_ready(u, hex_u, now) then
+			local hr = H.ability_range(u, hex_u, 800)
+			local elist = state.enemy_list
+			for ei = 1, #elist do
+				local oe = elist[ei]
+				if oe and oe.ent and oe.ent ~= e.ent and oe.visible and (not oe.is_summon)
+					and oe.channeling and (not oe.linken)
+					and (oe.cc_rem or 0) <= 0.25
+					and not (not state.combat.cc_reserve_root and state.combat.cc_reserve_target == oe.ent and now < (state.combat.cc_reserve_until or 0))
+					and H.dist2d_xy(e.x, e.y, oe.x, oe.y) <= 1100
+					and H.dist2d_xy(upos.x, upos.y, oe.x, oe.y) <= hr
+					and H.can_target_spell(oe, false, true, false, nil, nil, now, nil, "item_sheepstick")
+				then
+					if H.cast_target(u, hex_u, oe.ent, now, "cc_side") then
+						state.combat.cc_reserve_target = oe.ent
+						state.combat.cc_reserve_hex = true
+						state.combat.cc_reserve_root = false
+						state.combat.cc_reserve_until = now + 0.45
+						state.combat.cc_reserve_seq = H.order_slot(u).last_seq or 0
+						H.trace_decision(u, "hex_side", oe.ent, "CAST", "reserve_interrupt", now)
+						return true
+					end
+				end
+			end
+		end
+	end
+	return false
+end
+
+function H.tick_combat_unit(u, partner, e, now, is_clone, run_partner)
 	if not u or not Entity.IsAlive(u) or not e or not e.ent then return end
 	local cast_busy = H.check_order_ack(u, now) or H.is_unit_in_cast_phase(u)
 	local upos = H.get_pos(u)
@@ -9767,40 +11036,29 @@ function H.tick_combat_unit(u, partner, e, now, is_clone)
 	local cm = ui.combo_mode and ui.combo_mode:Get() or 0
 	local burst_fast = (not state.bg_mode) and cm ~= 1 and ui.fast_orders and ui.fast_orders:Get()
 
-	if ui.bt_reserve_hex and ui.bt_reserve_hex:Get() and partner and Entity.IsAlive(partner)
-		and (e.cc_rem or 0) > 0.35 and H.count_enemies_near(e.x, e.y, 1100) >= 2
+	if H.try_side_hex(u, partner, e, upos, now) then return end
+	if e.channeling and ui.cc_chain:Get()
+		and ((ui.use_items:Get("item_rod_of_atos") and H.is_item_ready(u, H.find_item(u, "item_rod_of_atos"), now))
+			or (ui.use_items:Get("item_gungir") and H.is_item_ready(u, H.find_item(u, "item_gungir"), now)))
 	then
-		local hex_u = H.find_item(u, "item_sheepstick")
-		local hex_p = H.find_item(partner, "item_sheepstick")
-		if H.is_item_ready(u, hex_u, now) and H.is_item_ready(partner, hex_p, now) then
-			local hr = H.ability_range(u, hex_u, 800)
-			local elist = state.enemy_list
-			for ei = 1, #elist do
-				local oe = elist[ei]
-				if oe and oe.ent and oe.ent ~= e.ent and oe.visible and (not oe.is_summon)
-					and oe.channeling and (not oe.linken)
-					and (oe.cc_rem or 0) <= 0.25
-					and not (state.combat.cc_reserve_target == oe.ent and now < (state.combat.cc_reserve_until or 0))
-					and H.dist2d_xy(e.x, e.y, oe.x, oe.y) <= 1100
-					and H.dist2d_xy(upos.x, upos.y, oe.x, oe.y) <= hr
-					and H.can_target_spell(oe, false, true, false)
-				then
-					if H.cast_target(u, hex_u, oe.ent, now, "cc_side") then
-						state.combat.cc_reserve_target = oe.ent
-						state.combat.cc_reserve_until = now + 0.45
-						state.combat.cc_reserve_seq = H.order_slot(u).last_seq or 0
-						H.trace_decision(u, "hex_side", oe.ent, "CAST", "reserve_interrupt", now)
-						return
-					end
+		local interrupted = false
+		for i = 1, #items_enabled do
+			local nm = items_enabled[i]
+			if nm == "item_sheepstick" or nm == "item_abyssal_blade" or nm == "item_orchid" or nm == "item_bloodthorn" then
+				if H.try_item_by_name(u, nm, e, now, true, is_clone, partner, run_partner or false) then
+					if not burst_fast then return end
+					interrupted = true
+					break
 				end
 			end
 		end
+		if not interrupted and run_partner then run_partner() end
 	end
 
 	if ui.hold_first:Get() and (not e.debuff_immune) and (not e.linken) and (not e.invuln) then
 		for i = 1, #items_enabled do
 			local nm = items_enabled[i]
-			if H.try_item_by_name(u, nm, e, now, true, is_clone, partner) then
+			if H.try_item_by_name(u, nm, e, now, true, is_clone, partner, run_partner or false) then
 				if not burst_fast then return end
 			end
 		end
@@ -9812,7 +11070,7 @@ function H.tick_combat_unit(u, partner, e, now, is_clone)
 		if it_chk then
 			local is_imm = H.is_immediate_ability(it_chk)
 			local is_zcp = H.is_zero_cp_item(it_chk)
-			if H.try_item_by_name(u, nm, e, now, false, is_clone, partner) then
+			if H.try_item_by_name(u, nm, e, now, false, is_clone, partner, run_partner or false) then
 				if nm == "item_silver_edge" then
 					if dist <= atk_r + 50 and not bm_no_atk then
 						H.attack_unit(u, e.ent, now)
@@ -9826,7 +11084,7 @@ function H.tick_combat_unit(u, partner, e, now, is_clone)
 		end
 	end
 
-	local defer_fs = (not is_clone) and ui.abilities_main:Get("arc_warden_tempest_double") and not (partner and Entity.IsAlive(partner))
+	local defer_fs = (not is_clone) and H.td_allowed("ult", now) and not (partner and Entity.IsAlive(partner))
 	if H.try_neutral_combat(u, e, now, dist, atk_r, is_clone, defer_fs) then
 		if not burst_fast then return end
 	end
@@ -9841,8 +11099,8 @@ function H.tick_combat_unit(u, partner, e, now, is_clone)
 
 	for i = 1, #ab_enabled do
 		local ab_nm = ab_enabled[i]
-		if ab_nm == "arc_warden_tempest_double" or ((not ult_has_entry) and i == 1 and ui.abilities_main:Get("arc_warden_tempest_double")) then
-			if (not is_clone) and ui.abilities_main:Get("arc_warden_tempest_double") and not (partner and Entity.IsAlive(partner)) then
+		if ab_nm == "arc_warden_tempest_double" or ((not ult_has_entry) and i == 1 and H.td_allowed("ult", now)) then
+			if (not is_clone) and H.td_allowed("ult", now) and not (partner and Entity.IsAlive(partner)) then
 				local ult = NPC.GetAbility(u, "arc_warden_tempest_double")
 				local blink_ok = ui.blink_td_relay and ui.blink_td_relay:Get()
 					and ui.use_items:Get("item_blink") and ui.blink_mode:Get() ~= 3
@@ -9850,7 +11108,7 @@ function H.tick_combat_unit(u, partner, e, now, is_clone)
 				local relay_ext = blink_ok and 2350 or 1650
 				if H.is_ability_ready(u, ult, now) and dist <= relay_ext then
 					local sp = H.solve_td_spawn_pos(u, e)
-					if sp and H.cast_pos(u, ult, sp, now, "ult", e.ent) then
+					if sp and H.send_td(u, ult, sp, now, "ult", e.ent, state.capture and "capture" or "hold") then
 						return
 					end
 				end
@@ -9901,17 +11159,17 @@ function H.tick_combat_unit(u, partner, e, now, is_clone)
 	end
 
 	local tpos = H.ground_pos(e.x, e.y)
-	local stay_pos, in_bubble_mode, stay_urgent = H.bubble_stay_pos(u, tpos, atk_r, now, is_clone, false, e)
+	local stay_pos, in_bubble_mode, stay_urgent, step_min = H.bubble_stay_pos(u, tpos, atk_r, now, is_clone, false, e)
 	local omni_emerg = (ui.dfield_omnislash and ui.dfield_omnislash:Get()) and (H.has_omnislash_or_duel(u) ~= nil)
 
 	if stay_pos and omni_emerg then
-		H.move_unit(u, stay_pos, now, false, 0.14)
+		H.move_unit(u, stay_pos, now, false, 0.14, nil, step_min)
 		return
 	end
 
 	if e.invuln or e.ethereal then
 		if stay_pos then
-			H.move_unit(u, stay_pos, now, false, 0.18)
+			H.move_unit(u, stay_pos, now, false, 0.18, nil, step_min)
 		elseif not in_bubble_mode and dist > atk_r * 0.82 then
 			local dx, dy = upos.x - e.x, upos.y - e.y
 			local dl = math.max(1, dist)
@@ -9941,7 +11199,7 @@ function H.tick_combat_unit(u, partner, e, now, is_clone)
 			return
 		end
 		if stay_pos and stay_urgent then
-			H.move_unit(u, stay_pos, now, false, 0.16)
+			H.move_unit(u, stay_pos, now, false, 0.16, nil, step_min)
 			return
 		end
 		if in_bubble_mode or not ui.orbwalk:Get() then
@@ -9971,7 +11229,7 @@ function H.tick_combat_unit(u, partner, e, now, is_clone)
 		end
 	else
 		if stay_pos and stay_urgent then
-			H.move_unit(u, stay_pos, now, false, 0.16)
+			H.move_unit(u, stay_pos, now, false, 0.16, nil, step_min)
 		else
 			H.attack_unit(u, e.ent, now)
 		end
@@ -9984,6 +11242,7 @@ function H.get_illusion_owner(il, me, clone, now)
 	if cur and type(cur) == "table" and cur.ref == il then
 		return cur.own
 	end
+	state.illu_atk[idx] = nil
 	if Entity and type(Entity.GetOwner) == "function" then
 		local ow = Entity.GetOwner(il)
 		if clone and ow == clone then
@@ -10012,6 +11271,127 @@ function H.get_illusion_owner(il, me, clone, now)
 	local own = (dc < dm) and "clone" or "main"
 	state.illu_owner[idx] = { ref = il, own = own }
 	return own
+end
+
+function H.illusion_trace(il, kind, now, dest, target, delay)
+	if not ((ui.debug and ui.debug:Get()) or (ui.trace and ui.trace:Get())) then return end
+	local idx = Entity.GetIndex(il)
+	local info = state.illu_owner[idx]
+	if not info or info.ref ~= il then return end
+	local tid = target and Entity.GetIndex(target) or 0
+	if info.action == kind and info.tid == tid and now - (info.logged or -99) < 3.0 then return end
+	info.action, info.tid, info.logged = kind, tid, now
+	local x, y = Entity.GetAbsOriginXYZ(il)
+	local pos = dest or (target and H.get_pos(target))
+	local msg = string.format("MANTA t=%.2f id=%d owner=%s action=%s xy=%.0f,%.0f to=%.0f,%.0f target=%d dt=%.2f",
+		now, idx, info.own, kind, x, y, pos and pos.x or x, pos and pos.y or y, tid, delay or 0)
+	H.log_dbg(msg)
+	if not (ui.debug and ui.debug:Get()) and Log and Log.Write then Log.Write("[Arc Pro][TRACE] " .. msg) end
+end
+
+function H.illusion_ready(il, now)
+	local info = state.illu_owner[Entity.GetIndex(il)]
+	if info and info.ref == il and now < (info.pause or 0) then return false end
+	local ms = Enum.ModifierState
+	return not H.is_unit_channelling(il) and not NPC.IsWaitingToSpawn(il)
+		and not NPC.HasState(il, ms.MODIFIER_STATE_STUNNED) and not NPC.HasState(il, ms.MODIFIER_STATE_COMMAND_RESTRICTED)
+		and not NPC.HasState(il, ms.MODIFIER_STATE_OUT_OF_GAME) and not NPC.HasState(il, ms.MODIFIER_STATE_INVULNERABLE)
+		and not NPC.HasState(il, ms.MODIFIER_STATE_NIGHTMARED) and not NPC.HasState(il, ms.MODIFIER_STATE_TAUNTED)
+end
+
+function H.pause_illusion(il, me, clone, now, external)
+	if not il or il == me or il == clone or not me or not Entity.IsNPC(il) or not Entity.IsAlive(il)
+		or not NPC.IsIllusion(il) or NPC.GetUnitName(il) ~= K.HERO_NAME or Entity.GetTeamNum(il) ~= Entity.GetTeamNum(me) then return end
+	local pl = Players.GetLocal()
+	if not pl or not Entity.IsControllableByPlayer(il, Player.GetPlayerID(pl)) then return end
+	local duration = external and 1.15 or (ui.manual_pause and ui.manual_pause:Get() or 4)
+	if duration <= 0.05 then return end
+	H.get_illusion_owner(il, me, clone, now)
+	local idx = Entity.GetIndex(il)
+	local info = state.illu_owner[idx]
+	info.pause = math.max(info.pause or 0, now + duration)
+	state.illu_atk[idx] = nil
+	H.illusion_trace(il, external and "external" or "manual", now, nil, nil, duration)
+end
+
+function H.illusion_target(u)
+	if not u or not Entity.IsAlive(u) or Entity.IsDormant(u) or NPC.IsWaitingToSpawn(u)
+		or NPC.IsCourier(u) or NPC.IsWard(u) or not (Entity.IsHero(u) or NPC.IsCreep(u) or NPC.IsStructure(u)) then return false end
+	local ms = Enum.ModifierState
+	if NPC.HasState(u, ms.MODIFIER_STATE_INVULNERABLE) or NPC.HasState(u, ms.MODIFIER_STATE_OUT_OF_GAME)
+		or NPC.HasState(u, ms.MODIFIER_STATE_ATTACK_IMMUNE) then return false end
+	local nm = NPC.GetUnitName(u) or ""
+	return not (nm:find("watch_tower", 1, true) or nm:find("roshan", 1, true) or nm:find("miniboss", 1, true))
+end
+
+function H.illusion_push(pl, il, team, now, goal, fast)
+	if NPC.IsAttacking(il) or NPC.HasState(il, Enum.ModifierState.MODIFIER_STATE_ROOTED) then return false end
+	local idx = Entity.GetIndex(il)
+	local rec = state.illu_atk[idx]
+	local dt = rec and now - rec.at or 99
+	local x, y = Entity.GetAbsOriginXYZ(il)
+	local dest, kind = goal, goal and "fmv" or "ipush"
+	local stuck, target = false, nil
+	if rec and rec.x then
+		local left = H.dist2d_xy(x, y, rec.dx, rec.dy)
+		local changed = goal and (rec.kind ~= "fmv" or H.dist2d_xy(goal.x, goal.y, rec.gx, rec.gy) > 320)
+		if not changed and left > 120 then
+			if dt < 1.15 then return false end
+			if H.dist2d_xy(x, y, rec.x, rec.y) >= 50 then
+				rec.x, rec.y, rec.at = x, y, now
+				if NPC.IsRunning(il) then return false end
+			else
+				stuck = true
+			end
+		elseif dt < 0.55 then return false end
+	elseif rec and dt < (goal and 0.9 or 1.15) then return false end
+	local side = 0
+	if stuck then
+		local fwd = goal or H.farm_lane_forward_pos(x, y, team, nil)
+		if fwd then
+			local dx, dy = fwd.x - x, fwd.y - y
+			local len = math.max(1, math.sqrt(dx * dx + dy * dy))
+			local step = math.min(len, 480)
+			side = (rec.side == 1) and -1 or 1
+			local ax = x + (dx * step - dy * side * 144) / len
+			local ay = y + (dy * step + dx * side * 144) / len
+			local wx, wy = H.nearest_walkable_pos(ax, ay, 144)
+			if wx then dest = H.ground_pos(wx, wy) end
+		end
+	elseif not dest then
+		local near = NPCs.InRadius(H.ground_pos(x, y), 1500, team, Enum.TeamType.TEAM_ENEMY)
+		local best = 1501
+		for i = 1, #near do
+			local u = near[i]
+			if H.illusion_target(u) then
+				local tx, ty = Entity.GetAbsOriginXYZ(u)
+				local d = H.dist2d_xy(x, y, tx, ty)
+				if d > 120 and d < best then
+					dest, best, target = H.ground_pos(tx, ty), d, u
+				end
+			end
+		end
+	end
+	if not dest then dest = H.farm_lane_forward_pos(x, y, team, nil) end
+	if not dest or H.dist2d_xy(x, y, dest.x, dest.y) < 100 then return false end
+	local wx, wy = H.nearest_walkable_pos(dest.x, dest.y, 144)
+	if not wx or H.dist2d_xy(x, y, wx, wy) < 100 then
+		local lane = H.farm_lane_forward_pos(x, y, team, nil)
+		if lane then wx, wy = H.nearest_walkable_pos(lane.x, lane.y, 144) end
+		if not wx or H.dist2d_xy(x, y, wx, wy) < 100 then
+			H.illusion_trace(il, "blocked", now, dest, target)
+			return false
+		end
+		target = nil
+	end
+	dest = H.ground_pos(wx, wy)
+	Player.PrepareUnitOrders(pl, Enum.UnitOrder.DOTA_UNIT_ORDER_ATTACK_MOVE, nil, dest, nil,
+		Enum.PlayerOrderIssuer.DOTA_ORDER_ISSUER_PASSED_UNIT_ONLY, il, false, false, false, fast, "arc_pro", false)
+	state.illu_atk[idx] = { kind = kind, tidx = 0, at = now, x = x, y = y, dx = wx, dy = wy,
+		gx = goal and goal.x, gy = goal and goal.y, side = side }
+	H.mark_bg_order(true)
+	H.illusion_trace(il, stuck and "reroute" or kind, now, dest, target, rec and dt or 0)
+	return true
 end
 
 function H.tick_manta_block(me, clone, e, now, owner_filter)
@@ -10045,7 +11425,7 @@ function H.tick_manta_block(me, clone, e, now, owner_filter)
 		for i = 1, #units do
 			local u = units[i]
 			if u and u ~= me and u ~= clone and Entity.IsAlive(u)
-				and NPC.IsIllusion(u) and not NPC.IsCourier(u) and not NPC.IsStructure(u)
+				and NPC.IsIllusion(u) and NPC.GetUnitName(u) == K.HERO_NAME and not Entity.IsDormant(u) and H.illusion_ready(u, now)
 				and Entity.IsControllableByPlayer(u, pid)
 			then
 				local ii = Entity.GetIndex(u)
@@ -10076,7 +11456,7 @@ function H.tick_manta_block(me, clone, e, now, owner_filter)
 		local ii = Entity.GetIndex(il)
 		local rec = state.illu_atk[ii]
 		local ix, iy = Entity.GetAbsOriginXYZ(il)
-		local handled = H.is_unit_channelling(il)
+		local handled = false
 		if has_fields then
 			local in_any = false
 			local near_f, near_d = nil, 1e9
@@ -10106,6 +11486,7 @@ function H.tick_manta_block(me, clone, e, now, owner_filter)
 					if (not rec) or rec.kind ~= "mv" or (now - rec.at) >= 0.55 then
 						NPC.MoveTo(il, H.ground_pos(tx, ty), false, false, false, fast, "arc_pro", false)
 						state.illu_atk[ii] = { kind = "mv", tidx = 0, at = now }
+						H.illusion_trace(il, "mv", now, H.ground_pos(tx, ty))
 						H.mark_bg_order(true)
 						issued = issued + 1
 					end
@@ -10122,12 +11503,14 @@ function H.tick_manta_block(me, clone, e, now, owner_filter)
 				if need_atk then
 					Player.AttackTarget(pl, il, e.ent, false, false, fast, "arc_pro", false)
 					state.illu_atk[ii] = { kind = "atk", tidx = tidx, at = now }
+					H.illusion_trace(il, "atk", now, nil, e.ent)
 					H.mark_bg_order(true)
 					issued = issued + 1
 				end
 			elseif (NPC.IsAttacking(il) or (rec and rec.kind == "atk")) and ((not rec) or rec.kind ~= "bm_h" or (now - rec.at) >= 0.30) then
 				Player.HoldPosition(pl, il, false, false, fast, "arc_pro")
 				state.illu_atk[ii] = { kind = "bm_h", tidx = 0, at = now }
+				H.illusion_trace(il, "bm_h", now, nil)
 				H.mark_bg_order(true)
 				issued = issued + 1
 			end
@@ -10144,13 +11527,8 @@ function H.tick_idle_manta_illusions(me, clone, now, clone_busy)
 	if not pl then return end
 	local pid = Player.GetPlayerID(pl)
 	local my_team = Entity.GetTeamNum(me)
-	local tick = (GlobalVars and GlobalVars.GetServerTick) and GlobalVars.GetServerTick() or -1
-	local skip_clone_il = (clone_busy == true)
-		or (state.clone_handled_tick == tick)
-		or (now < (state.combat.after_until or 0))
-		or (now < (state.clone_manual_until or 0))
-		or (clone ~= nil and Entity.IsAlive(clone) and H.is_clone_farm_active())
-	local cpos = (clone and Entity.IsAlive(clone)) and H.get_pos(clone) or nil
+	local skip_clone_il = (clone_busy == true) or now < (state.clone_manual_until or 0)
+		or now < (state.combat.after_until or 0)
 	local all_h = Heroes.GetAll()
 	if not all_h then return end
 	local fast = ui.fast_orders and ui.fast_orders:Get() == true
@@ -10164,52 +11542,12 @@ function H.tick_idle_manta_illusions(me, clone, now, clone_busy)
 			and NPC.IsIllusion(il) and NPC.GetUnitName(il) == K.HERO_NAME
 			and Entity.IsControllableByPlayer(il, pid)
 			and not NPC.IsAttacking(il)
-			and not H.is_unit_channelling(il)
+			and H.illusion_ready(il, now)
 		then
-			local ix, iy = Entity.GetAbsOriginXYZ(il)
 			local own = H.get_illusion_owner(il, me, clone, now)
-			local near_active_clone = (cpos ~= nil) and (H.dist2d_xy(ix, iy, cpos.x, cpos.y) <= 1350)
-			if not (skip_clone_il and own == "clone" and near_active_clone) then
-				local ii = Entity.GetIndex(il)
-				local rec = state.illu_atk[ii]
-				if (not rec) or (now - (rec.at or 0)) >= 1.15 then
-					local dest = nil
-					local near_e = NPCs.InRadius(H.ground_pos(ix, iy), 1500, my_team, Enum.TeamType.TEAM_ENEMY)
-					local best_u, best_d = nil, 1e9
-					for ni = 1, #near_e do
-						local u = near_e[ni]
-						if u and Entity.IsAlive(u) and not Entity.IsDormant(u)
-							and not NPC.IsCourier(u) and not NPC.IsWard(u)
-							and not NPC.HasState(u, Enum.ModifierState.MODIFIER_STATE_INVULNERABLE)
-						then
-							local unm = tostring(NPC.GetUnitName(u) or ""):lower()
-							if (not unm:find("watch_tower", 1, true)) and (not unm:find("roshan", 1, true)) and (not unm:find("miniboss", 1, true)) then
-								local ux, uy = Entity.GetAbsOriginXYZ(u)
-								local d = H.dist2d_xy(ix, iy, ux, uy)
-								if d < best_d then
-									best_d = d
-									best_u = u
-								end
-							end
-						end
-					end
-					if best_u then
-						local ux, uy = Entity.GetAbsOriginXYZ(best_u)
-						dest = H.ground_pos(ux, uy)
-					else
-						dest = H.farm_lane_forward_pos(ix, iy, my_team, nil)
-					end
-					if dest then
-						Player.PrepareUnitOrders(
-							pl, Enum.UnitOrder.DOTA_UNIT_ORDER_ATTACK_MOVE, nil, dest, nil,
-							Enum.PlayerOrderIssuer.DOTA_ORDER_ISSUER_PASSED_UNIT_ONLY, il,
-							false, false, false, fast, "arc_pro", false
-						)
-						state.illu_atk[ii] = { kind = "ipush", tidx = 0, at = now }
-						H.mark_bg_order(true)
-						issued = issued + 1
-					end
-				end
+			if not (skip_clone_il and own == "clone" and clone and Entity.IsAlive(clone))
+				and H.illusion_push(pl, il, my_team, now, nil, fast) then
+				issued = issued + 1
 			end
 		end
 	end
@@ -10238,9 +11576,9 @@ function H.farm_command_clone_illusions(me, clone, target_ent, dest_pos, now, si
 		if issued >= 2 or H.queue_len() >= 6 then return end
 		local il = units[i]
 		if il and il ~= me and il ~= clone and Entity.IsAlive(il)
-			and NPC.IsIllusion(il) and not NPC.IsCourier(il) and not NPC.IsStructure(il)
+			and NPC.IsIllusion(il) and NPC.GetUnitName(il) == K.HERO_NAME and not Entity.IsDormant(il)
 			and Entity.IsControllableByPlayer(il, pid)
-			and not H.is_unit_channelling(il)
+			and H.illusion_ready(il, now)
 			and H.get_illusion_owner(il, me, clone, now) == "clone"
 		then
 			local il_pos = H.get_pos(il)
@@ -10285,15 +11623,11 @@ function H.farm_command_clone_illusions(me, clone, target_ent, dest_pos, now, si
 						local best_c, best_cd = nil, 1e9
 						for ci = 1, #cands do
 							local cand = cands[ci]
-							if cand and Entity.IsAlive(cand) and not Entity.IsDormant(cand)
-								and not Entity.IsHero(cand) and not NPC.IsCourier(cand) and not NPC.IsWard(cand)
-								and not NPC.HasState(cand, Enum.ModifierState.MODIFIER_STATE_INVULNERABLE)
+							if H.illusion_target(cand)
+								and not Entity.IsHero(cand)
 							then
 								local cand_ok = true
-								local cnm = tostring(NPC.GetUnitName(cand) or ""):lower()
-								if cnm:find("roshan", 1, true) or cnm:find("miniboss", 1, true) or cnm:find("watch_tower", 1, true) then
-									cand_ok = false
-								elseif NPC.IsStructure(cand) then
+								if NPC.IsStructure(cand) then
 									if NPC.HasModifier(cand, "modifier_backdoor_protection_active")
 										or NPC.HasModifier(cand, "modifier_fountain_glyph")
 									then
@@ -10322,25 +11656,17 @@ function H.farm_command_clone_illusions(me, clone, target_ent, dest_pos, now, si
 			end
 			local ii = Entity.GetIndex(il)
 			local rec = state.illu_atk[ii]
-			if use_tgt and Entity.IsAlive(use_tgt) then
+			if H.illusion_target(use_tgt) then
 				local use_tidx = Entity.GetIndex(use_tgt)
 				if (not rec) or rec.kind ~= "fatk" or rec.tidx ~= use_tidx or ((now - rec.at) >= 0.80 and not NPC.IsAttacking(il)) then
 					Player.AttackTarget(pl, il, use_tgt, false, false, fast, "arc_pro", false)
 					state.illu_atk[ii] = { kind = "fatk", tidx = use_tidx, at = now }
+					H.illusion_trace(il, "fatk", now, nil, use_tgt)
 					H.mark_bg_order(true)
 					issued = issued + 1
 				end
-			elseif dest_pos then
-				if (not rec) or rec.kind ~= "fmv" or (now - rec.at) >= 0.90 then
-					Player.PrepareUnitOrders(
-						pl, Enum.UnitOrder.DOTA_UNIT_ORDER_ATTACK_MOVE, nil, dest_pos, nil,
-						Enum.PlayerOrderIssuer.DOTA_ORDER_ISSUER_PASSED_UNIT_ONLY, il,
-						false, false, false, fast, "arc_pro", false
-					)
-					state.illu_atk[ii] = { kind = "fmv", tidx = 0, at = now }
-					H.mark_bg_order(true)
-					issued = issued + 1
-				end
+			elseif dest_pos and H.illusion_push(pl, il, my_team, now, dest_pos, fast) then
+				issued = issued + 1
 			end
 		end
 	end
@@ -10399,7 +11725,7 @@ function H.clone_peel_pursuer(clone, me, now)
 end
 
 function H.tick_push_chain(me, clone, now)
-	local ep_down = ui.escape_push_key and ui.escape_push_key:IsDown() and not Input.IsInputCaptured()
+	local ep_down = ui.escape_push_key and ui.escape_push_key:IsDown() and not state.capture_wait_up and not Input.IsInputCaptured()
 	if not ep_down then
 		state.push = nil
 		state.push_wait_up = false
@@ -10430,7 +11756,7 @@ function H.tick_push_chain(me, clone, now)
 			return false
 		end
 		local dx, dy = rx / rl, ry / rl
-		local use_ult = ui.escape_use_ult and ui.escape_use_ult:Get()
+		local use_ult = H.td_allowed("ult_push", now) and (H.find_item(me, "item_hurricane_pike") or H.find_item(me, "item_force_staff")) ~= nil
 		local clone_near = false
 		if clone and Entity.IsAlive(clone) then
 			local c_it = H.find_push_item(clone)
@@ -10497,11 +11823,16 @@ function H.tick_push_chain(me, clone, now)
 	end
 	if P.stage == "spawn_clone" then
 		if not clone then
+			if not H.td_allowed("ult_push", now) or not (H.find_item(me, "item_hurricane_pike") or H.find_item(me, "item_force_staff")) then
+				if P.ult_sent_at and now - P.ult_sent_at < 0.55 then return true end
+				P.stage = "done"
+				return true
+			end
 			local ult = NPC.GetAbility(me, "arc_warden_tempest_double")
 			if H.is_ability_ready(me, ult, now) then
 				local sp = H.ground_pos(mpos.x - P.dx * 115, mpos.y - P.dy * 115)
 				if not H.is_walkable(sp.x, sp.y) then sp = mpos end
-				if H.cast_pos(me, ult, sp, now, "ult_push", nil) then
+				if H.send_td(me, ult, sp, now, "ult_push", nil) then
 					P.ult_sent_at = now
 				end
 				return true
@@ -10686,8 +12017,82 @@ function H.eval_capture_state(me, clone, now, cap_edge, ref_pos, main_alive)
 	return nil, false
 end
 
+function H.open_td_window(me, now)
+	state.td_window = nil
+	if ui.clone_key_mode:Get() == 1 and H.is_clone_combo_active(false)
+		and ui.clone_combo_key:IsDown() and Entity.IsAlive(me) and not state.clone_ref
+		and ui.clone_spawn_for_combo:Get() and ui.td_policy:Get() ~= 2 then
+		state.td_window = now + 0.60
+	end
+end
+
+function H.clear_clone_target()
+	state.clone_toggle_target, state.was_in_clone_combo = nil, false
+	state.clone_in_main_combo, state.visual_clone = false, false
+	if not state.visual_main then state.visual_target = nil end
+	state.combat.after_target, state.combat.after_until = nil, 0
+	state.combat.last_target_idx_clone = nil
+end
+
+function H.combo_marker(me, clone)
+	local tgt = state.visual_target
+	if not tgt or state.capture_wait_up or Input.IsInputCaptured() then return nil end
+	local main = state.visual_main and me and Entity.IsAlive(me)
+	local partner = state.visual_clone and clone and Entity.IsAlive(clone)
+	if state.visual_clone_key then
+		if not partner or not H.is_clone_combo_active(false) then return nil end
+	elseif ui.combo_key_mode:Get() == 1 then
+		if not state.capture or state.capture.ent ~= tgt then return nil end
+	elseif not ui.combo_key:IsDown() then
+		return nil
+	end
+	if main or partner then return tgt, main, partner end
+	return nil
+end
+
+function H.prefer_clone_item(me, clone, e, now, dc, dm)
+	local closer = dc + 120 < dm
+	local rem, duration = H.double_remaining(clone, now)
+	local expiring = rem > 0 and rem <= math.min(6, duration * 0.25)
+	if rem <= H.ping_out() + 0.03 then return false end
+	if not (e.channeling or expiring or closer) then return false end
+	if e.linken or e.invuln then return closer end
+	local enabled = ui.use_items:ListEnabled()
+	for i = 1, #enabled do
+		local id = enabled[i]
+		local interrupt = id == "item_sheepstick" or id == "item_abyssal_blade" or id == "item_orchid"
+			or (id == "item_bloodthorn" and ui.bt_hex_mode:Get() ~= 5)
+		local shared = id == "item_nullifier" or id == "item_ethereal_blade" or id == "item_rod_of_atos" or id == "item_gungir"
+		if interrupt or (shared and not e.channeling) then
+			local ci = H.find_item(clone, id)
+			local hi = ci and H.find_item(me, id)
+			if ci and hi and H.is_item_ready(clone, ci, now) and H.is_item_ready(me, hi, now)
+				and not H.ability_in_backoff(clone, ci, now) and not H.ability_in_backoff(me, hi, now)
+			then
+				local range = id == "item_abyssal_blade" and 175 or ((id == "item_sheepstick" or id == "item_ethereal_blade") and 800
+					or ((id == "item_rod_of_atos" or id == "item_gungir") and 1100 or 900))
+				local cin = dc <= H.ability_range(clone, ci, range)
+				local hin = dm <= H.ability_range(me, hi, range)
+				if cin or hin then
+					if not cin then return false end
+					local ct = H.impact_time(clone, ci, id, e)
+					if ct + 0.03 >= rem then return false end
+					if not hin then return true end
+					local ht = H.impact_time(me, hi, id, e)
+					if e.channeling and math.abs(ct - ht) > 0.01 then return ct < ht end
+					if math.abs(ct - ht) > 0.04 then return ct < ht end
+					return expiring or closer or e.channeling == true
+				end
+			end
+		end
+	end
+	return closer or e.channeling == true
+end
+
 function H.tick_combo(me, clone, now)
 	state.clone_in_main_combo = false
+	state.manta_free = false
+	state.visual_target, state.visual_main, state.visual_clone, state.visual_clone_key = nil, false, false, false
 	local cap_mode = (ui.combo_key_mode and ui.combo_key_mode:Get() == 1) == true
 	local cap_edge = (state.combo_press_edge == true)
 	state.combo_press_edge = false
@@ -10695,7 +12100,7 @@ function H.tick_combo(me, clone, now)
 		return true
 	end
 
-	local captured = Input.IsInputCaptured()
+	local captured = Input.IsInputCaptured() or state.capture_wait_up
 	local main_alive = Entity.IsAlive(me)
 	local mpos = H.get_pos(me)
 	local cpos_now = clone and H.get_pos(clone) or nil
@@ -10704,8 +12109,9 @@ function H.tick_combo(me, clone, now)
 	local main_down = false
 	local cap_e, cap_active = nil, false
 	if cap_mode then
-		if not captured then
-			cap_e, cap_active = H.eval_capture_state(me, clone, now, cap_edge, ref_pos, main_alive)
+		if not captured or state.capture then
+			cap_e, cap_active = H.eval_capture_state(me, clone, now, cap_edge and not captured, ref_pos, main_alive)
+			if captured then cap_e, cap_active = nil, false end
 		end
 	else
 		state.capture = nil
@@ -10740,6 +12146,32 @@ function H.tick_combo(me, clone, now)
 		end
 		return d_cl_e <= max_join
 	end
+	local function tick_pair(e, joined)
+		if not joined then
+			H.tick_combat_unit(me, nil, e, now, false)
+			return
+		end
+		local clone_first = false
+		if ui.double_first:Get() then
+			local dc = cpos_now and H.dist2d_xy(cpos_now.x, cpos_now.y, e.x, e.y) or 99999
+			local dm = mpos and H.dist2d_xy(mpos.x, mpos.y, e.x, e.y) or 99999
+			if state.clone_born_ref == clone then
+				clone_first = H.prefer_clone_item(me, clone, e, now, dc, dm)
+			else
+				clone_first = e.channeling or dc + 120 < dm
+			end
+		end
+		local first, second = clone_first and clone or me, clone_first and me or clone
+		local ran_second = false
+		local function run_second()
+			if ran_second then return end
+			ran_second = true
+			H.tick_combat_unit(second, first, e, now, not clone_first)
+		end
+		state.clone_mode_str = "COMBO"
+		H.tick_combat_unit(first, second, e, now, clone_first, run_second)
+		run_second()
+	end
 	if cap_active and cap_e then
 		state.bg_mode = false
 		state.was_in_combo = true
@@ -10747,6 +12179,7 @@ function H.tick_combo(me, clone, now)
 		if (not main_alive) and clone and cpos_now then
 			if now >= (state.clone_manual_until or 0) then
 				state.clone_in_main_combo = true
+				state.visual_target, state.visual_clone = cap_e.ent, true
 				state.clone_handled_tick = tick
 				state.clone_mode_str = "COMBO"
 				state.combat.after_target = cap_e.ent
@@ -10758,34 +12191,17 @@ function H.tick_combo(me, clone, now)
 		end
 		local clone_ok = clone_can_join(cap_e)
 		state.clone_in_main_combo = clone_ok
+		state.visual_target, state.visual_main, state.visual_clone = cap_e.ent, main_alive, clone_ok
 		if clone_ok then
 			state.clone_handled_tick = tick
 			state.combat.after_target = cap_e.ent
 			state.combat.after_until = now + (ui.clone_after_combo and ui.clone_after_combo:Get() or 3.0)
 		end
-		local run_clone_first = false
-		if clone_ok and ui.double_first:Get() then
-			local dc = cpos_now and H.dist2d_xy(cpos_now.x, cpos_now.y, cap_e.x, cap_e.y) or 99999
-			local dm = mpos and H.dist2d_xy(mpos.x, mpos.y, cap_e.x, cap_e.y) or 99999
-			if cap_e.channeling or dc + 120 < dm then
-				run_clone_first = true
-			end
-		end
-		if run_clone_first then
-			state.clone_mode_str = "COMBO"
-			H.tick_combat_unit(clone, me, cap_e, now, true)
-			H.tick_combat_unit(me, clone, cap_e, now, false)
-		else
-			H.tick_combat_unit(me, clone_ok and clone or nil, cap_e, now, false)
-			if clone_ok then
-				state.clone_mode_str = "COMBO"
-				H.tick_combat_unit(clone, me, cap_e, now, true)
-			end
-		end
+		tick_pair(cap_e, clone_ok)
 		H.tick_manta_block(me, clone, cap_e, now, clone_ok and "both" or "main")
 		return true
 	end
-	if cap_mode and (not cap_active) and state.capture ~= nil then
+	if not captured and cap_mode and (not cap_active) and state.capture ~= nil then
 		local cap = state.capture
 		local ce_f = state.enemies[cap.idx]
 		if ce_f and ce_f.ent == cap.ent and ce_f.dormant then
@@ -10821,6 +12237,7 @@ function H.tick_combo(me, clone, now)
 			state.combat.target = e_inh and e_inh.ent or nil
 			if e_inh and now >= (state.clone_manual_until or 0) then
 				state.clone_in_main_combo = true
+				state.visual_target, state.visual_clone = e_inh.ent, true
 				state.clone_handled_tick = tick
 				state.clone_mode_str = "COMBO"
 				state.combat.after_target = e_inh.ent
@@ -10829,6 +12246,7 @@ function H.tick_combo(me, clone, now)
 				H.tick_manta_block(me, clone, e_inh, now, "clone")
 			elseif not e_inh then
 				local fog_e = H.find_fog_target(me, now, true)
+				state.manta_free = not fog_e
 				if fog_e and now >= (state.clone_manual_until or 0) and H.dist2d_xy(cpos_now.x, cpos_now.y, fog_e.x, fog_e.y) <= 2100 then
 					state.clone_in_main_combo = true
 					state.clone_handled_tick = tick
@@ -10850,34 +12268,18 @@ function H.tick_combo(me, clone, now)
 		if e then
 			local clone_ok = clone_can_join(e)
 			state.clone_in_main_combo = clone_ok
+			state.visual_target, state.visual_main, state.visual_clone = e.ent, main_alive, clone_ok
 			if clone_ok then
 				state.clone_handled_tick = tick
 				state.combat.after_target = e.ent
 				state.combat.after_until = now + (ui.clone_after_combo and ui.clone_after_combo:Get() or 3.0)
 			end
-			local run_clone_first = false
-			if clone_ok and ui.double_first:Get() then
-				local dc = cpos_now and H.dist2d_xy(cpos_now.x, cpos_now.y, e.x, e.y) or 99999
-				local dm = mpos and H.dist2d_xy(mpos.x, mpos.y, e.x, e.y) or 99999
-				if e.channeling or dc + 120 < dm then
-					run_clone_first = true
-				end
-			end
-			if run_clone_first then
-				state.clone_mode_str = "COMBO"
-				H.tick_combat_unit(clone, me, e, now, true)
-				H.tick_combat_unit(me, clone, e, now, false)
-			else
-				H.tick_combat_unit(me, clone_ok and clone or nil, e, now, false)
-				if clone_ok then
-					state.clone_mode_str = "COMBO"
-					H.tick_combat_unit(clone, me, e, now, true)
-				end
-			end
+			tick_pair(e, clone_ok)
 			H.tick_manta_block(me, clone, e, now, clone_ok and "both" or "main")
 		else
 			local traced = false
 			local fog_e = H.find_fog_target(me, now, false)
+			state.manta_free = not fog_e
 			if fog_e then
 				if main_alive then
 					H.try_spark_wraith(me, fog_e, now, false)
@@ -10919,27 +12321,32 @@ function H.tick_combo(me, clone, now)
 	if clone_down then
 		state.bg_mode = false
 		state.was_in_clone_combo = true
-		if (not clone) and main_alive and ui.clone_spawn_for_combo:Get() then
+		if (not clone) and main_alive and H.td_allowed("ult_cl", now) then
 			local ult = NPC.GetAbility(me, "arc_warden_tempest_double")
 			if H.is_ability_ready(me, ult, now) then
 				local cur = Input.GetWorldCursorPos()
 				local e_pre = H.pick_target(me, cur or mpos, state.clone_toggle_target, now, true)
 				local sp = H.solve_td_spawn_pos(me, e_pre)
-				if sp then H.cast_pos(me, ult, sp, now, "ult_cl", nil) end
+				if sp and H.send_td(me, ult, sp, now, "ult_cl", nil, ui.clone_key_mode:Get() == 1 and "toggle" or "hold") then return true end
 			end
-			return true
+		end
+		if not clone then
+			state.clone_toggle_target = nil
+			return false
 		end
 		if clone and now >= (state.clone_manual_until or 0) then
 			local cpos = H.get_pos(clone)
 			local e = H.pick_target(me, cpos or mpos, state.clone_toggle_target, now, true)
 			state.clone_toggle_target = e and e.ent or nil
 			if e then
+				state.visual_target, state.visual_clone, state.visual_clone_key = e.ent, true, true
 				state.clone_handled_tick = tick
 				state.clone_mode_str = "COMBO"
 				H.tick_combat_unit(clone, main_alive and me or nil, e, now, true)
 				H.tick_manta_block(me, clone, e, now, "clone")
 			else
 				local fog_ce = H.find_fog_target(me, now, true)
+				state.manta_free = not fog_ce
 				if fog_ce and cpos and H.dist2d_xy(cpos.x, cpos.y, fog_ce.x, fog_ce.y) <= 2100 then
 					state.clone_handled_tick = tick
 					state.clone_mode_str = "COMBO"
@@ -10965,9 +12372,9 @@ function H.tick_combo(me, clone, now)
 
 	if (not captured) and (not cap_mode) and clone and now < (state.combat.after_until or 0) and now >= (state.clone_manual_until or 0) then
 		local at = state.combat.after_target
-		if at and Entity.IsNPC(at) and Entity.IsAlive(at) and not Entity.IsDormant(at) then
+		if at and Entity.IsNPC(at) and Entity.IsAlive(at) then
 			local ae = state.enemies[Entity.GetIndex(at)]
-			if ae and ae.visible and cpos_now and H.dist2d_xy(cpos_now.x, cpos_now.y, ae.x, ae.y) <= 2200 then
+			if ae and ae.ent == at and ae.visible and not Entity.IsDormant(at) and cpos_now and H.dist2d_xy(cpos_now.x, cpos_now.y, ae.x, ae.y) <= 2200 then
 				state.bg_mode = true
 				state.clone_handled_tick = tick
 				state.clone_mode_str = "COMBO"
@@ -10975,7 +12382,7 @@ function H.tick_combo(me, clone, now)
 				H.tick_manta_block(me, clone, ae, now, "clone")
 				state.bg_mode = false
 				return false
-			elseif ae and (not ae.visible) and ae.dormant and cpos_now
+			elseif ae and ae.ent == at and (not ae.visible) and ae.dormant and cpos_now
 				and (now - (ae.last_seen_at or 0)) <= math.min(2.0, ui.fog_memory and ui.fog_memory:Get() or 1.5)
 				and H.dist2d_xy(cpos_now.x, cpos_now.y, ae.x, ae.y) <= 1950
 			then
@@ -11044,6 +12451,7 @@ function H.has_invis_or_fade(u, now, ignore_rune_invis)
 end
 
 function H.try_auto_midas_unit(u, my_team, now)
+	if ui.midas_external and ui.midas_external:Get() then return false end
 	if not u or not Entity.IsNPC(u) or not Entity.IsAlive(u) then return false end
 	if H.is_unit_channelling(u) or NPC.HasModifier(u, "modifier_teleporting") then return false end
 	if H.has_invis_or_fade(u, now, u == state.clone_ref) then return false end
@@ -11680,21 +13088,113 @@ function H.farm_lane_forward_pos(x, y, my_team, lock_lane)
 	return H.ground_pos(gx, gy)
 end
 
+function H.farm_tp_waves(creeps, wave_pos, my_team, now)
+	local waves, points, enemies = { {}, {}, {} }, {}, {}
+	for i = 1, #creeps do
+		local c = creeps[i]
+		if c and Entity.IsAlive(c) and not Entity.IsDormant(c) and Entity.GetTeamNum(c) ~= my_team then
+			local x, y = Entity.GetAbsOriginXYZ(c)
+			local p = { x = x, y = y }
+			enemies[#enemies + 1] = p
+			local st = H.farm_project_lane(x, y, nil, nil, my_team)
+			if st and st.gap <= 1450 and H.farm_enemies_near_safe(x, y, 1450, now) == 0 then
+				p.lane, p.prog = st.lane, st.prog
+				p.gold = H.is_siege_lane_creep(c) and 75 or (H.is_ranged_lane_creep(c) and 55 or 40)
+				points[#points + 1] = p
+			end
+		end
+	end
+	table.sort(points, function(a, b)
+		if a.lane ~= b.lane then return a.lane < b.lane end
+		if a.prog ~= b.prog then return a.prog < b.prog end
+		if a.x ~= b.x then return a.x < b.x end
+		return a.y < b.y
+	end)
+
+	local spread = 900
+	local first, group
+	for i = 1, #points do
+		local p = points[i]
+		if not first or p.lane ~= first.lane or H.dist2d_xy(first.x, first.y, p.x, p.y) > spread then
+			first, group = p, { x = 0, y = 0, gold = 0, members = {} }
+			local line = waves[p.lane]
+			line[#line + 1] = group
+		end
+		local count = #group.members + 1
+		group.members[count] = p
+		group.x = group.x + (p.x - group.x) / count
+		group.y = group.y + (p.y - group.y) / count
+		group.gold = group.gold + p.gold
+	end
+
+	local lgm = _G and _G["LaneGroupsManager"]
+	if type(lgm) == "table" then
+		local seen = {}
+		local lists = { lgm.visible_enemy, lgm.invisible_enemy, lgm.groups_enemy, lgm.w2s_enemy }
+		for li = 1, 4 do
+			local arr = lists[li]
+			if type(arr) == "table" then
+				for i = 1, #arr do
+					local w = arr[i]
+					local wp, id = w and w.position_, w and w.index_
+					if wp and (not id or not seen[id]) and not H.farm_is_wave_empty(wp.x, wp.y, now)
+						and H.farm_enemies_near_safe(wp.x, wp.y, 1450, now) == 0 then
+						local st = H.farm_project_lane(wp.x, wp.y, nil, nil, my_team)
+						if st and st.gap <= 1450 then
+							if id then seen[id] = true end
+							local line = waves[st.lane]
+							local gold = (w.get_gold_bounty_cache and w.get_gold_bounty_cache.value) or 160
+							local nearest, gap = nil, spread
+							for j = 1, #line do
+								local d = H.dist2d_xy(wp.x, wp.y, line[j].x, line[j].y)
+								if line[j].members and d <= gap then nearest, gap = line[j], d end
+							end
+							if nearest then
+								nearest.gold = math.max(nearest.gold, gold)
+							else
+								line[#line + 1] = { x = wp.x, y = wp.y, gold = gold }
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+	if wave_pos then
+		local st = H.farm_project_lane(wave_pos.x, wave_pos.y, nil, nil, my_team)
+		if st and st.gap <= 1450 and #waves[st.lane] == 0
+			and H.farm_enemies_near_safe(wave_pos.x, wave_pos.y, 1450, now) == 0 then
+			waves[st.lane][1] = { x = wave_pos.x, y = wave_pos.y, gold = 0 }
+		end
+	end
+	return waves, enemies
+end
+
+function H.farm_tp_timing(clone, tp, has_bot)
+	local bot2 = has_bot and NPC.GetItem(clone, "item_travel_boots_2", true)
+	local channel = bot2 and H.ability_sv(bot2, "tp_channel_time", 2) or H.ability_sv(tp, "tooltip_channel_time", 3)
+	local interval = math.max(0.14, NPC.GetSecondsPerAttack(clone, false) or 0.70)
+	local windup = math.max(0.06, math.min(interval * 0.65, (NPC.GetAttackAnimPoint(clone) or 0.30) * interval))
+	local travel = channel + H.ping_out()
+	return channel + (has_bot and 0.2 or 0.5), travel, travel + windup
+end
+
 function H.farm_try_tp(me, clone, rem, wave_pos, now)
 	if not (ui.farm_tp and ui.farm_tp:Get()) then return false end
 	if (now - (state.farm.last_tp_at or 0)) < 2.2 then return false end
 	local min_ttl = ui.farm_tp_min_ttl and ui.farm_tp_min_ttl:Get() or 6
-	local tp_it, has_bot = H.find_clone_tp_item(clone)
-	if not tp_it then return false end
-	local via_tp = has_bot and 3.2 or 3.5
-	if rem <= via_tp + 2.0 or rem < min_ttl then return false end
-	if ui.farm_tp_bot_only and ui.farm_tp_bot_only:Get() and not has_bot then return false end
-	local cpos = H.get_pos(clone)
-	if not cpos then return false end
-	if H.count_enemies_near(cpos.x, cpos.y, 1300) > 0 then return false end
+	if rem < min_ttl then return false end
 	if (now - (state.farm.tp_eval_at or -999)) < 0.50 and now >= (state.farm.tp_eval_at or 0) then
 		return false
 	end
+	local tp_it, has_bot = H.find_clone_tp_item(clone)
+	if not tp_it then return false end
+	if ui.farm_tp_bot_only and ui.farm_tp_bot_only:Get() and not has_bot then return false end
+	local via_tp, tp_cost, tp_release = H.farm_tp_timing(clone, tp_it, has_bot)
+	if rem <= via_tp + 2.0 then return false end
+	local cpos = H.get_pos(clone)
+	if not cpos then return false end
+	if H.count_enemies_near(cpos.x, cpos.y, 1300) > 0 then return false end
 	state.farm.tp_eval_at = now
 
 	local auto_tp = (not ui.farm_tp_auto) or ui.farm_tp_auto:Get()
@@ -11706,7 +13206,8 @@ function H.farm_try_tp(me, clone, rem, wave_pos, now)
 		return false
 	end
 
-	local ms = math.max(260, NPC.GetMoveSpeed(clone) or 320)
+	local speed = math.max(1, NPC.GetMoveSpeed(clone) or 320)
+	local ms = math.max(260, speed)
 	local my_team = Entity.GetTeamNum(me)
 	local mpos = Entity.IsAlive(me) and H.get_pos(me) or nil
 	local dtime = H.dota_time()
@@ -11738,55 +13239,8 @@ function H.farm_try_tp(me, clone, rem, wave_pos, now)
 	local lmode = ui.farm_lane_mode and ui.farm_lane_mode:Get() or 0
 	local min_tp_d = math.max(1950, math.min(2900, ms * 4.2))
 
-	local lane_gold = { 0, 0, 0 }
-	local lane_wpos = { nil, nil, nil }
-	local lane_wbest = { -1, -1, -1 }
-	local enemy_creeps_xy = {}
 	local all_lc = NPCs.GetAll(Enum.UnitTypeFlags.TYPE_LANE_CREEP)
-	for i = 1, #all_lc do
-		local c = all_lc[i]
-		if c and Entity.IsAlive(c) and not Entity.IsDormant(c) and Entity.GetTeamNum(c) ~= my_team then
-			local ex, ey = Entity.GetAbsOriginXYZ(c)
-			enemy_creeps_xy[#enemy_creeps_xy + 1] = { x = ex, y = ey }
-			if H.farm_enemies_near_safe(ex, ey, 1450, now) == 0 then
-				local st = H.farm_project_lane(ex, ey, nil, nil, my_team)
-				if st and st.gap <= 1450 then
-					local g = H.is_siege_lane_creep(c) and 75 or (H.is_ranged_lane_creep(c) and 55 or 40)
-					lane_gold[st.lane] = lane_gold[st.lane] + g
-					if lane_gold[st.lane] > lane_wbest[st.lane] then
-						lane_wbest[st.lane] = lane_gold[st.lane]
-						lane_wpos[st.lane] = { x = ex, y = ey }
-					end
-				end
-			end
-		end
-	end
-	local lgm = _G and _G["LaneGroupsManager"]
-	if type(lgm) == "table" then
-		local seen_w = {}
-		local lists = { lgm.visible_enemy, lgm.invisible_enemy, lgm.groups_enemy, lgm.w2s_enemy }
-		for li = 1, 4 do
-			local arr = lists[li]
-			if type(arr) == "table" then
-				for i = 1, #arr do
-					local w = arr[i]
-					local wp = w and w.position_
-					local wid = w and w.index_
-					if wp and (not wid or not seen_w[wid]) and H.farm_enemies_near_safe(wp.x, wp.y, 1450, now) == 0 then
-						if wid then seen_w[wid] = true end
-						local st = H.farm_project_lane(wp.x, wp.y, nil, nil, my_team)
-						if st and st.gap <= 1450 then
-							local g = (w.get_gold_bounty_cache and w.get_gold_bounty_cache.value) or 160
-							lane_gold[st.lane] = math.max(lane_gold[st.lane], g)
-							if not lane_wpos[st.lane] then
-								lane_wpos[st.lane] = { x = wp.x, y = wp.y }
-							end
-						end
-					end
-				end
-			end
-		end
-	end
+	local waves, enemy_creeps_xy = H.farm_tp_waves(all_lc, wave_pos, my_team, now)
 
 	local lane_outer_tier = { 4, 4, 4 }
 	local etws = H.farm_enemy_towers(my_team, now)
@@ -11821,7 +13275,79 @@ function H.farm_try_tp(me, clone, rem, wave_pos, now)
 		return 0
 	end
 
-	local best_anchor, best_sc, best_lane = nil, -1e12, nil
+	local range = H.attack_range(clone)
+	local function pair_score(st, x, y, tower)
+		local line = waves[st.lane]
+		local ahead = st.prog
+		local base, gold_weight
+		if lmode == 0 then
+			base, gold_weight = tier_bonus(st.lane) + ahead * 480, tower and 5.0 or 6.5
+		elseif lmode == 1 then
+			base, gold_weight = ahead * 3400, 2.5
+		elseif lmode == 2 then
+			base, gold_weight = (1.0 - ahead) * 2600, 4.5
+		else
+			base, gold_weight = (1.0 - ahead) * 3600, 3.0
+		end
+		local same = cl_on_lane == st.lane
+
+		if not tower and #line == 0 and not same and ahead >= 0.45 then return base, math.huge end
+		local score, eta
+		for i = 1, #line do
+			local wave = line[i]
+			local dw = H.dist2d_xy(x, y, wave.x, wave.y)
+			local direct = H.dist2d_xy(cpos.x, cpos.y, wave.x, wave.y)
+			local ok
+			if tower then
+				ok = wave.gold > 0 and dw <= 2600 and dw + 1400 < direct
+				if same and ahead <= cl_site.prog + 0.05 then
+					ok = ok and dw <= 1800 and dw + 1600 < direct
+				end
+			elseif same then
+				ok = direct > 1950 and dw + 1400 < direct
+				if ahead <= cl_site.prog + 0.08 then ok = ok and dw + 1600 < direct end
+			else
+				ok = dw <= 3200 and dw + 900 < direct
+			end
+			if ok then
+
+				local near, walk = dw, direct
+				if wave.members then
+					near, walk = math.huge, math.huge
+					for j = 1, #wave.members do
+						local p = wave.members[j]
+						near = math.min(near, H.dist2d_xy(x, y, p.x, p.y))
+						walk = math.min(walk, H.dist2d_xy(cpos.x, cpos.y, p.x, p.y))
+					end
+				end
+				local approach = math.max(0, near - range) / speed
+				local release = tp_release + approach
+				if release < rem and tp_cost + approach < math.max(0, walk - range) / speed then
+					local sc = base + wave.gold * gold_weight + math.max(0, 3400 - dw) * 0.55
+					if not score or sc > score or (sc == score and release < eta) then
+						score, eta = sc, release
+					end
+				end
+			end
+		end
+		return score, eta
+	end
+
+	local best_anchor, best_sc, best_lane, best_eta
+	local function consider(x, y, lane, score, eta)
+		if best_sc then
+			if (eta == math.huge) ~= (best_eta == math.huge) then
+				if eta == math.huge then return end
+			elseif score ~= best_sc then
+				if score < best_sc then return end
+			elseif eta ~= best_eta then
+				if eta > best_eta then return end
+			elseif x > best_anchor.x or (x == best_anchor.x and y >= best_anchor.y) then
+				return
+			end
+		end
+		best_anchor, best_sc, best_lane, best_eta = H.ground_pos(x, y), score, lane, eta
+	end
 	if has_bot then
 		local all_lane_front = { -1, -1, -1 }
 		for i = 1, #all_lc do
@@ -11848,36 +13374,19 @@ function H.farm_try_tp(me, clone, rem, wave_pos, now)
 						and ((not early_own_lane) or st.lane == early_own_lane)
 						and (not (#ally_heroes_xy > 0 and ally_farming_near(cx, cy, 1850)))
 					then
-						local wref = lane_wpos[st.lane] or (wave_pos and { x = wave_pos.x, y = wave_pos.y } or nil)
-						local route_ok = true
-						if wref then
-							local d_cl_w = H.dist2d_xy(cpos.x, cpos.y, wref.x, wref.y)
-							local d_c_w = H.dist2d_xy(cx, cy, wref.x, wref.y)
-							if cl_on_lane == st.lane then
-								if d_cl_w <= 1950 then
-									route_ok = false
-								elseif d_c_w + 1400 >= d_cl_w then
-									route_ok = false
-								elseif st.prog <= cl_site.prog + 0.08 and d_c_w + 1600 >= d_cl_w then
-									route_ok = false
-								end
-							else
-								if d_c_w > 3200 or (d_c_w + 900 >= d_cl_w) then
-									route_ok = false
-								end
-							end
-						elseif cl_on_lane == st.lane or st.prog < 0.45 then
-							route_ok = false
-						end
 						local d_from_cl = H.dist2d_xy(cpos.x, cpos.y, cx, cy)
-						if route_ok and d_from_cl >= min_tp_d
+						if d_from_cl >= min_tp_d
 							and H.farm_enemies_near_safe(cx, cy, 1550, now) == 0
 							and not H.farm_near_enemy_tower(cx, cy, 870, my_team, now)
 						then
-							if st.prog > lane_front[st.lane] then
-								lane_front[st.lane] = st.prog
+							local sc, eta = pair_score(st, cx, cy, false)
+							if sc then
+								lane_front[st.lane] = math.max(lane_front[st.lane], st.prog)
+								cands[#cands + 1] = {
+									c = c, x = cx, y = cy, lane = st.lane, prog = st.prog, hp = hp_pct,
+									score = sc, eta = eta,
+								}
 							end
-							cands[#cands + 1] = { c = c, x = cx, y = cy, lane = st.lane, prog = st.prog, hp = hp_pct, d_cl = d_from_cl }
 						end
 					end
 				end
@@ -11891,16 +13400,7 @@ function H.farm_try_tp(me, clone, rem, wave_pos, now)
 			local is_rng = H.is_ranged_lane_creep(rec.c)
 			local behind = math.max(0, lane_front[l] - rec.prog)
 			local in_front_wave = behind <= 0.11
-			local sc = 0
-			if lmode == 0 then
-				sc = lane_gold[l] * 6.5 + tier_bonus(l) + rec.prog * 480
-			elseif lmode == 1 then
-				sc = rec.prog * 3400 + lane_gold[l] * 2.5
-			elseif lmode == 2 then
-				sc = (1.0 - rec.prog) * 2600 + lane_gold[l] * 4.5
-			else
-				sc = (1.0 - rec.prog) * 3600 + lane_gold[l] * 3.0
-			end
+			local sc = rec.score
 			if in_front_wave then
 				sc = sc + 1600
 				if behind > 0.004 then
@@ -11926,24 +13426,15 @@ function H.farm_try_tp(me, clone, rem, wave_pos, now)
 				end
 			end
 			sc = sc + rec.hp * 900
-			local wref = lane_wpos[l] or (wave_pos and { x = wave_pos.x, y = wave_pos.y } or nil)
-			if wref then
-				local dw = H.dist2d_xy(rec.x, rec.y, wref.x, wref.y)
-				if dw <= 3400 then sc = sc + (3400 - dw) * 0.55 end
-			end
 			if mpos then
 				local dm = H.dist2d_xy(rec.x, rec.y, mpos.x, mpos.y)
 				if dm < 2600 then sc = sc - (2600 - dm) * 0.55 end
 			end
-			if sc > best_sc then
-				best_sc = sc
-				best_anchor = H.ground_pos(rec.x, rec.y)
-				best_lane = l
-			end
+			consider(rec.x, rec.y, l, sc, rec.eta)
 		end
 	end
 
-	if not best_anchor and Towers and type(Towers.GetAll) == "function" then
+	if (not best_anchor or best_eta == math.huge) and Towers and type(Towers.GetAll) == "function" then
 		local tws = Towers.GetAll()
 		for i = 1, #tws do
 			local t = tws[i]
@@ -11954,45 +13445,14 @@ function H.farm_try_tp(me, clone, rem, wave_pos, now)
 				if not tnm:find("watch_tower", 1, true) then
 					local tx, ty = Entity.GetAbsOriginXYZ(t)
 					local st = H.farm_project_lane(tx, ty, nil, nil, my_team)
-					if st and H.farm_lane_allowed(st.lane) and lane_gold[st.lane] > 0
+					if st and H.farm_lane_allowed(st.lane) and #waves[st.lane] > 0
 						and ((not early_own_lane) or st.lane == early_own_lane)
 						and (not (#ally_heroes_xy > 0 and ally_farming_near(tx, ty, 1850)))
 					then
-						local wref = lane_wpos[st.lane]
-						local tw_ok = false
-						if wref then
-							local d_cl_w = H.dist2d_xy(cpos.x, cpos.y, wref.x, wref.y)
-							local d_t_w = H.dist2d_xy(tx, ty, wref.x, wref.y)
-							if d_t_w <= 2600 and (d_t_w + 1400 < d_cl_w) then
-								if cl_on_lane == st.lane and st.prog <= cl_site.prog + 0.05 then
-									tw_ok = (d_t_w <= 1800 and d_t_w + 1600 < d_cl_w)
-								else
-									tw_ok = true
-								end
-							end
-						end
 						local d_from_cl = H.dist2d_xy(cpos.x, cpos.y, tx, ty)
-						if tw_ok and d_from_cl >= min_tp_d + 200 and H.farm_enemies_near_safe(tx, ty, 1550, now) == 0 then
-							local sc
-							if lmode == 0 then
-								sc = lane_gold[st.lane] * 5.0 + tier_bonus(st.lane) + st.prog * 480
-							elseif lmode == 1 then
-								sc = st.prog * 3400 + lane_gold[st.lane] * 2.5
-							elseif lmode == 2 then
-								sc = (1.0 - st.prog) * 2600 + lane_gold[st.lane] * 4.5
-							else
-								sc = (1.0 - st.prog) * 3600 + lane_gold[st.lane] * 3.0
-							end
-							local wref = lane_wpos[st.lane]
-							if wref then
-								local dw = H.dist2d_xy(tx, ty, wref.x, wref.y)
-								if dw <= 3400 then sc = sc + (3400 - dw) * 0.55 end
-							end
-							if sc > best_sc then
-								best_sc = sc
-								best_anchor = H.ground_pos(tx, ty)
-								best_lane = st.lane
-							end
+						if d_from_cl >= min_tp_d + 200 and H.farm_enemies_near_safe(tx, ty, 1550, now) == 0 then
+							local sc, eta = pair_score(st, tx, ty, true)
+							if sc then consider(tx, ty, st.lane, sc, eta) end
 						end
 					end
 				end
@@ -12730,7 +14190,7 @@ function H.tick_clone_farm(me, clone, now)
 		end
 	end
 
-	if (not cl_invis) and ui.farm_usage:Get("item_hand_of_midas") then
+	if (not cl_invis) and not (ui.midas_external and ui.midas_external:Get()) and ui.farm_usage:Get("item_hand_of_midas") then
 		if H.try_auto_midas_unit(clone, my_team, now) then return true end
 	end
 
@@ -13277,7 +14737,7 @@ function H.tick_clone_farm(me, clone, now)
 		end
 	end
 
-	if (not cl_invis) and ui.farm_auto_rune and ui.farm_auto_rune:Get() and Runes and type(Runes.GetAll) == "function" then
+	if (not cl_invis) and not (ui.rune_view_only and ui.rune_view_only:Get()) and ui.farm_auto_rune and ui.farm_auto_rune:Get() and Runes and type(Runes.GetAll) == "function" then
 		local runes = Runes.GetAll()
 		local w_ab = NPC.GetAbility(clone, "arc_warden_magnetic_field")
 		local can_pull = ui.farm_usage:Get("arc_warden_magnetic_field")
@@ -13548,6 +15008,7 @@ function H.tick_save_me(me, clone, now)
 	local inc = H.get_incoming_dmg(me, 1.0, now)
 	local near = H.count_enemies_near(mpos.x, mpos.y, 900)
 	local key_down = ui.save_me_key and ui.save_me_key:IsDown() and not Input.IsInputCaptured()
+	if clone and not key_down and now < (state.clone_manual_until or 0) then return false end
 	local auto_need = false
 	if (not key_down) and ui.save_auto and ui.save_auto:Get() and clone then
 		local thr = ui.save_hp_pct and ui.save_hp_pct:Get() or 38
@@ -13564,13 +15025,12 @@ function H.tick_save_me(me, clone, now)
 	if now < (state.combat.save_pending[midx] or 0) then return false end
 
 	if not clone then
-		if key_down then
+		if key_down and H.td_allowed("ult_save", now) then
 			local ult = NPC.GetAbility(me, "arc_warden_tempest_double")
 			if H.is_ability_ready(me, ult, now) then
 				local sp = H.ground_pos(mpos.x + 120, mpos.y + 60)
 				if not H.is_walkable(sp.x, sp.y) then sp = mpos end
-				H.cast_pos(me, ult, sp, now, "ult_save", nil)
-				return true
+				return H.send_td(me, ult, sp, now, "ult_save", nil)
 			end
 		end
 		return false
@@ -13678,56 +15138,77 @@ function H.tick_save_me(me, clone, now)
 	return false
 end
 
-function H.is_umbrella_lh_busy(now)
-	if not (ui.umbrella_synergy and ui.umbrella_synergy:Get()) then return false end
-	if (not R.kb_lh_cache) or (now - (R.kb_lh_probed_at or -999)) >= 3.0 or now < (R.kb_lh_probed_at or 0) then
-		R.kb_lh_probed_at = now
-		R.kb_lh_cache = false
-		if Menu and type(Menu.Find) == "function" then
-			local en = Menu.Find("Creeps", "Main", "[v2]Last Hit Helper", "Main", "Global Settings", "Enable")
-			local kw = Menu.Find("Creeps", "Main", "[v2]Last Hit Helper", "Main", "Global Settings", "Key")
-			local mw = Menu.Find("Creeps", "Main", "[v2]Last Hit Helper", "Main", "Global Settings", "Bind Type")
-			if not (kw and type(kw.Buttons) == "function") then
-				en = Menu.Find("Creeps", "Main", "Last Hit Helper", "Main", "Global Settings", "Enable")
-				kw = Menu.Find("Creeps", "Main", "Last Hit Helper", "Main", "Global Settings", "Key")
-				mw = nil
-			end
-			if kw and type(kw.Buttons) == "function" then
-				local is_tog = false
-				if mw and type(mw.Get) == "function" then
-					local mv = mw:Get()
-					if mv == 1 or mv == true then is_tog = true end
+function H.last_hit_bind(now)
+	local ttl = (Menu and Menu.Opened and Menu.Opened()) and 0.65 or 3.0
+	local dt = now - (R.kb_lh_probed_at or -999)
+	if R.kb_lh_cache ~= nil and dt >= 0 and dt < ttl then return R.kb_lh_cache end
+	R.kb_lh_probed_at, R.kb_lh_cache = now, false
+	if not Menu or type(Menu.Find) ~= "function" then return false end
+	for i = 1, 2 do
+		local name = i == 1 and "[v2]Last Hit Helper" or "Last Hit Helper"
+		local en = Menu.Find("Creeps", "Main", name, "Main", "Global Settings", "Enable")
+		if not (en and type(en.Get) == "function" and en:Get() == false) then
+			local key = Menu.Find("Creeps", "Main", name, "Main", "Global Settings", "Key")
+			if key and type(key.Buttons) == "function" then
+				local mode = Menu.Find("Creeps", "Main", name, "Main", "Global Settings", "Bind Type")
+				local candidate = { en = en, w = key, mode = mode }
+				if H.format_bind_keys(key) or (H.last_hit_toggle(candidate) and type(key.IsToggled) == "function" and key:IsToggled()) then
+					R.kb_lh_cache = candidate
+					break
 				end
-				R.kb_lh_cache = { en = en, w = kw, is_tog = is_tog }
+				if not R.kb_lh_cache then R.kb_lh_cache = candidate end
 			end
 		end
 	end
-	local c = R.kb_lh_cache
+	return R.kb_lh_cache
+end
+
+function H.last_hit_toggle(c)
+	local m = c.mode and type(c.mode.Get) == "function" and c.mode:Get()
+	return m == 1 or m == true
+end
+
+function H.is_umbrella_lh_busy(now)
+	local c = H.last_hit_bind(os.clock())
 	if type(c) ~= "table" or not c.w then return false end
 	if c.en and type(c.en.Get) == "function" and c.en:Get() == false then return false end
 	if Input.IsInputCaptured() then return false end
-	if c.is_tog then
+	if H.last_hit_toggle(c) then
 		return type(c.w.IsToggled) == "function" and (c.w:IsToggled() == true)
 	end
 	return type(c.w.IsDown) == "function" and (c.w:IsDown() == true)
 end
 
-function H.tick_utilities(me, clone, in_combo, now)
+function H.support_flags(in_combo, mpos)
+	local a, b = ui.auto_linken:Get(), ui.auto_solar:Get()
+	if not a and not b then return false, false end
+	local am, bm = ui.linken_when:Get(), ui.solar_when:Get()
+	local ar, br = ui.linken_radius:Get(), ui.solar_radius:Get()
+	local scan = a and am ~= 1 and (am == 2 or not in_combo)
+	local near = scan and H.count_enemies_near(mpos.x, mpos.y, ar) > 0
+	local lk = a and ((am ~= 2 and in_combo) or near)
+	if not b or bm == 1 or (bm == 0 and in_combo) then return lk, b and in_combo end
+	if scan and ar == br then return lk, near end
+	return lk, H.count_enemies_near(mpos.x, mpos.y, br) > 0
+end
+
+function H.tick_utilities(me, clone, in_combo, now, tick)
 	local my_team = Entity.GetTeamNum(me)
 	local mpos = Entity.IsAlive(me) and H.get_pos(me) or nil
 	local cpos = clone and H.get_pos(clone) or nil
+	local clone_free = clone and now >= (state.clone_manual_until or 0)
 
 	if ui.auto_unsleep and ui.auto_unsleep:Get() and Entity.IsAlive(me)
 		and NPC.HasModifier(me, "modifier_bane_nightmare")
 		and not NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_INVULNERABLE)
 	then
-		if clone and cpos and mpos and H.dist2d(cpos, mpos) <= H.attack_range(clone) + 260 then
+		if clone_free and cpos and mpos and H.dist2d(cpos, mpos) <= H.attack_range(clone) + ui.wake_extra:Get() and H.attack_unit(clone, me, now) then
 			state.clone_mode_str = "SAVE"
-			if H.attack_unit(clone, me, now) then return true end
+			return true
 		end
 	end
 
-	if clone and ui.before_death and ui.before_death:Get() then
+	if clone_free and ui.before_death and ui.before_death:Get() then
 		local rem = H.double_remaining(clone, now)
 		local chp = (Entity.GetHealth(clone) or 0) / math.max(1, Entity.GetMaxHealth(clone) or 1)
 		local dying = (rem > 0.12 and rem <= 1.85) or (chp < 0.22 and cpos and H.count_enemies_near(cpos.x, cpos.y, 900) >= 1)
@@ -13803,30 +15284,30 @@ function H.tick_utilities(me, clone, in_combo, now)
 		end
 	end
 
-	if clone and Entity.IsAlive(me) and mpos and cpos then
+	if clone_free and Entity.IsAlive(me) and mpos and cpos then
 		local d_mc = H.dist2d(mpos, cpos)
-		local fight_near = in_combo or H.count_enemies_near(mpos.x, mpos.y, 1500) >= 1
-		if fight_near then
-			if ui.auto_linken and ui.auto_linken:Get()
-				and not NPC.IsLinkensProtected(me) and not NPC.HasModifier(me, "modifier_item_sphere_target")
-			then
-				local sp = NPC.GetItem(clone, "item_sphere", true)
-				if H.is_item_ready(clone, sp) and d_mc <= H.ability_range(clone, sp, 700) then
-					if H.cast_target(clone, sp, me, now, "auto_lnk") then return true end
-				end
+		local give_linken, give_solar = H.support_flags(in_combo, mpos)
+		if give_linken
+			and not NPC.IsLinkensProtected(me) and not NPC.HasModifier(me, "modifier_item_sphere_target")
+		then
+			local sp = NPC.GetItem(clone, "item_sphere", true)
+			if H.is_item_ready(clone, sp) and d_mc <= H.ability_range(clone, sp, 700) then
+				if H.cast_target(clone, sp, me, now, "auto_lnk") then return true end
 			end
-			if ui.auto_solar and ui.auto_solar:Get()
-				and not NPC.HasModifier(me, "modifier_item_solar_crest_armor_addition")
-			then
-				local sc = NPC.GetItem(clone, "item_solar_crest", true)
-				if H.is_item_ready(clone, sc) and d_mc <= H.ability_range(clone, sc, 1000) then
-					if H.cast_target(clone, sc, me, now, "auto_sol") then return true end
-				end
+		end
+		if give_solar
+			and not NPC.HasModifier(me, "modifier_item_solar_crest_armor_addition")
+		then
+			local sc = NPC.GetItem(clone, "item_solar_crest", true)
+			if H.is_item_ready(clone, sc) and d_mc <= H.ability_range(clone, sc, 1000) then
+				if H.cast_target(clone, sc, me, now, "auto_sol") then return true end
 			end
 		end
 	end
 
-	if clone and ui.clone_ks and ui.clone_ks:Get() and cpos and now >= (state.clone_manual_until or 0) then
+	local used = state.clone_in_main_combo or (tick and tick >= 0 and state.clone_handled_tick == tick)
+	local outside_cast = state.ks_cast_owner == clone and now < (state.ks_cast_until or 0)
+	if clone_free and cpos and not used and not outside_cast and ui.clone_ks and ui.clone_ks:Get() then
 		local amp = H.unit_spell_amp(clone)
 		local dagon = H.find_item(clone, "item_dagon_5")
 		local dag_ready = H.is_item_ready(clone, dagon, now)
@@ -13844,25 +15325,25 @@ function H.tick_utilities(me, clone, in_combo, now)
 			then
 				local m_mult = NPC.GetMagicalArmorDamageMultiplier(e.ent) or 0.75
 				local d_ce = H.dist2d_xy(cpos.x, cpos.y, e.x, e.y)
-				if dag_ready and not e.linken and not e.lotus and not e.counterspell and not e.mirror
+				local can_dagon = dag_ready and not e.linken and not e.lotus and not e.counterspell and not e.mirror
 					and d_ce <= H.ability_range(clone, dagon, 700)
 					and (e.hp or 9999) <= dag_dmg * m_mult * 0.94
-				then
-					if H.cast_target(clone, dagon, e.ent, now, "ks_dag") then return true end
-				end
-				if sp_ready and d_ce <= H.ability_range(clone, spark, 2000)
-					and (e.hp or 9999) <= H.spark_damage(clone, spark, e.ent) * 0.92
+				local can_spark = sp_ready and d_ce <= H.ability_range(clone, spark, 2000)
 					and ((e.cc_rem or 0) > 0.6 or not e.running or e.attacking)
-				then
-					local sp_pos = H.solve_spark_pos(clone, spark, e, now, true)
-					if sp_pos and H.cast_pos(clone, spark, sp_pos, now, "ks_sp", e.ent) then return true end
+					and (e.hp or 9999) <= H.spark_damage(clone, spark, e.ent) * 0.92
+				if (can_dagon or can_spark) and H.get_incoming_dmg(e.ent, 0.35, now, true) < (e.hp or 9999) * 1.08 then
+					if can_dagon and H.cast_target(clone, dagon, e.ent, now, "ks_dag") then return true end
+					if can_spark then
+						local sp_pos = H.solve_spark_pos(clone, spark, e, now, true)
+						if sp_pos and H.cast_pos(clone, spark, sp_pos, now, "ks_sp", e.ent) then return true end
+					end
 				end
 			end
 		end
 	end
 
 	local main_quiet = (now - (state.last_user_main_at or 0)) >= 0.65
-	if (not in_combo) and (now - (state.util.last_midas_at or 0)) >= 0.40 then
+	if (not in_combo) and not (ui.midas_external and ui.midas_external:Get()) and (now - (state.util.last_midas_at or 0)) >= 0.40 then
 		if main_quiet and (not H.is_umbrella_lh_busy(now)) and ui.auto_midas_main and ui.auto_midas_main:Get() and Entity.IsAlive(me) then
 			if H.try_auto_midas_unit(me, my_team, now) then
 				state.util.last_midas_at = now
@@ -13877,7 +15358,7 @@ function H.tick_utilities(me, clone, in_combo, now)
 		end
 	end
 
-	if (not in_combo) and ui.rune_pull and ui.rune_pull:Get()
+	if (not in_combo) and not (ui.rune_view_only and ui.rune_view_only:Get()) and ui.rune_pull and ui.rune_pull:Get()
 		and (now - (state.util.last_rune_pull_at or 0)) >= 0.45
 		and Runes and type(Runes.GetAll) == "function"
 	then
@@ -13969,6 +15450,34 @@ function H.closest_on_seg_2d(px, py, ax, ay, bx, by)
 	return ax + abx * t, ay + aby * t
 end
 
+K.blocker_kind = {
+	npc_dota_hero_pudge = "hook", npc_dota_hero_mirana = "arrow",
+	npc_dota_hero_rattletrap = "hookshot", npc_dota_hero_hoodwink = "sharp",
+}
+K.blocker_slot = { hook = 1, roll = 2, arrow = 3, hookshot = 4, sharp = 5 }
+
+function H.blocker_enabled(kind)
+	local slot = K.blocker_slot[kind]
+	if not slot or not ui.anti_init:Get() then return false end
+	if not ui.ai_spells:Get(K.blocker_ids[slot]) then return false end
+	if kind == "hook" then return ui.ai_hook:Get() end
+	if kind == "roll" then return ui.ai_roll:Get() > 0 end
+	return ui.ai_skillshots:Get()
+end
+
+function H.blocker_named(kind, data)
+	local name = (tostring(data.name or "") .. " " .. tostring(data.fullName or "")):lower()
+	if kind == "hook" then return name:find("meat_hook", 1, true) ~= nil or name:find("pudge_hook", 1, true) ~= nil end
+	if kind == "hookshot" then return name:find("hookshot", 1, true) ~= nil end
+	if kind == "arrow" then return name:find("mirana", 1, true) ~= nil and name:find("arrow", 1, true) ~= nil end
+	if kind == "sharp" then return name:find("sharpshooter", 1, true) ~= nil end
+	return false
+end
+
+function H.blocker_time(x, y, sx, sy, sh)
+	return ((sx - x) * sh.dx + (sy - y) * sh.dy) / math.max(400, sh.speed)
+end
+
 function H.tick_blocker(me, clone, now)
 	if not (ui.anti_init and ui.anti_init:Get()) then return false end
 	if not me or not Entity.IsAlive(me) then return false end
@@ -13976,7 +15485,7 @@ function H.tick_blocker(me, clone, now)
 	local blk = state.blocker
 
 	for k, sh in pairs(blk.shots) do
-		if not sh or now > (sh.expire or 0) then blk.shots[k] = nil end
+		if not sh or not H.blocker_enabled(sh.kind) or now > (sh.expire or 0) then blk.shots[k] = nil end
 	end
 	for k, rl in pairs(blk.rolls) do
 		if not rl or now > (rl.expire or 0) then blk.rolls[k] = nil end
@@ -13986,12 +15495,12 @@ function H.tick_blocker(me, clone, now)
 	local mpos = H.get_pos(me)
 	if not mpos then return false end
 	local ult = NPC.GetAbility(me, "arc_warden_tempest_double")
-	local can_ult = (ui.ai_use_ult and ui.ai_use_ult:Get()) and H.is_ability_ready(me, ult)
+	local can_ult = (not clone) and H.td_allowed("blk_ult", now) and H.is_ability_ready(me, ult, now)
 	local ult_r = ult and H.ability_range(me, ult, 700) or 700
-	local can_cl = clone ~= nil and Entity.IsAlive(clone) and not NPC.IsStunned(clone)
+	local can_cl = clone ~= nil and now >= (state.clone_manual_until or 0) and Entity.IsAlive(clone) and not NPC.IsStunned(clone)
 	if not (can_cl or can_ult) then return false end
 
-	if blk.has_pudge and ui.ai_hook and ui.ai_hook:Get() then
+	if blk.has_pudge and H.blocker_enabled("hook") then
 		for i = 1, #state.enemy_list do
 			local e = state.enemy_list[i]
 			if e and e.uname == "npc_dota_hero_pudge" and e.ent and e.visible then
@@ -14035,15 +15544,8 @@ function H.tick_blocker(me, clone, now)
 			local src = p and p.source
 			if src and Entity.IsEntity(src) and Entity.IsNPC(src) and Entity.GetTeamNum(src) ~= my_team then
 				local sname = NPC.GetUnitName(src) or ""
-				local kind = nil
-				if sname == "npc_dota_hero_pudge" and ui.ai_hook:Get() then
-					kind = "hook"
-				elseif ui.ai_skillshots and ui.ai_skillshots:Get() then
-					if sname == "npc_dota_hero_mirana" then kind = "arrow"
-					elseif sname == "npc_dota_hero_rattletrap" then kind = "hookshot"
-					elseif sname == "npc_dota_hero_hoodwink" then kind = "sharp" end
-				end
-				if kind and p.velocity then
+				local kind = K.blocker_kind[sname]
+				if kind and H.blocker_enabled(kind) and p.velocity then
 					local vlen = p.velocity:Length2D()
 					if vlen > 250 then
 						local sp = p.position or p.start_position
@@ -14056,9 +15558,11 @@ function H.tick_blocker(me, clone, now)
 							end
 							blk.shots["ph_" .. tostring(sidx)] = nil
 							local key = "lp_" .. tostring(p.handle or i)
+							local prev = p.handle and blk.shots[key]
 							blk.shots[key] = {
 								kind = kind,
 								src_idx = sidx,
+								named = prev and prev.src_idx == sidx and prev.kind == kind and prev.named or false,
 								ox = sp.x, oy = sp.y,
 								dx = p.velocity.x / vlen, dy = p.velocity.y / vlen,
 								speed = math.max(600, p.max_speed or vlen),
@@ -14102,7 +15606,7 @@ function H.tick_blocker(me, clone, now)
 					if v.is_me or sh.kind == "hook" then
 						local tc, lat, cx, cy = H.ray_project_2d(v.x, v.y, cur_x, cur_y, sh.dx, sh.dy, rem_d)
 						if tc and tc > 45 and lat <= 170 then
-							local t_hit = tc / math.max(400, sh.speed)
+
 							local hi_l = math.min(210, tc - 25)
 							local lead = H.clamp(tc * 0.42, math.min(40, hi_l), hi_l)
 							local ix, iy = cx - sh.dx * lead, cy - sh.dy * lead
@@ -14111,7 +15615,9 @@ function H.tick_blocker(me, clone, now)
 								if can_cl then
 									local cpos = H.get_pos(clone)
 									local cms = math.max(250, NPC.GetMoveSpeed(clone) or 310)
-									if cpos and (H.dist2d_xy(cpos.x, cpos.y, ix, iy) / cms) <= (t_hit + 0.16) then
+									local gap = cpos and H.dist2d_xy(cpos.x, cpos.y, ix, iy)
+									local eta = gap and (gap / cms + H.ping_out())
+									if gap and eta <= H.blocker_time(cur_x, cur_y, ix, iy, sh) + (is_lp and 0 or 0.16) then
 										state.bg_mode = false
 										state.clone_mode_str = "BLOCK"
 										if H.move_unit(clone, H.ground_pos(ix, iy), now, true, 0.08) then
@@ -14121,7 +15627,7 @@ function H.tick_blocker(me, clone, now)
 										end
 									end
 								end
-								if can_ult and is_lp then
+								if can_ult and is_lp and (not ui.td_verified:Get() or sh.named) then
 									local sx, sy = ix, iy
 									if H.dist2d_xy(mpos.x, mpos.y, sx, sy) > ult_r - 12 then
 										sx, sy = H.closest_on_seg_2d(mpos.x, mpos.y, cur_x, cur_y, cx, cy)
@@ -14129,9 +15635,11 @@ function H.tick_blocker(me, clone, now)
 									if H.dist2d_xy(mpos.x, mpos.y, sx, sy) <= ult_r - 8
 										and H.dist2d_xy(cur_x, cur_y, sx, sy) >= 45
 										and H.is_walkable(sx, sy)
+										and H.impact_time(me, ult, "arc_warden_tempest_double", { x = sx, y = sy })
+											<= H.blocker_time(cur_x, cur_y, sx, sy, sh)
 									then
 										state.bg_mode = false
-										if H.cast_pos(me, ult, H.ground_pos(sx, sy), now, "blk_ult", nil) then
+										if H.send_td(me, ult, H.ground_pos(sx, sy), now, "blk_ult", v.ent, sh.kind .. (v.is_me and "/self" or "/ally")) then
 											blk.last_order_at = now
 											H.log_dbg("Blocker Tempest Double intercept: " .. sh.kind)
 											return true
@@ -14147,35 +15655,48 @@ function H.tick_blocker(me, clone, now)
 	end
 
 	local rmode = ui.ai_roll and ui.ai_roll:Get() or 0
-	if blk.has_es and rmode > 0 then
+	if blk.has_es and H.blocker_enabled("roll") then
 		for i = 1, #state.enemy_list do
 			local e = state.enemy_list[i]
 			if e and e.uname == "npc_dota_hero_earth_spirit" and e.ent and e.visible then
 				local rab = NPC.GetAbility(e.ent, "earth_spirit_rolling_boulder")
 				local r_slu = (rab and Ability.SecondsSinceLastUse) and (Ability.SecondsSinceLastUse(rab) or 99) or 99
-				local rolling = (rab and Ability.IsInAbilityPhase(rab))
-					or NPC.HasModifier(e.ent, "modifier_earth_spirit_rolling_boulder_caster")
-					or ((e.spd or 0) > 520 and r_slu >= 0 and r_slu <= 2.0)
-				if rolling then
-					local rspd = math.max(800, e.spd or 800)
+				local phase = rab and Ability.IsInAbilityPhase(rab)
+				local active = NPC.HasModifier(e.ent, "modifier_earth_spirit_rolling_boulder_caster")
+				local measured = e.roll_speed or 0
+				local recent = rab and r_slu >= 0 and r_slu <= 2.0
+				if phase or active or (recent and measured > 520) then
+					local base = H.ability_sv(rab, "speed", 1000)
+					local boosted = H.ability_sv(rab, "rock_speed", 1600)
+					local radius = H.ability_sv(rab, "radius", 160)
+					local rolling = measured >= base * 0.75
+					local rspd = measured >= (base + boosted) * 0.5 and boosted or base
 					local rdx, rdy = math.cos(e.yaw or 0), math.sin(e.yaw or 0)
-					if (e.spd or 0) > 250 then
-						rdx, rdy = e.vx / e.spd, e.vy / e.spd
-					end
-					local tc, lat = H.ray_project_2d(mpos.x, mpos.y, e.x, e.y, rdx, rdy, 1550)
-					local toward_me = (tc ~= nil and tc > 0 and lat <= 220)
+					if rolling then rdx, rdy = e.roll_dx, e.roll_dy end
+					local range = H.ability_sv(rab, "distance", 800)
+					local max_len = range * H.ability_sv(rab, "rock_distance_multiplier", 2)
+					local elapsed = recent and math.max(0, r_slu - H.ability_sv(rab, "delay", 0.6) - 0.08) or 0
+					local reach = (rspd == boosted and max_len or range) - elapsed * base
+					local tc, lat = H.ray_project_2d(mpos.x, mpos.y, e.x, e.y, rdx, rdy, max_len)
+					local contact = radius + math.max(0, NPC.GetHullRadius(me) or 0)
+					local toward_me = tc ~= nil and tc > 0 and lat <= contact
 					local d_me = H.dist2d_xy(mpos.x, mpos.y, e.x, e.y)
 					local away_me = (d_me <= 1050) and (((mpos.x - e.x) * rdx + (mpos.y - e.y) * rdy) / math.max(1, d_me) < -0.25)
 					local want = (rmode == 1 and toward_me) or (rmode == 2 and away_me) or (rmode == 3 and (toward_me or away_me))
-					if want then
-						local lead = H.clamp(rspd * 0.20 + 45, 165, 340)
+					local lead = H.clamp(rspd * 0.24 + 45, 165, 520)
+					local first_contact = toward_me and tc - math.sqrt(math.max(0, contact * contact - lat * lat)) or nil
+					if first_contact then lead = math.min(lead, first_contact - 12) end
+					if want and lead > 0 and (phase or active or rolling) then
 						local bx, by = e.x + rdx * lead, e.y + rdy * lead
+						local arrival = lead / rspd
 						blk.rolls[e.idx] = { x = bx, y = by, expire = now + 0.35 }
 						if (now - (blk.last_order_at or 0)) >= 0.10 then
 							if can_cl then
 								local cpos = H.get_pos(clone)
 								local cms = math.max(250, NPC.GetMoveSpeed(clone) or 310)
-								if cpos and (H.dist2d_xy(cpos.x, cpos.y, bx, by) / cms) <= (lead / rspd + 0.16) then
+								local gap = cpos and H.dist2d_xy(cpos.x, cpos.y, bx, by)
+								local walk = gap and math.max(0, gap - radius * 0.75) / cms
+								if walk and walk + H.ping_out() <= arrival and H.is_walkable(bx, by) then
 									state.bg_mode = false
 									state.clone_mode_str = "BLOCK"
 									if H.move_unit(clone, H.ground_pos(bx, by), now, true, 0.08) then
@@ -14184,9 +15705,12 @@ function H.tick_blocker(me, clone, now)
 									end
 								end
 							end
-							if can_ult and H.dist2d_xy(mpos.x, mpos.y, bx, by) <= ult_r + 15 and H.is_walkable(bx, by) then
+							local verified = active or phase or (recent and rolling and not ui.td_verified:Get())
+							if can_ult and verified and (first_contact or lead) <= reach
+								and H.dist2d_xy(mpos.x, mpos.y, bx, by) <= ult_r - 8 and H.is_walkable(bx, by)
+								and H.impact_time(me, ult, "arc_warden_tempest_double", { x = bx, y = by }) + 0.03 <= arrival then
 								state.bg_mode = false
-								if H.cast_pos(me, ult, H.ground_pos(bx, by), now, "blk_roll", nil) then
+								if H.send_td(me, ult, H.ground_pos(bx, by), now, "blk_roll", e.ent, toward_me and "toward" or "away") then
 									blk.last_order_at = now
 									return true
 								end
@@ -14229,7 +15753,8 @@ function H.tick_background(me, clone, in_combo, now)
 	if H.tick_blocker(me, clone, now) then return end
 	if H.tick_save_me(me, clone, now) then return end
 	if in_combo then
-		H.tick_utilities(me, clone, true, now)
+		if H.tick_utilities(me, clone, true, now, tick) then return end
+		local guard_cl = false
 		if clone and (not state.clone_in_main_combo) and state.clone_handled_tick ~= tick and now >= (state.clone_manual_until or 0) then
 			local farm_toggled = ui.farm_key and ui.farm_key:IsToggled()
 			local idle_m = ui.idle_mode and ui.idle_mode:Get() or 1
@@ -14237,9 +15762,15 @@ function H.tick_background(me, clone, in_combo, now)
 			local auto_farm_idle = (idle_m == 2) and (not (state.hud and state.hud.farm_paused_auto)) and ((now - (state.farm.idle_since or 0)) >= idle_d)
 			if farm_toggled or auto_farm_idle then
 				state.bg_mode = true
-				H.tick_clone_farm(me, clone, now)
+				local acted = H.tick_clone_farm(me, clone, now)
+				guard_cl = acted and (state.clone_mode_str == "COMBO" or state.clone_mode_str == "LAST STAND" or state.clone_mode_str == "RETREAT")
 				state.bg_mode = false
 			end
+		end
+		if state.manta_free then
+			state.bg_mode = true
+			H.tick_idle_manta_illusions(me, clone, now, guard_cl)
+			state.bg_mode = false
 		end
 		return
 	end
@@ -14256,22 +15787,22 @@ function H.tick_background(me, clone, in_combo, now)
 			if cur_lens and H.dist2d_xy(mpos.x, mpos.y, cur_lens.mx, cur_lens.my) > 340 then
 				cur_lens = nil
 			end
-			local df_ok = (cur_lens ~= nil) or ((now - (df.pair_sent_at or 0)) < 0.65)
+			local df_ok = (cur_lens ~= nil) or ((now - (df.pair_sent_at or -999)) < 0.65)
 			if df_ok and cur_lens and ui.dfield_stay and ui.dfield_stay:Get() and (now - (state.last_user_main_at or 0)) >= 0.25 then
-				local stay_pos = H.bubble_stay_pos(me, nil, H.attack_range(me), now, false, true)
+				local stay_pos, _, _, step_min = H.bubble_stay_pos(me, nil, H.attack_range(me), now, false, true)
 				if stay_pos then
-					H.move_unit(me, stay_pos, now, false, 0.14)
+					H.move_unit(me, stay_pos, now, false, 0.14, nil, step_min)
 				end
 			elseif not df_ok then
 				H.try_single_field(me, clone, nil, now)
 			end
 		end
-		if clone and state.clone_handled_tick ~= tick and H.has_omnislash_or_duel(clone) then
+		if clone and now >= (state.clone_manual_until or 0) and state.clone_handled_tick ~= tick and H.has_omnislash_or_duel(clone) then
 			H.try_single_field(clone, me, nil, now)
 		end
 	end
 	state.bg_mode = true
-	if H.tick_utilities(me, clone, false, now) then
+	if H.tick_utilities(me, clone, false, now, tick) then
 		state.bg_mode = false
 		return
 	end
@@ -14292,8 +15823,8 @@ function H.tick_background(me, clone, in_combo, now)
 			local idle_d = ui.idle_delay and ui.idle_delay:Get() or 3
 			local auto_farm_idle = (idle_m == 2) and (not (state.hud and state.hud.farm_paused_auto)) and ((now - (state.farm.idle_since or 0)) >= idle_d)
 			if farm_toggled or auto_farm_idle then
-				H.tick_clone_farm(me, clone, now)
-				clone_busy = true
+				local acted = H.tick_clone_farm(me, clone, now)
+				clone_busy = acted and (state.clone_mode_str == "COMBO" or state.clone_mode_str == "LAST STAND" or state.clone_mode_str == "RETREAT")
 			else
 				local fought = false
 				if ui.clone_auto_fight and ui.clone_auto_fight:Get() then
@@ -14353,7 +15884,6 @@ function H.tick_background(me, clone, in_combo, now)
 										H.attack_unit(clone, best_nc, now)
 										H.farm_command_clone_illusions(me, clone, best_nc, nil, now)
 										farmed_camp = true
-										clone_busy = true
 									end
 								end
 							end
@@ -14381,11 +15911,135 @@ function H.tick_background(me, clone, in_combo, now)
 	state.bg_mode = false
 end
 
-function H.draw_world_ring(cx, cy, cz, radius, color, thickness)
+function H.fixed_timer_w(key, font, fsz, sample_txt)
+	local cur_lang = (localization and type(localization.GetLanguage) == "function") and localization.GetLanguage() or "en"
+	if (not R.fix_w) or R.fix_w_lang ~= cur_lang then
+		R.fix_w = {}
+		R.fix_w_lang = cur_lang
+	end
+	local ckey = key .. "_" .. tostring(fsz)
+	local w = R.fix_w[ckey]
+	if not w then
+		local width = H.text_size(font, fsz, sample_txt).x
+		if sample_txt:find("%d") then
+			for i = 0, 9 do
+				local probe = sample_txt:gsub("%d", tostring(i))
+				width = math.max(width, H.text_size(font, fsz, probe).x)
+			end
+		end
+		w = math.ceil(width)
+		R.fix_w[ckey] = w
+	end
+	return w
+end
+
+function H.resolve_ring_fx(ov_w)
+	local ov = ov_w and ov_w:Get() or 0
+	if ov and ov > 0 then return ov - 1 end
+	return (ui.vis_ring_fx and ui.vis_ring_fx:Get()) or 1
+end
+
+function H.clear_ring_particles()
+	R.ring_world = nil
+	if not R.fx_particles then
+		R.fx_particles = {}
+		return
+	end
+	for k, rec in pairs(R.fx_particles) do
+		if rec and rec.pid and Particle and type(Particle.Destroy) == "function" then
+			Particle.Destroy(rec.pid)
+		end
+		R.fx_particles[k] = nil
+	end
+end
+
+function H.prune_ring_particles(frame_id)
+	if R.ring_world then
+		for k, rec in pairs(R.ring_world) do
+			if rec.seen ~= frame_id then R.ring_world[k] = nil end
+		end
+	end
+	if not R.fx_particles then return end
+	for k, rec in pairs(R.fx_particles) do
+		if (not rec) or rec.seen ~= frame_id then
+			if rec and rec.pid and Particle and type(Particle.Destroy) == "function" then
+				Particle.Destroy(rec.pid)
+			end
+			R.fx_particles[k] = nil
+		end
+	end
+end
+
+function H.sync_ring_particle(pkey, cx, cy, cz, radius, color, frame_id, fx)
+	if not (Particle and type(Particle.Create) == "function" and type(Particle.SetControlPoint) == "function" and type(Particle.Destroy) == "function") then
+		return false
+	end
+	if not R.fx_particles then R.fx_particles = {} end
+	local rec = R.fx_particles[pkey]
+	local path = "particles/ui_mouseactions/drag_selected_ring.vpcf"
+	if fx and fx > 4 then
+		local map = type(ZHelpers) == "table" and ZHelpers.particles_map
+		path = type(map) == "table" and map[K.RING_PARTICLES[fx - 4]] or nil
+		if type(path) ~= "string" or not path:find("%.vpcf$") then return false end
+	end
+	if rec and rec.path ~= path then
+		if rec.pid then Particle.Destroy(rec.pid) end
+		R.fx_particles[pkey], rec = nil, nil
+	end
+	if rec and rec.retry_at and os.clock() < rec.retry_at then rec.seen = frame_id return false end
+	local cr, cg, cb = color.r or 255, color.g or 255, color.b or 255
+	if not rec or not rec.pid then
+		local attach = (Enum and Enum.ParticleAttachment and Enum.ParticleAttachment.PATTACH_WORLDORIGIN) or 0
+		local pid = Particle.Create(path, attach)
+		if not pid or pid < 0 then
+			R.fx_particles[pkey] = { path = path, retry_at = os.clock() + 2, seen = frame_id }
+			return false
+		end
+		rec = { pid = pid, path = path, x = cx, y = cy, z = cz, rad = radius, r = cr, g = cg, b = cb, seen = frame_id }
+		Particle.SetControlPoint(pid, 0, Vector(cx, cy, cz))
+		Particle.SetControlPoint(pid, 1, Vector(cr, cg, cb))
+		Particle.SetControlPoint(pid, 2, Vector(radius, 255, 255))
+		R.fx_particles[pkey] = rec
+		return true
+	end
+	rec.seen = frame_id
+	if math.abs(cx - rec.x) > 1 or math.abs(cy - rec.y) > 1 or math.abs(cz - rec.z) > 1 then
+		Particle.SetControlPoint(rec.pid, 0, Vector(cx, cy, cz))
+		rec.x, rec.y, rec.z = cx, cy, cz
+	end
+	if math.abs(cr - rec.r) > 1 or math.abs(cg - rec.g) > 1 or math.abs(cb - rec.b) > 1 then
+		Particle.SetControlPoint(rec.pid, 1, Vector(cr, cg, cb))
+		rec.r, rec.g, rec.b = cr, cg, cb
+	end
+	if math.abs(radius - rec.rad) > 1 then
+		Particle.SetControlPoint(rec.pid, 2, Vector(radius, 255, 255))
+		rec.rad = radius
+	end
+	return true
+end
+
+function H.draw_world_ring(cx, cy, cz, radius, color, thickness, fx_mode, pkey, frame_id)
+	local fx = fx_mode
+	if fx == nil then fx = (ui.vis_ring_fx and ui.vis_ring_fx:Get()) or 1 end
+	if fx >= 4 then
+		if pkey and H.sync_ring_particle(pkey, cx, cy, cz, radius, color, frame_id or R.fx_frame or 0, fx) then return end
+		fx = 1
+	end
 	local ring = R.ring_20
 	if not ring then return end
-	local sc0, vis0 = Render.WorldToScreen(Vector(cx, cy, cz))
-	if not vis0 and sc0 then
+	local geometry
+	if pkey and frame_id and pkey ~= "tgt" then
+		R.ring_world = R.ring_world or {}
+		local rec = R.ring_world[pkey]
+		if not rec or rec.x ~= cx or rec.y ~= cy or rec.z ~= cz or rec.rad ~= radius or rec.n ~= #ring then
+			rec = { x = cx, y = cy, z = cz, rad = radius, n = #ring, center = Vector(cx, cy, cz) }
+			R.ring_world[pkey] = rec
+		end
+		geometry = rec
+		geometry.seen = frame_id
+	end
+	local sc0, vis0 = Render.WorldToScreen(geometry and geometry.center or Vector(cx, cy, cz))
+	if not vis0 and sc0 and radius < 800 then
 		local sw = R.scr_w or 1920
 		local sh = R.scr_h or 1080
 		local pad = math.min(720, math.max(280, radius * 1.15))
@@ -14402,7 +16056,12 @@ function H.draw_world_ring(cx, cy, cz, radius, color, thickness)
 	local vis_any = false
 	for i = 1, #ring do
 		local c = ring[i]
-		local sp, vis = Render.WorldToScreen(Vector(cx + c[1] * radius, cy + c[2] * radius, cz))
+		local point = geometry and geometry[i]
+		if not point then
+			point = Vector(cx + c[1] * radius, cy + c[2] * radius, cz)
+			if geometry then geometry[i] = point end
+		end
+		local sp, vis = Render.WorldToScreen(point)
 		if sp then
 			n_pts = n_pts + 1
 			pts[n_pts] = sp
@@ -14412,9 +16071,351 @@ function H.draw_world_ring(cx, cy, cz, radius, color, thickness)
 	for j = #pts, n_pts + 1, -1 do
 		pts[j] = nil
 	end
-	if vis_any and n_pts >= 4 then
-		Render.PolyLine(pts, color, thickness or 1.6)
+	if not (vis_any and n_pts >= 4) then return end
+	local th = thickness or 1.6
+	if fx == 1 then
+		Render.PolyLine(pts, H.panel_alpha(color, 0.22), th + 4.5)
+		Render.PolyLine(pts, H.panel_alpha(color, 0.42), th + 2.0)
+		Render.PolyLine(pts, H.panel_alpha(color, 0.96), th)
+	elseif fx == 2 then
+		for i = 1, n_pts, 2 do
+			local nxt = (i % n_pts) + 1
+			Render.Line(pts[i], pts[nxt], color, th)
+		end
+	elseif fx == 3 then
+		Render.PolyLine(pts, color, th)
+		local ir = radius * 0.94
+		local ipts = R.ring_pts_in
+		if not ipts then
+			ipts = {}
+			R.ring_pts_in = ipts
+		end
+		local ni = 0
+		for i = 1, #ring do
+			local c = ring[i]
+			local point = geometry and geometry[i + #ring]
+			if not point then
+				point = Vector(cx + c[1] * ir, cy + c[2] * ir, cz)
+				if geometry then geometry[i + #ring] = point end
+			end
+			local sp = Render.WorldToScreen(point)
+			if sp then
+				ni = ni + 1
+				ipts[ni] = sp
+			end
+		end
+		for j = #ipts, ni + 1, -1 do
+			ipts[j] = nil
+		end
+		if ni >= 4 then
+			Render.PolyLine(ipts, H.panel_alpha(color, 0.42), math.max(1.0, th * 0.8))
+		end
+	else
+		Render.PolyLine(pts, color, th)
 	end
+end
+
+function H.get_bounty_cycle()
+	local dt = H.dota_time()
+	local b_init, b_int = 0, 240
+	local xr = _G and _G["XHelpers"] and _G["XHelpers"].XRune
+	if type(xr) == "table" then
+		if type(xr.bounty_spawn_initial) == "number" and xr.bounty_spawn_initial >= 0 then
+			b_init = xr.bounty_spawn_initial
+		end
+		if type(xr.bounty_spawn_interval) == "number" and xr.bounty_spawn_interval >= 120 then
+			b_int = xr.bounty_spawn_interval
+		end
+	end
+	if dt < 0 then return nil, dt, b_init, b_int end
+	if dt < b_init then return -1, dt, b_init, b_int end
+	return math.floor((dt - b_init) / b_int), dt, b_init, b_int
+end
+
+function H.refresh_rune_spawners(now)
+	local ut = state.util
+	if not ut then return end
+	if not ut.bounty_spawners then ut.bounty_spawners = {} end
+	if ut.spawners_scanned_ok then return end
+	local tries = ut.spawners_tries or 0
+	if tries >= 6 then return end
+	local wait_s = (tries < 2) and 5.0 or 15.0
+	if tries > 0 and (now - (ut.spawners_scanned_at or -999)) < wait_s and now >= (ut.spawners_scanned_at or 0) then
+		return
+	end
+	ut.spawners_scanned_at = now
+	ut.spawners_tries = tries + 1
+	if not (Entities and type(Entities.GetAll) == "function" and Entity and type(Entity.GetClassName) == "function") then
+		return
+	end
+	local all_e = Entities.GetAll()
+	local found = 0
+	for i = 1, #all_e do
+		local ent = all_e[i]
+		if ent and Entity.GetClassName(ent) == "C_DOTA_Item_RuneSpawner_Bounty" then
+			local pos = H.get_pos(ent)
+			if pos then
+				local dup = false
+				for j = 1, #ut.bounty_spawners do
+					local sp = ut.bounty_spawners[j]
+					if H.dist2d_xy(pos.x, pos.y, sp.x, sp.y) <= 200 then
+						dup = true
+						break
+					end
+				end
+				if not dup then
+					ut.bounty_spawners[#ut.bounty_spawners + 1] = { x = pos.x, y = pos.y, z = pos.z or 128, taken_cycle = nil }
+					found = found + 1
+				end
+			end
+		end
+	end
+	if found > 0 then
+		ut.spawners_scanned_ok = true
+	end
+end
+
+function H.update_rune_memory(me, now)
+	if R.live_runes_cache and (now - (R.live_runes_at or -999)) < 0.15 and now >= (R.live_runes_at or 0) then
+		return R.live_runes_cache
+	end
+	R.live_runes_at = now
+	local ut = state.util
+	if not ut then
+		R.live_runes_cache = {}
+		return R.live_runes_cache
+	end
+	if not ut.known_runes then ut.known_runes = {} end
+	if not ut.bounty_spawners then ut.bounty_spawners = {} end
+	H.refresh_rune_spawners(now)
+	local ert = Enum and Enum.RuneType
+	local rt_bounty = (ert and ert.DOTA_RUNE_BOUNTY) or 5
+	local rt_water = (ert and ert.DOTA_RUNE_WATER) or 7
+	local rt_xp = (ert and ert.DOTA_RUNE_XP) or 8
+	local cur_b_cyc, dt, b_init, b_int = H.get_bounty_cycle()
+	local cur_p_cyc = (dt >= 360) and math.floor((dt - 360) / 120) or nil
+	local seen_live = {}
+	local live_pts = {}
+	if Runes and type(Runes.GetAll) == "function" then
+		local runes = Runes.GetAll()
+		for i = 1, #runes do
+			local rn = runes[i]
+			if rn and Entity.IsEntity(rn) and not Entity.IsDormant(rn) then
+				local rp = H.get_pos(rn)
+				local rtype = (Rune and type(Rune.GetRuneType) == "function") and Rune.GetRuneType(rn) or -1
+				if rp and rtype ~= rt_xp then
+					local idx = Entity.GetIndex(rn)
+					seen_live[idx] = true
+					local prev = ut.known_runes[idx]
+					if prev and (prev.ent ~= rn or prev.rtype ~= rtype) then prev = nil end
+					if rtype == rt_bounty then live_pts[#live_pts + 1] = { x = rp.x, y = rp.y } end
+					local cyc = (rtype == rt_bounty) and cur_b_cyc or ((rtype ~= rt_water) and cur_p_cyc or 0)
+					ut.known_runes[idx] = {
+						ent = rn,
+						idx = idx,
+						x = rp.x,
+						y = rp.y,
+						z = rp.z or 128,
+						rtype = rtype,
+						seen_at = now,
+						live = true,
+						cycle = cyc,
+					}
+					if rtype == rt_bounty then
+						local sp = prev and prev.spawner
+						if not sp then
+							local ox, oy = prev and prev.origin_x or rp.x, prev and prev.origin_y or rp.y
+							for j = 1, #ut.bounty_spawners do
+								local cand = ut.bounty_spawners[j]
+								if H.dist2d_xy(ox, oy, cand.x, cand.y) <= 260 then sp = cand break end
+							end
+							if not sp and not prev and not ut.spawners_scanned_ok and dt >= math.max(180, b_init + b_int) then
+								sp = { x = ox, y = oy, z = rp.z or 128 }
+								ut.bounty_spawners[#ut.bounty_spawners + 1] = sp
+							end
+							ut.known_runes[idx].origin_x, ut.known_runes[idx].origin_y = ox, oy
+						end
+						ut.known_runes[idx].spawner = sp
+						if sp and sp.taken_cycle == cur_b_cyc then sp.taken_cycle = nil end
+					end
+				end
+			end
+		end
+	end
+	local has_fow = (FogOfWar and type(FogOfWar.IsPointVisible) == "function") == true
+	for idx, rec in pairs(ut.known_runes) do
+		if not seen_live[idx] then
+			rec.live = false
+			local expired = false
+			if rec.rtype == rt_water then
+				expired = (dt >= 360)
+			elseif rec.rtype == rt_bounty then
+				expired = (cur_b_cyc == nil) or (rec.cycle ~= cur_b_cyc)
+			else
+				expired = (cur_p_cyc ~= nil and rec.cycle ~= nil and rec.cycle ~= cur_p_cyc)
+			end
+			if (not expired) and has_fow and FogOfWar.IsPointVisible(H.ground_pos(rec.x, rec.y)) == true then
+				expired = true
+			end
+			if expired then
+				ut.known_runes[idx] = nil
+			end
+		end
+	end
+	if cur_b_cyc ~= nil and cur_b_cyc >= 0 and (dt - (b_init + cur_b_cyc * b_int)) >= 2.0 and has_fow then
+		for j = 1, #ut.bounty_spawners do
+			local sp = ut.bounty_spawners[j]
+			if sp.taken_cycle ~= cur_b_cyc and FogOfWar.IsPointVisible(H.ground_pos(sp.x, sp.y)) == true then
+				local has_live_here = false
+				for li = 1, #live_pts do
+					if H.dist2d_xy(sp.x, sp.y, live_pts[li].x, live_pts[li].y) <= 260 then
+						has_live_here = true
+						break
+					end
+				end
+				if not has_live_here then
+					sp.taken_cycle = cur_b_cyc
+				end
+			end
+		end
+	end
+	local allow_fog = (ui.vis_rune_fog == nil) or ui.vis_rune_fog:Get()
+	local out = {}
+	for _, rec in pairs(ut.known_runes) do
+		if rec.live or allow_fog then
+			out[#out + 1] = {
+				idx = rec.idx, ent = rec.ent, spawner = rec.spawner,
+				x = rec.x,
+				y = rec.y,
+				z = rec.z,
+				live = rec.live,
+				kind = rec.live and "live" or "fog",
+				rtype = rec.rtype,
+			}
+		end
+	end
+	if allow_fog and cur_b_cyc ~= nil and cur_b_cyc >= 0 then
+		for j = 1, #ut.bounty_spawners do
+			local sp = ut.bounty_spawners[j]
+			if sp.taken_cycle ~= cur_b_cyc then
+				local covered = false
+				for oi = 1, #out do
+					if out[oi].spawner == sp or H.dist2d_xy(sp.x, sp.y, out[oi].x, out[oi].y) <= 260 then
+						covered = true
+						break
+					end
+				end
+				if not covered then
+					out[#out + 1] = {
+						x = sp.x,
+						y = sp.y,
+						z = sp.z or 128,
+						live = false,
+						kind = "bounty",
+						rtype = rt_bounty,
+					}
+				end
+			end
+		end
+	end
+	R.live_runes_cache = out
+	return out
+end
+
+function H.on_rune_entity_destroy(entity)
+	local ut = state.util
+	if not ut or not ut.known_runes or not entity then return end
+	local idx = Entity.GetIndex(entity)
+	local rec = idx and ut.known_runes[idx] or nil
+	if not rec or (rec.ent and rec.ent ~= entity) then return end
+	local ert = Enum and Enum.RuneType
+	local rt_bounty = (ert and ert.DOTA_RUNE_BOUNTY) or 5
+	if rec.rtype == rt_bounty and ut.bounty_spawners then
+		local cur_b_cyc = H.get_bounty_cycle()
+		if cur_b_cyc ~= nil and cur_b_cyc >= 0 and rec.cycle ~= nil and rec.cycle == cur_b_cyc then
+			for j = 1, #ut.bounty_spawners do
+				local sp = ut.bounty_spawners[j]
+				if sp == rec.spawner or (not rec.spawner and H.dist2d_xy(rec.x, rec.y, sp.x, sp.y) <= 300) then
+					sp.taken_cycle = rec.cycle
+					break
+				end
+			end
+		end
+	end
+	ut.known_runes[idx] = nil
+	R.live_runes_at = -999
+end
+
+function H.on_rune_chat_event(data)
+	local ut = state.util
+	if not ut or not data then return end
+	local dcm = Enum and Enum.DotaChatMessage
+	local msg_pick = (dcm and dcm.CHAT_MESSAGE_RUNE_PICKUP) or 22
+	local msg_bot = (dcm and dcm.CHAT_MESSAGE_RUNE_BOTTLE) or 23
+	local msg_bty = (dcm and dcm.CHAT_MESSAGE_BOUNTY) or 109
+	local tp = data.type
+	if tp ~= msg_pick and tp ~= msg_bot and tp ~= msg_bty then return end
+	local ert = Enum and Enum.RuneType
+	local rt_bounty = (ert and ert.DOTA_RUNE_BOUNTY) or 5
+	local rt_water = (ert and ert.DOTA_RUNE_WATER) or 7
+	local rt_xp = (ert and ert.DOTA_RUNE_XP) or 8
+	local rt = (tp == msg_bty) and rt_bounty or data.value
+	if rt == nil or rt < 0 or rt == rt_xp then return end
+	local is_power = (rt == 0 or rt == 1 or rt == 2 or rt == 3 or rt == 4 or rt == 6 or rt == 9)
+	if rt ~= rt_bounty and rt ~= rt_water and (not is_power) then return end
+	local px, py = nil, nil
+	local pid = data.playerid_1
+	if pid and pid >= 0 and Heroes and type(Heroes.GetAll) == "function" and Hero and type(Hero.GetPlayerID) == "function" then
+		local hs = Heroes.GetAll()
+		local now = (GameRules and GameRules.GetGameTime) and GameRules.GetGameTime() or 0
+		for i = 1, #hs do
+			local h = hs[i]
+			if h and (not NPC.IsIllusion(h)) and not (NPC.IsTempestDouble and NPC.IsTempestDouble(h)) then
+				if Hero.GetPlayerID(h) == pid then
+					if not Entity.IsDormant(h) then
+						local hp = H.get_pos(h)
+						if hp then px, py = hp.x, hp.y end
+					else
+						local er = state.enemies and state.enemies[Entity.GetIndex(h)] or nil
+						if er and er.last_seen_x and (now - (er.last_seen_at or -99)) <= 4.0 then
+							px, py = er.last_seen_x, er.last_seen_y
+						end
+					end
+					break
+				end
+			end
+		end
+	end
+	if not ut.known_runes then ut.known_runes = {} end
+	local cyc = H.get_bounty_cycle()
+	local best, best_idx, dist, count, sole = nil, nil, 1400, 0, nil
+	local linked = {}
+	local function consider(rec, idx)
+		count, sole = count + 1, { rec, idx }
+		if px and py then
+			local d = H.dist2d_xy(px, py, rec.x, rec.y)
+			if d <= dist then best, best_idx, dist = rec, idx, d end
+		end
+	end
+	for idx, rec in pairs(ut.known_runes) do
+		if rec.rtype == rt and (rt ~= rt_bounty or rec.cycle == cyc) then
+			if rec.spawner then linked[rec.spawner] = true end
+			consider(rec, idx)
+		end
+	end
+	if rt == rt_bounty and cyc and cyc >= 0 then
+		for _, sp in ipairs(ut.bounty_spawners or {}) do
+			if sp.taken_cycle ~= cyc and not linked[sp] then consider(sp, nil) end
+		end
+	end
+	if not px and count == 1 then best, best_idx = sole[1], sole[2] end
+	if not best then return end
+	if best_idx then ut.known_runes[best_idx] = nil end
+	if rt == rt_bounty and cyc and cyc >= 0 then
+		local sp = best.spawner or (not best_idx and best)
+		if sp then sp.taken_cycle = cyc end
+	end
+	R.live_runes_at = -999
 end
 
 function H.update_rune_alert(now)
@@ -14427,11 +16428,12 @@ function H.update_rune_alert(now)
 		local al = H.next_rune_alert(now)
 		if al then
 			local sec = math.max(1, math.ceil(al.rem))
-			if sec <= lead and state.util.last_rune_toast_key ~= al.key then
+			if ui.rune_card:Get() and ui.hud_toasts:Get() and sec <= lead and state.util.last_rune_toast_key ~= al.key then
 				state.util.last_rune_toast_key = al.key
-				H.push_toast("info", al.lbl, string.format(L("arc_toast_rune_sub"), sec), nil, nil, "panorama/images/spellicons/arc_warden_runic_infusion_png.vtex_c", 4.5, now)
+				local toast = H.push_toast("rune", al.lbl, string.format(L("arc_toast_rune_sub"), sec), nil, nil, "panorama/images/spellicons/arc_warden_runic_infusion_png.vtex_c", 4.5, now)
+				if toast then toast.spawn_at, toast.sec = now + al.rem, sec end
 			end
-			state.rune_alert_cache = { lbl = al.lbl, sec = sec, col = al.col }
+			state.rune_alert_cache = { lbl = al.lbl, sec = sec, col = al.col, spawn_at = now + al.rem }
 		else
 			state.rune_alert_cache = nil
 		end
@@ -14444,21 +16446,28 @@ function H.next_rune_alert(now)
 	local dt = H.dota_time()
 	if dt < 15 then return nil end
 	local lead = ui.rune_remind_sec and ui.rune_remind_sec:Get() or 15
-	local b_int = 240
+	local b_init, b_int = 0, 240
 	local xr = _G and _G["XHelpers"] and _G["XHelpers"].XRune
-	if type(xr) == "table" and type(xr.bounty_spawn_interval) == "number" and xr.bounty_spawn_interval >= 120 then
-		b_int = xr.bounty_spawn_interval
+	if type(xr) == "table" then
+		if type(xr.bounty_spawn_initial) == "number" and xr.bounty_spawn_initial >= 0 then
+			b_init = xr.bounty_spawn_initial
+		end
+		if type(xr.bounty_spawn_interval) == "number" and xr.bounty_spawn_interval >= 120 then
+			b_int = xr.bounty_spawn_interval
+		end
 	end
 	local cands = {}
+	local th_r = H.panel_theme()
+	local pri_r = th_r.primary
 	if dt < 240 then
 		local nxt_w = (dt < 120) and 120 or 240
-		cands[#cands + 1] = { key = "water_" .. nxt_w, lbl = L("arc_rune_water"), rem = nxt_w - dt, col = Color(86, 210, 255, 255) }
+		cands[#cands + 1] = { key = "water_" .. nxt_w, lbl = L("arc_rune_water"), rem = nxt_w - dt, col = pri_r }
 	else
 		local nxt_p = math.ceil(math.max(360, dt) / 120) * 120
 		if nxt_p <= dt then nxt_p = nxt_p + 120 end
-		cands[#cands + 1] = { key = "power_" .. nxt_p, lbl = L("arc_rune_power"), rem = nxt_p - dt, col = Color(255, 188, 72, 255) }
+		cands[#cands + 1] = { key = "power_" .. nxt_p, lbl = L("arc_rune_power"), rem = nxt_p - dt, col = pri_r }
 	end
-	local nxt_b = math.ceil(dt / b_int) * b_int
+	local nxt_b = (dt < b_init) and b_init or (b_init + math.ceil((dt - b_init) / b_int) * b_int)
 	if nxt_b <= dt then nxt_b = nxt_b + b_int end
 	cands[#cands + 1] = { key = "bounty_" .. nxt_b, lbl = L("arc_rune_bounty"), rem = nxt_b - dt, col = Color(255, 224, 96, 255) }
 	local best = nil
@@ -14479,129 +16488,371 @@ function H.next_rune_alert(now)
 	return best
 end
 
+function H.timer_ink(bg)
+	local rgb = bg.r * 65536 + bg.g * 256 + bg.b
+	if rgb ~= R.timer_rgb then
+		local function linear(v)
+			v = v / 255
+			if v <= 0.04045 then return v / 12.92 end
+			return ((v + 0.055) / 1.055) ^ 2.4
+		end
+		local lum = linear(bg.r) * 0.2126 + linear(bg.g) * 0.7152 + linear(bg.b) * 0.0722
+		R.timer_rgb = rgb
+		R.timer_ink = lum >= 0.179 and Color(0, 0, 0, 255) or Color(255, 255, 255, 255)
+	end
+	return R.timer_ink
+end
+
+function H.rune_guide_visible()
+	local cutoff = ui.rune_cutoff_min:Get()
+	if cutoff > 0 and H.dota_time() >= cutoff * 60 then return false end
+	return not ui.rune_alt_only:Get() or Input.IsKeyDown(Enum.ButtonCode.KEY_LALT, true)
+		or Input.IsKeyDown(Enum.ButtonCode.KEY_RALT, true)
+end
+
+function H.rune_click_allowed()
+	return not ui.rune_view_only:Get() and ui.vis_rune_icon:Get() and ui.rune_click_cast:Get() and H.rune_guide_visible()
+		and not Input.IsInputCaptured() and not (Input.IsPopupOpen and Input.IsPopupOpen())
+		and not (Menu and Menu.Opened and Menu.Opened())
+end
+
+function H.rune_click_valid(hit, me, w, now)
+	if not hit.pos or not w or Ability.GetLevel(w) < 1 or now < hit.at or now - hit.at > 0.25 then return false end
+	local rec = state.util.known_runes and state.util.known_runes[hit.idx]
+	if not rec or not rec.live or rec.ent ~= hit.ent or not Entity.IsEntity(hit.ent) or Entity.IsDormant(hit.ent) then return false end
+	local rp, mp = H.get_pos(hit.ent), H.get_pos(me)
+	if not rp or not mp then return false end
+	return H.dist2d_xy(mp.x, mp.y, hit.pos.x, hit.pos.y) <= H.ability_range(me, w, 900)
+		and H.dist2d_xy(rp.x, rp.y, hit.pos.x, hit.pos.y) <= H.ability_sv(w, "rune_pull_radius", 800) - 30
+end
+
+function H.timer_position(x, y, w, h)
+	local sw, sh = R.scr_w or 1920, R.scr_h or 1080
+	x = math.floor(H.clamp(x, 2, sw - w - 2))
+	y = math.floor(H.clamp(y, 2, sh - h - 2))
+	if not ui.timer_stack:Get() then return x, y end
+	local boxes = R.timer_boxes
+	if not boxes then boxes = {} R.timer_boxes = boxes end
+	local n = R.timer_count or 0
+	local bx, by = x, y
+	local found = false
+	for ring = 0, math.min(5, n + 1) do
+		for i = 0, ring * 2 do
+			local col = math.ceil(i / 2)
+			local tx = x + (i % 2 == 1 and -col or col) * (w + 6)
+			if tx >= 2 and tx + w <= sw - 2 then
+				local step = (ring - col) * (h + 3)
+				for side = 1, step == 0 and 1 or 2 do
+					local ty = y + (side == 1 and -step or step)
+					if ty >= 2 and ty + h <= sh - 2 then
+						local free = true
+						for j = 1, n do
+							local b = boxes[j]
+							if tx < b.x2 + 2 and tx + w + 2 > b.x and ty < b.y2 + 2 and ty + h + 2 > b.y then
+								free = false
+								break
+							end
+						end
+						if free then bx, by, found = tx, ty, true break end
+					end
+				end
+				if found then break end
+			end
+		end
+		if found then break end
+	end
+	local b = boxes[n + 1] or {}
+	b.x, b.y, b.x2, b.y2 = bx, by, bx + w, by + h
+	boxes[n + 1], R.timer_count = b, n + 1
+	return bx, by
+end
+
+function H.timer_badge(key, text, sample, x, y, accent, anchor, badge_icon)
+	local fs, style = ui.timer_size:Get(), ui.timer_style:Get()
+	local bg = style == 1 and Color(18, 19, 23, 255) or H.panel_theme().main_background
+	local ink = H.timer_ink(bg)
+	local opacity = math.floor(255 * ui.timer_alpha:Get() / 100 + 0.5)
+	local fill = Color(bg.r, bg.g, bg.b, opacity)
+	local ts = H.text_size(R.font_b, fs, text)
+	local spell = badge_icon ~= nil or style ~= 2 and (key == "fld" or key == "spk")
+	local inset = spell and fs + 4 or 0
+	local w = math.max(math.ceil(ts.x), H.fixed_timer_w(key, R.font_b, fs, sample)) + (style == 2 and 8 or 12) + inset
+	local h = math.ceil(ts.y) + (style == 2 and 4 or 6)
+	local sw, sh = R.scr_w or 1920, R.scr_h or 1080
+	if anchor == "cursor" then
+		if x + w > sw - 4 then x = x - w - 36 end
+		if y + h > sh - 4 then y = y - h - 36 end
+		x, y = H.clamp(x, 4, sw - 4 - w), H.clamp(y, 4, sh - 4 - h)
+	elseif anchor == "bottom" then
+		x, y = H.clamp(x - w * 0.5, 2, sw - w - 2), H.clamp(y - h, 2, sh - h - 2)
+	else
+		local ox = math.floor(H.clamp(x - w * 0.5, 2, sw - w - 2))
+		local oy = math.floor(H.clamp(y - (anchor == "lens" and h or anchor == "lock" and 0 or h * 0.5), 2, sh - h - 2))
+		x, y = H.timer_position(ox, oy, w, h)
+		if x ~= ox or y ~= oy then
+			local left = x < ox or (x == ox and ox > 4)
+			local rail = left and ox - 3 or ox + w + 3
+			local end_x = ((x < ox or (x == ox and not left)) and x + w or x)
+			local start_y, end_y = oy + h * 0.5, y + h * 0.5
+			if math.abs(x - ox) > w + 6 then rail = end_x + (left and 3 or -3) end
+			if start_y ~= end_y then Render.Line(Vec2(rail, start_y), Vec2(rail, end_y), H.panel_alpha(accent, 0.78), 1) end
+			Render.Line(Vec2(rail, end_y), Vec2(end_x, end_y), accent, 1)
+		end
+	end
+	x, y = math.floor(x), math.floor(y)
+	H.panel_fill(x, y, w, h, fill, 4)
+	if style == 2 then
+		H.panel_fill(x + 1, y + 3, 2, h - 6, Color(accent.r, accent.g, accent.b, 245), 1)
+	else
+		Render.Rect(Vec2(x, y), Vec2(x + w, y + h), Color(accent.r, accent.g, accent.b, 230), 4, Enum.DrawFlags.RoundCornersAll, 1)
+	end
+	if spell then
+		local icon = H.img(badge_icon or (key == "fld" and "panorama/images/spellicons/arc_warden_magnetic_field_png.vtex_c" or "panorama/images/spellicons/arc_warden_spark_wraith_png.vtex_c"))
+		local iy = math.floor(y + (h - fs) * 0.5)
+		if icon then
+			Render.Image(icon, Vec2(x + 4, iy), Vec2(fs, fs), Color(255, 255, 255, 255), 3, Enum.DrawFlags.RoundCornersAll, Vec2(0, 0), Vec2(1, 1), 0)
+		else
+			Render.Text(R.font_b, fs, badge_icon and "R" or key == "fld" and "W" or "E", Vec2(x + 4, iy), ink)
+		end
+	end
+	local tx, ty = math.floor(x + (w + inset - ts.x) * 0.5), math.floor(y + (h - ts.y) * 0.5)
+	if opacity < 230 then
+		local v = 255 - ink.r
+		Render.Text(R.font_b, fs, text, Vec2(tx, ty + 1), Color(v, v, v, 180))
+	end
+	Render.Text(R.font_b, fs, text, Vec2(tx, ty), ink)
+end
+
+function H.spark_timer_text(arm, life)
+	if arm > 0 then return string.format(L("arc_hud_sec_fmt"), math.max(0.1, arm)) end
+	return string.format(L("arc_hud_sec_int_fmt"), math.max(0, math.ceil(life)))
+end
+
+function H.clone_badge(clone, now, theme, x, y, anchor)
+	local lbl, col, width_label = H.clone_status_label(state.clone_mode_str, now, theme)
+	local rem = math.max(0, H.double_remaining(clone, now))
+	if ui.clone_mini:Get() then
+		local mode = state.clone_mode_str
+		local icon = "panorama/images/spellicons/arc_warden_tempest_double_png.vtex_c"
+		if mode == "AUTO FARM" then
+			icon = "panorama/images/items/hand_of_midas_png.vtex_c"
+		elseif mode == "DOUBLE FIELD" then
+			icon = "panorama/images/spellicons/arc_warden_magnetic_field_png.vtex_c"
+		elseif mode == "COMBO" then
+			local tgt, _, partner = H.combo_marker(Heroes.GetLocal(), clone)
+			if partner and tgt and Entity.IsNPC(tgt) and Entity.IsAlive(tgt) and not Entity.IsDormant(tgt) and Entity.IsHero(tgt) then
+				icon = "panorama/images/heroes/icons/" .. NPC.GetUnitName(tgt) .. "_png.vtex_c"
+			end
+		end
+		H.timer_badge("cl_mini", string.format(L("arc_hud_sec_fmt"), rem), string.format(L("arc_hud_sec_fmt"), 88.8), x, y, col, anchor, icon)
+	else
+		local txt = lbl .. " | " .. string.format(L("arc_life_fmt"), rem)
+		local sample = (width_label or lbl) .. " | " .. string.format(L("arc_life_fmt"), 88.8)
+		H.timer_badge("cl_" .. sample, txt, sample, x, y, col, anchor)
+	end
+end
+
+function H.target_reticle(point, mark, ink)
+	local x, y = math.floor(point.x), math.floor(point.y)
+	local halo = Color(14, 15, 21, 200)
+	if mark == 1 then
+		Render.Circle(point, 11, halo, 3.5)
+		Render.Circle(point, 11, ink, 1.6)
+	end
+	for pass = 1, 2 do
+		local col, width = pass == 1 and halo or ink, pass == 1 and 4 or 2
+		for sign = -1, 1, 2 do
+			if mark == 1 then
+				Render.Line(Vec2(x + sign * 7, y), Vec2(x + sign * 16, y), col, width)
+				Render.Line(Vec2(x, y + sign * 7), Vec2(x, y + sign * 16), col, width)
+			else
+				local tip = Vec2(x + sign * 13, y)
+				Render.Line(Vec2(x + sign * 20, y - 6), tip, col, width)
+				Render.Line(Vec2(x + sign * 20, y + 6), tip, col, width)
+			end
+		end
+	end
+end
+
+function H.field_already_shown(fields, i)
+	local f = fields[i]
+	if i == 1 or not f.created_at or (f.caster_idx or 0) <= 0 then return false end
+	for j = 1, i - 1 do
+		local other = fields[j]
+		if f.caster_idx == other.caster_idx and other.created_at and math.abs(f.created_at - other.created_at) <= 0.06
+			and math.abs(f.die_time - other.die_time) <= 0.06 and H.dist2d_xy(f.x, f.y, other.x, other.y) <= 4 then return true end
+	end
+	return false
+end
+
 function H.draw_world_visuals(me, clone, now)
 	H.ensure_render()
-	R.rune_spot_hits = {}
+	R.timer_count = 0
+	local hits = R.rune_spot_hits or {}
+	for i = #hits, 1, -1 do hits[i] = nil end
+	R.rune_spot_hits = hits
+	R.fx_frame = (R.fx_frame or 0) + 1
+	local fid = R.fx_frame
 	local theme = H.panel_theme()
 	local ac = theme.primary
+	local timer_sample, spark_sample
 
 	if ui.vis_field and ui.vis_field:Get() then
-		local fields = H.active_fields_list(now)
+		local f_fx = H.resolve_ring_fx(ui.vis_field_fx)
+		local show_fr = ui.vis_field_radius:Get()
+		local show_ft = (ui.vis_field_timer == nil) or ui.vis_field_timer:Get()
+		local fields = (show_fr or show_ft) and H.active_fields_list(now) or {}
 		for i = 1, #fields do
-			local f = fields[i]
-			local rem = math.max(0, (f.die_time or now) - now)
-			H.draw_world_ring(f.x, f.y, f.z or 128, f.r or 300, Color(84, 214, 255, 165), 1.5)
-			local sc, vis = Render.WorldToScreen(Vector(f.x, f.y, (f.z or 128) + 20))
-			if vis and sc then
-				local txt = string.format(L("arc_hud_sec_fmt"), rem)
-				local ts = H.text_size(R.font_b, 11, txt)
-				local pw, ph = ts.x + 10, ts.y + 4
-				H.panel_fill(sc.x - pw * 0.5, sc.y - ph * 0.5, pw, ph, Color(12, 16, 24, 195), 4)
-				Render.Rect(Vec2(sc.x - pw * 0.5, sc.y - ph * 0.5), Vec2(sc.x + pw * 0.5, sc.y + ph * 0.5), Color(84, 214, 255, 175), 4, Enum.DrawFlags.RoundCornersAll, 1)
-				Render.Text(R.font_b, 11, txt, Vec2(sc.x - ts.x * 0.5, sc.y - ts.y * 0.5), Color(230, 246, 255, 255))
+			if not H.field_already_shown(fields, i) then
+				local f = fields[i]
+				local rem = math.max(0, (f.die_time or now) - now)
+				local pkey = "f_" .. tostring(f.ent and Entity.GetIndex(f.ent) or i)
+				if show_fr then H.draw_world_ring(f.x, f.y, f.z or 128, f.r or 300, H.panel_alpha(ac, 0.80), 1.5, f_fx, pkey, fid) end
+				if show_ft then
+					local sc, vis = Render.WorldToScreen(Vector(f.x, f.y, f.z or 128))
+					if vis and sc then
+						local txt = string.format(L("arc_hud_sec_fmt"), rem)
+						timer_sample = timer_sample or string.format(L("arc_hud_sec_fmt"), 8.8)
+						H.timer_badge("fld", txt, timer_sample, sc.x, sc.y, ac)
+					end
+				end
 			end
 		end
 		local mpos = H.get_pos(me)
-		if mpos and #fields >= 2 then
+		if show_fr and mpos and #fields >= 2 then
 			local lens = H.find_double_lens(fields, mpos.x, mpos.y)
 			if lens then
 				local lz = (World and World.GetGroundZ) and World.GetGroundZ(lens.mx, lens.my) or mpos.z
 				local sp, vis = Render.WorldToScreen(Vector(lens.mx, lens.my, lz + 15))
 				if vis and sp then
-					Render.FilledCircle(sp, 5, Color(94, 245, 195, 225))
-					Render.Circle(sp, 10, Color(94, 245, 195, 230), 1.6)
+					local ok_c = theme.indication_active
+					Render.FilledCircle(sp, 5, H.panel_alpha(ok_c, 0.88))
+					Render.Circle(sp, 10, H.panel_alpha(ok_c, 0.90), 1.6)
 					local lbl = L("arc_hud_lens_lbl")
-					local ls = H.text_size(R.font_b, 10, lbl)
-					H.panel_fill(sp.x - ls.x * 0.5 - 5, sp.y - 24, ls.x + 10, ls.y + 4, Color(10, 22, 22, 210), 4)
-					Render.Text(R.font_b, 10, lbl, Vec2(sp.x - ls.x * 0.5, sp.y - 22), Color(94, 245, 195, 255))
+					H.timer_badge("lens", lbl, lbl, sp.x, sp.y - 14, ok_c, "lens")
 				end
 			end
 		end
 	end
 
-	if ui.vis_spark and ui.vis_spark:Get() then
-		for _, spk in pairs(state.sparks) do
+	if ui.vis_spark and ui.vis_spark:Get() and (ui.vis_spark_radius:Get() or ui.vis_spark_timer:Get()) then
+		local s_fx = H.resolve_ring_fx(ui.vis_spark_fx)
+		local show_sr = ui.vis_spark_radius:Get()
+		local show_st = (ui.vis_spark_timer == nil) or ui.vis_spark_timer:Get()
+		local ids, count = R.spark_ids or {}, 0
+		R.spark_ids = ids
+		for idx in pairs(state.sparks) do count = count + 1 ids[count] = idx end
+		for i = #ids, count + 1, -1 do ids[i] = nil end
+		if count > 1 and show_st and ui.timer_stack:Get() then table.sort(ids) end
+		local charging, armed
+		for i = 1, count do
+			local sidx = ids[i]
+			local spk = state.sparks[sidx]
 			if spk and (spk.die_time or 0) > now then
 				local arm = (spk.activate_at or 0) - now
-				local col = (arm > 0) and Color(255, 196, 82, 155) or Color(92, 198, 255, 125)
-				H.draw_world_ring(spk.x, spk.y, spk.z or 128, spk.r or 375, col, 1.25)
-				local sc, vis = Render.WorldToScreen(Vector(spk.x, spk.y, (spk.z or 128) + 18))
-				if vis and sc then
-					local txt = (arm > 0) and string.format(L("arc_hud_sec_fmt"), arm) or string.format("%.0f", math.max(0, spk.die_time - now))
-					local ts = H.text_size(R.font_b, 10, txt)
-					H.panel_fill(sc.x - ts.x * 0.5 - 4, sc.y - ts.y * 0.5 - 2, ts.x + 8, ts.y + 4, Color(12, 15, 22, 185), 4)
-					Render.Text(R.font_b, 10, txt, Vec2(sc.x - ts.x * 0.5, sc.y - ts.y * 0.5), col)
+				local col
+				if arm > 0 then
+					charging = charging or H.panel_lerp_col(ac, Color(255, 196, 82, 255), 0.65, 0.82)
+					col = charging
+				else
+					armed = armed or H.panel_alpha(ac, 0.68)
+					col = armed
+				end
+				if show_sr then H.draw_world_ring(spk.x, spk.y, spk.z or 128, spk.r or 375, col, 1.35, s_fx, "sp_" .. tostring(sidx), fid) end
+				if show_st then
+					local sc, vis = Render.WorldToScreen(Vector(spk.x, spk.y, spk.z or 128))
+					if vis and sc then
+						local txt = H.spark_timer_text(arm, spk.die_time - now)
+						spark_sample = spark_sample or string.format(L("arc_hud_sec_fmt"), 88.8)
+						H.timer_badge("spk", txt, spark_sample, sc.x, sc.y, col)
+					end
 				end
 			end
 		end
 	end
 
-	if (ui.vis_rune_ring and ui.vis_rune_ring:Get()) or (ui.rune_click_cast and ui.rune_click_cast:Get()) then
+	local show_rings = ui.vis_rune_ring:Get()
+	local guide = (ui.vis_rune_line:Get() or ui.vis_rune_icon:Get()) and H.rune_guide_visible()
+	if show_rings or guide then
 		local w_ab = NPC.GetAbility(me, "arc_warden_magnetic_field")
 		local w_lvl = w_ab and (Ability.GetLevel(w_ab) or 0) or 0
 		if w_lvl > 0 then
 			local pull_r = H.ability_sv(w_ab, "rune_pull_radius", 800)
 			local cr = H.ability_range(me, w_ab, 900)
 			local mp = H.get_pos(me)
-			local alt_held = Input.IsKeyDown(Enum.ButtonCode.KEY_LALT, true) or Input.IsKeyDown(Enum.ButtonCode.KEY_RALT, true)
-			local cutoff = ui.rune_cutoff_min and ui.rune_cutoff_min:Get() or 0
-			local allow_click = (ui.rune_click_cast and ui.rune_click_cast:Get())
-				and (cutoff == 0 or (H.dota_time() / 60) < cutoff)
-				and ((not (ui.rune_alt_only and ui.rune_alt_only:Get())) or alt_held)
-			local show_rings = ui.vis_rune_ring and ui.vis_rune_ring:Get()
-			local mx, my = Input.GetCursorPos()
-
-			if (not R.live_runes_cache) or (now - (R.live_runes_at or -999)) >= 0.15 or now < (R.live_runes_at or 0) then
-				R.live_runes_at = now
-				local cached = {}
-				if Runes and type(Runes.GetAll) == "function" then
-					local runes = Runes.GetAll()
-					for i = 1, #runes do
-						local rn = runes[i]
-						if rn and Entity.IsEntity(rn) and not Entity.IsDormant(rn) then
-							local rp = H.get_pos(rn)
-							if rp then
-								cached[#cached + 1] = { x = rp.x, y = rp.y, z = rp.z, live = true }
-							end
-						end
-					end
-				end
-				R.live_runes_cache = cached
-			end
-			local spots = R.live_runes_cache or {}
+			local allow_click, cooldown, cd_size, field_icon
+			local show_line = guide and ui.vis_rune_line:Get()
+			local show_icon = guide and ui.vis_rune_icon:Get()
+			local r_fx = H.resolve_ring_fx(ui.vis_rune_fx)
+			local mx, my
+			if show_icon then mx, my = Input.GetCursorPos() end
+			local spots = H.update_rune_memory(me, now) or {}
 
 			for si = 1, #spots do
 				local pt = spots[si]
 				if mp then
 					local d_mr = H.dist2d_xy(mp.x, mp.y, pt.x, pt.y)
-					if d_mr <= pull_r + cr + 380 then
+					if show_rings or (pt.live and (show_line or show_icon)) then
 						local in_self = (d_mr <= pull_r - 35)
-						local r_col = in_self and Color(94, 240, 186, 155) or Color(255, 206, 86, 130)
-						if show_rings then
-							H.draw_world_ring(pt.x, pt.y, (pt.z or 128) + 8, pull_r, r_col, 1.35)
+						local r_col
+						if not pt.live then
+							r_col = H.panel_alpha(ac, 0.43)
+						elseif in_self then
+							r_col = H.panel_alpha(theme.indication_active, 0.80)
+						else
+							r_col = H.panel_alpha(ac, 0.78)
 						end
-						if allow_click and d_mr > 140 and d_mr <= pull_r + cr - 30 then
+						if show_rings then
+							local r_pk = pt.idx and ("rn_live_" .. pt.idx) or "rn_" .. tostring(math.floor(pt.x)) .. "_" .. tostring(math.floor(pt.y))
+							H.draw_world_ring(pt.x, pt.y, (pt.z or 128) + 8, pull_r, r_col, 1.35, ((not pt.live and r_fx >= 4) and 2 or r_fx), r_pk, fid)
+						end
+						if pt.live and (show_line or show_icon) and d_mr > 140 and d_mr <= pull_r + cr - 65 then
 							local dx, dy = pt.x - mp.x, pt.y - mp.y
 							local dl = math.max(1, d_mr)
 							local cast_step = math.max(0, math.min(cr - 30, d_mr - (pull_r - 65)))
 							local cast_pos = H.ground_pos(mp.x + (dx / dl) * cast_step, mp.y + (dy / dl) * cast_step)
-							local vis_step = (cast_step < 75) and math.min(d_mr * 0.45, 115) or cast_step
-							local vis_pos = H.ground_pos(mp.x + (dx / dl) * vis_step, mp.y + (dy / dl) * vis_step)
-							local sp, vis = Render.WorldToScreen(vis_pos)
-							local sr, vr = Render.WorldToScreen(Vector(pt.x, pt.y, (pt.z or 128) + 12))
-							if vis and sp then
-								if vr and sr then
-									Render.Line(sp, sr, H.panel_alpha(r_col, 0.55), 1.1)
+							local origin, on_screen = Render.WorldToScreen(cast_pos)
+							if show_line and origin and on_screen then
+								local sr, vr = Render.WorldToScreen(Vector(pt.x, pt.y, (pt.z or 128) + 12))
+								if vr and sr then Render.Line(origin, sr, H.panel_alpha(r_col, 0.70), 1.2) end
+							end
+							if show_icon then
+								local sp, vis = origin, on_screen
+								if cast_step < 75 then
+									local step = math.min(d_mr * 0.45, 115)
+									sp, vis = Render.WorldToScreen(H.ground_pos(mp.x + (dx / dl) * step, mp.y + (dy / dl) * step))
 								end
-								local hs = 12
-								local hov = mx >= sp.x - hs and mx <= sp.x + hs and my >= sp.y - hs and my <= sp.y + hs
-								H.panel_fill(sp.x - hs, sp.y - hs, hs * 2, hs * 2, H.panel_alpha(theme.main_background, hov and 0.96 or 0.80), 6)
-								local ih = H.img("panorama/images/spellicons/arc_warden_magnetic_field_png.vtex_c")
-								if ih then
-									Render.Image(ih, Vec2(sp.x - 9, sp.y - 9), Vec2(18, 18), Color(255, 255, 255, hov and 255 or 220), 4, Enum.DrawFlags.RoundCornersAll, Vec2(0, 0), Vec2(1, 1), 0)
+								if vis and sp then
+									if allow_click == nil then
+										allow_click = H.rune_click_allowed() and Entity.IsAlive(me) and H.is_ability_ready(me, w_ab, now)
+										field_icon = H.img("panorama/images/spellicons/arc_warden_magnetic_field_png.vtex_c")
+										local cd = not allow_click and Ability.GetCooldown and Ability.GetCooldown(w_ab) or 0
+										if cd > 0.05 then
+											cooldown = tostring(math.ceil(cd))
+											cd_size = H.text_size(R.font_b, 11, cooldown)
+										end
+									end
+									local hs = 12
+									local sx = math.floor(H.clamp(sp.x + 0.5, hs + 2, (R.scr_w or 1920) - hs - 2))
+									local sy = math.floor(H.clamp(sp.y + 0.5, hs + 2, (R.scr_h or 1080) - hs - 2))
+									local hov = allow_click and mx >= sx - hs and mx <= sx + hs and my >= sy - hs and my <= sy + hs
+									local bg = cooldown and Color(15, 17, 22, 246) or H.panel_alpha(theme.main_background, hov and 0.98 or 0.92)
+									H.panel_fill(sx - hs, sy - hs, hs * 2, hs * 2, bg, 6)
+									if field_icon then
+										Render.Image(field_icon, Vec2(sx - 9, sy - 9), Vec2(18, 18), Color(255, 255, 255, cooldown and 65 or (hov and 255 or (allow_click and 235 or 162))), 4, Enum.DrawFlags.RoundCornersAll, Vec2(0, 0), Vec2(1, 1), 0)
+									end
+									if cooldown then
+										Render.Text(R.font_b, 11, cooldown, Vec2(math.floor(sx - cd_size.x * 0.5), math.floor(sy - cd_size.y * 0.5)), Color(255, 255, 255, 255))
+									elseif not field_icon then
+										Render.Text(R.font_b, 11, "W", Vec2(sx - 5, sy - 6), H.timer_ink(bg))
+									end
+									Render.Rect(Vec2(sx - hs, sy - hs), Vec2(sx + hs, sy + hs), hov and ac or r_col, 6, Enum.DrawFlags.RoundCornersAll, hov and 1.5 or 1.1)
+									if allow_click then
+										H.panel_fill(sx - 4, sy + hs - 3, 8, 2, ac, 1)
+										R.rune_spot_hits[#R.rune_spot_hits + 1] = { x = sx - hs, y = sy - hs, w = hs * 2, h = hs * 2,
+											pos = cast_pos, at = now, idx = pt.idx, ent = pt.ent }
+									end
 								end
-								Render.Rect(Vec2(sp.x - hs, sp.y - hs), Vec2(sp.x + hs, sp.y + hs), hov and ac or r_col, 6, Enum.DrawFlags.RoundCornersAll, hov and 1.5 or 1.1)
-								R.rune_spot_hits[#R.rune_spot_hits + 1] = { x = sp.x - hs, y = sp.y - hs, w = hs * 2, h = hs * 2, pos = cast_pos }
 							end
 						end
 					end
@@ -14611,34 +16862,36 @@ function H.draw_world_visuals(me, clone, now)
 	end
 
 	if ui.vis_target and ui.vis_target:Get() then
-		local tgt = state.combat.target or state.clone_toggle_target
+		local t_fx = H.resolve_ring_fx(ui.vis_target_fx)
+		local tgt, mark_main, mark_clone = H.combo_marker(me, clone)
 		if tgt and Entity.IsNPC(tgt) and Entity.IsAlive(tgt) and not Entity.IsDormant(tgt) then
 			local tp = H.get_pos(tgt)
-			local mp = H.get_pos(me)
+			local mp = mark_main and H.get_pos(me) or nil
 			if tp then
-				H.draw_world_ring(tp.x, tp.y, tp.z, 66, Color(ac.r, ac.g, ac.b, 200), 1.7)
 				local st, vt = Render.WorldToScreen(tp)
+				local mark = ui.vis_target_mark and ui.vis_target_mark:Get() or 0
+				local tint = ui.vis_target_tint and ui.vis_target_tint:Get() and ui.vis_target_rgb:Get() or ac
+				if mark == 0 then
+					H.draw_world_ring(tp.x, tp.y, tp.z, 66, H.panel_alpha(tint, 0.84), 1.7, t_fx, "tgt", fid)
+				elseif mark ~= 3 and vt and st then
+					H.target_reticle(st, mark, tint)
+				end
 				if vt and st and state.capture ~= nil and tgt == state.capture.ent then
 					local lbl = L("arc_hud_capture_tag")
-					local ls = H.text_size(R.font_b, 10, lbl)
-					local pw, ph = ls.x + 10, ls.y + 4
-					H.panel_fill(st.x - pw * 0.5, st.y + 18, pw, ph, Color(12, 16, 24, 210), 4)
-					Render.Rect(Vec2(st.x - pw * 0.5, st.y + 18), Vec2(st.x + pw * 0.5, st.y + 18 + ph), Color(ac.r, ac.g, ac.b, 200), 4, Enum.DrawFlags.RoundCornersAll, 1)
-					Render.Text(R.font_b, 10, lbl, Vec2(st.x - ls.x * 0.5, st.y + 20), ac)
+					H.timer_badge("capture", lbl, lbl, st.x, st.y + 18, tint, "lock")
 				end
-				if vt and st and mp then
-					local sm, vm = Render.WorldToScreen(mp)
-					if vm and sm then
-						Render.Line(sm, st, Color(ac.r, ac.g, ac.b, 95), 1.2)
+				if vt and st and (not ui.vis_target_lines or ui.vis_target_lines:Get()) then
+					if mp then
+						local sm, vm = Render.WorldToScreen(mp)
+						if vm and sm then Render.Line(sm, st, H.panel_alpha(tint, 0.42), 1.2) end
 					end
-					if clone and Entity.IsNPC(clone) and Entity.IsAlive(clone)
-						and (state.clone_in_main_combo or state.was_in_clone_combo)
+					if mark_clone and clone and Entity.IsNPC(clone) and Entity.IsAlive(clone)
 					then
 						local cp = H.get_pos(clone)
 						local sc, vc = nil, false
 						if cp then sc, vc = Render.WorldToScreen(cp) end
 						if vc and sc then
-							Render.Line(sc, st, Color(94, 224, 255, 115), 1.2)
+							Render.Line(sc, st, H.panel_alpha(tint, 0.55), 1.2)
 						end
 					end
 				end
@@ -14646,26 +16899,21 @@ function H.draw_world_visuals(me, clone, now)
 		end
 	end
 
-	if ui.vis_clone_head and ui.vis_clone_head:Get() and clone and Entity.IsNPC(clone) and Entity.IsAlive(clone) then
+	if ui.vis_clone_head and ui.vis_clone_head:Get() and ui.clone_above:Get() and clone and Entity.IsNPC(clone) and Entity.IsAlive(clone) then
 		local cp = H.get_pos(clone)
 		if cp then
-			local sc, vc = Render.WorldToScreen(Vector(cp.x, cp.y, cp.z + 185))
+			local height = NPC.GetHealthBarOffset and NPC.GetHealthBarOffset(clone, true) or 0
+			local sc, vc = Render.WorldToScreen(Vector(cp.x, cp.y, cp.z + (height > 0 and height or 185)))
 			if vc and sc then
-				local lbl, col = H.clone_status_label(state.clone_mode_str, now)
-				local rem = H.double_remaining(clone, now)
-				local txt = lbl .. " " .. string.format(L("arc_hud_sec_fmt"), rem)
-				local ts = H.text_size(R.font_b, 10, txt)
-				local pw, ph = ts.x + 10, ts.y + 4
-				H.panel_fill(sc.x - pw * 0.5, sc.y - ph, pw, ph, Color(12, 16, 24, 200), 4)
-				Render.Rect(Vec2(sc.x - pw * 0.5, sc.y - ph), Vec2(sc.x + pw * 0.5, sc.y), H.panel_alpha(col, 0.65), 4, Enum.DrawFlags.RoundCornersAll, 1)
-				Render.Text(R.font_b, 10, txt, Vec2(sc.x - ts.x * 0.5, sc.y - ph + 2), col)
+				local py = sc.y - math.ceil(22 * (R.scr_h or 1080) / 1080) - ui.clone_lift:Get()
+				if py >= ui.timer_size:Get() + 12 then H.clone_badge(clone, now, theme, sc.x, py, "bottom") end
 			end
 		end
 	end
 
 	if ui.anti_init and ui.anti_init:Get() and state.blocker.has_any then
 		for _, sh in pairs(state.blocker.shots) do
-			if sh and now < (sh.expire or 0) then
+			if sh and H.blocker_enabled(sh.kind) and now < (sh.expire or 0) then
 				local el = math.max(0, now - (sh.born or now))
 				local trav = math.min(sh.max_dist, sh.speed * el)
 				local p1 = H.ground_pos(sh.ox + sh.dx * trav, sh.oy + sh.dy * trav)
@@ -14684,23 +16932,44 @@ function H.draw_world_visuals(me, clone, now)
 			end
 		end
 	end
+	H.prune_ring_particles(fid)
 end
 
 function H.draw_rune_cursor()
 	if not state.is_hero_active or not ui.enable:Get() then return end
 	local al = state.rune_alert_cache
-	if not al then return end
+	local rune = al and ui.vis_rune_remind:Get() and ui.rune_cursor:Get()
+	local clone = ui.vis_clone_head and ui.vis_clone_head:Get() and ui.clone_cursor:Get() and state.clone_ref
+	if not rune and not clone then return end
 	if Menu and Menu.Opened and Menu.Opened() then return end
+	if Input.IsInputCaptured() or (Input.IsPopupOpen and Input.IsPopupOpen()) then return end
+	local now = GameRules.GetGameTime()
+	local sec = rune and (al.spawn_at and math.ceil(al.spawn_at - now) or al.sec) or 0
+	local live = clone and Entity.IsNPC(clone) and Entity.IsAlive(clone)
+	if sec < 1 and not live then return end
 	H.ensure_render()
-	local theme = H.panel_theme()
 	local mx, my = Input.GetCursorPos()
-	local txt = al.lbl .. " " .. string.format(L("arc_hud_sec_int_fmt"), al.sec)
-	local ts = H.text_size(R.font_b, 10, txt)
-	local pw, ph = ts.x + 10, ts.y + 4
-	local bx, by = mx + 18, my + 18
-	H.panel_fill(bx, by, pw, ph, H.panel_alpha(theme.main_background, 0.84), 4)
-	Render.Rect(Vec2(bx, by), Vec2(bx + pw, by + ph), H.panel_alpha(al.col, 0.65), 4, Enum.DrawFlags.RoundCornersAll, 1)
-	Render.Text(R.font_b, 10, txt, Vec2(bx + 5, by + 2), al.col)
+	local fs = ui.timer_size:Get()
+	local step = math.max(fs, math.ceil(H.text_size(R.font_b, fs, "Ag").y)) + 12
+	local height = (live and sec >= 1) and 2 * step or step
+	local above = (R.hover_id or my + 18 + height > (R.scr_h or 1080) - 4) and my >= height + 22
+	local ay = above and (my - 18 - height) or my + 18
+	if live then
+		H.clone_badge(clone, now, H.panel_theme(), mx + 18, ay, "cursor")
+		ay = ay + step
+	end
+	if sec >= 1 then
+		local label = al.lbl
+		local unit = " " .. string.format(L("arc_hud_sec_int_fmt"), 88)
+		local room = (R.scr_w or 1920) - 48 - H.text_size(R.font_b, fs, unit).x
+		if H.text_size(R.font_b, fs, label).x > room then label = H.fit_text(R.font_b, fs, label, room) end
+		local txt = label .. " " .. string.format(L("arc_hud_sec_int_fmt"), sec)
+		H.timer_badge("rc_" .. label, txt, label .. unit, mx + 18, ay, al.col, "cursor")
+	end
+end
+
+function H.hud_contains(r, x, y)
+	return r and x >= r.x and x <= r.x + r.w and y >= r.y and y <= r.y + r.h
 end
 
 function H.rune_markers_on_key(data)
@@ -14713,22 +16982,28 @@ function H.rune_markers_on_key(data)
 		return true
 	end
 	if data.event ~= Enum.EKeyEvent.EKeyEvent_KEY_DOWN then return true end
-	if Input.IsInputCaptured() or (Menu and Menu.Opened and Menu.Opened()) then return true end
+	if not H.rune_click_allowed() then return true end
 	local hits = R.rune_spot_hits or {}
 	if #hits == 0 then return true end
 	local mx, my = Input.GetCursorPos()
-	for i = 1, #hits do
+	local hud = state.hud
+	if H.hud_contains(hud.cpanel_rect, mx, my) or H.hud_contains(hud.cpanel_fd_rect, mx, my)
+		or H.hud_contains(hud.cpanel_fd_tog_rect, mx, my) or H.hud_contains(hud.kb_rect, mx, my) then return true end
+	for _, t in ipairs(state.toasts or {}) do
+		if H.hud_contains(t.rect, mx, my) then return true end
+	end
+	for i = #hits, 1, -1 do
 		local h = hits[i]
 		if mx >= h.x and mx <= h.x + h.w and my >= h.y and my <= h.y + h.h then
 			local me = Heroes.GetLocal()
 			local w_ab = me and NPC.GetAbility(me, "arc_warden_magnetic_field") or nil
 			local now_rk = GameRules.GetGameTime()
-			if me and Entity.IsAlive(me) and H.is_ability_ready(me, w_ab, now_rk) then
+			if me and Entity.IsAlive(me) and H.rune_click_valid(h, me, w_ab, now_rk) and H.is_ability_ready(me, w_ab, now_rk) then
 				if H.cast_pos(me, w_ab, h.pos, now_rk, "rune_click", nil) and h.pos then
 					H.record_rune_pull(h.pos.x, h.pos.y, now_rk, false)
+					state.util.rune_spot_captured = true
+					return false
 				end
-				state.util.rune_spot_captured = true
-				return false
 			end
 			return true
 		end
@@ -14736,23 +17011,35 @@ function H.rune_markers_on_key(data)
 	return true
 end
 
-function H.clone_status_label(mode_str, now)
+function H.clone_status_label(mode_str, now, theme)
+	local th = theme or H.panel_theme()
 	if mode_str == "COMBO" then return L("arc_hud_st_combo"), Color(245, 96, 96, 255) end
-	if mode_str == "DOUBLE FIELD" then return L("arc_hud_st_dfield"), Color(84, 232, 255, 255) end
-	if mode_str == "AUTO FARM" then return L("arc_hud_st_farm"), Color(94, 224, 140, 255) end
+	if mode_str == "DOUBLE FIELD" then return L("arc_hud_st_dfield"), th.primary end
+	if mode_str == "AUTO FARM" then return L("arc_hud_st_farm"), th.indication_active end
 	if mode_str == "PUSH" then return L("arc_hud_st_push"), Color(255, 198, 72, 255) end
 	if mode_str == "MANUAL" then
 		local mrem = math.max(0, (state.clone_manual_until or 0) - (now or 0))
 		local lbl = mrem > 0.1 and (L("arc_hud_st_manual") .. " " .. string.format(L("arc_hud_sec_int_fmt"), math.ceil(mrem))) or L("arc_hud_st_manual")
-		return lbl, Color(255, 188, 92, 255)
+		return lbl, Color(255, 188, 92, 255), L("arc_hud_st_manual") .. " " .. string.format(L("arc_hud_sec_int_fmt"), 88)
 	end
 	if mode_str == "RETREAT" then return L("arc_hud_st_retreat"), Color(255, 138, 86, 255) end
 	if mode_str == "LAST STAND" then return L("arc_hud_st_laststand"), Color(255, 92, 68, 255) end
-	if mode_str == "SAVE" then return L("arc_hud_st_save"), Color(102, 232, 168, 255) end
+	if mode_str == "SAVE" then return L("arc_hud_st_save"), th.indication_active end
 	if mode_str == "BLOCK" then return L("arc_hud_st_block"), Color(255, 102, 140, 255) end
 	if mode_str == "RUNE" then return L("arc_hud_st_rune"), Color(255, 224, 96, 255) end
-	if mode_str == "IDLE" then return L("arc_hud_st_idle"), Color(168, 184, 212, 240) end
-	return L("arc_hud_st_dead"), Color(138, 144, 158, 215)
+	if mode_str == "IDLE" then
+		local m = ui.idle_mode:Get()
+		if ui.farm_key:IsToggled() then return L("arc_hud_wait_farm"), th.indication_active end
+		if m == 0 then return L("arc_im_manual"), th.primary_widgets_text end
+		if m == 1 then return L("arc_hud_mode_escort"), th.primary_widgets_text end
+		if state.hud.farm_paused_auto then return L("arc_hud_mode_farm_paused"), Color(255, 188, 92, 255) end
+		local left = ui.idle_delay:Get() - math.max(0, now - (state.farm.idle_since or now))
+		if left > 0 then
+			return string.format(L("arc_farm_in"), math.ceil(left * 10) / 10), th.primary_widgets_text, string.format(L("arc_farm_in"), 88.8)
+		end
+		return L("arc_hud_wait_farm"), th.indication_active
+	end
+	return L("arc_hud_st_dead"), th.section_group_text
 end
 
 function H.selected_hud_unit(me, clone)
@@ -14817,6 +17104,7 @@ function H.draw_inventory_badges(me, clone, scr, now)
 				local info = (inm == "item_hand_of_midas" and clone and hud_u == clone)
 					and { w = "auto_midas_clone" }
 					or K.HUD_INV_ITEMS[inm]
+				if inm == "item_hand_of_midas" and ui.midas_external:Get() then info = nil end
 				if info and ui[info.w] then
 					local is_on = false
 					if info.blink then
@@ -14884,6 +17172,33 @@ function H.draw_inventory_badges(me, clone, scr, now)
 	end
 end
 
+function H.toggle_blink_badge(mode)
+
+	local items, id = ui.use_items, "item_blink"
+	local listed = items:Get(id) == true
+	local legacy_off = mode:Get() == 3
+	local want = legacy_off or not listed
+	if listed ~= want then
+		items:Set(id, want)
+		if (items:Get(id) == true) ~= want and type(items.List) == "function" then
+
+			local enabled, found = {}, false
+			for _, name in ipairs(items:List() or {}) do
+				if name == id then
+					found = true
+					if want then enabled[#enabled + 1] = id end
+				elseif items:Get(name) == true then
+					enabled[#enabled + 1] = name
+				end
+			end
+			if found then items:Set(enabled) end
+		end
+	end
+
+	if legacy_off and items:Get(id) == true and mode:Get() == 3 then mode:Set(0) end
+	return items:Get(id) == true and mode:Get() ~= 3
+end
+
 function H.inv_badges_on_key(data)
 	if not state.is_hero_active or not data then return true end
 	if not (ui.inv_badges and ui.inv_badges:Get()) then return true end
@@ -14912,6 +17227,7 @@ function H.inv_badges_on_key(data)
 			local cur_it = (cur_u and h.slot ~= nil) and NPC.GetItemByIndex(cur_u, h.slot) or nil
 			local cur_nm = cur_it and (Ability.GetName(cur_it) or "") or ""
 			if cur_u ~= nil and cur_u == h.unit and cur_nm == h.item_nm then
+				if cur_nm == "item_hand_of_midas" and ui.midas_external:Get() then return true end
 				local clk = os.clock()
 				local wkey = h.info.item or h.info.w
 				local same_w = (R.inv_last_w == wkey)
@@ -14920,31 +17236,7 @@ function H.inv_badges_on_key(data)
 					if w then
 						local new_on
 						if h.info.blink then
-							local cur_b = w:Get()
-							local is_on_now = (ui.use_items:Get("item_blink") == true) and (cur_b ~= 3)
-							if is_on_now then
-								if cur_b == 0 or cur_b == 1 or cur_b == 2 then
-									R.last_blink_mode = cur_b
-								end
-								w:Set(3)
-								new_on = false
-							else
-								ui.use_items:Set("item_blink", true)
-								if (ui.use_items:Get("item_blink") == true) ~= true and type(ui.use_items.ListEnabled) == "function" then
-									local bl_cur = ui.use_items:ListEnabled() or {}
-									local bl_next = {}
-									local bl_has = false
-									for li = 1, #bl_cur do
-										bl_next[#bl_next + 1] = bl_cur[li]
-										if bl_cur[li] == "item_blink" then bl_has = true end
-									end
-									if not bl_has then bl_next[#bl_next + 1] = "item_blink" end
-									ui.use_items:Set(bl_next)
-								end
-								local restore = (R.last_blink_mode == 0 or R.last_blink_mode == 1 or R.last_blink_mode == 2) and R.last_blink_mode or 0
-								w:Set(restore)
-								new_on = true
-							end
+							new_on = H.toggle_blink_badge(w)
 						elseif h.info.item then
 							new_on = not (w:Get(h.info.item) == true)
 							w:Set(h.info.item, new_on)
@@ -14994,50 +17286,178 @@ function H.inv_badges_on_key(data)
 	return true
 end
 
+function H.hud_editing()
+	return ui.hud_edit:Get() and Menu and Menu.Opened and Menu.Opened()
+end
+
+function H.kb_default_pos(cp, scr, w, h)
+	local x = math.floor(scr.x * 0.02)
+	local y = math.min(math.floor(scr.y * 0.56), scr.y - h - 6)
+	if cp and x < cp.x + cp.w and x + w > cp.x and y < cp.y + (cp.full_h or cp.h) + 8 and y + h > cp.y then
+		local below = cp.y + (cp.full_h or cp.h) + 8
+		if below + h <= scr.y - 6 then
+			y = below
+		elseif cp.x + cp.w + w + 14 <= scr.x then
+			x = cp.x + cp.w + 8
+		elseif cp.y >= h + 14 then
+			y = cp.y - h - 8
+		end
+	end
+	return x, y
+end
+
+function H.flush_hud_axes(force)
+	local pending = R.pending_axes
+	if not pending or (not force and Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true)) then return end
+	for key, coord in pairs(pending) do H.upd_kv_set(key, tostring(coord)) end
+	R.pending_axes = nil
+end
+
+function H.hud_place_axis(name, widget, key, span)
+	local hud = state.hud
+	local cache = name .. "_percent"
+	local p = widget:Get()
+	span = math.max(1, span - 12)
+	if hud[cache] == nil or (hud[cache .. "_span"] ~= span and hud[cache] == p) then
+		local value = H.clamp(math.floor((hud[name] - 6) * 100 / span + 0.5), 0, 100)
+		if p ~= value then widget:Set(value) end
+		hud[cache] = value
+		hud[cache .. "_span"] = span
+	elseif hud[cache] ~= p then
+		hud[cache] = p
+		hud[name] = 6 + math.floor(span * p / 100 + 0.5)
+		hud[cache .. "_span"] = span
+		if name == "kb_x" or name == "kb_y" then hud.kb_auto_place = false end
+		R.pending_axes = R.pending_axes or {}
+		R.pending_axes[key] = hud[name]
+	end
+end
+
+function H.hud_menu_drag()
+	if not H.hud_editing() or not H.ctrl_held() or Input.IsInputCaptured()
+		or (Input.IsPopupOpen and Input.IsPopupOpen()) then return true end
+	local mx, my = Input.GetCursorPos()
+	local pos, size = Menu.Pos(), Menu.Size()
+	if not pos or not size then return true end
+	if mx >= pos.x and mx <= pos.x + size.x and my >= pos.y and my <= pos.y + size.y then return true end
+	for _, id in ipairs({ "kb", "cpanel" }) do
+		local r = state.hud[id .. "_rect"]
+		if r and mx >= r.x and mx <= r.x + r.w and my >= r.y and my <= r.y + r.h then
+			state.hud[id .. "_drag"] = { ox = mx - r.x, oy = my - r.y, editing = true }
+			return false
+		end
+	end
+	return true
+end
+
+function H.clone_slot_bounds(s, bar_w, gap)
+	local pitch = (bar_w + gap) / 6
+	local left = math.floor((s - 1) * pitch + 0.5)
+	return left, math.floor(s * pitch + 0.5) - gap - left
+end
+
+function H.clone_item_slots(clone, now)
+	if not clone then R.clone_items = nil return nil, false end
+	local cache = R.clone_items
+	if not cache or cache.unit ~= clone then
+		cache = { unit = clone, slots = {}, at = -999 }
+		R.clone_items = cache
+	end
+	if now < cache.at or now - cache.at >= 0.10 then
+		cache.at, cache.any = now, false
+		for slot = 1, 6 do
+			local it = NPC.GetItemByIndex(clone, slot - 1)
+			local nm = it and Ability.GetName(it)
+			if nm and nm ~= "" then
+				local rec = cache.slots[slot] or {}
+				if rec.nm ~= nm or not rec.tex then
+					rec.nm = nm
+					rec.short = nm:gsub("^item_", ""):sub(1, 2):upper()
+					rec.tex = H.img("panorama/images/items/" .. nm:gsub("^item_", "") .. "_png.vtex_c")
+				end
+				rec.ready = now + (Ability.GetCooldown(it) or 0)
+				rec.ch = (Item and Item.GetCurrentCharges and Item.GetCurrentCharges(it)) or 0
+				cache.slots[slot], cache.any = rec, true
+			else
+				cache.slots[slot] = nil
+			end
+		end
+	end
+	return cache.slots, cache.any
+end
+
+function H.clone_readiness(me, clone, now, theme)
+	if clone then
+		local rem, dur = H.double_remaining(clone, now)
+		local urgent = rem <= 3 and Color(255, 183, 86, 255) or nil
+		return string.format(L("arc_life_fmt"), rem), urgent or theme.active_widgets_text, H.clamp(rem / math.max(0.01, dur), 0, 1), urgent or theme.primary
+	end
+	local ult = NPC.GetAbility(me, "arc_warden_tempest_double")
+	local muted = theme.section_group_text
+	if not ult or (Ability.GetLevel(ult) or 0) <= 0 then return L("arc_hud_not_learned"), muted, 0, muted end
+	local cd = Ability.GetCooldown(ult) or 0
+	if cd > 0 then
+		local span = math.max(1, Ability.GetCooldownLength(ult) or 50)
+		return string.format(L("arc_hud_cd_fmt"), math.ceil(cd)), theme.primary_widgets_text, H.clamp(1 - cd / span, 0, 1), H.panel_alpha(muted, 0.72)
+	end
+	local mana = NPC.GetMana(me) or 0
+	if Entity.IsAlive(me) then
+		if mana < (Ability.GetManaCost(ult) or 0) then return L("arc_hud_no_mana"), Color(255, 168, 86, 255), 0, muted end
+		if Ability.IsCastable(ult, mana) then
+			return L("arc_hud_ready"), theme.indication_active, 1, H.panel_alpha(theme.indication_active, 0.85)
+		end
+	end
+	return L("arc_hud_blocked"), muted, 0, muted
+end
+
 function H.draw_clone_panel(me, clone, scr, now)
 	if not (ui.clone_panel and ui.clone_panel:Get()) then
+		state.hud.cpanel_drag = nil
+		state.hud.cpanel_x_percent, state.hud.cpanel_y_percent = nil, nil
 		state.hud.cpanel_rect = nil
 		state.hud.cpanel_farm_rect = nil
 		state.hud.cpanel_fd_tog_rect = nil
 		state.hud.cpanel_fd_rect = nil
-		state.hud.cpanel_fd_btns = {}
+		state.hud.cpanel_fd_btns = nil
+		R.clone_items = nil
 		return
 	end
 	H.ensure_render()
 	local theme = H.panel_theme()
 	local sc = H.clamp((ui.clone_panel_scale and ui.clone_panel_scale:Get() or 100) * 0.01, 0.75, 1.5)
-	local pad = math.floor(8 * sc)
-	local slot_w = math.floor(32 * sc)
-	local slot_h = math.floor(23 * sc)
-	local slot_gap = math.max(3, math.floor(4 * sc))
-	local bar_w = slot_w * 6 + slot_gap * 5
-	local w = bar_w + pad * 2
-	local ic_sz = math.floor(20 * sc)
-	local bar_ttl_h = math.max(4, math.floor(4 * sc))
-	local bar_hp_h = math.max(10, math.floor(11 * sc))
-
-	local cl_alive = (clone ~= nil and Entity.IsNPC(clone) and Entity.IsAlive(clone))
-	local has_cl_items = false
-	local cl_items = {}
-	if cl_alive then
-		for slot = 0, 5 do
-			local it = NPC.GetItemByIndex(clone, slot)
-			if it then
-				local inm = Ability.GetName(it) or ""
-				if inm ~= "" then
-					has_cl_items = true
-					cl_items[slot + 1] = {
-						nm = inm,
-						cd = Ability.GetCooldown(it) or 0,
-						ch = (Item and type(Item.GetCurrentCharges) == "function") and (Item.GetCurrentCharges(it) or 0) or 0,
-					}
-				end
-			end
+	local pad = math.floor(8 * sc + 0.5)
+	local w = math.floor(228 * sc + 0.5)
+	local slot_h = math.floor(23 * sc + 0.5)
+	local slot_gap = math.max(3, math.floor(4 * sc + 0.5))
+	local bar_w = w - pad * 2
+	local f_ttl = math.max(9, 11 * sc)
+	local f_status = math.max(8.5, 11.5 * sc)
+	local f_sm = math.max(8, 10.5 * sc)
+	local row_gap = math.max(2, math.floor(3 * sc + 0.5))
+	local col_gap = math.max(4, math.floor(6 * sc))
+	local ic_sz = math.floor(34 * sc)
+	local head_row = math.max(math.floor(14 * sc + 0.5), H.text_size(R.font_b, f_status, "R8").y)
+	local fm_ph = math.max(math.floor(17 * sc + 0.5), H.text_size(R.font_b, f_ttl, "R8").y + row_gap)
+	local head_h = math.max(ic_sz, head_row + row_gap + fm_ph)
+	local bar_ttl_h = math.max(3, math.floor(4 * sc + 0.5))
+	local rail_h = math.max(2, math.floor(3 * sc + 0.5))
+	local bar_hp_h = H.text_size(R.font_b, f_sm, "HP 8888").y + rail_h + 2
+	local function fit_label(txt, font_size, span)
+		local size = H.text_size(R.font_b, font_size, txt)
+		if size.x > span then
+			font_size = math.max(7, math.floor(font_size * (span - 0.5) * 10 / size.x) * 0.1)
+			txt = H.fit_text(R.font_b, font_size, txt, span)
+			size = H.text_size(R.font_b, font_size, txt)
 		end
+		return txt, font_size, size
 	end
 
-	local h = pad + ic_sz + math.floor(6 * sc) + bar_ttl_h + pad
-	if cl_alive then
+	local cl_alive = (clone ~= nil and Entity.IsNPC(clone) and Entity.IsAlive(clone))
+	local show_vitals = cl_alive and ui.cp_vitals:Get()
+	local cl_items, has_cl_items = H.clone_item_slots(cl_alive and ui.cp_items:Get() and clone or nil, now)
+
+	local h = pad + head_h + col_gap + bar_ttl_h + pad
+	if show_vitals then
 		h = h + math.floor(5 * sc) + bar_hp_h
 	end
 	if has_cl_items then
@@ -15049,8 +17469,8 @@ function H.draw_clone_panel(me, clone, scr, now)
 		state.hud.farm_drawer_open = (H.upd_kv_get("hud_fdraw", "0") == "1")
 	end
 	local fd_gap = math.max(3, math.floor(4 * sc))
-	local fd_tog_h = math.max(18, math.floor(20 * sc))
-	local fd_bar_h = math.max(26, math.floor(28 * sc))
+	local fd_tog_h = math.max(19, math.floor(22 * sc + 0.5))
+	local fd_bar_h = math.max(26, math.floor(30 * sc + 0.5))
 	if state.hud.cpanel_btn_down and (os.clock() - (state.hud.cpanel_click_at or 0)) > 1.0 and not Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true) then
 		state.hud.cpanel_btn_down = false
 	end
@@ -15062,8 +17482,14 @@ function H.draw_clone_panel(me, clone, scr, now)
 		state.hud.cpanel_x = sx or math.floor(scr.x * 0.02)
 		state.hud.cpanel_y = sy or math.floor(scr.y * 0.42)
 	end
+	if H.hud_editing() and not state.hud.cpanel_drag then
+		H.hud_place_axis("cpanel_x", ui.hud_px, "hud_cp_x", scr.x - w)
+		H.hud_place_axis("cpanel_y", ui.hud_py, "hud_cp_y", scr.y - h - extra_h)
+	else
+		state.hud.cpanel_x_percent, state.hud.cpanel_y_percent = nil, nil
+	end
 	if state.hud.cpanel_drag then
-		if Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true) then
+		if (not state.hud.cpanel_drag.editing or H.hud_editing()) and Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true) then
 			local mx, my = Input.GetCursorPos()
 			state.hud.cpanel_x = H.clamp(mx - state.hud.cpanel_drag.ox, 6, scr.x - w - 6)
 			state.hud.cpanel_y = H.clamp(my - state.hud.cpanel_drag.oy, 6, scr.y - (h + extra_h) - 6)
@@ -15075,139 +17501,123 @@ function H.draw_clone_panel(me, clone, scr, now)
 	end
 	local px = math.floor(H.clamp(state.hud.cpanel_x, 6, scr.x - w - 6))
 	local py = math.floor(H.clamp(state.hud.cpanel_y, 6, scr.y - (h + extra_h) - 6))
-	state.hud.cpanel_rect = { x = px, y = py, w = w, h = h }
-
-	H.panel_frame(px, py, w, h, theme, theme.main_background, 7, 0.92, false)
-
+	local panel = state.hud.cpanel_rect or {}
+	panel.x, panel.y, panel.w, panel.h, panel.full_h = px, py, w, h, h + extra_h
+	state.hud.cpanel_rect = panel
+	H.panel_frame(px, py, w, h, theme, theme.main_background, 7, 0.96, false)
+	local mx_c, my_c = Input.GetCursorPos()
+	local interactive = not state.hud.cpanel_drag and not (Menu and Menu.Opened and Menu.Opened())
+		and not Input.IsInputCaptured() and not (Input.IsPopupOpen and Input.IsPopupOpen())
+	local tx, top_y = px + pad + ic_sz + col_gap, py + pad
+	local right = px + w - pad
+	local room = right - tx
+	local sub_t, sub_col, bar_pct, bar_col = H.clone_readiness(me, cl_alive and clone or nil, now, theme)
+	local st_lbl, st_col, sample = H.clone_status_label(cl_alive and state.clone_mode_str or "DEAD", now, theme)
+	if not cl_alive and ui.td_policy:Get() == 2 then st_lbl, st_col = L("arc_hud_r_manual"), theme.primary_widgets_text end
 	local ih = H.img("panorama/images/spellicons/arc_warden_tempest_double_png.vtex_c")
 	if ih then
-		Render.Image(ih, Vec2(px + pad, py + pad), Vec2(ic_sz, ic_sz), Color(255, 255, 255, cl_alive and 255 or 115), 4, Enum.DrawFlags.RoundCornersAll, Vec2(0, 0), Vec2(1, 1), 0)
+		local iy = top_y + math.floor((head_h - ic_sz) * 0.5)
+		Render.Image(ih, Vec2(px + pad, iy), Vec2(ic_sz, ic_sz), Color(255, 255, 255, cl_alive and 255 or 126), 5, Enum.DrawFlags.RoundCornersAll, Vec2(0, 0), Vec2(1, 1), 0)
+		Render.Rect(Vec2(px + pad, iy), Vec2(px + pad + ic_sz, iy + ic_sz), H.panel_alpha(st_col, cl_alive and 0.76 or 0.35), 5, Enum.DrawFlags.RoundCornersAll, 1)
 	end
-	local tx = px + pad + ic_sz + math.floor(6 * sc)
-	local f_ttl = math.max(10, math.floor(11 * sc))
-	local f_sm = math.max(8, math.floor(9.5 * sc))
-	Render.Text(R.font_b, f_ttl, L("arc_hud_clone_title"), Vec2(tx, py + pad - 1), theme.active_widgets_text)
+	local title = L("arc_hud_clone_title")
+	if H.text_size(R.font_b, f_ttl, title).x > room * 0.35 then title = L("arc_hud_short_title") end
+	local title_t, title_font, title_sz = fit_label(title, f_ttl, math.floor(room * 0.35))
+	local st_room = room - title_sz.x - col_gap
+	local st_sample = sample and H.text_size(R.font_b, f_status, sample).x
+	if st_sample and st_sample > st_room then f_status = math.max(7.5, (st_room - 1) * f_status / st_sample) end
+	local st_t, st_font, st_sz = fit_label(st_lbl, f_status, st_room)
+	Render.Text(R.font_b, title_font, title_t, Vec2(tx, top_y + math.floor((head_row - title_sz.y) * 0.5)), theme.primary_widgets_text)
+	Render.Text(R.font_b, st_font, st_t, Vec2(right - st_sz.x, top_y + math.floor((head_row - st_sz.y) * 0.5)), H.panel_lerp_col(st_col, theme.active_widgets_text, 0.18))
 
-	local rem, dur = H.double_remaining(cl_alive and clone or nil, now)
-	local ult = NPC.GetAbility(me, "arc_warden_tempest_double")
-	local ult_lvl = ult and (Ability.GetLevel(ult) or 0) or 0
-	local ult_cd = ult and (Ability.GetCooldown(ult) or 0) or 0
-	local ult_max_cd = ult and math.max(1, Ability.GetCooldownLength(ult) or 50) or 50
-	local sub_t, sub_col
-	if cl_alive then
-		sub_t, sub_col = string.format(L("arc_hud_sec_fmt"), rem), theme.primary
-	elseif ult_lvl <= 0 then
-		sub_t, sub_col = L("arc_hud_not_learned"), Color(160, 168, 184, 215)
-	elseif ult_cd > 0.1 then
-		sub_t, sub_col = string.format(L("arc_hud_cd_fmt"), ult_cd), theme.primary_widgets_text
-	elseif not Ability.IsCastable(ult, NPC.GetMana(me) or 0) then
-		sub_t, sub_col = L("arc_hud_no_mana"), Color(255, 168, 86, 235)
-	else
-		sub_t, sub_col = L("arc_hud_ready"), Color(94, 224, 140, 240)
-	end
-	Render.Text(R.font_b, f_sm, sub_t, Vec2(tx, py + pad + math.floor(11 * sc)), sub_col)
 
-	local st_lbl, st_col = H.clone_status_label(cl_alive and state.clone_mode_str or "DEAD", now)
-	local st_sz = H.text_size(R.font_b, f_sm, st_lbl)
-	local st_pw = st_sz.x + 8
-	local st_ph = st_sz.y + 4
-	local st_x = px + w - pad - st_pw
-	local st_y = py + pad
-	H.panel_fill(st_x, st_y, st_pw, st_ph, Color(st_col.r, st_col.g, st_col.b, 30), 4)
-	Render.Rect(Vec2(st_x, st_y), Vec2(st_x + st_pw, st_y + st_ph), Color(st_col.r, st_col.g, st_col.b, 95), 4, Enum.DrawFlags.RoundCornersAll, 1)
-	Render.Text(R.font_b, f_sm, st_lbl, Vec2(st_x + 4, st_y + 2), st_col)
-
-	local farm_tog = (ui.farm_key and ui.farm_key:IsToggled()) == true
-	local idle_m = ui.idle_mode and ui.idle_mode:Get() or 1
 	local farm_armed = H.is_clone_farm_active()
 	local fm_lbl, fm_col
 	if farm_armed then
-		fm_lbl, fm_col = L("arc_hud_mode_farm_on"), Color(94, 224, 140, 245)
-	elseif idle_m == 2 and (not farm_tog) and state.hud and state.hud.farm_paused_auto then
-		fm_lbl, fm_col = L("arc_hud_mode_farm_paused"), Color(255, 198, 86, 235)
-	elseif idle_m == 1 then
-		fm_lbl, fm_col = L("arc_hud_mode_escort"), Color(148, 174, 212, 225)
+		fm_lbl, fm_col = L("arc_hud_mode_farm_on"), theme.indication_active
+	elseif ui.idle_mode:Get() == 2 and state.hud.farm_paused_auto then
+		fm_lbl, fm_col = L("arc_hud_farm_pause"), Color(255, 198, 86, 245)
 	else
-		fm_lbl, fm_col = L("arc_hud_mode_farm_off"), Color(152, 158, 172, 210)
+		fm_lbl, fm_col = L("arc_hud_mode_farm_off"), theme.section_group_text
 	end
-	local fm_sz = H.text_size(R.font_b, f_sm, fm_lbl)
-	local fm_pw = fm_sz.x + 8
-	local fm_ph = fm_sz.y + 4
-	local fm_x = st_x - fm_pw - 4
-	local fm_y = st_y
-	if fm_x > tx + 34 then
-		local mx_c, my_c = Input.GetCursorPos()
-		local fm_hov = mx_c >= fm_x and mx_c <= fm_x + fm_pw and my_c >= fm_y and my_c <= fm_y + fm_ph
-		H.panel_fill(fm_x, fm_y, fm_pw, fm_ph, Color(fm_col.r, fm_col.g, fm_col.b, fm_hov and 48 or 24), 4)
-		Render.Rect(Vec2(fm_x, fm_y), Vec2(fm_x + fm_pw, fm_y + fm_ph), Color(fm_col.r, fm_col.g, fm_col.b, fm_hov and 180 or 80), 4, Enum.DrawFlags.RoundCornersAll, 1)
-		Render.Text(R.font_b, f_sm, fm_lbl, Vec2(fm_x + 4, fm_y + 2), fm_col)
-		state.hud.cpanel_farm_rect = { x = fm_x, y = fm_y, w = fm_pw, h = fm_ph }
-	else
-		state.hud.cpanel_farm_rect = nil
+	local inset = math.max(3, math.floor(4 * sc + 0.5))
+	local fm_w = math.max(H.text_size(R.font_b, f_sm, L("arc_hud_mode_farm_off")).x,
+		H.text_size(R.font_b, f_sm, L("arc_hud_mode_farm_on")).x, H.text_size(R.font_b, f_sm, L("arc_hud_farm_pause")).x)
+	local fm_pw = math.min(math.floor(room * 0.45), math.ceil(fm_w) + 2 * inset)
+	local fm_x, fm_y = right - fm_pw, top_y + head_h - fm_ph
+	local sub, sub_font, sub_sz = fit_label(sub_t, f_ttl, fm_x - tx - col_gap)
+	Render.Text(R.font_b, sub_font, sub, Vec2(tx, fm_y + math.floor((fm_ph - sub_sz.y) * 0.5)), sub_col)
+	do
+		local fm_t, fm_font, fm_sz = fit_label(fm_lbl, f_sm, fm_pw - 2 * inset)
+		local fm_hov = interactive and mx_c >= fm_x and mx_c <= right and my_c >= fm_y and my_c <= fm_y + fm_ph
+		H.panel_fill(fm_x, fm_y, fm_pw, fm_ph, H.panel_alpha(fm_col, fm_hov and 0.24 or (farm_armed and 0.15 or 0.08)), 4)
+		Render.Rect(Vec2(fm_x, fm_y), Vec2(right, fm_y + fm_ph), H.panel_alpha(fm_col, fm_hov and 0.9 or 0.46), 4, Enum.DrawFlags.RoundCornersAll, 1)
+		Render.Text(R.font_b, fm_font, fm_t, Vec2(fm_x + math.floor((fm_pw - fm_sz.x) * 0.5), fm_y + math.floor((fm_ph - fm_sz.y) * 0.5)), H.panel_lerp_col(fm_col, theme.active_widgets_text, 0.28))
+		local rect = state.hud.cpanel_farm_rect or {}
+		rect.x, rect.y, rect.w, rect.h = fm_x, fm_y, fm_pw, fm_ph
+		state.hud.cpanel_farm_rect = rect
+
 	end
 
 	local bar_x = px + pad
-	local cur_y = py + pad + ic_sz + math.floor(6 * sc)
-	local bar_pct = cl_alive and H.clamp(rem / dur, 0, 1) or (ult_cd > 0.1 and H.clamp(1.0 - (ult_cd / ult_max_cd), 0, 1) or 1.0)
-	local bar_col = cl_alive and theme.primary or (ult_cd > 0.1 and Color(130, 142, 168, 165) or Color(94, 224, 140, 195))
-	H.panel_fill(bar_x, cur_y, bar_w, bar_ttl_h, Color(255, 255, 255, 18), 2)
+	local cur_y = py + pad + head_h + col_gap
+
+	H.panel_fill(bar_x, cur_y, bar_w, bar_ttl_h, H.panel_alpha(theme.primary_widgets_text, 0.18), 2)
 	if bar_pct > 0.005 then
 		H.panel_fill(bar_x, cur_y, math.max(3, bar_w * bar_pct), bar_ttl_h, bar_col, 2)
 	end
 	cur_y = cur_y + bar_ttl_h
 
-	if cl_alive then
+	if show_vitals then
 		cur_y = cur_y + math.floor(5 * sc)
-		local half_w = math.floor((bar_w - 4) * 0.5)
-		local hp_cur = math.floor(Entity.GetHealth(clone) or 0)
-		local hp_max = math.max(1, Entity.GetMaxHealth(clone) or 1)
-		local mp_cur = math.floor(NPC.GetMana(clone) or 0)
-		local mp_max = math.max(1, NPC.GetMaxMana(clone) or 1)
-		local hp_pct = H.clamp(hp_cur / hp_max, 0, 1)
-		local mp_pct = H.clamp(mp_cur / mp_max, 0, 1)
-		H.panel_fill(bar_x, cur_y, half_w, bar_hp_h, Color(20, 34, 26, 210), 3)
-		if hp_pct > 0 then
-			H.panel_fill(bar_x, cur_y, math.max(3, half_w * hp_pct), bar_hp_h, Color(64, 198, 114, 225), 3)
+		local half_w = math.floor((bar_w - col_gap) * 0.5)
+		for index = 1, 2 do
+			local hp = index == 1
+			local cur = math.floor((hp and Entity.GetHealth(clone) or NPC.GetMana(clone)) or 0)
+			local cap = math.max(1, (hp and Entity.GetMaxHealth(clone) or NPC.GetMaxMana(clone)) or 1)
+			local fraction = H.clamp(cur / cap, 0, 1)
+			local vx = hp and bar_x or (bar_x + half_w + col_gap)
+			local vw = hp and half_w or (right - vx)
+			local ink = hp and theme.indication_active or theme.primary
+			local value = string.format(L(hp and "arc_hud_hp_fmt" or "arc_hud_mp_fmt"), cur)
+			local vt, vf, vs = fit_label(value, f_sm, vw - 2)
+			local vy = cur_y + bar_hp_h - rail_h
+			H.panel_fill(vx, vy, vw, rail_h, H.panel_alpha(ink, 0.18), 2)
+			if fraction > 0 then H.panel_fill(vx, vy, math.max(2, vw * fraction), rail_h, ink, 2) end
+			Render.Text(R.font_b, vf, vt, Vec2(vx + math.floor((vw - vs.x) * 0.5), cur_y), theme.active_widgets_text)
 		end
-		local hp_t = tostring(hp_cur)
-		local hp_ts = H.text_size(R.font_b, f_sm, hp_t)
-		Render.Text(R.font_b, f_sm, hp_t, Vec2(bar_x + (half_w - hp_ts.x) * 0.5, cur_y + (bar_hp_h - hp_ts.y) * 0.5), Color(242, 252, 246, 245))
-
-		local mp_x = bar_x + half_w + 4
-		H.panel_fill(mp_x, cur_y, half_w, bar_hp_h, Color(18, 28, 42, 210), 3)
-		if mp_pct > 0 then
-			H.panel_fill(mp_x, cur_y, math.max(3, half_w * mp_pct), bar_hp_h, Color(62, 152, 242, 225), 3)
-		end
-		local mp_t = tostring(mp_cur)
-		local mp_ts = H.text_size(R.font_b, f_sm, mp_t)
-		Render.Text(R.font_b, f_sm, mp_t, Vec2(mp_x + (half_w - mp_ts.x) * 0.5, cur_y + (bar_hp_h - mp_ts.y) * 0.5), Color(240, 248, 255, 245))
 		cur_y = cur_y + bar_hp_h
 	end
 
 	if has_cl_items then
 		cur_y = cur_y + math.floor(6 * sc)
-		local f_cd = math.max(8, math.floor(9.5 * sc))
+		local f_cd = math.max(8, 10.5 * sc)
 		for s = 1, 6 do
-			local sx = bar_x + (s - 1) * (slot_w + slot_gap)
-			H.panel_fill(sx, cur_y, slot_w, slot_h, Color(255, 255, 255, 12), 4)
+			local offset, slot_w = H.clone_slot_bounds(s, bar_w, slot_gap)
+			local sx = bar_x + offset
+			H.panel_fill(sx, cur_y, slot_w, slot_h, H.panel_alpha(theme.button_background, 0.64), 4)
 			local rec = cl_items[s]
 			if rec then
-				local short = rec.nm:gsub("^item_", "")
-				local tex = H.img("panorama/images/items/" .. short .. "_png.vtex_c")
+				local tex = rec.tex
+				local on_cd = rec.ready > now
 				if tex then
-					local on_cd = rec.cd > 0.1
 					Render.Image(tex, Vec2(sx, cur_y), Vec2(slot_w, slot_h), Color(255, 255, 255, on_cd and 115 or 248), 4, Enum.DrawFlags.RoundCornersAll, Vec2(0, 0), Vec2(1, 1), 0)
-					if on_cd then
-						H.panel_fill(sx, cur_y, slot_w, slot_h, Color(8, 10, 16, 148), 4)
-						local ct = string.format("%.0f", math.ceil(rec.cd))
-						local cts = H.text_size(R.font_b, f_cd, ct)
-						Render.Text(R.font_b, f_cd, ct, Vec2(sx + (slot_w - cts.x) * 0.5, cur_y + (slot_h - cts.y) * 0.5), Color(248, 250, 255, 255))
-					elseif rec.ch > 0 and rec.ch <= 99 then
-						local cht = tostring(rec.ch)
-						local chts = H.text_size(R.font_b, math.max(8, f_cd - 1), cht)
-						H.panel_fill(sx + slot_w - chts.x - 4, cur_y + slot_h - chts.y - 2, chts.x + 3, chts.y + 1, Color(10, 12, 18, 190), 2)
-						Render.Text(R.font_b, math.max(8, f_cd - 1), cht, Vec2(sx + slot_w - chts.x - 2, cur_y + slot_h - chts.y - 1), Color(255, 232, 130, 255))
+				elseif not on_cd then
+					local tag = rec.short or "?"
+					local size = H.text_size(R.font_b, f_cd, tag)
+					if rec.ch <= 0 or rec.ch > 99 then
+						Render.Text(R.font_b, f_cd, tag, Vec2(sx + (slot_w - size.x) * 0.5, cur_y + (slot_h - size.y) * 0.5), theme.primary_widgets_text)
 					end
+				end
+				if on_cd then
+					H.panel_fill(sx, cur_y, slot_w, slot_h, Color(8, 10, 16, 148), 4)
+					local ct, cf, cts = fit_label(tostring(math.ceil(rec.ready - now)), f_cd, slot_w - 2)
+					Render.Text(R.font_b, cf, ct, Vec2(sx + math.floor((slot_w - cts.x) * 0.5), cur_y + math.floor((slot_h - cts.y) * 0.5)), Color(248, 250, 255, 255))
+				elseif rec.ch > 0 and rec.ch <= 99 then
+					local cht = tostring(rec.ch)
+					local chts = H.text_size(R.font_b, math.max(8, f_cd - 1), cht)
+					H.panel_fill(sx + slot_w - chts.x - 4, cur_y + slot_h - chts.y - 2, chts.x + 3, chts.y + 1, Color(10, 12, 18, 190), 2)
+					Render.Text(R.font_b, math.max(8, f_cd - 1), cht, Vec2(sx + slot_w - chts.x - 2, cur_y + slot_h - chts.y - 1), Color(255, 232, 130, 255))
 				end
 			end
 			Render.Rect(Vec2(sx, cur_y), Vec2(sx + slot_w, cur_y + slot_h), H.panel_alpha(theme.outline, rec and 0.85 or 0.45), 4, Enum.DrawFlags.RoundCornersAll, 1)
@@ -15234,37 +17644,50 @@ function H.draw_clone_panel(me, clone, scr, now)
 		elseif sum_t == "" then
 			sum_t = L("arc_hud_fd_off")
 		end
-		local mx_f, my_f = Input.GetCursorPos()
+		local mx_f, my_f = mx_c, my_c
 		local ty = py + h + fd_gap
-		local t_hov = mx_f >= px and mx_f <= px + w and my_f >= ty and my_f <= ty + fd_tog_h
+		local t_hov = interactive and mx_f >= px and mx_f <= px + w and my_f >= ty and my_f <= ty + fd_tog_h
 		H.panel_frame(px, ty, w, fd_tog_h, theme, theme.main_background, 5, t_hov and 0.96 or 0.88, false)
 		if t_hov then
 			Render.Rect(Vec2(px, ty), Vec2(px + w, ty + fd_tog_h), H.panel_alpha(theme.primary, 0.72), 5, Enum.DrawFlags.RoundCornersAll, 1)
 		end
-		local s_sz = H.text_size(R.font_b, f_sm, sum_t)
-		Render.Text(R.font_b, f_sm, sum_t, Vec2(px + pad, math.floor(ty + (fd_tog_h - s_sz.y) * 0.5)), t_hov and theme.active_widgets_text or theme.primary_widgets_text)
 		local chev = state.hud.farm_drawer_open and "-" or "+"
-		local c_sz = H.text_size(R.font_b, f_sm, chev)
-		Render.Text(R.font_b, f_sm, chev, Vec2(px + w - pad - c_sz.x, math.floor(ty + (fd_tog_h - c_sz.y) * 0.5)), theme.primary)
-		state.hud.cpanel_fd_tog_rect = { x = px, y = ty, w = w, h = fd_tog_h }
+		local c_sz = H.text_size(R.font_b, f_ttl, chev)
+		local route = L("arc_hud_fd_route")
+		local label_sz = H.text_size(R.font_b, f_sm, route)
+		local route_right = right - c_sz.x - col_gap
+		local summary_w = route_right - bar_x
+		local show_title = label_sz.x + col_gap + H.text_size(R.font_b, f_sm, sum_t).x <= summary_w
+		if show_title then
+			Render.Text(R.font_b, f_sm, route, Vec2(bar_x, ty + math.floor((fd_tog_h - label_sz.y) * 0.5)), theme.primary_widgets_text)
+			summary_w = summary_w - label_sz.x - col_gap
+		end
+		local summary, sf, ss = fit_label(sum_t, f_sm, summary_w)
+		Render.Text(R.font_b, sf, summary, Vec2(show_title and (route_right - ss.x) or bar_x, ty + math.floor((fd_tog_h - ss.y) * 0.5)), theme.active_widgets_text)
+		Render.Text(R.font_b, f_ttl, chev, Vec2(right - c_sz.x, ty + math.floor((fd_tog_h - c_sz.y) * 0.5)), theme.primary)
+		local toggler = state.hud.cpanel_fd_tog_rect or {}
+		toggler.x, toggler.y, toggler.w, toggler.h = px, ty, w, fd_tog_h
+		state.hud.cpanel_fd_tog_rect = toggler
 
 		if state.hud.farm_drawer_open then
 			local by = ty + fd_tog_h + fd_gap
 			H.panel_frame(px, by, w, fd_bar_h, theme, theme.main_background, 5, 0.92, false)
-			state.hud.cpanel_fd_rect = { x = px, y = by, w = w, h = fd_bar_h }
+			local drawer = state.hud.cpanel_fd_rect or {}
+			drawer.x, drawer.y, drawer.w, drawer.h = px, by, w, fd_bar_h
+			state.hud.cpanel_fd_rect = drawer
 			local bgap = math.max(3, math.floor(4 * sc))
 			local pad_v = math.max(4, math.floor(4 * sc))
 			local bh = fd_bar_h - pad_v * 2
-			local defs = {
-				{ id = "auto", lbl = L("arc_hud_fd_auto"), act = is_auto, soft = false, acc = theme.primary },
-				{ id = "top", lbl = L("arc_hud_fd_top"), act = (not is_auto) and is_top, soft = is_auto, acc = theme.primary },
-				{ id = "mid", lbl = L("arc_hud_fd_mid"), act = (not is_auto) and is_mid, soft = is_auto, acc = theme.primary },
-				{ id = "bot", lbl = L("arc_hud_fd_bot"), act = (not is_auto) and is_bot, soft = is_auto, acc = theme.primary },
-				{ id = "jgl", lbl = L("arc_hud_fd_jgl"), act = is_jgl, soft = false, acc = Color(94, 224, 140, 245) },
-			}
-			local btns = {}
+			local btns = state.hud.cpanel_fd_btns
+			if not btns or not btns[1] then
+				btns = { { id = "auto", key = "arc_hud_fd_auto" }, { id = "top", key = "arc_hud_fd_top" },
+					{ id = "mid", key = "arc_hud_fd_mid" }, { id = "bot", key = "arc_hud_fd_bot" }, { id = "jgl", key = "arc_hud_fd_jgl" } }
+			end
 			for bi = 1, 5 do
-				local d = defs[bi]
+				local d = btns[bi]
+				d.soft = is_auto and bi > 1 and bi < 5
+				d.act = (bi == 1 and is_auto) or (bi == 5 and is_jgl) or (not d.soft and ((bi == 2 and is_top) or (bi == 3 and is_mid) or (bi == 4 and is_bot)))
+				d.acc = bi == 5 and theme.indication_active or theme.primary
 				local bx1 = bar_x + math.floor((bi - 1) * (bar_w + bgap) / 5)
 				local bx2 = bar_x + math.floor(bi * (bar_w + bgap) / 5) - bgap
 				local bw = math.max(16, bx2 - bx1)
@@ -15273,25 +17696,25 @@ function H.draw_clone_panel(me, clone, scr, now)
 				local hx2 = math.min(px + w, bx2 + math.ceil(bgap * 0.5))
 				local hy = by
 				local hh = fd_bar_h
-				local b_hov = mx_f >= hx and mx_f <= hx2 and my_f >= hy and my_f <= hy + hh
+				local b_hov = interactive and mx_f >= hx and mx_f < hx2 and my_f >= hy and my_f < hy + hh
 				local fill_a = d.act and (b_hov and 64 or 44) or (d.soft and (b_hov and 34 or 16) or (b_hov and 28 or 10))
 				local brd_a = d.act and 210 or (d.soft and 75 or (b_hov and 130 or 45))
-				local tc = d.act and d.acc or (d.soft and H.panel_alpha(d.acc, 0.65) or (b_hov and theme.active_widgets_text or Color(152, 158, 172, 200)))
+				local tc = d.act and H.panel_lerp_col(d.acc, theme.active_widgets_text, 0.31) or (b_hov and theme.active_widgets_text or (d.soft and theme.section_group_text or theme.primary_widgets_text))
 				H.panel_fill(bx1, bby, bw, bh, Color(d.acc.r, d.acc.g, d.acc.b, fill_a), 3)
 				Render.Rect(Vec2(bx1, bby), Vec2(bx1 + bw, bby + bh), Color(d.acc.r, d.acc.g, d.acc.b, brd_a), 3, Enum.DrawFlags.RoundCornersAll, 1)
-				local bts = H.text_size(R.font_b, f_sm, d.lbl)
-				Render.Text(R.font_b, f_sm, d.lbl, Vec2(math.floor(bx1 + (bw - bts.x) * 0.5), math.floor(bby + (bh - bts.y) * 0.5)), tc)
-				btns[bi] = { id = d.id, x = hx, y = hy, w = hx2 - hx, h = hh }
+				local bt, bf, bts = fit_label(L(d.key), f_sm, bw - 2)
+				Render.Text(R.font_b, bf, bt, Vec2(math.floor(bx1 + (bw - bts.x) * 0.5), math.floor(bby + (bh - bts.y) * 0.5)), tc)
+				d.x, d.y, d.w, d.h = hx, hy, hx2 - hx, hh
 			end
 			state.hud.cpanel_fd_btns = btns
 		else
 			state.hud.cpanel_fd_rect = nil
-			state.hud.cpanel_fd_btns = {}
+			state.hud.cpanel_fd_btns = nil
 		end
 	else
 		state.hud.cpanel_fd_tog_rect = nil
 		state.hud.cpanel_fd_rect = nil
-		state.hud.cpanel_fd_btns = {}
+		state.hud.cpanel_fd_btns = nil
 	end
 end
 
@@ -15312,6 +17735,10 @@ function H.key_code_name(code)
 				local kv = bc["KEY_" .. fn]
 				if type(kv) == "number" and kv > 0 then map[kv] = fn end
 			end
+			for i = 0, 9 do
+				local kv = bc["KEY_PAD_" .. i]
+				if type(kv) == "number" and kv > 0 then map[kv] = "NUM" .. i end
+			end
 			local custom = {
 				{ bc.KEY_MOUSE1, "LMB" }, { bc.KEY_MOUSE2, "RMB" }, { bc.KEY_MOUSE3, "MMB" },
 				{ bc.KEY_MOUSE4, "M4" }, { bc.KEY_MOUSE5, "M5" },
@@ -15323,6 +17750,11 @@ function H.key_code_name(code)
 				{ bc.KEY_BACKQUOTE, "~" }, { bc.KEY_MINUS, "-" }, { bc.KEY_EQUAL, "=" },
 				{ bc.KEY_LBRACKET, "[" }, { bc.KEY_RBRACKET, "]" },
 				{ bc.KEY_COMMA, "," }, { bc.KEY_PERIOD, "." }, { bc.KEY_SLASH, "/" },
+				{ bc.KEY_UP, "UP" }, { bc.KEY_DOWN, "DOWN" }, { bc.KEY_LEFT, "LEFT" }, { bc.KEY_RIGHT, "RIGHT" },
+				{ bc.KEY_HOME, "HOME" }, { bc.KEY_END, "END" }, { bc.KEY_PAGEUP, "PGUP" }, { bc.KEY_PAGEDOWN, "PGDN" },
+				{ bc.KEY_INSERT, "INS" }, { bc.KEY_DELETE, "DEL" }, { bc.KEY_BACKSPACE, "BACK" }, { bc.KEY_ENTER, "ENTER" },
+				{ bc.KEY_PAD_PLUS, "NUM+" }, { bc.KEY_PAD_MINUS, "NUM-" }, { bc.KEY_PAD_DIVIDE, "NUM/" }, { bc.KEY_PAD_MULTIPLY, "NUM*" },
+				{ bc.KEY_PAD_DECIMAL, "NUM." }, { bc.KEY_PAD_ENTER, "NUMENT" }, { bc.KEY_NUMLOCK, "NUM" }, { bc.KEY_ESCAPE, "ESC" },
 			}
 			for i = 1, #custom do
 				if type(custom[i][1]) == "number" and custom[i][1] > 0 then
@@ -15345,7 +17777,7 @@ function H.format_bind_keys(w)
 end
 
 function H.probe_umbrella_binds(now)
-	local ttl = (Menu and Menu.Opened and Menu.Opened()) and 0.65 or 6.0
+	local ttl = (Menu and Menu.Opened and Menu.Opened()) and 0.65 or 3.0
 	if R.kb_umb_cache and (now - (R.kb_umb_probed_at or -999)) < ttl and now >= (R.kb_umb_probed_at or 0) then
 		return R.kb_umb_cache
 	end
@@ -15359,7 +17791,7 @@ function H.probe_umbrella_binds(now)
 			{ lk = "arc_kb_u_aggro", mode = "hold", p = { "Creeps", "Main", "Aggro Deaggro", "Main", "Settings", "Aggro Key" }, en = { "Creeps", "Main", "Aggro Deaggro", "Main", "Settings", "Enable" } },
 			{ lk = "arc_kb_u_deaggro", mode = "hold", p = { "Creeps", "Main", "Aggro Deaggro", "Main", "Settings", "Deaggro Key" }, en = { "Creeps", "Main", "Aggro Deaggro", "Main", "Settings", "Enable" } },
 			{ lk = "arc_kb_u_block", mode = "hold", p = { "Creeps", "Main", "Creep Blocker", "Main", "General", "Key" }, en = { "Creeps", "Main", "Creep Blocker", "Main", "General", "Enable" } },
-			{ lk = "arc_kb_u_lasthit", mode = "hold", mode_p = { "Creeps", "Main", "[v2]Last Hit Helper", "Main", "Global Settings", "Bind Type" }, p = { "Creeps", "Main", "[v2]Last Hit Helper", "Main", "Global Settings", "Key" }, en = { "Creeps", "Main", "[v2]Last Hit Helper", "Main", "Global Settings", "Enable" }, fb = { "Creeps", "Main", "Last Hit Helper", "Main", "Global Settings", "Key" }, fb_en = { "Creeps", "Main", "Last Hit Helper", "Main", "Global Settings", "Enable" } },
+			{ lk = "arc_kb_u_lasthit" },
 			{ lk = "arc_kb_u_stack", mode = "hold", p = { "Creeps", "Main", "Auto Stack", "Main", "General", "Stack Key" }, en = { "Creeps", "Main", "Auto Stack", "Main", "General", "Enable" } },
 			{ lk = "arc_kb_u_dodger", mode = "toggle", p = { "General", "Main", "Dodger", "Main", "General", "Panel Key" }, fb = { "General", "Main", "Dodger", "Main", "General", "Open Panel" }, en = { "General", "Main", "Dodger", "Main", "General", "Enable" } },
 			{ lk = "arc_kb_u_ks", mode = "toggle", p = { "General", "Main", "Kill Stealer", "Main", "Panel Settings", "Panel" }, en = { "General", "Main", "Kill Stealer", "Main", "Main Settings", "Enable" } },
@@ -15383,53 +17815,49 @@ function H.probe_umbrella_binds(now)
 	local out = {}
 	for i = 1, #R.kb_umb_defs do
 		local sp = R.kb_umb_defs[i]
-		local w = mod_on(sp.en) and f_bind(sp.p) or nil
-		if sp.fb and (not w or not H.format_bind_keys(w)) then
-			local w2 = mod_on(sp.fb_en or sp.en) and f_bind(sp.fb) or nil
-			if w2 and (not w or H.format_bind_keys(w2)) then w = w2 end
-		end
-		if w then
-			local m = sp.mode
-			if sp.mode_p then
-				local mw = Menu.Find(sp.mode_p[1], sp.mode_p[2], sp.mode_p[3], sp.mode_p[4], sp.mode_p[5], sp.mode_p[6])
-				if mw and type(mw.Get) == "function" then
-					local mv = mw:Get()
-					if mv == 1 or mv == true then m = "toggle" end
-				end
+		local w, m = nil, sp.mode
+		if sp.lk == "arc_kb_u_lasthit" then
+			local c = H.last_hit_bind(now)
+			if c and not (c.en and type(c.en.Get) == "function" and c.en:Get() == false) then
+				w, m = c.w, H.last_hit_toggle(c) and "toggle" or "hold"
 			end
-			if sp.lk == "arc_kb_u_lasthit" then
-				local en_w = Menu.Find(sp.en[1], sp.en[2], sp.en[3], sp.en[4], sp.en[5], sp.en[6])
-				if not en_w and sp.fb_en then
-					en_w = Menu.Find(sp.fb_en[1], sp.fb_en[2], sp.fb_en[3], sp.fb_en[4], sp.fb_en[5], sp.fb_en[6])
-				end
-				R.kb_lh_probed_at = now
-				R.kb_lh_cache = { en = en_w, w = w, is_tog = (m == "toggle") }
+		else
+			w = mod_on(sp.en) and f_bind(sp.p) or nil
+			if sp.fb and (not w or not H.format_bind_keys(w)) then
+				local w2 = mod_on(sp.en) and f_bind(sp.fb) or nil
+				if w2 and (not w or H.format_bind_keys(w2)) then w = w2 end
 			end
-			out[#out + 1] = { id = "u_" .. i, label_key = sp.lk, w = w, mode = m }
 		end
+		if w then out[#out + 1] = { id = "u_" .. i, label_key = sp.lk, w = w, mode = m } end
 	end
 	R.kb_umb_cache = out
 	return out
 end
 
 function H.refresh_kb_entries(now)
-	if R.kb_entries and (now - (R.kb_entries_at or -999)) < 0.25 and now >= (R.kb_entries_at or 0) then
+	local lang = localization.GetLanguage()
+	local icons = ui.kb_icons:Get()
+	local hero_mode, clone_mode = ui.combo_key_mode:Get(), ui.clone_key_mode:Get()
+	if R.kb_entries and R.kb_lang == lang and R.kb_hero_mode == hero_mode and R.kb_clone_mode == clone_mode and R.kb_icons == icons and R.kb_ext == ui.kb_umbrella:Get() and (now - (R.kb_entries_at or -999)) < 0.25 and now >= (R.kb_entries_at or 0) then
 		return R.kb_entries
 	end
 	R.kb_entries_at = now
+	R.kb_lang, R.kb_icons = lang, icons
+	R.kb_hero_mode, R.kb_clone_mode = hero_mode, clone_mode
+	R.kb_ext = ui.kb_umbrella:Get()
 	local list = {}
-	local function add(id, lbl, w, sec, mode)
+	local function add(id, lbl, w, sec, mode, path)
 		local keys = H.format_bind_keys(w)
 		if keys then
-			list[#list + 1] = { id = id, label = lbl, keys = keys, w = w, sec = sec, mode = mode or "hold" }
+			list[#list + 1] = { id = id, label = lbl, icon = icons and path and H.img(path) or nil, keys = keys, w = w, sec = sec, mode = mode or "hold", hint = sec == "arc" and L(mode == "toggle" and "arc_kb_m_toggle" or (mode == "capture" and "arc_kb_m_lock" or "arc_kb_m_hold")) or nil }
 		end
 	end
-	add("combo", L("arc_combo_key"), ui.combo_key, "arc", (ui.combo_key_mode and ui.combo_key_mode:Get() == 1) and "capture" or "hold")
-	add("cl_combo", L("arc_clone_combo_key"), ui.clone_combo_key, "arc", (ui.clone_key_mode and ui.clone_key_mode:Get() == 1) and "toggle" or "hold")
-	add("dfield", L("arc_dfield_key"), ui.dfield_key, "arc", "hold")
-	add("farm", L("arc_farm_key"), ui.farm_key, "arc", "toggle")
-	add("save", L("arc_save_me_key"), ui.save_me_key, "arc", "hold")
-	add("epush", L("arc_escape_push_key"), ui.escape_push_key, "arc", "hold")
+	add("combo", L("arc_k_combo"), ui.combo_key, "arc", hero_mode == 1 and "capture" or "hold", "panorama/images/heroes/icons/npc_dota_hero_arc_warden_png.vtex_c")
+	add("cl_combo", L("arc_k_clone"), ui.clone_combo_key, "arc", clone_mode == 1 and "toggle" or "hold", "panorama/images/spellicons/arc_warden_tempest_double_png.vtex_c")
+	add("dfield", L("arc_k_field"), ui.dfield_key, "arc", "hold", "panorama/images/spellicons/arc_warden_magnetic_field_png.vtex_c")
+	add("farm", L("arc_k_farm"), ui.farm_key, "arc", "toggle", "panorama/images/items/hand_of_midas_png.vtex_c")
+	add("save", L("arc_k_save"), ui.save_me_key, "arc", "hold", "panorama/images/items/sphere_png.vtex_c")
+	add("epush", L("arc_k_retreat"), ui.escape_push_key, "arc", "hold", "panorama/images/items/hurricane_pike_png.vtex_c")
 	if ui.kb_umbrella and ui.kb_umbrella:Get() then
 		local umb = H.probe_umbrella_binds(now)
 		for i = 1, #umb do
@@ -15442,16 +17870,20 @@ end
 
 function H.draw_keybinds_panel(scr, now)
 	if not (ui.kb_panel and ui.kb_panel:Get()) then
+		state.hud.kb_drag = nil
+		state.hud.kb_x_percent, state.hud.kb_y_percent = nil, nil
 		state.hud.kb_rect = nil
+		R.kb_drawn = 0
 		return
 	end
 	H.ensure_render()
-	local entries = H.refresh_kb_entries(now)
-	local only_active = ui.kb_only_active and ui.kb_only_active:Get()
+	local entries = H.refresh_kb_entries(os.clock())
+	local only_active = not H.hud_editing() and ui.kb_only_active and ui.kb_only_active:Get()
 	if not R.kb_anim then R.kb_anim = {} end
 	local captured = Input.IsInputCaptured()
 	local dt_r = (R.panel_dt or 0.016) / 0.14
-	local rows, active_cnt = {}, 0
+	local rows, active_cnt, row_n = R.kb_visible or {}, 0, 0
+	R.kb_visible = rows
 	for i = 1, #entries do
 		local e = entries[i]
 		local is_tog = (e.mode == "toggle")
@@ -15470,14 +17902,15 @@ function H.draw_keybinds_panel(scr, now)
 		local a = H.clamp((R.kb_anim[e.id] or 0) + (active and dt_r or -dt_r), 0, 1)
 		R.kb_anim[e.id] = a
 		if (not only_active) or active or a > 0.03 then
-			rows[#rows + 1] = {
-				id = e.id, label = e.label, keys = e.keys, sec = e.sec,
-				anim = a, is_hold = (not is_tog and not is_cap),
-			}
+			e.anim, e.is_hold = a, (not is_tog and not is_cap)
+			row_n = row_n + 1
+			rows[row_n] = e
 		end
 	end
+	for i = #rows, row_n + 1, -1 do rows[i] = nil end
 	if only_active and #rows == 0 and not state.hud.kb_drag then
 		state.hud.kb_rect = nil
+		R.kb_drawn = 0
 		return
 	end
 	local sc = H.clamp((ui.kb_scale and ui.kb_scale:Get() or 100) * 0.01, 0.75, 1.5)
@@ -15486,22 +17919,37 @@ function H.draw_keybinds_panel(scr, now)
 	local row_h = math.max(18, math.floor(21 * sc))
 	local row_gap = math.max(2, math.floor(3 * sc))
 	local sec_h = math.max(14, math.floor(16 * sc))
-	local f_ttl = math.max(10, math.floor(12 * sc))
-	local f_row = math.max(10, math.floor(11 * sc))
-	local f_sm = math.max(8, math.floor(10 * sc))
+	local f_ttl = math.max(10, 12 * sc)
+	local f_row = math.max(10, 11 * sc)
+	local f_sm = math.max(8, 10 * sc)
 	local has_arc, has_umb = false, false
 	for i = 1, #rows do
 		if rows[i].sec == "umb" then has_umb = true else has_arc = true end
 	end
 	local show_secs = has_arc and has_umb
-	local req_w = math.floor(215 * sc)
+	local icon_size = math.max(12, math.floor(14 * sc + 0.5))
+	local gutter = ui.kb_icons:Get() and (icon_size + math.floor(5 * sc)) or 0
+	local max_w = math.min(math.floor(325 * sc + 0.5), math.max(80, scr.x - 12))
+	local req_w = math.floor(215 * sc + 0.5)
+	local show_mode = ui.kb_modes and ui.kb_modes:Get()
+	local f_mode = math.max(9, 10 * sc)
+	local hint_pad = math.floor(6 * sc + 0.5)
 	for i = 1, #rows do
 		local r = rows[i]
-		r.kw = math.max(math.floor(22 * sc), H.text_size(R.font_b, f_sm, r.keys).x + math.floor(12 * sc))
-		local rw_need = pad * 2 + H.text_size(R.font_n, f_row, r.label).x + r.kw + math.floor(54 * sc)
-		if rw_need > req_w then req_w = rw_need end
+		if r.scale ~= sc or r.max_w ~= max_w then
+			r.scale, r.max_w = sc, max_w
+			r.kw = math.min(math.floor(max_w * 0.48), math.max(math.floor(22 * sc), H.text_size(R.font_b, f_sm, r.keys).x + math.floor(12 * sc)))
+			r.label_width = H.text_size(R.font_n, f_row, r.label).x
+			r.mode_size = r.hint and H.text_size(R.font_n, f_mode, r.hint) or nil
+			r.key_text = H.fit_text(R.font_b, f_sm, r.keys, r.kw - 4)
+			r.key_size = H.text_size(R.font_b, f_sm, r.key_text)
+		end
+		local need = pad * 2 + 17 + (r.sec == "arc" and gutter or 0) + r.label_width + r.kw
+		local extra = show_mode and r.mode_size and r.mode_size.x + hint_pad * 2 or 0
+		r.hint_width = need + extra <= max_w and extra or 0
+		req_w = math.max(req_w, need + r.hint_width)
 	end
-	local w = H.clamp(math.floor(req_w), math.floor(205 * sc), math.floor(325 * sc))
+	local w = math.ceil(math.min(req_w, max_w))
 	local max_body_h = math.max(row_h * 2, scr.y - 24 - hdr_h - pad * 2)
 	local hidden_cnt = 0
 	local visible_n = #rows
@@ -15518,7 +17966,7 @@ function H.draw_keybinds_panel(scr, now)
 			elseif i > 1 then
 				add_h = add_h + row_gap
 			end
-			if (i < #rows) and (used_h + add_h + row_gap + row_h > max_body_h) then
+			if used_h + add_h + (i < #rows and row_gap + row_h or 0) > max_body_h then
 				visible_n = i - 1
 				hidden_cnt = #rows - visible_n
 				used_h = used_h + (visible_n > 0 and row_gap or 0) + row_h
@@ -15530,14 +17978,26 @@ function H.draw_keybinds_panel(scr, now)
 	end
 	local h = hdr_h + pad + body_h + pad
 
+	local cp = state.hud.cpanel_rect
 	if state.hud.kb_x == nil then
 		local sx = tonumber(H.upd_kv_get("hud_kb_x", ""))
 		local sy = tonumber(H.upd_kv_get("hud_kb_y", ""))
 		state.hud.kb_x = sx or math.floor(scr.x * 0.02)
 		state.hud.kb_y = sy or math.floor(scr.y * 0.56)
+		state.hud.kb_auto_place = (not sx and not sy)
+	end
+	if state.hud.kb_auto_place and not state.hud.kb_drag and not H.hud_editing() then
+		state.hud.kb_x, state.hud.kb_y = H.kb_default_pos(cp, scr, w, h)
+	end
+	if H.hud_editing() and not state.hud.kb_drag then
+		H.hud_place_axis("kb_x", ui.hud_bx, "hud_kb_x", scr.x - w)
+		H.hud_place_axis("kb_y", ui.hud_by, "hud_kb_y", scr.y - h)
+	else
+		state.hud.kb_x_percent, state.hud.kb_y_percent = nil, nil
 	end
 	if state.hud.kb_drag then
-		if Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true) then
+		state.hud.kb_auto_place = false
+		if (not state.hud.kb_drag.editing or H.hud_editing()) and Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true) then
 			local mx, my = Input.GetCursorPos()
 			state.hud.kb_x = H.clamp(mx - state.hud.kb_drag.ox, 6, scr.x - w - 6)
 			state.hud.kb_y = H.clamp(my - state.hud.kb_drag.oy, 6, scr.y - h - 6)
@@ -15550,6 +18010,7 @@ function H.draw_keybinds_panel(scr, now)
 	local px = math.floor(H.clamp(state.hud.kb_x, 6, scr.x - w - 6))
 	local py = math.floor(H.clamp(state.hud.kb_y, 6, scr.y - h - 6))
 	state.hud.kb_rect = { x = px, y = py, w = w, h = h }
+	R.kb_drawn = visible_n
 
 	local theme = H.panel_theme()
 	H.panel_frame(px, py, w, h, theme, theme.main_background, 7, 0.94, false)
@@ -15569,8 +18030,9 @@ function H.draw_keybinds_panel(scr, now)
 
 	local cy = py + hdr_h + pad
 	if #rows == 0 then
-		local ets = H.text_size(R.font_n, f_row, L("arc_kb_empty"))
-		Render.Text(R.font_n, f_row, L("arc_kb_empty"), Vec2(px + (w - ets.x) * 0.5, cy + (row_h - ets.y) * 0.5), theme.primary_widgets_text)
+		local empty = H.fit_text(R.font_n, f_row, L("arc_kb_empty"), w - pad * 2)
+		local ets = H.text_size(R.font_n, f_row, empty)
+		Render.Text(R.font_n, f_row, empty, Vec2(px + (w - ets.x) * 0.5, cy + (row_h - ets.y) * 0.5), theme.primary_widgets_text)
 		return
 	end
 	local prev_s = nil
@@ -15586,6 +18048,7 @@ function H.draw_keybinds_panel(scr, now)
 			cy = cy + row_gap
 		end
 		local rx, rw = px + pad, w - pad * 2
+		r.y, r.h = cy, row_h
 		local ac_col = r.is_hold and theme.primary or theme.indication_active
 		local bg = H.panel_lerp_col(H.panel_alpha(theme.input_text_bg, 0.62), H.panel_alpha(ac_col, 0.22), r.anim, 1)
 		H.panel_fill(rx, cy, rw, row_h, bg, 4)
@@ -15596,10 +18059,27 @@ function H.draw_keybinds_panel(scr, now)
 		local kh = row_h - 4
 		H.panel_fill(kx, ky, r.kw, kh, H.panel_lerp_col(theme.button_background, H.panel_alpha(ac_col, 0.34), r.anim, 1), 4)
 		Render.Rect(Vec2(kx, ky), Vec2(kx + r.kw, ky + kh), H.panel_lerp_col(H.panel_alpha(theme.outline, 0.88), ac_col, r.anim, 1), 4, Enum.DrawFlags.RoundCornersAll, 1)
-		local kts = H.text_size(R.font_b, f_sm, r.keys)
-		Render.Text(R.font_b, f_sm, r.keys, Vec2(kx + (r.kw - kts.x) * 0.5, ky + (kh - kts.y) * 0.5), H.panel_lerp_col(theme.primary_widgets_text, theme.active_widgets_text, r.anim, 1))
-		local lts = H.text_size(R.font_n, f_row, r.label)
-		Render.Text(R.font_n, f_row, r.label, Vec2(rx + 9, cy + (row_h - lts.y) * 0.5), H.panel_lerp_col(theme.primary_widgets_text, theme.active_widgets_text, r.anim, 1))
+		local key, kts = r.key_text, r.key_size
+		Render.Text(R.font_b, f_sm, key, Vec2(kx + (r.kw - kts.x) * 0.5, ky + (kh - kts.y) * 0.5), H.panel_lerp_col(theme.primary_widgets_text, theme.active_widgets_text, r.anim, 1))
+		local lx = rx + 9
+		if r.sec == "arc" and gutter > 0 then
+			if r.icon then
+				Render.Image(r.icon, Vec2(lx, cy + (row_h - icon_size) * 0.5), Vec2(icon_size, icon_size), Color(255, 255, 255, math.floor(195 + 60 * r.anim)), 3, Enum.DrawFlags.RoundCornersAll, Vec2(0, 0), Vec2(1, 1), 0)
+			end
+			lx = lx + gutter
+		end
+		if r.hint_width > 0 then
+			local hs = r.mode_size
+			Render.Text(R.font_n, f_mode, r.hint, Vec2(kx - hs.x - hint_pad, cy + (row_h - hs.y) * 0.5), theme.section_group_text)
+		end
+		local available = kx - lx - 5 - r.hint_width
+		if r.available ~= available then
+			r.available = available
+			r.shown = H.fit_text(R.font_n, f_row, r.label, available)
+			r.size = H.text_size(R.font_n, f_row, r.shown)
+		end
+		local label, lts = r.shown, r.size
+		Render.Text(R.font_n, f_row, label, Vec2(lx, cy + (row_h - lts.y) * 0.5), H.panel_lerp_col(theme.primary_widgets_text, theme.active_widgets_text, r.anim, 1))
 		cy = cy + row_h
 	end
 	if hidden_cnt > 0 then
@@ -15615,7 +18095,7 @@ function H.kb_panel_on_key(data)
 	if not r or not data or data.key ~= Enum.ButtonCode.KEY_MOUSE1 then return true end
 	if data.event == Enum.EKeyEvent.EKeyEvent_KEY_DOWN then
 		local mx, my = Input.GetCursorPos()
-		if mx >= r.x and mx <= r.x + r.w and my >= r.y and my <= r.y + r.h and H.can_drag_hud() then
+		if not Input.IsInputCaptured() and not (Input.IsPopupOpen and Input.IsPopupOpen()) and mx >= r.x and mx <= r.x + r.w and my >= r.y and my <= r.y + r.h and H.can_drag_hud() then
 			state.hud.kb_drag = { ox = mx - r.x, oy = my - r.y }
 			return false
 		end
@@ -15635,7 +18115,8 @@ function H.clone_panel_on_key(data)
 	end
 	if data.event ~= Enum.EKeyEvent.EKeyEvent_KEY_DOWN then return true end
 	if state.hud.cpanel_btn_down then return false end
-	if not (ui.clone_panel and ui.clone_panel:Get()) or Input.IsInputCaptured() or (Menu and type(Menu.Opened) == "function" and Menu.Opened()) then
+	if not (ui.clone_panel and ui.clone_panel:Get()) or Input.IsInputCaptured() or (Input.IsPopupOpen and Input.IsPopupOpen())
+		or (Menu and type(Menu.Opened) == "function" and Menu.Opened()) then
 		return true
 	end
 	local clk = os.clock()
@@ -15646,6 +18127,7 @@ function H.clone_panel_on_key(data)
 		state.hud.cpanel_btn_down = true
 		if debounced then return false end
 		state.hud.farm_drawer_open = not state.hud.farm_drawer_open
+		if not state.hud.farm_drawer_open then state.hud.cpanel_fd_rect, state.hud.cpanel_fd_btns = nil, nil end
 		H.upd_kv_set("hud_fdraw", state.hud.farm_drawer_open and "1" or "0")
 		state.hud.cpanel_click_at = clk
 		return false
@@ -15654,7 +18136,7 @@ function H.clone_panel_on_key(data)
 	if fbtns and #fbtns > 0 then
 		for i = 1, #fbtns do
 			local b = fbtns[i]
-			if b and mx >= b.x and mx <= b.x + b.w and my >= b.y and my <= b.y + b.h then
+			if b and mx >= b.x and mx < b.x + b.w and my >= b.y and my < b.y + b.h then
 				state.hud.cpanel_btn_down = true
 				if debounced then return false end
 				if b.id == "auto" then
@@ -15805,6 +18287,7 @@ function script.OnUpdate()
 	local any_held_raw = ks.combo or (ui.clone_combo_key and ui.clone_combo_key:IsDown() == true) or ks.dfield or ks.epush or ks.save
 	if captured then
 		state.capture_wait_up = true
+		state.td_window = nil
 		state.was_key_states = ks
 	elseif state.capture_wait_up then
 		if not any_held_raw then
@@ -15822,6 +18305,7 @@ function script.OnUpdate()
 			if v then any_key_now = true end
 			if v and not prev[k] then
 				just_pressed = true
+				if k == "clone" then H.open_td_window(me, now) end
 				if k == "combo" then
 					state.combo_press_edge = true
 					if not cap_mode then clear_locks = true end
@@ -15830,6 +18314,7 @@ function script.OnUpdate()
 				end
 			end
 		end
+		if not ks.clone then state.td_window = nil end
 		state.was_key_states = ks
 	end
 	state.was_any_key_down = any_key_now
@@ -15842,13 +18327,22 @@ function script.OnUpdate()
 	end
 	state.last_sim_tick = tick
 	state.last_sim_now = now
+	if tick == nil then state.clone_handled_tick = nil end
 	H.update_rune_alert(now)
 
 	local clone = H.find_double(me)
+	if not clone then state.clone_manual_until = 0 end
 	state.clone_ref = clone
 	if clone then
 		local cidx = Entity.GetIndex(clone)
 		if state.clone_born_idx ~= cidx or state.clone_born_ref ~= clone then
+			state.clone_manual_until = 0
+			state.td_window, state.td_pending_until = nil, nil
+			if state.td_last and not state.td_last.seen and now - state.td_last.at <= 1.5 then
+				state.td_last.seen = now
+				H.log_dbg("Clone observed after R " .. state.td_last.tag)
+			end
+			H.clear_clone_target()
 			state.clone_born_idx = cidx
 			state.clone_born_ref = clone
 			state.clone_prev_idx = cidx
@@ -15862,6 +18356,7 @@ function script.OnUpdate()
 		end
 	else
 		if state.clone_prev_idx and state.clone_prev_idx ~= 0 then
+			H.clear_clone_target()
 			state.orders[state.clone_prev_idx] = nil
 			state.atk[state.clone_prev_idx] = nil
 			state.clone_prev_idx = 0
@@ -15872,6 +18367,8 @@ function script.OnUpdate()
 	H.update_enemies(me, now)
 	H.prune_thinkers(now)
 	if not Entity.IsAlive(me) and not clone then
+		state.visual_target, state.combat.target, state.capture = nil, nil, nil
+		state.was_in_combo, state.td_window = false, nil
 		state.clone_mode_str = "DEAD"
 		return
 	end
@@ -15880,7 +18377,73 @@ function script.OnUpdate()
 	H.tick_background(me, clone, in_combo, now)
 end
 
+function H.draw_hud_hint(scr, clk, clone)
+	local hud = state.hud
+	if not ui.hud_hints:Get() or hud.kb_drag or hud.cpanel_drag or (Menu and Menu.Opened and Menu.Opened())
+		or Input.IsInputCaptured() or (Input.IsPopupOpen and Input.IsPopupOpen()) then
+		R.hover_id = nil
+		return
+	end
+	local mx, my = Input.GetCursorPos()
+	local id, line, note
+	if H.hud_contains(hud.cpanel_fd_tog_rect, mx, my) then
+		id = hud.farm_drawer_open and "arc_hint_route_hide" or "arc_hint_route_show"
+	elseif hud.cpanel_fd_btns and H.hud_contains(hud.cpanel_fd_rect, mx, my) then
+		for i = 1, #hud.cpanel_fd_btns do
+			local b = hud.cpanel_fd_btns[i]
+			if mx >= b.x and mx < b.x + b.w and my >= b.y and my < b.y + b.h then
+				id = b.key
+				if b.id == "auto" then
+					line = L(b.act and "arc_hint_auto_off" or "arc_hint_auto_on")
+				elseif b.id == "jgl" then
+					line = L(b.act and "arc_hint_forest_off" or "arc_hint_forest_on")
+				elseif b.soft then
+					line, note = L("arc_hint_lane_solo"), L("arc_hint_lane_manual")
+				else
+					line = L(b.act and "arc_hint_lane_drop" or "arc_hint_lane_add")
+				end
+				break
+			end
+		end
+	elseif H.hud_contains(hud.cpanel_farm_rect, mx, my) then
+		id = H.is_clone_farm_active() and "arc_hint_off" or "arc_hint_on"
+	elseif H.hud_contains(hud.cpanel_rect, mx, my) then
+		id = ui.hud_ctrl_drag:Get() and "arc_hint_ctrl" or "arc_hint_drag"
+		if clone and ui.hud_ctrl_drag:Get() and not H.ctrl_held() then note = L("arc_hint_focus") end
+	elseif H.hud_contains(hud.kb_rect, mx, my) then
+		id = ui.hud_ctrl_drag:Get() and "arc_hint_ctrl" or "arc_hint_drag"
+		for i = 1, R.kb_drawn or 0 do
+			local row = R.kb_visible[i]
+			if row and my >= row.y and my < row.y + row.h then
+				id, line = row.id, row.label .. "  ·  " .. row.keys
+				note = row.mode == "toggle" and L("arc_hint_toggle") or (row.mode == "capture" and L("arc_hint_capture") or L("arc_hint_hold"))
+				break
+			end
+		end
+	end
+	if not id then R.hover_id = nil return end
+	for _, t in ipairs(state.toasts) do
+		if H.hud_contains(t.rect, mx, my) then R.hover_id = nil return end
+	end
+	if R.hover_id ~= id or clk < R.hover_at then R.hover_id, R.hover_at = id, clk return end
+	if clk - R.hover_at < 0.45 then return end
+	local theme = H.panel_theme()
+	line = H.fit_text(R.font_b, 11, line or L(id), scr.x - 36)
+	if note then note = H.fit_text(R.font_n, 10, note, scr.x - 36) end
+	local w = math.ceil(math.max(H.text_size(R.font_b, 11, line).x, note and H.text_size(R.font_n, 10, note).x or 0)) + 20
+	local h = note and 40 or 25
+	local x = H.clamp(mx + 14, 6, scr.x - w - 6)
+	local y = my + h + 22 < scr.y and my + 16 or math.max(6, my - h - 10)
+	local surface = theme.main_background
+	local ink = H.timer_ink(surface)
+	H.panel_fill(x, y, w, h, Color(surface.r, surface.g, surface.b, 250), 5)
+	H.panel_fill(x + 2, y + 5, 2, h - 10, theme.primary, 1)
+	Render.Text(R.font_b, 11, line, Vec2(x + 10, y + 5), ink)
+	if note then Render.Text(R.font_n, 10, note, Vec2(x + 10, y + 21), H.panel_alpha(ink, 0.9)) end
+end
+
 function script.OnDraw()
+	if R.pending_axes then H.flush_hud_axes(not H.hud_editing()) end
 	if not state.is_hero_active or not ui.enable:Get() then return end
 	local me = Heroes.GetLocal()
 	if not me then return end
@@ -15893,13 +18456,17 @@ function script.OnDraw()
 	R.panel_time = now_clk
 	local cl = (state.clone_ref and Entity.IsNPC(state.clone_ref) and Entity.IsAlive(state.clone_ref)) and state.clone_ref or nil
 	H.draw_world_visuals(me, cl, now)
-	if ui.hide_under_menu:Get() and Menu and Menu.Opened and Menu.Opened() then
+	if Menu and Menu.Opened and Menu.Opened() then R.hover_id = nil end
+	if ui.hide_under_menu:Get() and Menu and Menu.Opened and Menu.Opened() and not H.hud_editing() then
+		state.hud.cpanel_drag, state.hud.kb_drag = nil, nil
+		state.hud.cpanel_x_percent, state.hud.cpanel_y_percent = nil, nil
+		state.hud.kb_x_percent, state.hud.kb_y_percent = nil, nil
 		state.hud.kb_rect = nil
 		state.hud.cpanel_rect = nil
 		state.hud.cpanel_farm_rect = nil
 		state.hud.cpanel_fd_tog_rect = nil
 		state.hud.cpanel_fd_rect = nil
-		state.hud.cpanel_fd_btns = {}
+		state.hud.cpanel_fd_btns = nil
 		R.inv_hits = {}
 		for ti = 1, #state.toasts do
 			if state.toasts[ti] then state.toasts[ti].rect = nil end
@@ -15908,8 +18475,14 @@ function script.OnDraw()
 	end
 	H.draw_clone_panel(me, cl, scr, now)
 	H.draw_keybinds_panel(scr, now)
+	if H.hud_editing() then
+		R.inv_hits = {}
+		for _, t in ipairs(state.toasts) do t.rect = nil end
+		return
+	end
 	H.draw_inventory_badges(me, cl, scr, now)
 	H.draw_toasts(scr, now)
+	H.draw_hud_hint(scr, now_clk, cl)
 end
 
 function script.OnFrame()
@@ -15929,11 +18502,26 @@ end
 function script.OnKeyEvent(data)
 	if H.upd_on_key(data) == false then return false end
 	if state.is_hero_active and ui.enable:Get() then
-		if H.inv_badges_on_key(data) == false then return false end
-		if H.rune_markers_on_key(data) == false then return false end
+		if Menu and Menu.Opened and Menu.Opened() then
+			R.toast_press = nil
+			if data and data.key == Enum.ButtonCode.KEY_MOUSE1 then
+				if data.event == Enum.EKeyEvent.EKeyEvent_KEY_DOWN then return H.hud_menu_drag() end
+				if data.event == Enum.EKeyEvent.EKeyEvent_KEY_UP then
+					state.hud.cpanel_btn_down, R.inv_swallow_up, state.util.rune_spot_captured = false, false, false
+					if state.hud.cpanel_drag or state.hud.kb_drag then return false end
+				end
+			end
+			return true
+		end
 		if H.toasts_on_key(data) == false then return false end
-		if H.clone_panel_on_key(data) == false then return false end
+		if H.inv_badges_on_key(data) == false then return false end
 		if H.kb_panel_on_key(data) == false then return false end
+		if data and data.key == Enum.ButtonCode.KEY_MOUSE1 and data.event == Enum.EKeyEvent.EKeyEvent_KEY_DOWN then
+			local mx, my = Input.GetCursorPos()
+			if H.hud_contains(state.hud.kb_rect, mx, my) then return true end
+		end
+		if H.clone_panel_on_key(data) == false then return false end
+		if H.rune_markers_on_key(data) == false then return false end
 		if data and data.event == Enum.EKeyEvent.EKeyEvent_KEY_DOWN
 			and not Input.IsInputCaptured()
 			and not (Menu and Menu.Opened and Menu.Opened())
@@ -15958,13 +18546,15 @@ function script.OnModifierCreate(entity, mod)
 		local caster = Modifier.GetCaster(mod)
 		if (caster and Entity.GetTeamNum(caster) == my_team) or Entity.GetTeamNum(entity) == my_team then
 			local x, y, z = Entity.GetAbsOriginXYZ(entity)
-			local r = 300 + (caster and H.unit_aoe_bonus(caster) or 0)
+			local ab = caster and Entity.IsNPC(caster) and NPC.GetAbility(caster, "arc_warden_magnetic_field") or nil
+			local r = H.ability_sv(ab, "radius", 300) + (caster and H.unit_aoe_bonus(caster) or 0)
 			local idx = Entity.GetIndex(entity)
 			state.fields[idx] = {
 				ent = entity,
+				created_at = now,
 				x = x, y = y, z = z,
 				r = r,
-				die_time = Modifier.GetDieTime(mod) or (now + 5.0),
+				die_time = Modifier.GetDieTime(mod) or (now + H.ability_sv(ab, "duration", 5.0)),
 				caster_idx = caster and Entity.GetIndex(caster) or 0,
 			}
 		end
@@ -15972,8 +18562,8 @@ function script.OnModifierCreate(entity, mod)
 		local caster = Modifier.GetCaster(mod)
 		if (caster and Entity.GetTeamNum(caster) == my_team) or Entity.GetTeamNum(entity) == my_team then
 			local x, y, z = Entity.GetAbsOriginXYZ(entity)
-			local r = 375 + (caster and H.unit_aoe_bonus(caster) or 0)
-			local ab = (caster and Entity.IsNPC(caster)) and NPC.GetAbility(caster, "arc_warden_spark_wraith") or nil
+			local ab = caster and Entity.IsNPC(caster) and NPC.GetAbility(caster, "arc_warden_spark_wraith") or nil
+			local r = H.ability_sv(ab, "radius", 375) + (caster and H.unit_aoe_bonus(caster) or 0)
 			local act = H.ability_sv(ab, "base_activation_delay", 1.5)
 			local idx = Entity.GetIndex(entity)
 			state.sparks[idx] = {
@@ -15981,7 +18571,7 @@ function script.OnModifierCreate(entity, mod)
 				x = x, y = y, z = z,
 				r = r,
 				activate_at = now + act,
-				die_time = Modifier.GetDieTime(mod) or (now + 16.0),
+				die_time = Modifier.GetDieTime(mod) or (now + H.ability_sv(ab, "duration", 16.0)),
 			}
 		end
 	elseif nm == "modifier_item_hurricane_pike_range" then
@@ -16028,9 +18618,11 @@ function script.OnModifierDestroy(entity, mod)
 		state.sparks[idx] = nil
 	elseif nm == "modifier_bloodthorn_debuff" or nm == "modifier_orchid_malevolence_debuff" then
 		local me = Heroes.GetLocal()
-		if (ui.bt_extend_sil == nil or ui.bt_extend_sil:Get()) and me and Entity.GetTeamNum(entity) ~= Entity.GetTeamNum(me) then
+		if me and Entity.GetTeamNum(entity) ~= Entity.GetTeamNum(me) then
 			state.combat.bt_relay_target = entity
 			state.combat.bt_relay_until = GameRules.GetGameTime() + 1.5
+			local rec = state.enemies and state.enemies[Entity.GetIndex(entity)]
+			if rec and rec.ent == entity then rec.bt_pause_until = state.combat.bt_relay_until end
 		end
 	elseif nm == "modifier_juggernaut_omnislash" or nm == "modifier_juggernaut_swift_slash" then
 		state.omni[idx] = nil
@@ -16112,15 +18704,8 @@ function script.OnLinearProjectileCreate(data)
 	local me = Heroes.GetLocal()
 	if not me or not src or (not Entity.IsEntity(src)) or (not Entity.IsNPC(src)) or Entity.GetTeamNum(src) == Entity.GetTeamNum(me) then return end
 	local sname = NPC.GetUnitName(src) or ""
-	local kind = nil
-	if sname == "npc_dota_hero_pudge" and ui.ai_hook and ui.ai_hook:Get() then
-		kind = "hook"
-	elseif ui.ai_skillshots and ui.ai_skillshots:Get() then
-		if sname == "npc_dota_hero_mirana" then kind = "arrow"
-		elseif sname == "npc_dota_hero_rattletrap" then kind = "hookshot"
-		elseif sname == "npc_dota_hero_hoodwink" then kind = "sharp" end
-	end
-	if not kind or not data.origin or not data.velocity then return end
+	local kind = K.blocker_kind[sname]
+	if not kind or not H.blocker_enabled(kind) or not data.origin or not data.velocity then return end
 	local vlen = data.velocity:Length2D()
 	if vlen < 200 then return end
 	local now = GameRules.GetGameTime()
@@ -16132,6 +18717,7 @@ function script.OnLinearProjectileCreate(data)
 	state.blocker.shots[key] = {
 		kind = kind,
 		src_idx = sidx,
+		named = data.handle ~= nil and H.blocker_named(kind, data),
 		ox = data.origin.x, oy = data.origin.y,
 		dx = data.velocity.x / vlen, dy = data.velocity.y / vlen,
 		speed = spd, max_dist = max_d,
@@ -16181,9 +18767,9 @@ function script.OnPrepareUnitOrders(data)
 	if data.identifier == "arc_pro" then return true end
 	local me = Heroes.GetLocal()
 	local cl = state.clone_ref
-	local hard_hold = (ui.dfield_key and ui.dfield_key:IsDown())
+	local hard_hold = not state.capture_wait_up and not Input.IsInputCaptured() and ((ui.dfield_key and ui.dfield_key:IsDown())
 		or (ui.escape_push_key and ui.escape_push_key:IsDown())
-		or (ui.save_me_key and ui.save_me_key:IsDown())
+		or (ui.save_me_key and ui.save_me_key:IsDown()))
 	local o = data.order
 	local valid_ord = (o == Enum.UnitOrder.DOTA_UNIT_ORDER_MOVE_TO_POSITION)
 		or (o == Enum.UnitOrder.DOTA_UNIT_ORDER_MOVE_TO_TARGET)
@@ -16200,13 +18786,14 @@ function script.OnPrepareUnitOrders(data)
 	if not valid_ord then return true end
 	local hit_me = (me ~= nil and data.npc == me)
 	local hit_clone = (cl ~= nil and Entity.IsNPC(cl) and Entity.IsAlive(cl) and data.npc == cl)
+	local selected
 	if data.orderIssuer ~= Enum.PlayerOrderIssuer.DOTA_ORDER_ISSUER_PASSED_UNIT_ONLY then
 		local pl = data.player or Players.GetLocal()
-		local sel = pl and Player.GetSelectedUnits(pl) or nil
-		if sel then
-			for i = 1, #sel do
-				if me and sel[i] == me then hit_me = true end
-				if cl and Entity.IsNPC(cl) and Entity.IsAlive(cl) and sel[i] == cl then hit_clone = true end
+		selected = pl and Player.GetSelectedUnits(pl) or nil
+		if selected then
+			for i = 1, #selected do
+				if me and selected[i] == me then hit_me = true end
+				if cl and Entity.IsNPC(cl) and Entity.IsAlive(cl) and selected[i] == cl then hit_clone = true end
 			end
 		end
 	end
@@ -16218,20 +18805,29 @@ function script.OnPrepareUnitOrders(data)
 	then
 		H.record_rune_pull(data.position.x, data.position.y, now, hit_clone and not hit_me, 0.9)
 	end
+	if type(data.identifier) == "string" and data.identifier ~= "" then
+		if data.npc and data.npc ~= me and data.npc ~= cl and data.orderIssuer == Enum.PlayerOrderIssuer.DOTA_ORDER_ISSUER_PASSED_UNIT_ONLY then
+			H.pause_illusion(data.npc, me, cl, now, true)
+		end
+		if hit_clone and data.npc == cl and not data.queue and data.ability
+			and (o == Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_TARGET or o == Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_POSITION
+				or o == Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_NO_TARGET)
+		then
+			state.ks_cast_owner = cl
+			state.ks_cast_until = now + H.clamp(H.ping_out() + 0.06, 0.08, 0.20)
+		end
+		return true
+	end
 	local rmb_held = (not Input.IsInputCaptured())
 		and (not (Menu and Menu.Opened and Menu.Opened()))
 		and Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE2, true)
 	local real_input = ((now - (state.last_user_input_at or -99)) <= 0.32) or rmb_held
-	if not real_input then
-		if hit_me and me then
-			local s_me = state.orders[Entity.GetIndex(me)]
-			if s_me then s_me.pending = nil end
+	if not real_input then return true end
+	if data.npc and data.npc ~= me and data.npc ~= cl then H.pause_illusion(data.npc, me, cl, now, false) end
+	if selected then
+		for i = 1, #selected do
+			if selected[i] ~= data.npc then H.pause_illusion(selected[i], me, cl, now, false) end
 		end
-		if hit_clone and cl then
-			local s_cl = state.orders[Entity.GetIndex(cl)]
-			if s_cl then s_cl.pending = nil end
-		end
-		return true
 	end
 	if state.capture ~= nil then
 		local cap_hit_me = (hit_me and state.capture.used_main)
@@ -16260,6 +18856,22 @@ function script.OnPrepareUnitOrders(data)
 	return true
 end
 
+function script.OnEntityDestroy(entity)
+	if not state.is_hero_active or not entity then return end
+	H.on_rune_entity_destroy(entity)
+	for idx, info in pairs(state.illu_owner) do
+		if info.ref == entity then
+			state.illu_owner[idx], state.illu_atk[idx] = nil, nil
+			break
+		end
+	end
+end
+
+function script.OnChatEvent(data)
+	if not state.is_hero_active or not data then return end
+	H.on_rune_chat_event(data)
+end
+
 function script.OnGameEnd()
 	H.reset_match_state()
 end
@@ -16267,6 +18879,8 @@ end
 function script.OnScriptsLoaded()
 	H.upd_dedup_on_load()
 	H.cfg_init()
+	H.sync_combat_layout()
+	H.sync_td_icon(false)
 	if H.upd_kv_get("mig_bttf_101", "") ~= "1" then
 		if ui.bt_teamfight and ui.bt_teamfight:Get() == 1 then
 			ui.bt_teamfight:Set(0)
@@ -16278,6 +18892,9 @@ end
 
 H.wire_ui_buttons()
 H.cfg_init()
+H.sync_combat_layout()
+H.sync_td_icon(false)
+if ui.dfield_overlap:Get() < 2 then ui.dfield_overlap:Set(2) end
 H.upd_refresh_ui()
 
 return script
