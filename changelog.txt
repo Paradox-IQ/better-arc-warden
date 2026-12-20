@@ -1,3 +1,18 @@
+[v1.1.1]
+ru:
+- Исправлена блокировка редактирования всех шести биндов при смене героя и выходе в главное меню. Панель клона и уведомления читают реальные клавиши способностей из Dota 2.
+- В панель клавиш добавлен опциональный блок игровых способностей. Упрощено меню с расширенным режимом, переработаны настройки BKB, Blink, Manta, Pike, Lotus и единый выбор перехвата угроз.
+- Убран встроенный Авто-Мидас (теперь за Midas отвечает только Umbrella). Обновлены настройки рун: постоянная память замеченных рун и режим только подсказок.
+- Исправлено скрытие HUD под меню для панелей, бейджей, уведомлений и таймеров, а также перетаскивание, клики по маршрутам фарма и раздвижение таймеров.
+- Добавлены стили HUD и колец Жидкое стекло и Аура Арка, раздельные цвета колец и обновлённые подсказки на русском и английском.
+- Исправлены иллюзии Манты после исчезновения клона: ложный обход, возврат к старой точке фарма и управление во время комбо героя. Улучшена совместимость старых профилей.
+en:
+- Fixed all six keybinds locking after hero switches or returning to the main menu. The clone panel and alerts now read real Dota 2 ability hotkeys.
+- Added an optional Dota 2 ability keys section to the hotkeys panel. Simplified menu with an advanced mode, reworked BKB, Blink, Manta, Pike and Lotus settings, and unified threat blocking.
+- Removed built-in Auto Midas (Midas is now managed solely by Umbrella). Reworked rune settings with persistent sighting memory and guides-only mode.
+- Fixed hiding HUD under the menu for panels, inventory badges, alerts and timers, along with panel dragging, farm route clicks and overlapping timer separation.
+- Added Liquid Glass and Arc Aura styles for HUD and rings, individual ring colors, and updated tooltips in English and Russian.
+- Fixed Manta illusions after the clone expires: false detours, returning to old farm spots and orders during hero combos. Improved compatibility with older profiles.
 [v1.1.0]
 ru:
 - Настройте призыв клона для разных действий. Для повторного призыва есть отдельный переключатель.

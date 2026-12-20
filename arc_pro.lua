@@ -311,7 +311,7 @@ end)()
 local localization = qLocalization.new({
 	en = {
 		arc_group_main = "Combo",
-		arc_group_field = "Magnetic Field and Spark",
+		arc_group_field = "Double Magnetic Field",
 		arc_group_items = "Items",
 		arc_group_update = "Auto Update",
 		arc_group_farm = "Auto Farm and Split Push",
@@ -321,7 +321,7 @@ local localization = qLocalization.new({
 		arc_group_presets = "Profiles",
 		arc_group_share = "Export and Import",
 		arc_enable = "Enable",
-		arc_enable_tip = "Turn on Arc Pro for Arc Warden.\nSet the hero and clone combo keys below.\nOpen the gear for manual control and logs.",
+		arc_enable_tip = "Enable Arc Pro and set your combo keys below.\nOpen the gear for advanced menu options,\nmanual control and diagnostics.",
 		arc_gear_extra = "Manual control and diagnostics",
 		arc_debug = "Detailed log",
 		arc_debug_tip = "Records fights and mode changes in debug.log.\nSearch for MANTA to see who made each\nillusion and where it was sent.",
@@ -329,12 +329,14 @@ local localization = qLocalization.new({
 		arc_trace_tip = "Look for TRACE in debug.log to see why\nthe hero or clone tried a spell or item (CAST)\nor skipped it (SKIP).",
 		arc_debug_dump = "Save log",
 		arc_debug_dump_tip = "Saves combo settings and up to 500 events\nto scripts/arc_pro_debug.log. Enable logging\nor combat decisions first to collect events.",
+		arc_menu_details = "Advanced menu",
+		arc_menu_details_tip = "Show the item filter, grid and panel editor.\nSeparate farm items from spells.\nSwitching layouts keeps your selections.",
 		arc_manual_pause = "Manual pause",
 		arc_manual_pause_tip = "Set the pause after a manual order to your\nclone or selected illusions. A new combo\nor save ends the clone's pause early.\nEach illusion has its own timer.",
 		arc_ks_warn = "Kill Stealer is on",
 		arc_ks_warn_tip = "Umbrella's Kill Stealer is on. You can keep it.\nIf both scripts cast on the same enemy,\nturn off Clone Finisher in Arc Pro.\nUmbrella will still finish enemies.",
 		arc_combo_key = "Hero combo",
-		arc_combo_key_tip = "Start the hero's combo. A nearby clone can\njoin the fight, even if you disable R here.\nOpen the gear to choose Hold or Lock.",
+		arc_combo_key_tip = "Start the hero combo. A nearby clone can\njoin even if summoning is off. Open the gear\nto choose Hold or Lock.",
 		arc_gear_lnk = "Linken’s Sphere",
 		arc_gear_sol = "Solar Crest",
 		arc_gear_wake = "Nightmare",
@@ -351,7 +353,7 @@ local localization = qLocalization.new({
 		arc_item_view_tip = "Show one group of settings or all of them.\nHidden rules still work.",
 		arc_hud_x_tip = "Move the panel horizontally.\n0% puts it at the left edge of the screen.\n100% puts it at the right edge.",
 		arc_hud_y_tip = "Move the panel vertically.\n0% puts it at the top of the screen.\n100% puts it at the bottom.",
-		arc_rune_cursor_tip = "Show the rune countdown beside the cursor.\nIt hides while typing or using the menu\nand does not move the camera.",
+		arc_rune_cursor_tip = "Count down to the next spawn by the cursor.\nTyping or opening a popup hides the timer.\nWith the menu open it follows the HUD.",
 		arc_cp_vitals = "Health and mana",
 		arc_cp_vitals_tip = "Show the clone's health and mana bars.\nThe lifetime timer stays visible either way.",
 		arc_cp_items = "Item slots",
@@ -367,7 +369,7 @@ local localization = qLocalization.new({
 		arc_toast_scale_tip = "Resize notifications and their click areas.\nBoth panels keep their own scale.",
 		arc_gear_toast = "Notifications",
 		arc_hud_blocked = "UNAVAILABLE",
-		arc_hud_r_manual = "MANUAL R",
+		arc_hud_r_manual = "MANUAL",
 		arc_hud_short_title = "CLONE",
 		arc_hud_farm_pause = "PAUSED",
 		arc_hud_hp_fmt = "HP %d",
@@ -400,28 +402,28 @@ local localization = qLocalization.new({
 		arc_hint_forest_on = "Include jungle camps",
 		arc_hint_forest_off = "Skip jungle camps",
 		arc_td_policy = "Summon rules",
-		arc_td_policy_tip = "Custom follows each action's R setting.\nNo blocks prevents summons for interceptions.\nManual leaves all summons to you. You can\nuse a living clone in every mode.",
+		arc_td_policy_tip = "Custom follows each action's summon setting.\nNo blocks prevents summons for interceptions.\nManual leaves all summons to you. You can\nuse a living clone in every mode.",
 		arc_td_rules = "Custom",
 		arc_td_noblock = "No blocks",
 		arc_td_manual = "Manual",
 		arc_td_gear = "Summon permissions",
-		arc_td_main = "R in main combo",
-		arc_td_main_tip = "Let the hero use R in both Hold and Lock.\nThis also switches the R icon in Abilities.\nAn existing clone can join either way.",
+		arc_td_main = "Summon clone",
+		arc_td_main_tip = "Allow summons in Hold and Lock modes.\nThis also toggles the Tempest Double icon.\nAn existing clone can join either way.",
 		arc_td_field = "Double Field key",
-		arc_td_field_tip = "Let the Two fields key summon a clone with R.\nIf there's no clone and R is off, the hero\ncan still place one field.",
+		arc_td_field_tip = "Allow the double field key to summon a clone.\nIf disabled and no clone is alive, the hero\ncan still place one field.",
 		arc_td_save = "Save key",
-		arc_td_save_tip = "Let the Save hero key summon a clone with R.\nAutomatic saves at low HP still need a clone\nthat's already alive.",
-		arc_td_notify = "Show reason for R",
-		arc_td_notify_tip = "See why Arc Pro tried to use R. Turn on HUD\nnotifications to see the message. It appears\nwhen the order is sent, even if R fails.",
+		arc_td_save_tip = "Allow the Save hero key to summon a clone.\nAutomatic saves at low HP still need a clone\nthat is already alive.",
+		arc_td_notify = "Show summon reason",
+		arc_td_notify_tip = "Show why Arc Pro requested a summon.\nEnable HUD alerts to see the message.\nIt appears when the order is sent, even\nif the cast fails.",
 		arc_td_repeat = "Summon again",
-		arc_td_repeat_tip = "Keep Toggle on to summon another clone when\nR is ready, even without a target. With repeat\noff, only one summon is allowed in the first\n0.6 seconds after you toggle the combo on.",
-		arc_td_order = "R order sent",
+		arc_td_repeat_tip = "In Toggle mode, summon again as soon as\nTempest Double is ready, even without a target.\nWhen off, only one summon is allowed during\nthe first 0.6 seconds after activation.",
+		arc_td_order = "Summon requested",
 		arc_td_block = "Projectile intercept",
 		arc_td_roll = "Roll intercept",
 		arc_td_push = "Double push",
 		arc_td_capture = "Target capture",
-		arc_td_verified = "Confirm before summon",
-		arc_td_verified_tip = "Spend R only for a recognized projectile\nor when Earth Spirit is casting or rolling.\nAn existing clone can still block a spell\nbased on its path alone.",
+		arc_td_verified = "Identified threats only",
+		arc_td_verified_tip = "Use this to avoid unnecessary summons.\nOnly summon for a recognized projectile\nor a confirmed Earth Spirit roll or cast.\nA live clone can still react to the path.",
 		arc_combo_key_mode = "Input",
 		arc_combo_key_mode_tip = "Hold to fight or tap to lock one visible enemy.\nTap again or give a manual order to cancel.\nThe lock ends if time runs out or the target\ndies, goes too far or stays out of sight.",
 		arc_ckm_capture = "Lock",
@@ -433,15 +435,15 @@ local localization = qLocalization.new({
 		arc_bind_combo_name = "Arc Pro: Combo",
 		arc_gear_combo = "Main Combo Options",
 		arc_clone_combo_key = "Clone combo",
-		arc_clone_combo_key_tip = "Fight with the clone while you steer the hero.\nOpen the gear to choose how the key works\nand whether it can summon a clone with R.",
+		arc_clone_combo_key_tip = "Fight with the clone while you steer the hero.\nOpen the gear to choose how the key works\nand whether it can summon a clone.",
 		arc_bind_clone_combo_name = "Arc Pro: Clone Combo",
 		arc_gear_clone_combo = "Clone Combo Options",
 		arc_clone_key_mode = "Input",
 		arc_clone_key_mode_tip = "Hold the key to fight until you release it.\nWith Toggle, press once to start and again\nto stop. The clone can switch targets.",
 		arc_ckm_hold = "Hold",
 		arc_ckm_toggle = "Toggle",
-		arc_clone_spawn_for_combo = "Summon on this key",
-		arc_clone_spawn_for_combo_tip = "This key can summon a clone without a target.\nTurn off to control an existing clone only.\nThe hero combo has a separate R switch.",
+		arc_clone_spawn_for_combo = "Summon on key",
+		arc_clone_spawn_for_combo_tip = "This key can summon a clone without a target.\nTurn off to control an existing clone only.\nHero combo has its own summon switch.",
 		arc_clone_after_combo = "After main combo",
 		arc_clone_after_combo_tip = "Choose how long the clone stays on the same\ntarget after you release the hero combo key.\nSet to 0 to skip the extra chase.",
 		arc_clone_move_cursor = "Follow cursor without target",
@@ -451,7 +453,7 @@ local localization = qLocalization.new({
 		arc_clone_auto_radius = "Auto-fight range",
 		arc_clone_auto_radius_tip = "The clone looks for enemies in this radius.\nIt can reach 350 farther for the last combo\ntarget or 450 farther if the enemy is also\nwithin this radius of the hero.",
 		arc_target_mode = "Target",
-		arc_target_mode_tip = "Cursor lock keeps your first target. Switch\nlets you point at another. You can also pick\nthe closest enemy or one with low HP. Priority\nweighs distance, HP and channeling.",
+		arc_target_mode_tip = "Cursor lock keeps your first target.\nSwitch follows the cursor to another enemy.\nNearest favors range. Low HP favors low health.\nPriority weighs range, HP and channeling.",
 		arc_gear_target = "Target and Vision",
 		arc_tm_cursor_lock = "Cursor lock",
 		arc_tm_cursor_switch = "Switch",
@@ -496,7 +498,7 @@ local localization = qLocalization.new({
 		arc_target_summons = "Target summons",
 		arc_target_summons_tip = "Adds Spirit Bear, Warlock golems, Brewlings,\nVisage Familiars, boars and hawks within 2600\nof your hero. Venge's Scepter ghost remains\na possible target with this option off.",
 		arc_abilities_main = "Abilities",
-		arc_abilities_main_tip = "Click to choose spells for the hero and clone.\nDrag icons to set their order. The R icon\nand the hero combo's R switch control summons\nin that combo only.",
+		arc_abilities_main_tip = "Click to select spells for the hero and clone.\nDrag icons to set their order. The Tempest\nDouble icon also controls the summon switch\nfor the hero combo only.",
 		arc_td_spawn_mode = "Spawn point",
 		arc_td_spawn_mode_tip = "Choose where to summon the clone in a combo.\nIt can appear by the hero, closer to the enemy\nor in attack range. With no target it always\nappears by the hero.",
 		arc_td_opt = "Attack range",
@@ -513,8 +515,8 @@ local localization = qLocalization.new({
 		arc_double_first_tip = "The faster interrupt goes first. If timing is\nclose, the clone can use its item first when\nit's nearer to the enemy or about to expire.",
 		arc_aoe_escape = "Evade Enemy AoE Zones",
 		arc_aoe_escape_tip = "Try to leave hazards like Static Storm even\nwith kiting off. Stay put while rooted,\nimmune to debuffs or in the centre of two\noverlapping fields.",
-		arc_dfield_key = "Two fields",
-		arc_dfield_key_tip = "Hold to place two fields that overlap\nright under your hero. With no clone alive,\nthe hero uses R if allowed, or casts one field.",
+		arc_dfield_key = "Key",
+		arc_dfield_key_tip = "Hold to place two fields that overlap\nunder your hero. With no clone alive, the hero\nsummons one if allowed or casts one field.",
 		arc_bind_dfield_name = "Arc Pro: Double Field",
 		arc_dfield_auto = "Auto double field",
 		arc_dfield_auto_tip = "In a combo, a clone within 880 helps place\ntwo fields against enemies with strong attacks.\nEnemies with MKB do not count. This also stops\nwhile your hero is silenced by Bloodthorn.",
@@ -565,12 +567,18 @@ local localization = qLocalization.new({
 		arc_fog_memory = "Spark in fog",
 		arc_fog_memory_tip = "Choose how long to pursue a hidden enemy\nand try to reveal them with Spark. At 0,\nthe chase stops, but Lock can still wait\n0.95 seconds for the enemy to reappear.",
 		arc_use_items = "Combat items",
-		arc_use_items_tip = "Select combat items for the hero and clone.\nDrag icons to change their shared priority.\nExpand the grid under Item Conditions.",
+		arc_use_items_tip = "Pick items for the hero and clone.\nDrag icons to change their shared priority.",
 		arc_linken_pop = "Linken Breaker",
 		arc_linken_pop_tip = "Set the order for breaking Linken's by dragging\nthe icons. Enabled neutral items go first.\nReflection checks and the manual Bloodthorn\nsetting still apply.",
 		arc_item_rules = "Item conditions",
 		arc_item_rules_tip = "Open the gear to choose when to use BKB,\nSatanic, movement and attack items.\nYou can also set exceptions for Lotus.",
 		arc_gear_items = "Item Tactics",
+		arc_bkb_settings = "BKB",
+		arc_gear_bkb = "Black King Bar",
+		arc_bkb_settings_tip = "Use BKB for a group or at low HP with\nat least one nearby enemy. Both checks use\nthe radius around the unit holding BKB.",
+		arc_blink_settings = "Blink",
+		arc_gear_blink = "Blink Dagger",
+		arc_blink_settings_tip = "Choose a Blink mode for the hero and clone.\nYou can also let the hero summon a clone\nafter blinking towards a distant target.",
 		arc_item_view = "Filter",
 		arc_iv_all = "All",
 		arc_iv_survival = "Survival",
@@ -579,9 +587,9 @@ local localization = qLocalization.new({
 		arc_iv_reflect = "Reflections",
 		arc_item_expanded = "Expand item grid",
 		arc_item_expanded_tip = "Shows all combat item icons on the main page.\nYour selection and item order stay the same.",
-		arc_bkb_low = "Emergency BKB at HP",
+		arc_bkb_low = "Emergency HP",
 		arc_bkb_low_tip = "Uses BKB at or below this HP percentage\nif at least one enemy is nearby. Set to 0\nto disable only the low HP trigger.",
-		arc_bkb_radius = "BKB enemy radius",
+		arc_bkb_radius = "Search radius",
 		arc_bkb_radius_tip = "Sets how far the hero and clone each look\nfor enemies. Both BKB rules use this radius.",
 		arc_sat_low = "Satanic at HP",
 		arc_sat_low_tip = "Uses Satanic at or below this HP percentage\nif you can attack and a target is within\nattack range plus 80. Set to 0 to disable.",
@@ -594,20 +602,20 @@ local localization = qLocalization.new({
 		arc_guard_mirror = "Avoid Mirror Shield",
 		arc_guard_mirror_tip = "Avoids targeting enemies while Mirror Shield\ncan reflect a spell or item. This also covers\nany items you allowed against Lotus.",
 		arc_timer_stack = "Separate overlapping timers",
-		arc_timer_stack_tip = "Move overlapping field and spark timers\nto a free row when possible. A line points\nback to the original position.",
+		arc_timer_stack_tip = "Separate overlapping Field and Spark timers.",
 		arc_timer_style = "Timer style",
 		arc_ts_theme = "Umbrella",
 		arc_ts_dark = "Graphite",
 		arc_ts_min = "Compact",
 		arc_timer_style_tip = "Theme uses Umbrella colours. Graphite uses\na dark background. Both show field and spark\nicons when available. Compact hides the icons.",
-		arc_blink_mode = "Blink",
+		arc_blink_mode = "Mode",
 		arc_blink_mode_tip = "Safe avoids towers and groups of 3 or more\nunless the target has 35% HP or less.\nAggressive jumps closer. The inventory toggle\nkeeps your mode or picks Safe if Blink was off.",
 		arc_bm_safe = "Safe",
 		arc_bm_aggr = "Aggressive",
 		arc_bm_clone = "Clone Only",
 		arc_bm_off = "Off",
 		arc_blink_td_relay = "Blink with clone",
-		arc_blink_td_relay_tip = "To catch a distant enemy, the hero can Blink\nnearly the full distance, then use R to put\nthe clone even closer to the target.\nRequires permission to use R in a combo.",
+		arc_blink_td_relay_tip = "To catch a distant enemy, the hero can Blink\nnearly the full distance, then summon a clone\ncloser to the target. Requires permission to\nsummon in the hero combo.",
 		arc_pike_mode = "Pike",
 		arc_pike_mode_tip = "Disengage pushes melee enemies within 220.\nBelow 35% HP, it pushes any enemy within 265.\nBoth also lets you use Pike offensively\nagainst melee enemies within 235.",
 		arc_pm_both = "Both",
@@ -625,7 +633,7 @@ local localization = qLocalization.new({
 		arc_manta_in_field_tip = "Moves nearby illusions into an active field\nif they can attack from it. In a combo,\nManta for damage can wait up to 0.35 s\nfor a field that is ready to cast.",
 		arc_manta_idle_push = "Push after combat",
 		arc_manta_idle_push_tip = "Idle illusions push the lane, attack enemies\nand try to go around obstacles. Your orders\npause this for the selected illusions.",
-		arc_bkb_enemies = "BKB Minimum Enemies",
+		arc_bkb_enemies = "Minimum enemies",
 		arc_bkb_enemies_tip = "Uses BKB when at least this many enemies\nare nearby. Set to 0 to ignore the count.\nBKB can still trigger at low HP.",
 		arc_eblade_sync = "Wait for Ethereal",
 		arc_eblade_sync_tip = "Dagon and Shiva wait while Ethereal Blade\nis flying to the target. Even with this off,\nthe hero and clone avoid sending a second\nEthereal Blade at the same target.",
@@ -662,11 +670,11 @@ local localization = qLocalization.new({
 		arc_bind_epush_name = "Arc Pro: Pike Escape",
 		arc_gear_escape = "Pike Escape Options",
 		arc_escape_use_ult = "Summon Clone for 2x Push",
-		arc_escape_use_ult_tip = "If no clone is alive and you have Pike\nor Force Staff, the hero can spend R\nfor a second push. Manual mode blocks this.",
+		arc_escape_use_ult_tip = "With Pike or Force Staff and no living clone,\nthe hero can summon one for a second push.\nManual mode blocks this.",
 		arc_escape_to_fountain = "Aim Toward Fountain",
 		arc_escape_to_fountain_tip = "Face your fountain before the push, then keep\nrunning towards it. Turn off to escape towards\nyour cursor instead.",
 		arc_farm_key = "Auto farm",
-		arc_farm_key_tip = "Press to send your clone farming right away.\nPress again to return to its idle settings.\nThis key never spends R.",
+		arc_farm_key_tip = "Press to start farming with a living clone.\nPress again to return to its idle settings.\nThis key never summons a clone.",
 		arc_bind_farm_name = "Arc Pro: Auto Farm",
 		arc_idle_mode = "Idle clone",
 		arc_idle_mode_tip = "Choose what an idle clone does. It can wait\nfor orders, follow your hero or start farming\nafter the delay you set.",
@@ -708,7 +716,7 @@ local localization = qLocalization.new({
 		arc_farm_tower_push_tip = "The clone attacks exposed towers, barracks\nand the Ancient. It can go in without allied\ncreeps if it can deal enough damage.",
 		arc_gear_siege = "Tower and Wave Options",
 		arc_farm_tower_deaggro = "Auto Tower De-Aggro",
-		arc_farm_tower_deaggro_tip = "If a tower targets the clone, it tries\nto shift fire to an allied creep or illusion.\nIt can use W for cover if that fails.",
+		arc_farm_tower_deaggro_tip = "If a tower targets the clone, it tries\nto shift fire to an allied creep or illusion.\nIf that fails, it can cast Magnetic Field.",
 		arc_farm_tp_spark = "Spark on Enemy Tower TP",
 		arc_farm_tp_spark_tip = "The clone can place Spark where an enemy\nis about to TP if Spark is allowed for farming.\nWith retreat on, the clone backs off\nif the landing spot is within 1150.",
 		arc_farm_fight_1v1 = "Engage Winnable Threats",
@@ -720,30 +728,30 @@ local localization = qLocalization.new({
 		arc_gear_gank = "Threat Response",
 		arc_farm_spark_ranged = "Smart Ranged Creep Spark Math",
 		arc_farm_spark_ranged_tip = "The clone uses Spark and attacks to finish\nranged creeps and flagbearers. It switches\ntargets if damage on the way is enough.",
-		arc_farm_auto_rune = "Collect runes",
-		arc_farm_auto_rune_tip = "The clone collects runes while farming if no\nenemy is within 1000 of the rune. It can use W\nif allowed. Display only stops both actions.",
+		arc_farm_auto_rune = "Collect while farming",
+		arc_farm_auto_rune_tip = "The farming clone can collect a visible rune\nif no enemy is within 1000 of it. It can\nalso cast Magnetic Field if you allow that\nspell for farming.",
 		arc_escort_camp = "Nearby camps",
 		arc_escort_camp_tip = "In Escort mode, the clone can clear a camp\nif it has time to get back and no enemies\nare within 1400 of you or the clone.",
 		arc_escort_camp_rad = "Camp range",
 		arc_escort_camp_rad_tip = "Set how far from your hero the clone looks\nfor neutral creeps in Escort mode.",
-		arc_farm_usage = "Farm tools",
-		arc_farm_usage_tip = "Pick the clone's items and spells for farming.\nIf you use external Midas, Arc Pro ignores\nthe Midas icon here.",
+		arc_farm_tools = "Farm tools",
+		arc_farm_tools_tip = "Select items and spells for the clone to use\nwhile farming. Combat settings stay separate.",
+		arc_farm_usage = "Farm items",
+		arc_farm_usage_tip = "Choose which items the clone may use\nwhile farming. Combat settings stay separate.",
+		arc_farm_spells = "Farm spells",
+		arc_farm_spells_tip = "Allow Spark Wraith and Magnetic Field\nwhile farming. This does not enable\ncombo casts or automatic rune collection.",
 		arc_save_me_key = "Save hero",
-		arc_save_me_key_tip = "Hold to have the clone protect your hero\nwith the selected items. If no clone is alive,\nthe key can spend R when Summon rules allow it.",
+		arc_save_me_key_tip = "Hold to have the clone protect your hero\nwith selected items. If no clone is alive,\nthe key can summon one when allowed.",
 		arc_bind_save_name = "Arc Pro: Save Me",
 		arc_save_auto = "Low HP rescue items",
-		arc_save_auto_tip = "A living clone uses items in range to protect\nyour hero at low HP. It never spends R.\nManual control of the clone pauses auto save.",
+		arc_save_auto_tip = "A living clone uses items in range to protect\nyour hero at low HP. It never summons a clone.\nManual control of the clone pauses auto save.",
 		arc_gear_save = "Save Options",
 		arc_save_hp_pct = "Auto Save HP Threshold",
 		arc_save_hp_pct_tip = "At this HP or lower, help if damage is coming\nor an enemy is within 900. With no threat,\nhelp only outside the fountain at up to 65%\nof this threshold (26% HP for a 40% setting).",
 		arc_save_items = "Save Items",
 		arc_save_items_tip = "Choose items for automatic saves and the save\nkey. Drag an item to the front of the list\nto have the clone try it first.",
-		arc_auto_midas_main = "Auto Midas (Hero)",
-		arc_auto_midas_main_tip = "Outside a combo, the hero uses Midas\non nearby creeps, favouring higher XP.\nIt waits 0.65 s after your orders and pauses\nwhile Last Hit Helper is active.",
-		arc_auto_midas_clone = "Auto Midas (Clone)",
-		arc_auto_midas_clone_tip = "Outside a combo, the clone uses Midas\non nearby creeps. Farm tools can allow Midas\ntoo. External Midas disables both.",
 		arc_clone_support = "Clone support",
-		arc_clone_support_tip = "A living clone can protect your hero or break\nNightmare. Neither action spends R. Low HP\nrescue and the parting gift work separately.",
+		arc_clone_support_tip = "A living clone can protect your hero or break\nNightmare. Neither action summons a clone.\nLow HP rescue and the parting gift work\nseparately.",
 		arc_gear_support = "Support Settings",
 		arc_auto_linken = "Auto Linken’s",
 		arc_auto_linken_tip = "The clone shares Linken's Sphere when your\nhero is in range and has no spell block.\nIt can replace a block an enemy just broke.",
@@ -756,24 +764,22 @@ local localization = qLocalization.new({
 		arc_clone_ks = "Clone Finisher",
 		arc_clone_ks_tip = "A free clone finishes enemies with Dagon\nor Spark. It skips a target if incoming damage\nin the next 0.35 s is at least 108% of its HP.\nThis only controls Arc Pro.",
 		arc_rune_pull = "Automatic rune pull",
-		arc_rune_pull_tip = "Outside a combo, your hero or a free clone\ncan pull a rune closer with W. A farming clone\nuses its own rune settings. Display only\nprevents all automatic pulls.",
+		arc_rune_pull_tip = "Outside a combo, your hero or an idle clone\ncan cast Magnetic Field to pull a visible\nrune. The farming clone uses its own option.",
 		arc_gear_rune = "Rune reminders",
-		arc_rune_click_cast = "Cast W on click",
-		arc_rune_click_cast_tip = "Left-click the marker to cast a ready W.\nThe rune must be visible. Predictions cannot\ntrigger casts. Display only blocks clicks too.",
+		arc_rune_click_cast = "Cast on marker click",
+		arc_rune_click_cast_tip = "Left-click the Magnetic Field marker to cast.\nYour hero needs a visible rune and a ready\nspell. Faint rings cannot be clicked.",
 		arc_rune_alt_only = "Line and icon only with Alt",
 		arc_rune_alt_only_tip = "Hold Alt to see the line and marker and use\nclick-to-cast if enabled. Rings remain visible\nwhen you release Alt.",
 		arc_rune_cutoff_min = "Hide after",
-		arc_rune_cutoff_min_tip = "At this game minute, hide the line and marker\nand stop accepting clicks on the marker.\nSet 0 for no limit. Rings are unaffected.",
+		arc_rune_cutoff_min_tip = "Hide the line and marker at this game minute.\nThis also disables marker clicks. Set 0 for\nno limit. Rings remain visible.",
 		arc_rune_remind_sec = "Advance notice",
 		arc_rune_remind_sec_tip = "Set how many seconds before water, power\nor bounty runes spawn to start reminders.\nThis applies to the timer and the side card.",
 		arc_anti_init = "Bodyguard",
-		arc_anti_init_tip = "The clone tries to block incoming spells.\nPick the spells it should intercept and decide\nwhether to allow R for this.",
+		arc_anti_init_tip = "The clone tries to block incoming spells.\nChoose which spells to intercept and whether\nto allow summoning a clone to block them.",
 		arc_ai_spells = "Spells",
-		arc_ai_spells_tip = "Choose which spells the clone can intercept.\nTurn off an icon to skip that spell entirely,\neven when R is available.",
-		arc_midas_external = "Use external Midas only",
-		arc_midas_external_tip = "Enable Midas in Umbrella for both units.\nWith this on, Arc Pro skips Midas entirely,\neven while the clone farms.",
+		arc_ai_spells_tip = "Choose which spells the clone can intercept.\nTurn off an icon to skip that spell entirely,\neven when Tempest Double is ready.",
 		arc_hud_edit = "Arrange panels",
-		arc_hud_edit_tip = "With the menu open, drag panels outside it\nwith Ctrl + left click, or use X and Y.\nPanel buttons are inactive while editing.",
+		arc_hud_edit_tip = "Turn off Hide HUD Under Menu first.\nDrag panels outside the menu or use X and Y.\nOnly dragging is active in this mode.",
 		arc_hud_place = "Panel positions",
 		arc_hud_px = "Clone X",
 		arc_hud_py = "Clone Y",
@@ -791,47 +797,51 @@ local localization = qLocalization.new({
 		arc_hud_wait_farm = "Seeking farm",
 		arc_gear_anti_init = "Bodyguard Settings",
 		arc_ai_hook = "Meat Hook",
-		arc_ai_hook_tip = "The clone steps into the path of Meat Hook.\nIf no clone is alive, your hero can use R\nto block the hook when summoning is allowed.",
 		arc_ai_hook_allies = "Protect allies",
 		arc_ai_hook_allies_tip = "The clone can intercept Meat Hook for allies\nwithin 1450 of your hero. It only blocks\nother spells for your own hero.",
 		arc_ai_roll = "Roll",
+		arc_ai_direction = "Roll direction",
 		arc_ai_roll_tip = "Block Earth Spirit as he rolls toward your\nhero, rolls away or both. To stop an escape,\nEarth Spirit must be within 1050 of your hero.",
 		arc_air_off = "Off",
 		arc_air_in = "Incoming",
 		arc_air_out = "Escape",
 		arc_air_both = "Both",
 		arc_ai_skillshots = "Other projectiles",
-		arc_ai_skillshots_tip = "Let the clone block Sacred Arrow, Hookshot\nand Sharpshooter for your hero. Only spells\nselected above count.",
-		arc_ai_use_ult = "Allow R to block",
-		arc_ai_use_ult_tip = "With Custom summon rules and no living clone,\nyour hero can use R to block even outside\ncombo if the clone can appear in time.\nTurn off to use only a living clone.",
+		arc_ai_use_ult = "Summon to block",
+		arc_ai_use_ult_tip = "With Custom rules and no living clone, your\nhero can summon one outside a combo if it can\nintercept in time. Turn off to use only\na living clone.",
 		arc_ui_style = "HUD Style",
 		arc_ui_style_tip = "Choose a look for both panels.\nColours follow the Umbrella theme.\nMap rings have their own style.",
 		arc_st_min = "Minimal",
 		arc_st_cls = "Classic",
 		arc_st_glow = "Glow",
-		arc_st_arc = "Arcane",
+		arc_st_arc = "Arc Aura",
+		arc_st_glass = "Liquid Glass",
 		arc_hide_under_menu = "Hide HUD Under Menu",
-		arc_hide_under_menu_tip = "Hide panels, item badges and notifications\nwhile the Umbrella menu is open.\nLayout editing still shows enabled panels.\nMap markers remain visible.",
+		arc_hide_under_menu_tip = "Hide panels, clone status, item badges,\ncursor timers and alerts when the menu opens.\nTurn this off to use the HUD outside the menu.\nMap markers stay visible.",
 		arc_hud_ctrl_drag = "Require Ctrl to drag",
-		arc_hud_ctrl_drag_tip = "Drag with Ctrl + left click. Click the clone\npanel body to focus the camera on a live clone.\nTurn off to drag with the left button alone.",
+		arc_hud_ctrl_drag_tip = "With the menu closed, hold Ctrl to drag.\nA plain click focuses the live clone.\nWith the menu open you can always drag\nvisible panels outside it without Ctrl.",
 		arc_clone_panel = "Clone panel",
-		arc_clone_panel_tip = "Shows the clone's action and time left.\nWithout a clone, shows when R is ready.\nClick Farm to pause or resume farming.",
+		arc_clone_panel_tip = "Show what the clone is doing and its lifetime.\nWhen absent, show Tempest Double readiness\nand its assigned Dota key if available.\nClick Farm to pause or resume.",
 		arc_gear_cpanel = "Clone Panel Options",
 		arc_clone_panel_scale = "Panel Scale",
 		arc_clone_panel_scale_tip = "Resize the clone panel, including its text,\nbars, icons and buttons.",
 		arc_hud_farm_ctrl = "Farm routes",
 		arc_hud_farm_ctrl_tip = "Expand the bar below the clone panel.\nPick lanes yourself or enable Auto.\nToggle jungle farming separately.",
 		arc_kb_panel = "Hotkeys",
-		arc_kb_panel_tip = "Show assigned Arc Pro hotkeys.\nUse the gear to add Umbrella hotkeys,\nfilter the list or resize the panel.",
+		arc_kb_panel_tip = "Show assigned Arc Pro hotkeys. Open the gear\nto add Dota ability keys or Umbrella hotkeys,\nfilter the list or resize the panel.",
 		arc_gear_kbpanel = "Hotkey panel",
 		arc_kb_only_active = "Active only",
 		arc_kb_only_active_tip = "Keep held keys, active toggles and locks.\nWhile editing the layout, the panel shows\nall assigned keys.",
+		arc_kb_spells = "Dota ability keys",
+		arc_kb_spells_tip = "Show the hero's assigned Dota ability keys\nseparately from Arc Pro commands. Unbound\nspells are skipped. Active only hides this\nreference list.",
+		arc_kb_sec_spells = "DOTA 2",
+		arc_hint_spell = "Ability key set in Dota 2",
 		arc_kb_umbrella = "Umbrella shortcuts",
 		arc_kb_umbrella_tip = "Add hotkeys from supported Umbrella modules.\nKill Stealer and Dodger keys open panels.\nThey do not indicate a spell cast.",
 		arc_kb_scale = "Scale",
 		arc_kb_scale_tip = "Resize the hotkey panel and its contents.\nThe clone panel keeps its own size.",
 		arc_inv_badges = "Inventory marks",
-		arc_inv_badges_tip = "Click a badge in the hero or clone inventory\nto toggle automatic use of that item.\nThe click does not cast the item.",
+		arc_inv_badges_tip = "Click a badge to toggle automatic item use.\nThis does not cast the item. With the menu\nopen, click outside it on the visible HUD.",
 		arc_gear_inv = "Inventory marks",
 		arc_inv_ctrl = "Require Ctrl for Inventory Click",
 		arc_inv_ctrl_tip = "Require Ctrl + left click on an item badge\nto change automatic use.\nA plain click leaves the setting alone.",
@@ -841,11 +851,13 @@ local localization = qLocalization.new({
 		arc_vis_spark_tip = "Show Spark Wraith on the map.\nUse the gear to choose its trigger radius,\ntimer or both.",
 		arc_vis_field = "Magnetic Field",
 		arc_vis_field_tip = "Show Magnetic Field on the map.\nUse the gear to choose the radius and timer.\nThe overlap marker is part of the radius.",
-		arc_vis_rune_ring = "Rune pull radius",
-		arc_vis_rune_ring_tip = "The ring is centred on the rune. Its radius\ndepends on your Magnetic Field level.\nThe line and marker work without the ring.",
-		arc_rune_view_only = "Runes • display only",
-		arc_rune_view_only_tip = "Keep rune guides and reminders. Disable casts\nby click, automatic pulls and farm detours\nfor runes. Your settings are preserved.",
-		arc_vis_target = "Combo target",
+		arc_vis_rune_ring = "Rune capture radius",
+		arc_vis_rune_ring_tip = "Cast Magnetic Field inside the ring around\nthe rune to pull it. The radius follows the\nspell level. Faint rings show remembered\nrunes or expected bounty spawns.",
+		arc_rune_actions = "Rune actions",
+		arc_rune_actions_tip = "Choose how your hero and clone interact\nwith runes. For click-to-cast, enable the\nMagnetic Field marker in Rune capture radius.",
+		arc_rune_view_only = "Guides only",
+		arc_rune_view_only_tip = "Keep the guides and reminders you selected.\nDisable automatic pulls, marker clicks and\nfarm detours. Turn this off to restore\nyour previous choices.",
+		arc_vis_target = "Combo target indicator",
 		arc_vis_target_tip = "Highlight the current combo target.\nChoose the marker, colour and connecting lines\nin the gear menu.",
 		arc_vis_clone_head = "Clone status",
 		arc_vis_clone_head_tip = "Show the clone's mode and remaining lifetime.\nUse the gear to place it above the health bar,\nby the cursor or in both places.",
@@ -855,7 +867,7 @@ local localization = qLocalization.new({
 		arc_clone_above = "Above clone",
 		arc_clone_above_tip = "Show the indicator above the clone's health.\nThe cursor indicator has its own switch.",
 		arc_clone_cursor = "At cursor",
-		arc_clone_cursor_tip = "Show the clone status by the cursor even\nwhen the clone is off screen. It hides while\ntyping or using menus and pop-ups.",
+		arc_clone_cursor_tip = "Show clone status by the cursor, even when\nthe clone is off screen. Hidden while typing\nor when a game pop-up is open.",
 		arc_clone_lift = "Gap above bar",
 		arc_clone_lift_tip = "Raise the indicator by this many pixels\nto clear other bars above the clone.",
 		arc_clone_mini = "Icon and time",
@@ -868,17 +880,21 @@ local localization = qLocalization.new({
 		arc_mark_sight = "Crosshair",
 		arc_mark_arrows = "Arrows",
 		arc_mark_none = "Off",
-		arc_target_tint = "Custom color",
+		arc_target_tint = "Custom marker color",
 		arc_target_tint_tip = "Use your own colour for the marker and lines.\nTurn off to restore the theme colour.",
 		arc_target_rgb = "Marker color",
-		arc_rfx_native0 = "Dota • Solid",
-		arc_rfx_native1 = "Dota • Solid Glow",
-		arc_rfx_native2 = "Dota • Dotted",
-		arc_rfx_native3 = "Dota • Fade",
-		arc_rfx_native4 = "Dota • Fade Dynamic",
-		arc_rfx_native5 = "Dota • Dust",
-		arc_rfx_native6 = "Dota • Fog",
-		arc_rfx_native7 = "Dota • Classic",
+		arc_ring_tint = "Custom ring color",
+		arc_ring_tint_tip = "Choose a color for this ring only.\nTurn this off to follow the HUD theme.\nSome particles have a built-in tint.",
+		arc_ring_rgb = "Ring color",
+		arc_ring_rgb_tip = "Applies to the outline and compatible effects.\nTimers keep their own colors.",
+		arc_rfx_native0 = "Solid",
+		arc_rfx_native1 = "Solid Glow",
+		arc_rfx_native2 = "Dotted",
+		arc_rfx_native3 = "Fade",
+		arc_rfx_native4 = "Fade Dynamic",
+		arc_rfx_native5 = "Dust",
+		arc_rfx_native6 = "Fog",
+		arc_rfx_native7 = "Classic",
 		arc_vis_rune_remind = "Rune Spawn Reminder",
 		arc_vis_rune_remind_tip = "Warn before runes spawn. Use the gear to set\nthe lead time and choose a cursor timer,\na side notification or both.",
 		arc_cfg_profile = "Profile",
@@ -916,13 +932,13 @@ local localization = qLocalization.new({
 		arc_cfg_st_partial = "Imported (lists kept): %s",
 		arc_cfg_st_renamed = "Imported as copy: %s",
 		arc_hud_no_mana = "LOW MANA",
-		arc_hud_not_learned = "R UNLEARNED",
+		arc_hud_not_learned = "UNLEARNED",
 		arc_hud_mode_farm_paused = "FARM PAUSED",
 		arc_hud_sec_int_fmt = "%ds",
 		arc_kb_more = "+%d more",
 		arc_toast_log_fail = "Failed to save debug log",
 		arc_hud_clone_title = "TEMPEST DOUBLE",
-		arc_hud_ready = "R READY",
+		arc_hud_ready = "READY",
 		arc_hud_cd_fmt = "CD %.0fs",
 		arc_hud_sec_fmt = "%.1fs",
 		arc_hud_mode_farm_on = "FARM ON",
@@ -946,10 +962,10 @@ local localization = qLocalization.new({
 		arc_rfx_glow = "Glow",
 		arc_rfx_dash = "Dashed",
 		arc_rfx_dbl = "Double",
-		arc_rfx_part = "Dota • Selection",
+		arc_rfx_part = "Selection",
 		arc_gear_vis_spark = "Spark Visuals",
 		arc_gear_vis_field = "Field Visuals",
-		arc_gear_vis_rune = "Rune guides and clicks",
+		arc_gear_vis_rune = "Rune guides",
 		arc_gear_vis_target = "Target Lock Visuals",
 		arc_vis_spark_fx = "Ring Effect",
 		arc_vis_field_fx = "Ring Effect",
@@ -963,9 +979,7 @@ local localization = qLocalization.new({
 		arc_vis_rune_line = "Show Pull Line",
 		arc_vis_rune_line_tip = "Draw a line from the suggested field centre\nto a visible rune within reach.",
 		arc_vis_rune_icon = "Magnetic Field marker",
-		arc_vis_rune_icon_tip = "The icon shows where to cast W to pull a rune.\nThe number shows seconds until W is ready.\nCasting by click has its own switch.",
-		arc_vis_rune_fog = "Remember seen runes",
-		arc_vis_rune_fog_tip = "In fog, show the last known rune positions\nand predicted bounty rune spots.\nA ring does not guarantee a rune is there.",
+		arc_vis_rune_icon_tip = "The marker shows where to cast Magnetic Field.\nThe number shows seconds left on cooldown.\nTo cast on click, open Rune actions.",
 		arc_hud_st_push = "PUSH",
 		arc_hud_st_manual = "MANUAL",
 		arc_hud_st_retreat = "RETREAT",
@@ -1044,7 +1058,7 @@ local localization = qLocalization.new({
 	},
 	ru = {
 		arc_group_main = "Комбо",
-		arc_group_field = "Купол и Spark",
+		arc_group_field = "Двойной Magnetic Field",
 		arc_group_items = "Предметы",
 		arc_group_update = "Автообновление",
 		arc_group_farm = "Автофарм и Сплитпуш",
@@ -1054,7 +1068,7 @@ local localization = qLocalization.new({
 		arc_group_presets = "Профили",
 		arc_group_share = "Экспорт и Импорт",
 		arc_enable = "Включить",
-		arc_enable_tip = "Включает Arc Pro для Arc Warden.\nНиже назначьте клавиши комбо героя и клона.\nВ шестерёнке можно настроить паузу и журнал.",
+		arc_enable_tip = "Включает Arc Pro. Ниже назначьте клавиши комбо.\nВ шестерёнке доступны расширенное меню,\nпауза после ручного приказа и журнал.",
 		arc_gear_extra = "Управление и диагностика",
 		arc_debug = "Подробный журнал",
 		arc_debug_tip = "Пишет события боя и смену режимов в debug.log.\nПо метке MANTA видно, кто создал иллюзию\nи куда её отправили.",
@@ -1062,12 +1076,14 @@ local localization = qLocalization.new({
 		arc_trace_tip = "По метке TRACE в debug.log видно, почему\nгерой или клон попытался применить предмет\nили способность (CAST) или пропустил их (SKIP).",
 		arc_debug_dump = "Сохранить журнал",
 		arc_debug_dump_tip = "Сохраняет настройки комбо и до 500 событий\nв scripts/arc_pro_debug.log. Сначала включите\nподробный журнал или запись решений в бою.",
+		arc_menu_details = "Расширенное меню",
+		arc_menu_details_tip = "Добавляет фильтр предметов, выбор вида сетки\nи расстановку панелей по X и Y. При фарме\nпредметы и способности идут отдельно.\nВыбор сохраняется при смене вида.",
 		arc_manual_pause = "Ручная пауза",
 		arc_manual_pause_tip = "Сколько времени клон и выбранные иллюзии\nостаются под вашим управлением после приказа.\nНовое комбо или спасение снимет паузу с клона.\nУ каждой иллюзии свой таймер.",
 		arc_ks_warn = "Килл-стилер включён",
 		arc_ks_warn_tip = "Kill Stealer в Umbrella можно оставить включённым.\nЕсли оба скрипта тратят умения на одну цель,\nотключите Добивание клоном в Arc Pro.\nВ Umbrella добивание продолжит работать.",
 		arc_combo_key = "Комбо героя",
-		arc_combo_key_tip = "Запускает комбо героя. Клон поблизости может\nпомочь, даже если здесь выключить R.\nВ шестерёнке выберите удержание или захват.",
+		arc_combo_key_tip = "Запускает комбо героя. Клон поблизости может\nпомочь, даже если отключить призыв.\nВ шестерёнке выберите удержание или захват.",
 		arc_gear_lnk = "Передача Линки",
 		arc_gear_sol = "Щит Solar Crest",
 		arc_gear_wake = "Сон Bane",
@@ -1084,7 +1100,7 @@ local localization = qLocalization.new({
 		arc_item_view_tip = "Показывает один раздел настроек или все сразу.\nСкрытые правила продолжают действовать.",
 		arc_hud_x_tip = "Двигает панель по горизонтали.\nПри 0% панель у левого края экрана,\nпри 100% у правого.",
 		arc_hud_y_tip = "Двигает панель по вертикали.\nПри 0% панель у верхнего края экрана,\nпри 100% у нижнего.",
-		arc_rune_cursor_tip = "Показывает отсчёт у курсора, пока закрыто\nменю и вы не вводите текст.\nКамера остаётся на месте.",
+		arc_rune_cursor_tip = "У курсора виден отсчёт до появления рун.\nПри вводе текста или во всплывающем окне\nтаймер скрыт. В меню он виден вместе с HUD.",
 		arc_cp_vitals = "Здоровье и мана",
 		arc_cp_vitals_tip = "Показывает здоровье и ману клона.\nЕсли скрыть полосы, таймер жизни останется.",
 		arc_cp_items = "Предметы",
@@ -1100,7 +1116,7 @@ local localization = qLocalization.new({
 		arc_toast_scale_tip = "Меняет размер уведомлений и области клика.\nМасштаб обеих панелей остаётся прежним.",
 		arc_gear_toast = "Уведомления",
 		arc_hud_blocked = "НЕДОСТУПНО",
-		arc_hud_r_manual = "R ВРУЧНУЮ",
+		arc_hud_r_manual = "ВРУЧНУЮ",
 		arc_hud_short_title = "КЛОН",
 		arc_hud_farm_pause = "ПАУЗА",
 		arc_hud_hp_fmt = "HP %d",
@@ -1138,23 +1154,23 @@ local localization = qLocalization.new({
 		arc_td_noblock = "Без блока",
 		arc_td_manual = "Вручную",
 		arc_td_gear = "Разрешения на призыв",
-		arc_td_main = "R в основном комбо",
-		arc_td_main_tip = "Разрешает R и при удержании, и при захвате.\nЗаодно переключает значок R в способностях.\nЖивой клон может помочь в любом случае.",
+		arc_td_main = "Призывать клона",
+		arc_td_main_tip = "Разрешает призыв при удержании и при захвате.\nСвязано со значком Tempest Double в списке\nспособностей. Живой клон может помочь\nв любом случае.",
 		arc_td_field = "Клавиша двух куполов",
-		arc_td_field_tip = "Клавиша двух куполов может призвать клона\nчерез R. Если призыв выключен и клона нет,\nгерой может поставить один купол.",
+		arc_td_field_tip = "Клавиша двух куполов может призвать клона.\nЕсли призыв выключен и клона нет, герой\nможет поставить один купол.",
 		arc_td_save = "Клавиша спасения",
-		arc_td_save_tip = "Клавиша спасения героя может призвать клона\nчерез R. Для автоматического спасения при\nнизком HP по-прежнему нужен живой клон.",
-		arc_td_notify = "Показывать причину R",
-		arc_td_notify_tip = "Показывает, зачем Arc Pro пытается применить R.\nВключите уведомления HUD. Сообщение появится\nпри отправке приказа, даже если R не сработает.",
+		arc_td_save_tip = "Клавиша спасения героя может призвать клона.\nДля автоматического спасения при низком HP\nпо-прежнему нужен живой клон.",
+		arc_td_notify = "Причина призыва",
+		arc_td_notify_tip = "Включите уведомления HUD, чтобы видеть\nпричину призыва. Сообщение появится при\nотправке приказа, даже если призыв сорвётся.",
 		arc_td_repeat = "Повторный призыв",
-		arc_td_repeat_tip = "В режиме Вкл/выкл клон может появиться снова,\nкак только R готова, даже без цели. Без повтора\nпризвать клона можно лишь раз за первые 0,6 с\nпосле включения комбо.",
-		arc_td_order = "Отправлен приказ R",
+		arc_td_repeat_tip = "В режиме Вкл/выкл клон может появиться снова\nпосле перезарядки ульты, даже без цели.\nБез повтора призыв доступен только один раз\nв первые 0,6 с после включения комбо.",
+		arc_td_order = "Приказ на призыв",
 		arc_td_block = "Перехват снаряда",
 		arc_td_roll = "Перехват переката",
 		arc_td_push = "Двойной толчок",
 		arc_td_capture = "Захват цели",
-		arc_td_verified = "Проверка до призыва",
-		arc_td_verified_tip = "Для призыва через R нужно распознать снаряд\nили заметить замах либо перекат Earth Spirit.\nЖивому клону достаточно видеть траекторию.",
+		arc_td_verified = "Распознать угрозу",
+		arc_td_verified_tip = "Включите, если клон призывается зря.\nДля призыва нужно опознать снаряд или\nподтвердить перекат Earth Spirit.\nЖивой клон может блокировать по траектории.",
 		arc_combo_key_mode = "Клавиша",
 		arc_combo_key_mode_tip = "Удерживайте клавишу для боя или нажмите один\nраз для захвата. Повторный клик или ваш приказ\nснимает захват. Он также спадёт по таймеру\nили при потере цели.",
 		arc_ckm_capture = "Захват",
@@ -1173,8 +1189,8 @@ local localization = qLocalization.new({
 		arc_clone_key_mode_tip = "Удерживайте клавишу, пока нужен бой.\nВ режиме Вкл/выкл нажмите раз для начала\nи ещё раз для остановки. Во время боя\nклон может менять цели.",
 		arc_ckm_hold = "Удержание",
 		arc_ckm_toggle = "Вкл/выкл",
-		arc_clone_spawn_for_combo = "Призыв этой клавишей",
-		arc_clone_spawn_for_combo_tip = "Эта клавиша может призвать клона даже без цели.\nВыключите, чтобы управлять только живым клоном.\nДля комбо героя есть отдельная настройка R.",
+		arc_clone_spawn_for_combo = "Призвать по клавише",
+		arc_clone_spawn_for_combo_tip = "Клавиша комбо клона может призвать его\nдаже без цели. Если выключить, клавиша\nуправляет только живым клоном.\nУ комбо героя свой переключатель призыва.",
 		arc_clone_after_combo = "После основного комбо",
 		arc_clone_after_combo_tip = "Сколько ещё секунд клон будет атаковать ту же\nцель, когда вы отпустите клавишу комбо героя.\nЗначение 0 отключает продление комбо.",
 		arc_clone_move_cursor = "К курсору без цели",
@@ -1184,7 +1200,7 @@ local localization = qLocalization.new({
 		arc_clone_auto_radius = "Радиус автобоя",
 		arc_clone_auto_radius_tip = "Клон ищет врагов в этом радиусе от себя.\nДля последней цели комбо добавляет 350.\nЕсли враг в таком же радиусе от героя,\nклон может заметить его на 450 дальше.",
 		arc_target_mode = "Цель",
-		arc_target_mode_tip = "Фиксация держит первую цель. Смена позволяет\nнавести курсор на другую. Можно выбрать\nближайшего врага или цель с низким HP.\nПриоритет учитывает дистанцию, HP и касты.",
+		arc_target_mode_tip = "Фиксация держит цель. Смена следует за курсором.\nБлижний ищет врага рядом с атакующим.\nМеньше HP выбирает врага с низким здоровьем.\nПриоритет учитывает дистанцию, HP и касты.",
 		arc_gear_target = "Цель и Вижн",
 		arc_tm_cursor_lock = "Фиксация",
 		arc_tm_cursor_switch = "Смена",
@@ -1229,7 +1245,7 @@ local localization = qLocalization.new({
 		arc_target_summons = "Атаковать призывных",
 		arc_target_summons_tip = "В радиусе 2600 от героя комбо может выбрать\nмедведя, големов Warlock, панд, птиц Visage,\nкабанов и ястребов Beastmaster. Призрак Venge\nс Аганимом доступен и без этой галочки.",
 		arc_abilities_main = "Способности",
-		arc_abilities_main_tip = "Нажмите на значки, чтобы выбрать способности\nдля героя и клона. Перетащите их, чтобы задать\nпорядок. Значок R и настройка R у клавиши героя\nуправляют призывом только в основном комбо.",
+		arc_abilities_main_tip = "Выберите способности для героя и клона.\nМеняйте порядок перетаскиванием значков.\nЗначок Tempest Double разрешает призыв\nтолько в комбо героя.",
 		arc_td_spawn_mode = "Точка призыва",
 		arc_td_spawn_mode_tip = "В комбо клон может появиться рядом с героем,\nближе к врагу или на дистанции атаки.\nБез цели клон появится у героя.",
 		arc_td_opt = "Для атаки",
@@ -1246,8 +1262,8 @@ local localization = qLocalization.new({
 		arc_double_first_tip = "Первым действует тот, кто быстрее прервёт врага.\nЕсли разница мала, клон может применить предмет\nпервым, когда он ближе или скоро исчезнет.",
 		arc_aoe_escape = "Выход из опасных AoE-зон",
 		arc_aoe_escape_tip = "В бою герой и клон пытаются выйти из зон вроде\nStatic Storm даже без кайта. Они не отступают\nв корнях, под защитой от эффектов или в центре\nпересечения двух куполов.",
-		arc_dfield_key = "Два купола",
-		arc_dfield_key_tip = "Зажмите клавишу, чтобы поставить два купола.\nОни пересекутся прямо под героем.\nЕсли клона нет, герой использует R, когда\nпризыв разрешён. Иначе поставит один купол.",
+		arc_dfield_key = "Клавиша",
+		arc_dfield_key_tip = "Зажмите клавишу, чтобы поставить два купола.\nОни пересекутся под героем. Если клона нет,\nгерой призовёт его, когда это разрешено.\nИначе поставит один купол.",
 		arc_bind_dfield_name = "Arc Pro: Двойной купол",
 		arc_dfield_auto = "Два купола автоматически",
 		arc_dfield_auto_tip = "В комбо клон в пределах 880 помогает поставить\nдва купола против врагов с сильными атаками.\nВраги с MKB не в счёт. Пока на герое висит\nBloodthorn, это правило не срабатывает.",
@@ -1298,12 +1314,18 @@ local localization = qLocalization.new({
 		arc_fog_memory = "Память в тумане",
 		arc_fog_memory_tip = "Сколько секунд идти за целью в туман\nи искать её с помощью Spark. При 0 погони\nне будет, но захват может продержаться 0,95 с.",
 		arc_use_items = "Боевые предметы",
-		arc_use_items_tip = "Выберите предметы для героя и клона.\nПеретащите иконки, чтобы задать общий порядок.\nРаскрыть сетку можно в условиях предметов.",
+		arc_use_items_tip = "Выберите предметы для героя и клона.\nПеретащите иконки, чтобы задать общий порядок.",
 		arc_linken_pop = "Сбитие Линки",
 		arc_linken_pop_tip = "Задайте отдельный порядок сбития Линки.\nВключённые нейтралки идут первыми. Защита\nот отражения и ручной режим Bloodthorn\nпродолжают действовать.",
 		arc_item_rules = "Условия предметов",
 		arc_item_rules_tip = "В шестерёнке выберите, когда применять BKB,\nSatanic и предметы для движения и атаки.\nЗдесь же можно задать исключения для Lotus.",
 		arc_gear_items = "Тактика предметов",
+		arc_bkb_settings = "BKB",
+		arc_gear_bkb = "Black King Bar",
+		arc_bkb_settings_tip = "Включает BKB против группы или при низком HP,\nесли рядом есть хотя бы один враг.\nРадиус отсчитывается от владельца BKB.",
+		arc_blink_settings = "Blink",
+		arc_gear_blink = "Blink Dagger",
+		arc_blink_settings_tip = "Выберите режим прыжка для героя и клона.\nЗдесь же можно разрешить герою призвать\nклона после прыжка к далёкой цели.",
 		arc_item_view = "Фильтр",
 		arc_iv_all = "Все",
 		arc_iv_survival = "Защита",
@@ -1312,9 +1334,9 @@ local localization = qLocalization.new({
 		arc_iv_reflect = "Отражение",
 		arc_item_expanded = "Раскрыть сетку предметов",
 		arc_item_expanded_tip = "Показывает все иконки боевых предметов\nна главной странице. Выбор и порядок\nпредметов сохраняются.",
-		arc_bkb_low = "Экстренное BKB при HP",
+		arc_bkb_low = "Порог HP",
 		arc_bkb_low_tip = "Включает BKB при этом проценте HP или ниже,\nесли поблизости есть хотя бы один враг.\nПри 0 отключается только проверка HP.",
-		arc_bkb_radius = "Радиус врагов для BKB",
+		arc_bkb_radius = "Радиус поиска",
 		arc_bkb_radius_tip = "Герой и клон считают врагов в этом радиусе\nвокруг себя. Радиус общий для обоих условий BKB.",
 		arc_sat_low = "Satanic при HP",
 		arc_sat_low_tip = "Включает Satanic при этом проценте HP и ниже.\nНужна возможность атаковать и цель в пределах\nдальности атаки + 80. При 0 не срабатывает.",
@@ -1327,20 +1349,20 @@ local localization = qLocalization.new({
 		arc_guard_mirror = "Учитывать Mirror Shield",
 		arc_guard_mirror_tip = "Пока Mirror Shield готов к отражению, герой\nи клон не применяют по врагу направленные\nзаклинания и предметы, даже разрешённые\nпротив Lotus.",
 		arc_timer_stack = "Разносить таймеры",
-		arc_timer_stack_tip = "Если таймеры куполов и спарков перекрылись,\nцифры сдвинутся на свободную строку.\nЛиния укажет на место купола или спарка.",
+		arc_timer_stack_tip = "Раздвигает таймеры куполов и спарков,\nкогда они перекрывают друг друга.",
 		arc_timer_style = "Таймеры",
 		arc_ts_theme = "Umbrella",
 		arc_ts_dark = "Графит",
 		arc_ts_min = "Компактный",
 		arc_timer_style_tip = "Тема берёт цвета Umbrella, графит даёт тёмный\nфон. Оба стиля показывают доступные значки\nкупола и спарка. Компактный стиль их скрывает.",
-		arc_blink_mode = "Blink",
+		arc_blink_mode = "Режим",
 		arc_blink_mode_tip = "Безопасный режим избегает башен и групп\nот 3 врагов, пока у цели больше 35% HP.\nАгрессивный прыгает ближе. Клик в инвентаре\nсохраняет режим или меняет Выкл на Безопасно.",
 		arc_bm_safe = "Безопасно",
 		arc_bm_aggr = "Агрессивный",
 		arc_bm_clone = "Только клон",
 		arc_bm_off = "Выкл",
 		arc_blink_td_relay = "Blink с клоном",
-		arc_blink_td_relay_tip = "Чтобы догнать далёкую цель, герой может\nпрыгнуть с Blink почти на всю дальность\nи призвать клона ещё ближе к врагу.\nДля этого нужно разрешить R в комбо.",
+		arc_blink_td_relay_tip = "Чтобы догнать далёкую цель, герой может\nпрыгнуть с Blink почти на всю дальность\nи призвать клона ещё ближе к врагу.\nДля этого разрешите призыв в комбо героя.",
 		arc_pike_mode = "Pike",
 		arc_pike_mode_tip = "Для отхода Пика отталкивает врага ближнего\nбоя в пределах 220. Если у вас меньше 35% HP,\nподойдёт любой враг в пределах 265. Для атаки\nПика работает по врагам ближнего боя до 235.",
 		arc_pm_both = "Оба",
@@ -1358,7 +1380,7 @@ local localization = qLocalization.new({
 		arc_manta_in_field_tip = "Заводит иллюзии в ближайший купол,\nесли оттуда можно атаковать. В комбо Манта\nдля урона может подождать до 0,35 с,\nесли купол готов к применению.",
 		arc_manta_idle_push = "Пуш после боя",
 		arc_manta_idle_push_tip = "Свободные иллюзии идут по линии, атакуют\nближайших врагов и пробуют обойти препятствия.\nПосле вашего приказа выбранные иллюзии\nвременно перестают действовать сами.",
-		arc_bkb_enemies = "Мин. врагов для BKB",
+		arc_bkb_enemies = "Мин. врагов",
 		arc_bkb_enemies_tip = "Включает BKB, когда рядом хотя бы столько\nврагов. При 0 остаётся только условие по HP.",
 		arc_eblade_sync = "Ждать Ethereal",
 		arc_eblade_sync_tip = "Пока Ethereal Blade летит в цель, Dagon\nи Shiva ждут. Даже если отключить эту опцию,\nгерой и клон не отправят второй Ethereal\nв ту же цель.",
@@ -1395,11 +1417,11 @@ local localization = qLocalization.new({
 		arc_bind_epush_name = "Arc Pro: Отход Пикой",
 		arc_gear_escape = "Настройки отхода Пикой",
 		arc_escape_use_ult = "Призывать клона для 2x-отскока",
-		arc_escape_use_ult_tip = "Если клона нет, а у героя есть Пика или Форс,\nгерой может использовать R для второго толчка.\nВ ручном режиме призыва R не тратится.",
+		arc_escape_use_ult_tip = "Если клона нет, а у героя есть Пика или Форс,\nгерой может призвать клона для второго толчка.\nРучной режим запрещает такой призыв.",
 		arc_escape_to_fountain = "Разворот к фонтану",
 		arc_escape_to_fountain_tip = "Герой разворачивается к своему фонтану\nперед толчком и продолжает бежать к нему.\nЕсли выключить, герой направится к курсору.",
 		arc_farm_key = "Автофарм",
-		arc_farm_key_tip = "Нажмите, чтобы сразу отправить клона фармить.\nНажмите ещё раз, чтобы вернуть прежний режим.\nКлавиша не тратит R.",
+		arc_farm_key_tip = "Нажмите, чтобы отправить живого клона на фарм.\nНажмите ещё раз, чтобы вернуть прежний режим.\nЭта клавиша не призывает клона.",
 		arc_bind_farm_name = "Arc Pro: Автофарм",
 		arc_idle_mode = "Клон без дел",
 		arc_idle_mode_tip = "Выберите, что делать свободному клону.\nОн может ждать команды, идти за героем\nили начать фармить после заданной паузы.",
@@ -1441,7 +1463,7 @@ local localization = qLocalization.new({
 		arc_farm_tower_push_tip = "Клон атакует открытые вышки, казармы и трон.\nМожет пойти без союзных крипов, если успеет\nнанести достаточно урона.",
 		arc_gear_siege = "Вышки и Крипы",
 		arc_farm_tower_deaggro = "Авто-деагро вышки",
-		arc_farm_tower_deaggro_tip = "Если вышка бьёт клона, он пытается перевести\nогонь на союзного крипа или иллюзию.\nЕсли не выходит, может укрыться под W.",
+		arc_farm_tower_deaggro_tip = "Если вышка бьёт клона, он пытается перевести\nогонь на союзного крипа или иллюзию.\nЕсли не выходит, ставит Magnetic Field.",
 		arc_farm_tp_spark = "Спарк в ТП врага на вышку",
 		arc_farm_tp_spark_tip = "Клон ставит Spark в точку ТП врага, если\nSpark разрешён для фарма. Если включён отход,\nклон отступает при ТП в радиусе 1150.",
 		arc_farm_fight_1v1 = "Боевой ответ по угрозе",
@@ -1453,30 +1475,30 @@ local localization = qLocalization.new({
 		arc_gear_gank = "Реакция на врагов",
 		arc_farm_spark_ranged = "Умный Spark по дальнику",
 		arc_farm_spark_ranged_tip = "Клон добивает дальних крипов и знаменосцев\nс помощью Spark и обычных атак. Если урона\nуже хватит, переключается на другую цель.",
-		arc_farm_auto_rune = "Подбирать руны",
-		arc_farm_auto_rune_tip = "Клон подбирает руны на фарме, если в радиусе\n1000 от руны нет врагов. Может притянуть руну\nс помощью W, если это разрешено. При показе\nрун без действий клон их пропускает.",
+		arc_farm_auto_rune = "Подбор на фарме",
+		arc_farm_auto_rune_tip = "Клон на фарме подбирает видимую руну, если\nв радиусе 1000 от неё нет врагов. Он может\nпритянуть её с помощью Magnetic Field,\nесли купол разрешён для фарма.",
 		arc_escort_camp = "Ближний лес",
 		arc_escort_camp_tip = "Когда клон идёт за героем, он может зачистить\nлагерь, если успеет вернуться. В радиусе 1400\nот героя и клона не должно быть врагов.",
 		arc_escort_camp_rad = "Радиус поиска",
 		arc_escort_camp_rad_tip = "Задайте радиус поиска лесных крипов вокруг\nгероя, пока клон его сопровождает.",
-		arc_farm_usage = "Для фарма",
-		arc_farm_usage_tip = "Выберите предметы и способности для фарма\nклоном. Если Мидасом управляет Umbrella,\nего значок здесь не действует.",
+		arc_farm_tools = "Для фарма",
+		arc_farm_tools_tip = "Выберите предметы и способности для фарма\nклоном. На настройки комбо это не влияет.",
+		arc_farm_usage = "Предметы",
+		arc_farm_usage_tip = "Чем клон может пользоваться на фарме.\nНа выбор предметов в комбо это не влияет.",
+		arc_farm_spells = "Способности",
+		arc_farm_spells_tip = "Разрешите клону применять Spark Wraith\nи Magnetic Field на фарме. Комбо и подбор\nрун настраиваются отдельно.",
 		arc_save_me_key = "Спасти героя",
-		arc_save_me_key_tip = "Удерживайте, чтобы клон защитил героя\nвыбранными предметами. Если клона нет,\nклавиша может потратить R, когда это\nразрешено в настройках призыва.",
+		arc_save_me_key_tip = "Удерживайте, чтобы клон защитил героя\nвыбранными предметами. Если клона нет,\nклавиша может призвать его, когда это\nразрешено в настройках призыва.",
 		arc_bind_save_name = "Arc Pro: Спаси меня",
 		arc_save_auto = "Сейв предметами по HP",
-		arc_save_auto_tip = "При низком HP героя живой клон помогает\nпредметами, если хватает дальности.\nАвтосейв не тратит R и отключается на время\nручного управления клоном.",
+		arc_save_auto_tip = "При низком HP героя живой клон помогает\nпредметами, если хватает дальности.\nАвтосейв не призывает клона и отключается\nна время ручного управления клоном.",
 		arc_gear_save = "Настройки сейва",
 		arc_save_hp_pct = "Порог HP автосейва",
 		arc_save_hp_pct_tip = "При этом HP и ниже клон помогает, если герою\nгрозит урон или враг в радиусе 900. Без угрозы\nнужно быть вне фонтана и иметь не больше 65%\nот порога. При пороге 40% это 26% HP.",
 		arc_save_items = "Предметы сейва",
 		arc_save_items_tip = "Выберите предметы для автосейва и спасения\nпо клавише. Перетащите предмет в начало\nсписка, чтобы клон попробовал его первым.",
-		arc_auto_midas_main = "Авто-Мидас (Герой)",
-		arc_auto_midas_main_tip = "Вне комбо герой тратит Мидас на крипа рядом,\nза которого дадут больше опыта. Ждёт 0,65 с\nпосле вашей команды и не мешает работе\nLast Hit Helper.",
-		arc_auto_midas_clone = "Авто-Мидас (Клон)",
-		arc_auto_midas_clone_tip = "Вне комбо клон применяет Мидас на крипа рядом.\nНа фарме его можно разрешить и в списке\nпредметов. Внешний Мидас отключает оба способа.",
 		arc_clone_support = "Поддержка клоном",
-		arc_clone_support_tip = "Живой клон может защитить героя или снять\nсон без траты R. Автосейв по HP и прощальный\nдар настраиваются отдельно.",
+		arc_clone_support_tip = "Живой клон может защитить героя или снять\nсон. Новый клон для этого не призывается.\nАвтосейв по HP и прощальный дар\nнастраиваются отдельно.",
 		arc_gear_support = "Настройки поддержки",
 		arc_auto_linken = "Авто-Линка",
 		arc_auto_linken_tip = "Клон передаёт Линку, если герой в радиусе\nприменения и у него нет блока заклинаний.\nМожет дать её сразу после снятия защиты.",
@@ -1488,25 +1510,23 @@ local localization = qLocalization.new({
 		arc_auto_unsleep_tip = "Когда пройдёт неуязвимость, клон ударит героя,\nчтобы снять сон Bane. После удара клон может\nсам уснуть вместо героя.",
 		arc_clone_ks = "Добивание клоном",
 		arc_clone_ks_tip = "Свободный клон добивает Дагоном или Spark.\nПропускает цель, если за 0,35 с она и так\nполучит урон не меньше 108% от оставшихся HP.\nНастройка влияет только на Arc Pro.",
-		arc_rune_pull = "Автопритяжка рун",
-		arc_rune_pull_tip = "Вне комбо герой или свободный клон может\nпритянуть руну с помощью W. На фарме у клона\nсвои настройки. Режим показа отключает\nавтоматическое притяжение рун.",
+		arc_rune_pull = "Автозахват рун",
+		arc_rune_pull_tip = "Вне комбо герой или свободный клон может\nпритянуть видимую руну с помощью Magnetic Field.\nУ клона на фарме отдельная настройка.",
 		arc_gear_rune = "Напоминания о рунах",
-		arc_rune_click_cast = "Ставить W кликом",
-		arc_rune_click_cast_tip = "Нажмите ЛКМ по метке, когда W готова.\nРуна должна быть видна. По памяти и в режиме\nтолько для показа купол не ставится.",
+		arc_rune_click_cast = "Купол по клику",
+		arc_rune_click_cast_tip = "Нажмите ЛКМ на метку Magnetic Field.\nГерой поставит купол, если он готов и руна\nвидна. По памяти купол не ставится.",
 		arc_rune_alt_only = "Линия и иконка по Alt",
 		arc_rune_alt_only_tip = "Удерживайте Alt для линии, метки и клика,\nесли он разрешён. Отпустите Alt, чтобы скрыть\nподсказки. Кольца останутся видны.",
 		arc_rune_cutoff_min = "Скрыть после",
-		arc_rune_cutoff_min_tip = "С этой минуты матча пропадут линия и метка.\nПрименить W по метке уже нельзя.\nПри 0 ограничения нет. Кольца остаются.",
+		arc_rune_cutoff_min_tip = "С этой минуты матча пропадут линия и метка.\nПрименить купол по метке уже нельзя.\nПри 0 ограничения нет. Кольца остаются.",
 		arc_rune_remind_sec = "Напомнить за",
 		arc_rune_remind_sec_tip = "Задаёт, за сколько секунд до рун воды, силы\nи богатства появятся таймер и уведомление.",
 		arc_anti_init = "Перехват клоном",
-		arc_anti_init_tip = "Клон пытается принять удар на себя. Выберите,\nкакие способности он будет перехватывать\nи можно ли тратить на это R.",
+		arc_anti_init_tip = "Клон пытается принять удар на себя. Выберите,\nкакие способности он будет перехватывать\nи можно ли призывать его для перехвата.",
 		arc_ai_spells = "Угрозы",
-		arc_ai_spells_tip = "Выберите, какие способности перехватывать.\nЕсли убрать значок, клон пропустит эту\nспособность и R на неё не потратится.",
-		arc_midas_external = "Только внешний Мидас",
-		arc_midas_external_tip = "Включите Мидас для героя и клона в Umbrella.\nС этой настройкой Arc Pro не использует\nМидас даже на фарме.",
+		arc_ai_spells_tip = "Выберите, какие способности перехватывать.\nЕсли убрать значок, клон пропустит эту\nспособность. Призыва тоже не будет.",
 		arc_hud_edit = "Расставить панели",
-		arc_hud_edit_tip = "Пока меню открыто, двигайте панели вне меню\nс Ctrl + ЛКМ или ползунками X и Y.\nКнопки панелей в этом режиме не работают.",
+		arc_hud_edit_tip = "Сначала выключите скрытие HUD под меню.\nДвигайте панели вне меню без Ctrl или задайте\nкоординаты X и Y. В этом режиме кнопки HUD\nвременно заблокированы.",
 		arc_hud_place = "Позиции панелей",
 		arc_hud_px = "Клон X",
 		arc_hud_py = "Клон Y",
@@ -1524,47 +1544,51 @@ local localization = qLocalization.new({
 		arc_hud_wait_farm = "Поиск фарма",
 		arc_gear_anti_init = "Настройки телохранителя",
 		arc_ai_hook = "Хук Pudge",
-		arc_ai_hook_tip = "Клон встаёт на пути хука Pudge. Если клона\nнет и призыв разрешён, герой может потратить\nR на перехват летящего хука.",
 		arc_ai_hook_allies = "Прикрывать союзников",
 		arc_ai_hook_allies_tip = "Клон также защищает от хука Pudge союзников\nв радиусе 1450 от вашего героя. От других\nспособностей прикрывает только героя.",
 		arc_ai_roll = "Перекат",
+		arc_ai_direction = "Направление",
 		arc_ai_roll_tip = "Клон может остановить перекат Earth Spirit\nк герою, от героя или в обе стороны.\nПри побеге враг должен быть в радиусе\n1050 от героя.",
 		arc_air_off = "Выкл",
 		arc_air_in = "На нас",
 		arc_air_out = "Побег",
 		arc_air_both = "Оба",
 		arc_ai_skillshots = "Другие снаряды",
-		arc_ai_skillshots_tip = "Клон прикрывает героя от Sacred Arrow,\nHookshot и Sharpshooter. Отметьте нужные\nспособности в списке выше.",
 		arc_ai_use_ult = "Призыв для блока",
-		arc_ai_use_ult_tip = "В режиме По правилам герой может потратить R\nна перехват даже вне комбо, если клона нет\nи он успеет появиться. Выключите, чтобы\nблокировать только живым клоном.",
+		arc_ai_use_ult_tip = "В режиме По правилам герой может призвать\nклона для перехвата даже вне комбо, если\nуспеет. Выключите, чтобы блокировать только\nуже призванным клоном.",
 		arc_ui_style = "Стиль HUD",
 		arc_ui_style_tip = "Задаёт стиль панелей клона и клавиш.\nЦвета зависят от темы Umbrella.\nСтиль колец на карте выбирается отдельно.",
 		arc_st_min = "Минимализм",
 		arc_st_cls = "Классика",
 		arc_st_glow = "Свечение",
-		arc_st_arc = "Энергия Арка",
+		arc_st_arc = "Аура Арка",
+		arc_st_glass = "Жидкое стекло",
 		arc_hide_under_menu = "Скрывать HUD под меню",
-		arc_hide_under_menu_tip = "Пока открыто меню Umbrella, скрывает панели,\nметки предметов и уведомления. При настройке\nположения включённые панели видны.\nМетки на карте остаются.",
+		arc_hide_under_menu_tip = "Скрывает панели, статус клона, бейджи,\nтаймеры у курсора и уведомления. Метки на\nкарте остаются. Выключите скрытие для кликов\nпо HUD за пределами меню.",
 		arc_hud_ctrl_drag = "Перенос с Ctrl",
-		arc_hud_ctrl_drag_tip = "Перетаскивайте панели с Ctrl + ЛКМ.\nКлик по фону панели покажет живого клона.\nВыключите, чтобы двигать панели одной ЛКМ.",
+		arc_hud_ctrl_drag_tip = "В игре двигайте панели с Ctrl и ЛКМ.\nОбычный клик покажет живого клона.\nПри открытом меню видимые панели можно\nдвигать за его пределами без Ctrl.",
 		arc_clone_panel = "Панель клона",
-		arc_clone_panel_tip = "Показывает действие и остаток жизни клона.\nЕсли клона нет, видно, когда будет готова R.\nНажмите кнопку фарма для паузы и ещё раз\nдля продолжения.",
+		arc_clone_panel_tip = "Показывает действие и остаток жизни клона.\nЕсли клона нет, видны готовность ульты и её\nклавиша, когда она известна. Кнопка фарма\nставит фарм на паузу и возобновляет его.",
 		arc_gear_cpanel = "Настройки панели клона",
 		arc_clone_panel_scale = "Масштаб панели",
 		arc_clone_panel_scale_tip = "Меняет размер панели клона вместе с текстом,\nполосами, значками и кнопками.",
 		arc_hud_farm_ctrl = "Маршрут фарма",
 		arc_hud_farm_ctrl_tip = "Раскройте строку под панелью клона.\nВыберите линии вручную или включите авто.\nФарм леса включается отдельно.",
 		arc_kb_panel = "Панель клавиш",
-		arc_kb_panel_tip = "Показывает назначенные клавиши Arc Pro.\nВ шестерёнке можно добавить клавиши Umbrella,\nвыбрать фильтр и размер панели.",
+		arc_kb_panel_tip = "Показывает клавиши Arc Pro. В шестерёнке\nможно добавить клавиши способностей Dota 2\nи команды Umbrella, выбрать фильтр\nи размер панели.",
 		arc_gear_kbpanel = "Панель клавиш",
 		arc_kb_only_active = "Только активные",
 		arc_kb_only_active_tip = "Оставляет зажатые клавиши, включённые режимы\nи захват цели. Пока вы расставляете панели,\nвидны все назначенные клавиши.",
+		arc_kb_spells = "Клавиши способностей",
+		arc_kb_spells_tip = "Показывает назначенные в Dota клавиши умений\nгероя отдельно от команд Arc Pro. Умения без\nклавиш пропускаются. В режиме Только активные\nэтот список скрыт.",
+		arc_kb_sec_spells = "DOTA 2",
+		arc_hint_spell = "Клавиша способности из настроек Dota 2",
 		arc_kb_umbrella = "Клавиши Umbrella",
 		arc_kb_umbrella_tip = "Добавляет клавиши модулей Umbrella.\nУ Kill Stealer и Dodger это клавиши панелей.\nПо ним нельзя судить о применении умений.",
 		arc_kb_scale = "Масштаб",
 		arc_kb_scale_tip = "Меняет размер панели клавиш и её содержимого.\nРазмер панели клона остаётся прежним.",
 		arc_inv_badges = "Метки в инвентаре",
-		arc_inv_badges_tip = "Нажмите метку в инвентаре героя или клона,\nчтобы включить или выключить автоприменение.\nСам клик не расходует предмет.",
+		arc_inv_badges_tip = "Клик по метке меняет автоиспользование\nпредмета без его активации. Когда открыто\nменю, кликайте по меткам за его пределами.",
 		arc_gear_inv = "Метки в инвентаре",
 		arc_inv_ctrl = "Клик по слоту через Ctrl",
 		arc_inv_ctrl_tip = "Для смены режима предмета нажмите Ctrl + ЛКМ\nпо метке. Обычный клик настройку не изменит.",
@@ -1574,11 +1598,13 @@ local localization = qLocalization.new({
 		arc_vis_spark_tip = "Отмечает спарки на карте. В шестерёнке\nможно включить радиус срабатывания, таймер\nили оба индикатора.",
 		arc_vis_field = "Купола",
 		arc_vis_field_tip = "Отмечает купол на карте. В шестерёнке\nотдельно включаются радиус и таймер.\nВключите радиус, чтобы видеть зону пересечения\nдвух куполов.",
-		arc_vis_rune_ring = "Радиус притяжки рун",
-		arc_vis_rune_ring_tip = "Кольцо вокруг руны показывает радиус притяжки\nна текущем уровне купола. Линия и метка\nработают и без кольца.",
-		arc_rune_view_only = "Руны · только показ",
-		arc_rune_view_only_tip = "Оставляет подсказки и напоминания о рунах.\nБлокирует W по клику и автопритяжку. Клон\nна фарме пропускает руны. Настройки сохранятся.",
-		arc_vis_target = "Цель комбо",
+		arc_vis_rune_ring = "Радиус захвата рун",
+		arc_vis_rune_ring_tip = "Поставьте центр Magnetic Field внутри\nкольца вокруг руны. Радиус зависит от уровня\nкупола. Тусклые кольца отмечают последние\nпозиции рун и места появления рун богатства.",
+		arc_rune_actions = "Действия с рунами",
+		arc_rune_actions_tip = "Выберите, как герой и клон берут руны.\nДля клика включите метку Magnetic Field\nв настройках радиуса захвата рун.",
+		arc_rune_view_only = "Только подсказки",
+		arc_rune_view_only_tip = "Оставляет выбранные метки и напоминания.\nГерой и клон не тратят купол на руны, клик\nпо метке отключён, клон не меняет маршрут.\nВыключите, чтобы вернуть свои настройки.",
+		arc_vis_target = "Индикатор цели комбо",
 		arc_vis_target_tip = "Выделяет текущую цель комбо.\nВ шестерёнке выберите метку, цвет и линии\nот героя и клона к цели.",
 		arc_vis_clone_head = "Статус клона",
 		arc_vis_clone_head_tip = "Показывает режим и остаток жизни клона.\nМетка может быть над полосой здоровья,\nу курсора или сразу в обоих местах.",
@@ -1588,7 +1614,7 @@ local localization = qLocalization.new({
 		arc_clone_above = "Над клоном",
 		arc_clone_above_tip = "Показывает метку над здоровьем клона.\nМетка у курсора включается отдельно.",
 		arc_clone_cursor = "У курсора",
-		arc_clone_cursor_tip = "У курсора виден статус клона, даже если клон\nза пределами экрана. Метка скрыта в меню,\nпри вводе текста и во всплывающих окнах.",
+		arc_clone_cursor_tip = "У курсора виден статус клона, даже если клон\nза пределами экрана. Метка скрыта при вводе\nтекста и во всплывающих окнах игры.",
 		arc_clone_lift = "Отступ над HP",
 		arc_clone_lift_tip = "Поднимает метку над клоном на заданное число\nпикселей, чтобы её не закрывали другие полосы.",
 		arc_clone_mini = "Иконка и время",
@@ -1601,17 +1627,21 @@ local localization = qLocalization.new({
 		arc_mark_sight = "Прицел",
 		arc_mark_arrows = "Стрелки",
 		arc_mark_none = "Выкл.",
-		arc_target_tint = "Свой цвет",
+		arc_target_tint = "Свой цвет метки",
 		arc_target_tint_tip = "Задаёт свой цвет метки и линий к цели.\nВыключите, чтобы вернуть цвет темы.",
 		arc_target_rgb = "Цвет метки",
-		arc_rfx_native0 = "Dota · линия",
-		arc_rfx_native1 = "Dota · сияние",
-		arc_rfx_native2 = "Dota · точки",
-		arc_rfx_native3 = "Dota · затухание",
-		arc_rfx_native4 = "Dota · перелив",
-		arc_rfx_native5 = "Dota · пыль",
-		arc_rfx_native6 = "Dota · туман",
-		arc_rfx_native7 = "Dota · классика",
+		arc_ring_tint = "Свой цвет кольца",
+		arc_ring_tint_tip = "Меняет цвет только этого кольца.\nВыключите, чтобы вернуть цвет темы.\nУ некоторых эффектов есть свой оттенок.",
+		arc_ring_rgb = "Цвет кольца",
+		arc_ring_rgb_tip = "Меняет контур и совместимые эффекты.\nЦвет таймера остаётся прежним.",
+		arc_rfx_native0 = "Сплошная",
+		arc_rfx_native1 = "Сияние",
+		arc_rfx_native2 = "Точки",
+		arc_rfx_native3 = "Затухание",
+		arc_rfx_native4 = "Перелив",
+		arc_rfx_native5 = "Пыль",
+		arc_rfx_native6 = "Туман",
+		arc_rfx_native7 = "Классика",
 		arc_vis_rune_remind = "Напоминание о рунах",
 		arc_vis_rune_remind_tip = "Предупреждает о скором появлении рун.\nВ шестерёнке задайте время и выберите таймер\nу курсора, карточку сбоку или оба варианта.",
 		arc_cfg_profile = "Профиль",
@@ -1649,13 +1679,13 @@ local localization = qLocalization.new({
 		arc_cfg_st_partial = "Импорт (списки сохранены): %s",
 		arc_cfg_st_renamed = "Импортирован как копия: %s",
 		arc_hud_no_mana = "МАЛО МАНЫ",
-		arc_hud_not_learned = "R НЕ ИЗУЧЕНА",
+		arc_hud_not_learned = "НЕ ИЗУЧЕНА",
 		arc_hud_mode_farm_paused = "ФАРМ ПАУЗА",
 		arc_hud_sec_int_fmt = "%dс",
 		arc_kb_more = "еще %d",
 		arc_toast_log_fail = "Ошибка записи debug-лога",
 		arc_hud_clone_title = "КЛОН",
-		arc_hud_ready = "R ГОТОВА",
+		arc_hud_ready = "ГОТОВА",
 		arc_hud_cd_fmt = "КД %.0fс",
 		arc_hud_sec_fmt = "%.1fс",
 		arc_hud_mode_farm_on = "ФАРМ ВКЛ",
@@ -1679,10 +1709,10 @@ local localization = qLocalization.new({
 		arc_rfx_glow = "Свечение",
 		arc_rfx_dash = "Пунктир",
 		arc_rfx_dbl = "Двойное",
-		arc_rfx_part = "Dota · выделение",
+		arc_rfx_part = "Выделение",
 		arc_gear_vis_spark = "Настройки спарков",
 		arc_gear_vis_field = "Настройки купола",
-		arc_gear_vis_rune = "Руны · подсказки и клик",
+		arc_gear_vis_rune = "Подсказки для рун",
 		arc_gear_vis_target = "Настройки захвата цели",
 		arc_vis_spark_fx = "Эффект кольца",
 		arc_vis_field_fx = "Эффект кольца",
@@ -1696,9 +1726,7 @@ local localization = qLocalization.new({
 		arc_vis_rune_line = "Линия притяжки",
 		arc_vis_rune_line_tip = "Соединяет место для купола с видимой руной,\nесли её можно притянуть.",
 		arc_vis_rune_icon = "Метка Magnetic Field",
-		arc_vis_rune_icon_tip = "Значок показывает, куда поставить купол,\nчтобы притянуть руну. Число показывает,\nсколько секунд ждать до готовности W.\nКлик для применения включается отдельно.",
-		arc_vis_rune_fog = "Память рун",
-		arc_vis_rune_fog_tip = "В тумане видны последние позиции замеченных\nрун и ожидаемые места появления рун богатства.\nКольцо не гарантирует, что руна ещё там.",
+		arc_vis_rune_icon_tip = "Метка показывает, где поставить Magnetic Field.\nЧисло на ней показывает секунды до готовности.\nКлик включается в разделе Действия с рунами.",
 		arc_hud_st_push = "ПУШ",
 		arc_hud_st_manual = "РУЧНОЙ",
 		arc_hud_st_retreat = "ОТХОД",
@@ -1788,27 +1816,46 @@ local K = {
 	SCRIPT_TITLE = "Better Arc Warden",
 	DB_KEY = "arc_pro",
 	FINGERPRINT_KEY = "arc_group_main",
-	VERSION = "v1.1.0",
+	VERSION = "v1.1.1",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Настройте призыв клона для разных действий. Для повторного призыва есть отдельный переключатель.",
-			"Улучшены цепочки Hex и Bloodthorn, прерывания и выбор предметов героя и клона.",
-			"Уточнены двойной купол, прогноз Spark и выбор точки для Gleipnir.",
-			"Клон лучше оценивает ТП на фарме. Иллюзии Манты пробуют обойти препятствия и слушаются ручных команд.",
-			"Выбирайте способности для перехвата и способ применения Midas. Уточнена совместная работа с Kill Stealer.",
-			"Обновлены панели, таймеры, метки и показ рун. Переписаны 219 подсказок на русском и английском.",
+			"Исправлена блокировка редактирования всех шести биндов при смене героя и выходе в главное меню. Панель клона и уведомления читают реальные клавиши способностей из Dota 2.",
+			"В панель клавиш добавлен опциональный блок игровых способностей. Упрощено меню с расширенным режимом, переработаны настройки BKB, Blink, Manta, Pike, Lotus и единый выбор перехвата угроз.",
+			"Убран встроенный Авто-Мидас (теперь за Midas отвечает только Umbrella). Обновлены настройки рун: постоянная память замеченных рун и режим только подсказок.",
+			"Исправлено скрытие HUD под меню для панелей, бейджей, уведомлений и таймеров, а также перетаскивание, клики по маршрутам фарма и раздвижение таймеров.",
+			"Добавлены стили HUD и колец Жидкое стекло и Аура Арка, раздельные цвета колец и обновлённые подсказки на русском и английском.",
+			"Исправлены иллюзии Манты после исчезновения клона: ложный обход, возврат к старой точке фарма и управление во время комбо героя. Улучшена совместимость старых профилей.",
 		},
 		en = {
-			"Control when the clone can be summoned. Repeated summons have a separate switch.",
-			"Improved Hex and Bloodthorn timing, interrupts and item use across the hero and clone.",
-			"Refined double Magnetic Field placement, Spark prediction and Gleipnir targeting.",
-			"The clone plans farming teleports more carefully. Manta illusions try detours and respect manual orders.",
-			"Choose which spells to intercept and how to handle Midas. Improved coordination with Kill Stealer.",
-			"Updated panels, timers, markers and rune guides. Rewrote 219 tooltips in both English and Russian.",
+			"Fixed all six keybinds locking after hero switches or returning to the main menu. The clone panel and alerts now read real Dota 2 ability hotkeys.",
+			"Added an optional Dota 2 ability keys section to the hotkeys panel. Simplified menu with an advanced mode, reworked BKB, Blink, Manta, Pike and Lotus settings, and unified threat blocking.",
+			"Removed built-in Auto Midas (Midas is now managed solely by Umbrella). Reworked rune settings with persistent sighting memory and guides-only mode.",
+			"Fixed hiding HUD under the menu for panels, inventory badges, alerts and timers, along with panel dragging, farm route clicks and overlapping timer separation.",
+			"Added Liquid Glass and Arc Aura styles for HUD and rings, individual ring colors, and updated tooltips in English and Russian.",
+			"Fixed Manta illusions after the clone expires: false detours, returning to old farm spots and orders during hero combos. Improved compatibility with older profiles.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.1.1",
+			ru = {
+				"Исправлена блокировка редактирования всех шести биндов при смене героя и выходе в главное меню. Панель клона и уведомления читают реальные клавиши способностей из Dota 2.",
+				"В панель клавиш добавлен опциональный блок игровых способностей. Упрощено меню с расширенным режимом, переработаны настройки BKB, Blink, Manta, Pike, Lotus и единый выбор перехвата угроз.",
+				"Убран встроенный Авто-Мидас (теперь за Midas отвечает только Umbrella). Обновлены настройки рун: постоянная память замеченных рун и режим только подсказок.",
+				"Исправлено скрытие HUD под меню для панелей, бейджей, уведомлений и таймеров, а также перетаскивание, клики по маршрутам фарма и раздвижение таймеров.",
+				"Добавлены стили HUD и колец Жидкое стекло и Аура Арка, раздельные цвета колец и обновлённые подсказки на русском и английском.",
+				"Исправлены иллюзии Манты после исчезновения клона: ложный обход, возврат к старой точке фарма и управление во время комбо героя. Улучшена совместимость старых профилей.",
+			},
+			en = {
+				"Fixed all six keybinds locking after hero switches or returning to the main menu. The clone panel and alerts now read real Dota 2 ability hotkeys.",
+				"Added an optional Dota 2 ability keys section to the hotkeys panel. Simplified menu with an advanced mode, reworked BKB, Blink, Manta, Pike and Lotus settings, and unified threat blocking.",
+				"Removed built-in Auto Midas (Midas is now managed solely by Umbrella). Reworked rune settings with persistent sighting memory and guides-only mode.",
+				"Fixed hiding HUD under the menu for panels, inventory badges, alerts and timers, along with panel dragging, farm route clicks and overlapping timer separation.",
+				"Added Liquid Glass and Arc Aura styles for HUD and rings, individual ring colors, and updated tooltips in English and Russian.",
+				"Fixed Manta illusions after the clone expires: false detours, returning to old farm spots and orders during hero combos. Improved compatibility with older profiles.",
+			},
+		},
 		{
 			ver = "v1.1.0",
 			ru = {
@@ -2055,7 +2102,6 @@ local K = {
 		item_swift_blink = { w = "blink_mode", blink = true },
 		item_overwhelming_blink = { w = "blink_mode", blink = true },
 		item_arcane_blink = { w = "blink_mode", blink = true },
-		item_hand_of_midas = { w = "auto_midas_main" },
 		item_sphere = { w = "auto_linken" },
 		item_glimmer_cape = { w = "save_items", item = "item_glimmer_cape" },
 		item_pavise = { w = "save_items", item = "item_pavise" },
@@ -2132,7 +2178,6 @@ local K = {
 			w = "farm_usage",
 			expanded = true,
 			rows = {
-				{ "item_hand_of_midas", "panorama/images/items/hand_of_midas_png.vtex_c", true },
 				{ "item_manta", "panorama/images/items/manta_png.vtex_c", true },
 				{ "item_mjollnir", "panorama/images/items/mjollnir_png.vtex_c", true },
 				{ "item_shivas_guard", "panorama/images/items/shivas_guard_png.vtex_c", true },
@@ -2169,7 +2214,7 @@ local K = {
 			bm = 0, btr = true, pm = 0, mm = 0, mmn = true, mif = true, mip = true, bkb = 2, eb = true,
 			eu = true, ef = true,
 			im = 1, ft = true, fta = true, fto = true, fttop = true, ftmid = true, ftbot = true, fj = true, fa = false, f1 = true, fls = true, fr = true, fsr = true, far = true,
-			ai = true, aih = true, aiha = true, air = 1, ais = true, aiu = true,
+			ai = true, aif = 31, aiha = true, air = 1, aiu = true,
 			rp = false, rcc = true, rao = false, rcm = 20, rrs = 15,
 			caf = true, car = 1050, mp = 4.0, un = true, ic = false, hfc = false,
 		},
@@ -2182,7 +2227,7 @@ local K = {
 			bm = 3, btr = false, pm = 1, mm = 1, mmn = false, mif = false, mip = false, bkb = 2, eb = true,
 			eu = false, ef = true,
 			im = 0, ft = false, fta = true, fto = true, fttop = true, ftmid = true, ftbot = true, fj = true, fa = false, f1 = false, fls = false, fr = true, fsr = true, far = true,
-			ai = false, aih = true, aiha = false, air = 0, ais = false, aiu = false,
+			ai = false, aif = 1, aiha = false, air = 1, aiu = false,
 			rp = false, rcc = false, rao = true, rcm = 16, rrs = 15,
 			caf = false, car = 900, mp = 5.0, un = true, ic = false, hfc = false,
 		},
@@ -2195,7 +2240,7 @@ local K = {
 			bm = 1, btr = true, pm = 0, mm = 2, mmn = true, mif = true, mip = true, bkb = 2, eb = true,
 			eu = true, ef = true,
 			im = 2, ft = true, fta = true, fto = true, fttop = true, ftmid = true, ftbot = true, fj = true, fa = true, f1 = true, fls = true, fr = true, fsr = true, far = true,
-			ai = true, aih = true, aiha = true, air = 3, ais = true, aiu = true,
+			ai = true, aif = 31, aiha = true, air = 3, aiu = true,
 			rp = false, rcc = true, rao = false, rcm = 0, rrs = 15,
 			caf = true, car = 1200, mp = 3.0, un = true, ic = false, hfc = false,
 		},
@@ -2745,6 +2790,8 @@ do
 	ui.enable = g_main:Switch("arc_enable", true, "\u{f011}")
 	ui.enable:ToolTip("arc_enable_tip")
 	local g_extra = ui.enable:Gear("arc_gear_extra")
+	ui.menu_details = g_extra:Switch("arc_menu_details", false, "\u{f1de}")
+	ui.menu_details:ToolTip("arc_menu_details_tip")
 	ui.manual_pause = g_extra:Slider("arc_manual_pause", 0.0, 20.0, 4.0, "%.1f s")
 	ui.manual_pause:Icon("\u{f256}")
 	ui.manual_pause:ToolTip("arc_manual_pause_tip")
@@ -2789,7 +2836,8 @@ do
 	ui.clone_key_mode:ToolTip("arc_clone_key_mode_tip")
 	ui.clone_spawn_for_combo = g_cc:Switch("arc_clone_spawn_for_combo", true, "\u{f0e7}")
 	ui.clone_spawn_for_combo:ToolTip("arc_clone_spawn_for_combo_tip")
-	ui.td_repeat = g_cc:Switch("arc_td_repeat", false)
+	if type(ui.clone_spawn_for_combo.Image) == "function" then ui.clone_spawn_for_combo:Image("panorama/images/spellicons/arc_warden_tempest_double_png.vtex_c") end
+	ui.td_repeat = g_cc:Switch("arc_td_repeat", false, "\u{f01e}")
 	ui.td_repeat:ToolTip("arc_td_repeat_tip")
 	ui.clone_after_combo = g_cc:Slider("arc_clone_after_combo", 0.0, 8.0, 3.0, "%.1f s")
 	ui.clone_after_combo:Icon("\u{f017}")
@@ -2862,7 +2910,7 @@ do
 	ui.abilities_main = g_main:MultiSelect("arc_abilities_main", K.MS_DEFAULTS.am.rows, true)
 	ui.abilities_main:DragAllowed(true)
 	ui.abilities_main:ToolTip("arc_abilities_main_tip")
-	if type(ui.abilities_main.Icon) == "function" then ui.abilities_main:Icon("\u{f0d0}") end
+	if type(ui.abilities_main.Icon) == "function" then ui.abilities_main:Icon("\u{f890}") end
 
 	ui.orbwalk = g_main:Switch("arc_orbwalk", false, "\u{f70c}")
 	ui.orbwalk:ToolTip("arc_orbwalk_tip")
@@ -2872,6 +2920,60 @@ do
 	ui.keep_dist:ToolTip("arc_keep_dist_tip")
 	ui.aoe_escape = g_ow:Switch("arc_aoe_escape", true, "\u{f3ed}")
 	ui.aoe_escape:ToolTip("arc_aoe_escape_tip")
+
+	local function spark_menu(parent, controls)
+		controls.spark_smart = parent:Switch("arc_spark_smart", true, "\u{f0eb}")
+		if type(controls.spark_smart.Image) == "function" then controls.spark_smart:Image("panorama/images/spellicons/arc_warden_spark_wraith_png.vtex_c") end
+		controls.spark_smart:ToolTip("arc_spark_smart_tip")
+		local g_sp = controls.spark_smart:Gear("arc_gear_spark")
+		controls.spark_avoid_creeps = g_sp:Switch("arc_spark_avoid_creeps", true, "\u{f05b}")
+		controls.spark_avoid_creeps:ToolTip("arc_spark_avoid_creeps_tip")
+		controls.spark_strict_creeps = g_sp:Switch("arc_spark_strict_creeps", false, "\u{f05e}")
+		controls.spark_strict_creeps:ToolTip("arc_spark_strict_creeps_tip")
+		controls.spark_lead = g_sp:Slider("arc_spark_lead", 0, 130, 95, "%d%%")
+		controls.spark_lead:Icon("\u{f140}")
+		controls.spark_lead:ToolTip("arc_spark_lead_tip")
+		controls.spark_anti_strafe = g_sp:Switch("arc_spark_anti_strafe", true, "\u{f074}")
+		controls.spark_anti_strafe:ToolTip("arc_spark_anti_strafe_tip")
+		controls.spark_traps = g_sp:Switch("arc_spark_traps", true, "\u{f017}")
+		controls.spark_traps:ToolTip("arc_spark_traps_tip")
+		controls.spark_stagger = g_sp:Switch("arc_spark_stagger", true, "\u{f5fd}")
+		controls.spark_stagger:ToolTip("arc_spark_stagger_tip")
+		controls.spark_skip_late = g_sp:Switch("arc_spark_skip_late", true, "\u{f0e7}")
+		controls.spark_skip_late:ToolTip("arc_spark_skip_late_tip")
+		controls.spark_skip_lvl = g_sp:Slider("arc_spark_skip_lvl", 0, 30, 0, "%d")
+		controls.spark_skip_lvl:Icon("\u{f102}")
+		controls.spark_skip_lvl:ToolTip("arc_spark_skip_lvl_tip")
+		controls.spark_skip_min = g_sp:Slider("arc_spark_skip_min", 0, 60, 0, "%d m")
+		controls.spark_skip_min:Icon("\u{f017}")
+		controls.spark_skip_min:ToolTip("arc_spark_skip_min_tip")
+		controls.spark_skip_dist = g_sp:Slider("arc_spark_skip_dist", 0, 900, 0, "%d")
+		controls.spark_skip_dist:Icon("\u{f337}")
+		controls.spark_skip_dist:ToolTip("arc_spark_skip_dist_tip")
+		controls.spark_chase_slow = g_sp:Switch("arc_spark_chase_slow", true, "\u{f70c}")
+		controls.spark_chase_slow:ToolTip("arc_spark_chase_slow_tip")
+	end
+	spark_menu(g_main, ui)
+	if (type(db) == "table" or type(db) == "userdata" or (Config and Config.WriteString and Config.ReadString))
+		and H.upd_kv_get("mig_spark_menu", "") ~= "1" then
+		local prior = {}
+		spark_menu(g_field, prior)
+		ui.legacy_spark = {
+			spark_smart = { prior.spark_smart, true },
+			spark_avoid_creeps = { prior.spark_avoid_creeps, true },
+			spark_strict_creeps = { prior.spark_strict_creeps, false },
+			spark_lead = { prior.spark_lead, 95 },
+			spark_anti_strafe = { prior.spark_anti_strafe, true },
+			spark_traps = { prior.spark_traps, true },
+			spark_stagger = { prior.spark_stagger, true },
+			spark_skip_late = { prior.spark_skip_late, true },
+			spark_skip_lvl = { prior.spark_skip_lvl, 0 },
+			spark_skip_min = { prior.spark_skip_min, 0 },
+			spark_skip_dist = { prior.spark_skip_dist, 0 },
+			spark_chase_slow = { prior.spark_chase_slow, true },
+		}
+		for _, pair in pairs(ui.legacy_spark) do pair[1]:Visible(false) end
+	end
 
 	ui.dfield_key = g_field:Bind("arc_dfield_key", Enum.ButtonCode.KEY_NONE, "\u{f3ed}")
 	ui.dfield_key:ToolTip("arc_dfield_key_tip")
@@ -2900,37 +3002,6 @@ do
 	ui.dfield_stay:ToolTip("arc_dfield_stay_tip")
 	if type(ui.dfield_stay.Image) == "function" then ui.dfield_stay:Image("panorama/images/spellicons/arc_warden_magnetic_field_png.vtex_c") end
 
-	ui.spark_smart = g_field:Switch("arc_spark_smart", true, "\u{f0eb}")
-	if type(ui.spark_smart.Image) == "function" then ui.spark_smart:Image("panorama/images/spellicons/arc_warden_spark_wraith_png.vtex_c") end
-	ui.spark_smart:ToolTip("arc_spark_smart_tip")
-	local g_sp = ui.spark_smart:Gear("arc_gear_spark")
-	ui.spark_avoid_creeps = g_sp:Switch("arc_spark_avoid_creeps", true, "\u{f05b}")
-	ui.spark_avoid_creeps:ToolTip("arc_spark_avoid_creeps_tip")
-	ui.spark_strict_creeps = g_sp:Switch("arc_spark_strict_creeps", false, "\u{f05e}")
-	ui.spark_strict_creeps:ToolTip("arc_spark_strict_creeps_tip")
-	ui.spark_lead = g_sp:Slider("arc_spark_lead", 0, 130, 95, "%d%%")
-	ui.spark_lead:Icon("\u{f140}")
-	ui.spark_lead:ToolTip("arc_spark_lead_tip")
-	ui.spark_anti_strafe = g_sp:Switch("arc_spark_anti_strafe", true, "\u{f074}")
-	ui.spark_anti_strafe:ToolTip("arc_spark_anti_strafe_tip")
-	ui.spark_traps = g_sp:Switch("arc_spark_traps", true, "\u{f017}")
-	ui.spark_traps:ToolTip("arc_spark_traps_tip")
-	ui.spark_stagger = g_sp:Switch("arc_spark_stagger", true, "\u{f5fd}")
-	ui.spark_stagger:ToolTip("arc_spark_stagger_tip")
-	ui.spark_skip_late = g_sp:Switch("arc_spark_skip_late", true, "\u{f0e7}")
-	ui.spark_skip_late:ToolTip("arc_spark_skip_late_tip")
-	ui.spark_skip_lvl = g_sp:Slider("arc_spark_skip_lvl", 0, 30, 0, "%d")
-	ui.spark_skip_lvl:Icon("\u{f102}")
-	ui.spark_skip_lvl:ToolTip("arc_spark_skip_lvl_tip")
-	ui.spark_skip_min = g_sp:Slider("arc_spark_skip_min", 0, 60, 0, "%d m")
-	ui.spark_skip_min:Icon("\u{f017}")
-	ui.spark_skip_min:ToolTip("arc_spark_skip_min_tip")
-	ui.spark_skip_dist = g_sp:Slider("arc_spark_skip_dist", 0, 900, 0, "%d")
-	ui.spark_skip_dist:Icon("\u{f337}")
-	ui.spark_skip_dist:ToolTip("arc_spark_skip_dist_tip")
-	ui.spark_chase_slow = g_sp:Switch("arc_spark_chase_slow", true, "\u{f70c}")
-	ui.spark_chase_slow:ToolTip("arc_spark_chase_slow_tip")
-
 	local function item_image(w, name)
 		if type(w.Image) == "function" then w:Image("panorama/images/items/" .. name .. "_png.vtex_c") end
 	end
@@ -2950,19 +3021,27 @@ do
 	ui.item_view = g_ir:Combo("arc_item_view", { "arc_iv_all", "arc_iv_survival", "arc_iv_mobility", "arc_iv_attack", "arc_iv_reflect" }, 0)
 	ui.item_view:ToolTip("arc_item_view_tip")
 	ui.item_view:Icon("\u{f0b0}")
-	ui.bkb_enemies = g_ir:Slider("arc_bkb_enemies", 0, 5, 2, "%d")
+	ui.bkb_settings = g_ir:Label("arc_bkb_settings")
+	item_image(ui.bkb_settings, "black_king_bar")
+	ui.bkb_settings:ToolTip("arc_bkb_settings_tip")
+	local g_bkb = ui.bkb_settings:Gear("arc_gear_bkb")
+	ui.bkb_enemies = g_bkb:Slider("arc_bkb_enemies", 0, 5, 2, "%d")
 	item_image(ui.bkb_enemies, "black_king_bar")
 	ui.bkb_enemies:ToolTip("arc_bkb_enemies_tip")
-	ui.bkb_low = g_ir:Slider("arc_bkb_low", 0, 100, 40, "%d%%")
+	ui.bkb_low = g_bkb:Slider("arc_bkb_low", 0, 100, 40, "%d%%")
 	item_image(ui.bkb_low, "black_king_bar")
 	ui.bkb_low:ToolTip("arc_bkb_low_tip")
-	ui.bkb_radius = g_ir:Slider("arc_bkb_radius", 350, 1400, 760, "%d")
+	ui.bkb_radius = g_bkb:Slider("arc_bkb_radius", 350, 1400, 760, "%d")
 	item_image(ui.bkb_radius, "black_king_bar")
 	ui.bkb_radius:ToolTip("arc_bkb_radius_tip")
-	ui.blink_mode = g_ir:Combo("arc_blink_mode", { "arc_bm_safe", "arc_bm_aggr", "arc_bm_clone", "arc_bm_off" }, 0)
+	ui.blink_settings = g_ir:Label("arc_blink_settings")
+	item_image(ui.blink_settings, "blink")
+	ui.blink_settings:ToolTip("arc_blink_settings_tip")
+	local g_blink = ui.blink_settings:Gear("arc_gear_blink")
+	ui.blink_mode = g_blink:Combo("arc_blink_mode", { "arc_bm_safe", "arc_bm_aggr", "arc_bm_clone", "arc_bm_off" }, 0)
 	item_image(ui.blink_mode, "blink")
 	ui.blink_mode:ToolTip("arc_blink_mode_tip")
-	ui.blink_td_relay = g_ir:Switch("arc_blink_td_relay", true)
+	ui.blink_td_relay = g_blink:Switch("arc_blink_td_relay", true)
 	item_image(ui.blink_td_relay, "blink")
 	ui.blink_td_relay:ToolTip("arc_blink_td_relay_tip")
 	ui.pike_mode = g_ir:Combo("arc_pike_mode", { "arc_pm_both", "arc_pm_save", "arc_pm_manual" }, 0)
@@ -2995,6 +3074,14 @@ do
 	ui.cluster_gleipnir = g_ir:Switch("arc_cluster_gleipnir", true)
 	item_image(ui.cluster_gleipnir, "gungir")
 	ui.cluster_gleipnir:ToolTip("arc_cluster_gleipnir_tip")
+	ui.item_expanded = g_ir:Switch("arc_item_expanded", false)
+	ui.item_expanded:ToolTip("arc_item_expanded_tip")
+	ui.guard_counter = g_ir:Switch("arc_guard_counter", true)
+	ui.guard_counter:ToolTip("arc_guard_counter_tip")
+	if type(ui.guard_counter.Image) == "function" then ui.guard_counter:Image("panorama/images/spellicons/antimage_counterspell_png.vtex_c") end
+	ui.guard_mirror = g_ir:Switch("arc_guard_mirror", true)
+	ui.guard_mirror:ToolTip("arc_guard_mirror_tip")
+	item_image(ui.guard_mirror, "mirror_shield")
 	K.lotus_ids = { "item_sheepstick", "item_bloodthorn", "item_orchid", "item_abyssal_blade", "item_nullifier", "item_rod_of_atos", "item_ethereal_blade", "item_dagon_5", "item_diffusal_blade", "item_disperser", "item_harpoon", "item_hurricane_pike", "item_force_staff", "item_cyclone" }
 	K.lotus_set = {}
 	local reflect_rows = {}
@@ -3006,14 +3093,6 @@ do
 	ui.lotus_block:DragAllowed(false)
 	ui.lotus_block:ToolTip("arc_lotus_block_tip")
 	item_image(ui.lotus_block, "lotus_orb")
-	ui.guard_counter = g_ir:Switch("arc_guard_counter", true)
-	ui.guard_counter:ToolTip("arc_guard_counter_tip")
-	if type(ui.guard_counter.Image) == "function" then ui.guard_counter:Image("panorama/images/spellicons/antimage_counterspell_png.vtex_c") end
-	ui.guard_mirror = g_ir:Switch("arc_guard_mirror", true)
-	ui.guard_mirror:ToolTip("arc_guard_mirror_tip")
-	item_image(ui.guard_mirror, "mirror_shield")
-	ui.item_expanded = g_ir:Switch("arc_item_expanded", false)
-	ui.item_expanded:ToolTip("arc_item_expanded_tip")
 
 	ui.bt_hex_mode = g_items:Combo("arc_bt_hex_mode", { "arc_btm_chain", "arc_btm_lethal", "arc_btm_evasion", "arc_btm_adapt", "arc_btm_dps", "arc_btm_manual" }, 0)
 	item_image(ui.bt_hex_mode, "bloodthorn")
@@ -3075,8 +3154,6 @@ do
 	ui.idle_delay = g_idl:Slider("arc_idle_delay", 1, 15, 3, "%d s")
 	ui.idle_delay:Icon("\u{f017}")
 	ui.idle_delay:ToolTip("arc_idle_delay_tip")
-	ui.farm_auto_rune = g_idl:Switch("arc_farm_auto_rune", true, "\u{f3a5}")
-	ui.farm_auto_rune:ToolTip("arc_farm_auto_rune_tip")
 	ui.escort_camp = g_idl:Switch("arc_escort_camp", false, "\u{f1bb}")
 	ui.escort_camp:ToolTip("arc_escort_camp_tip")
 	ui.escort_camp_rad = g_idl:Slider("arc_escort_camp_rad", 450, 1100, 750, "%d")
@@ -3124,9 +3201,24 @@ do
 	ui.farm_fight_1v1:ToolTip("arc_farm_fight_1v1_tip")
 	ui.farm_last_stand = g_gk:Switch("arc_farm_last_stand", true, "\u{f54c}")
 	ui.farm_last_stand:ToolTip("arc_farm_last_stand_tip")
-	ui.farm_usage = g_farm:MultiSelect("arc_farm_usage", K.MS_DEFAULTS.fu.rows, false)
+	local farm_items, farm_spells = {}, {}
+	for _, row in ipairs(K.MS_DEFAULTS.fu.rows) do
+		local list = row[1]:sub(1, 5) == "item_" and farm_items or farm_spells
+		list[#list + 1] = row
+	end
+	local restore_controls = (type(db) == "table" or type(db) == "userdata" or (Config and Config.WriteString and Config.ReadString))
+		and H.upd_kv_get("mig_controls_v2", "") ~= "1"
+	ui.farm_tools = g_farm:MultiSelect("arc_farm_tools", K.MS_DEFAULTS.fu.rows, true)
+	ui.farm_tools:Icon("\u{f890}")
+	ui.farm_tools:ToolTip("arc_farm_tools_tip")
+	ui.farm_tools:DragAllowed(false)
+	ui.farm_tools:Visible(false)
+	ui.farm_usage = g_farm:MultiSelect("arc_farm_usage", restore_controls and K.MS_DEFAULTS.fu.rows or farm_items, true)
 	ui.farm_usage:ToolTip("arc_farm_usage_tip")
-	item_image(ui.farm_usage, "mjollnir")
+	ui.farm_usage:Icon("\u{f890}")
+	ui.farm_spells = g_farm:MultiSelect("arc_farm_spells", farm_spells, true)
+	ui.farm_spells:ToolTip("arc_farm_spells_tip")
+	ui.farm_spells:Icon("\u{f890}")
 
 	ui.save_me_key = g_util:Bind("arc_save_me_key", Enum.ButtonCode.KEY_NONE, "\u{f0fa}")
 	ui.save_me_key:ToolTip("arc_save_me_key_tip")
@@ -3179,31 +3271,42 @@ do
 	}, true)
 	ui.ai_spells:DragAllowed(false)
 	ui.ai_spells:ToolTip("arc_ai_spells_tip")
-	ui.ai_hook = g_ai:Switch("arc_ai_hook", true, "\u{f132}")
-	ui.ai_hook:ToolTip("arc_ai_hook_tip")
-	if type(ui.ai_hook.Image) == "function" then ui.ai_hook:Image("panorama/images/spellicons/pudge_meat_hook_png.vtex_c") end
+	ui.ai_spells:Icon("\u{f05b}")
+	if (type(db) == "table" or type(db) == "userdata" or (Config and Config.WriteString and Config.ReadString))
+		and H.upd_kv_get("mig_threats_v2", "") ~= "1" then
+		local old = {
+			hook = g_ai:Switch("arc_ai_hook", true),
+			shots = g_ai:Switch("arc_ai_skillshots", true),
+			roll = g_ai:Combo("arc_ai_roll", { "arc_air_off", "arc_air_in", "arc_air_out", "arc_air_both" }, 1)
+		}
+		old.hook:Visible(false)
+		old.shots:Visible(false)
+		old.roll:Visible(false)
+		ui.legacy_threats = old
+	end
 	ui.ai_hook_allies = g_ai:Switch("arc_ai_hook_allies", true, "\u{f0c0}")
 	ui.ai_hook_allies:ToolTip("arc_ai_hook_allies_tip")
-	ui.ai_roll = g_ai:Combo("arc_ai_roll", { "arc_air_off", "arc_air_in", "arc_air_out", "arc_air_both" }, 1)
+	ui.ai_roll = g_ai:Combo("arc_ai_direction", { "arc_air_in", "arc_air_out", "arc_air_both" }, 0)
 	ui.ai_roll:Icon("\u{f111}")
 	ui.ai_roll:ToolTip("arc_ai_roll_tip")
 	if type(ui.ai_roll.Image) == "function" then ui.ai_roll:Image("panorama/images/spellicons/earth_spirit_rolling_boulder_png.vtex_c") end
-	ui.ai_skillshots = g_ai:Switch("arc_ai_skillshots", true, "\u{f05b}")
-	ui.ai_skillshots:ToolTip("arc_ai_skillshots_tip")
 	ui.ai_use_ult = g_ai:Switch("arc_ai_use_ult", true, "\u{f24d}")
 	ui.ai_use_ult:ToolTip("arc_ai_use_ult_tip")
 	if type(ui.ai_use_ult.Image) == "function" then ui.ai_use_ult:Image("panorama/images/spellicons/arc_warden_tempest_double_png.vtex_c") end
-	ui.td_verified = g_ai:Switch("arc_td_verified", false)
+	ui.td_verified = g_ai:Switch("arc_td_verified", false, "\u{f00c}")
 	ui.td_verified:ToolTip("arc_td_verified_tip")
-	ui.rune_pull = g_util:Switch("arc_rune_pull", false, "\u{f0e7}")
+	ui.rune_actions_lbl = g_util:Label("arc_rune_actions", "\u{f3a5}")
+	ui.rune_actions_lbl:ToolTip("arc_rune_actions_tip")
+	local g_ra = ui.rune_actions_lbl:Gear("arc_rune_actions")
+	ui.rune_view_only = g_ra:Switch("arc_rune_view_only", false, "\u{f06e}")
+	ui.rune_view_only:ToolTip("arc_rune_view_only_tip")
+	ui.rune_pull = g_ra:Switch("arc_rune_pull", false, "\u{f0e7}")
 	ui.rune_pull:ToolTip("arc_rune_pull_tip")
-	ui.midas_external = g_util:Switch("arc_midas_external", true, "\u{f08e}")
-	ui.midas_external:ToolTip("arc_midas_external_tip")
-	item_image(ui.midas_external, "hand_of_midas")
-	ui.auto_midas_main = g_util:Switch("arc_auto_midas_main", true, "\u{f51e}")
-	ui.auto_midas_main:ToolTip("arc_auto_midas_main_tip")
-	ui.auto_midas_clone = g_util:Switch("arc_auto_midas_clone", true, "\u{f51e}")
-	ui.auto_midas_clone:ToolTip("arc_auto_midas_clone_tip")
+	if type(ui.rune_pull.Image) == "function" then ui.rune_pull:Image("panorama/images/spellicons/arc_warden_magnetic_field_png.vtex_c") end
+	ui.farm_auto_rune = g_ra:Switch("arc_farm_auto_rune", true, "\u{f3a5}")
+	ui.farm_auto_rune:ToolTip("arc_farm_auto_rune_tip")
+	ui.rune_click_cast = g_ra:Switch("arc_rune_click_cast", true, "\u{f245}")
+	ui.rune_click_cast:ToolTip("arc_rune_click_cast_tip")
 	ui.before_death = g_util:Switch("arc_before_death", true, "\u{f06b}")
 	ui.before_death:ToolTip("arc_before_death_tip")
 	ui.clone_ks = g_util:Switch("arc_clone_ks", true, "\u{f71c}")
@@ -3218,9 +3321,11 @@ do
 	local g_hud = p_vis:Create("arc_group_hud", Enum.GroupSide.Left)
 	local g_world = p_vis:Create("arc_group_world", Enum.GroupSide.Right)
 
-	ui.ui_style = g_hud:Combo("arc_ui_style", { "arc_st_min", "arc_st_cls", "arc_st_glow", "arc_st_arc" }, 2)
+	ui.ui_style = g_hud:Combo("arc_ui_style", { "arc_st_min", "arc_st_cls", "arc_st_glow", "arc_st_arc", "arc_st_glass" }, 2)
 	ui.ui_style:Icon("\u{f53f}")
 	ui.ui_style:ToolTip("arc_ui_style_tip")
+	ui.hide_under_menu = g_hud:Switch("arc_hide_under_menu", true, "\u{f070}")
+	ui.hide_under_menu:ToolTip("arc_hide_under_menu_tip")
 	ui.hud_edit = g_hud:Switch("arc_hud_edit", false, "\u{f0b2}")
 	ui.hud_edit:ToolTip("arc_hud_edit_tip")
 	local g_pos = ui.hud_edit:Gear("arc_hud_place")
@@ -3250,6 +3355,8 @@ do
 	local g_kb = ui.kb_panel:Gear("arc_gear_kbpanel")
 	ui.kb_only_active = g_kb:Switch("arc_kb_only_active", false, "\u{f06e}")
 	ui.kb_only_active:ToolTip("arc_kb_only_active_tip")
+	ui.kb_spells = g_kb:Switch("arc_kb_spells", false, "\u{f890}")
+	ui.kb_spells:ToolTip("arc_kb_spells_tip")
 	ui.kb_umbrella = g_kb:Switch("arc_kb_umbrella", true, "\u{f0e9}")
 	ui.kb_umbrella:ToolTip("arc_kb_umbrella_tip")
 	ui.kb_scale = g_kb:Slider("arc_kb_scale", 75, 150, 100, "%d%%")
@@ -3269,14 +3376,12 @@ do
 	local g_toast = ui.hud_toasts:Gear("arc_gear_toast")
 	ui.toast_scale = g_toast:Slider("arc_toast_scale", 75, 150, 100, "%d%%")
 	ui.toast_scale:ToolTip("arc_toast_scale_tip")
-	ui.hide_under_menu = g_hud:Switch("arc_hide_under_menu", true, "\u{f070}")
-	ui.hide_under_menu:ToolTip("arc_hide_under_menu_tip")
 	ui.hud_ctrl_drag = g_hud:Switch("arc_hud_ctrl_drag", true, "\u{f047}")
 	ui.hud_ctrl_drag:ToolTip("arc_hud_ctrl_drag_tip")
 	ui.hud_hints = g_hud:Switch("arc_hud_hints", true, "\u{f059}")
 	ui.hud_hints:ToolTip("arc_hud_hints_tip")
-	local fx_opts = { "arc_rfx_def", "arc_rfx_thin", "arc_rfx_glow", "arc_rfx_dash", "arc_rfx_dbl", "arc_rfx_part", "arc_rfx_native0", "arc_rfx_native1", "arc_rfx_native2", "arc_rfx_native3", "arc_rfx_native4", "arc_rfx_native5", "arc_rfx_native6", "arc_rfx_native7" }
-	ui.vis_ring_fx = g_world:Combo("arc_vis_ring_fx", { "arc_rfx_thin", "arc_rfx_glow", "arc_rfx_dash", "arc_rfx_dbl", "arc_rfx_part", "arc_rfx_native0", "arc_rfx_native1", "arc_rfx_native2", "arc_rfx_native3", "arc_rfx_native4", "arc_rfx_native5", "arc_rfx_native6", "arc_rfx_native7" }, 1)
+	local fx_opts = { "arc_rfx_def", "arc_rfx_thin", "arc_rfx_glow", "arc_rfx_dash", "arc_rfx_dbl", "arc_rfx_part", "arc_rfx_native0", "arc_rfx_native1", "arc_rfx_native2", "arc_rfx_native3", "arc_rfx_native4", "arc_rfx_native5", "arc_rfx_native6", "arc_rfx_native7", "arc_st_glass" }
+	ui.vis_ring_fx = g_world:Combo("arc_vis_ring_fx", { "arc_rfx_thin", "arc_rfx_glow", "arc_rfx_dash", "arc_rfx_dbl", "arc_rfx_part", "arc_rfx_native0", "arc_rfx_native1", "arc_rfx_native2", "arc_rfx_native3", "arc_rfx_native4", "arc_rfx_native5", "arc_rfx_native6", "arc_rfx_native7", "arc_st_glass" }, 1)
 	ui.vis_ring_fx:Icon("\u{f1ce}")
 	ui.vis_ring_fx:ToolTip("arc_vis_ring_fx_tip")
 	ui.vis_spark = g_world:Switch("arc_vis_spark", true, "\u{f0eb}")
@@ -3288,6 +3393,11 @@ do
 	ui.vis_spark_fx = g_vsp:Combo("arc_vis_spark_fx", fx_opts, 0)
 	ui.vis_spark_fx:Icon("\u{f1ce}")
 	ui.vis_spark_fx:ToolTip("arc_vis_fx_ov_tip")
+	ui.vis_spark_tint = g_vsp:Switch("arc_ring_tint", false, "\u{f53f}")
+	ui.vis_spark_tint:ToolTip("arc_ring_tint_tip")
+	ui.vis_spark_rgb = g_vsp:ColorPicker("arc_ring_rgb", Color(104, 210, 255, 255))
+	if type(ui.vis_spark_rgb.HideAlphaBar) == "function" then ui.vis_spark_rgb:HideAlphaBar(true) end
+	ui.vis_spark_rgb:ToolTip("arc_ring_rgb_tip")
 	ui.vis_spark_timer = g_vsp:Switch("arc_vis_spark_timer", true, "\u{f017}")
 	ui.vis_spark_timer:ToolTip("arc_vis_spark_timer_tip")
 	ui.vis_field = g_world:Switch("arc_vis_field", true, "\u{f3ed}")
@@ -3299,12 +3409,18 @@ do
 	ui.vis_field_fx = g_vfl:Combo("arc_vis_field_fx", fx_opts, 0)
 	ui.vis_field_fx:Icon("\u{f1ce}")
 	ui.vis_field_fx:ToolTip("arc_vis_fx_ov_tip")
+	ui.vis_field_tint = g_vfl:Switch("arc_ring_tint", false, "\u{f53f}")
+	ui.vis_field_tint:ToolTip("arc_ring_tint_tip")
+	ui.vis_field_rgb = g_vfl:ColorPicker("arc_ring_rgb", Color(163, 145, 255, 255))
+	if type(ui.vis_field_rgb.HideAlphaBar) == "function" then ui.vis_field_rgb:HideAlphaBar(true) end
+	ui.vis_field_rgb:ToolTip("arc_ring_rgb_tip")
 	ui.vis_field_timer = g_vfl:Switch("arc_vis_field_timer", true, "\u{f017}")
 	ui.vis_field_timer:ToolTip("arc_vis_field_timer_tip")
 	ui.vis_target = g_world:Switch("arc_vis_target", true, "\u{f05b}")
 	ui.vis_target:ToolTip("arc_vis_target_tip")
 	local g_vtg = ui.vis_target:Gear("arc_gear_vis_target")
 	ui.vis_target_mark = g_vtg:Combo("arc_target_mark", { "arc_mark_ring", "arc_mark_sight", "arc_mark_arrows", "arc_mark_none" }, 0)
+	ui.vis_target_mark:Icon("\u{f05b}")
 	ui.vis_target_mark:ToolTip("arc_target_mark_tip")
 	ui.vis_target_fx = g_vtg:Combo("arc_vis_target_fx", fx_opts, 0)
 	ui.vis_target_fx:Icon("\u{f1ce}")
@@ -3327,23 +3443,36 @@ do
 	ui.clone_cursor:ToolTip("arc_clone_cursor_tip")
 	ui.clone_mini = g_vcl:Switch("arc_clone_mini", false, "\u{f2f2}")
 	ui.clone_mini:ToolTip("arc_clone_mini_tip")
-	ui.rune_view_only = g_world:Switch("arc_rune_view_only", false, "\u{f06e}")
-	ui.rune_view_only:ToolTip("arc_rune_view_only_tip")
 	ui.vis_rune_ring = g_world:Switch("arc_vis_rune_ring", true, "\u{f1ce}")
 	ui.vis_rune_ring:ToolTip("arc_vis_rune_ring_tip")
 	local g_vrn = ui.vis_rune_ring:Gear("arc_gear_vis_rune")
 	ui.vis_rune_fx = g_vrn:Combo("arc_vis_rune_fx", fx_opts, 0)
 	ui.vis_rune_fx:Icon("\u{f1ce}")
 	ui.vis_rune_fx:ToolTip("arc_vis_fx_ov_tip")
+	ui.vis_rune_tint = g_vrn:Switch("arc_ring_tint", false, "\u{f53f}")
+	ui.vis_rune_tint:ToolTip("arc_ring_tint_tip")
+	ui.vis_rune_rgb = g_vrn:ColorPicker("arc_ring_rgb", Color(255, 198, 84, 255))
+	if type(ui.vis_rune_rgb.HideAlphaBar) == "function" then ui.vis_rune_rgb:HideAlphaBar(true) end
+	ui.vis_rune_rgb:ToolTip("arc_ring_rgb_tip")
 	ui.vis_rune_line = g_vrn:Switch("arc_vis_rune_line", true, "\u{f0c1}")
 	ui.vis_rune_line:ToolTip("arc_vis_rune_line_tip")
 	ui.vis_rune_icon = g_vrn:Switch("arc_vis_rune_icon", true, "\u{f245}")
 	ui.vis_rune_icon:ToolTip("arc_vis_rune_icon_tip")
+	if restore_controls then
+		ui.legacy_controls = {
+			bkb_enemies = { g_ir:Slider("arc_bkb_enemies", 0, 5, 2, "%d"), 2 },
+			bkb_low = { g_ir:Slider("arc_bkb_low", 0, 100, 40, "%d%%"), 40 },
+			bkb_radius = { g_ir:Slider("arc_bkb_radius", 350, 1400, 760, "%d"), 760 },
+			blink_mode = { g_ir:Combo("arc_blink_mode", { "arc_bm_safe", "arc_bm_aggr", "arc_bm_clone", "arc_bm_off" }, 0), 0 },
+			blink_td_relay = { g_ir:Switch("arc_blink_td_relay", true), true },
+			rune_view_only = { g_world:Switch("arc_rune_view_only", false), false },
+			rune_pull = { g_util:Switch("arc_rune_pull", false), false },
+			farm_auto_rune = { g_idl:Switch("arc_farm_auto_rune", true), true },
+			rune_click_cast = { g_vrn:Switch("arc_rune_click_cast", true), true },
+		}
+		for _, pair in pairs(ui.legacy_controls) do pair[1]:Visible(false) end
+	end
 	if type(ui.vis_rune_icon.Image) == "function" then ui.vis_rune_icon:Image("panorama/images/spellicons/arc_warden_magnetic_field_png.vtex_c") end
-	ui.vis_rune_fog = g_vrn:Switch("arc_vis_rune_fog", true, "\u{f06e}")
-	ui.vis_rune_fog:ToolTip("arc_vis_rune_fog_tip")
-	ui.rune_click_cast = g_vrn:Switch("arc_rune_click_cast", true, "\u{f245}")
-	ui.rune_click_cast:ToolTip("arc_rune_click_cast_tip")
 	ui.rune_alt_only = g_vrn:Switch("arc_rune_alt_only", false, "\u{f11c}")
 	ui.rune_alt_only:ToolTip("arc_rune_alt_only_tip")
 	ui.rune_cutoff_min = g_vrn:Slider("arc_rune_cutoff_min", 0, 60, 20, "%d m")
@@ -3355,9 +3484,9 @@ do
 	ui.rune_remind_sec = g_rp:Slider("arc_rune_remind_sec", 5, 30, 15, "%d s")
 	ui.rune_remind_sec:Icon("\u{f0f3}")
 	ui.rune_remind_sec:ToolTip("arc_rune_remind_sec_tip")
-	ui.rune_cursor = g_rp:Switch("arc_rune_cursor", true)
+	ui.rune_cursor = g_rp:Switch("arc_rune_cursor", true, "\u{f245}")
 	ui.rune_cursor:ToolTip("arc_rune_cursor_tip")
-	ui.rune_card = g_rp:Switch("arc_rune_card", true)
+	ui.rune_card = g_rp:Switch("arc_rune_card", true, "\u{f0f3}")
 	ui.rune_card:ToolTip("arc_rune_card_tip")
 
 	ui.timer_style = g_world:Combo("arc_timer_style", { "arc_ts_theme", "arc_ts_dark", "arc_ts_min" }, 0)
@@ -3367,8 +3496,10 @@ do
 	ui.timer_stack:ToolTip("arc_timer_stack_tip")
 	ui.timer_stack:Icon("\u{f5fd}")
 	ui.timer_size = g_world:Slider("arc_timer_size", 10, 18, 12, "%d px")
+	ui.timer_size:Icon("\u{f031}")
 	ui.timer_size:ToolTip("arc_timer_size_tip")
 	ui.timer_alpha = g_world:Slider("arc_timer_alpha", 65, 100, 100, "%d%%")
+	ui.timer_alpha:Icon("\u{f042}")
 	ui.timer_alpha:ToolTip("arc_timer_alpha_tip")
 
 	local p_cfg = tab:Create("Configs")
@@ -3600,7 +3731,6 @@ local state = {
 		prune_at = 0,
 	},
 	util = {
-		last_midas_at = -999,
 		last_rune_pull_at = -999,
 		rune_pull_spots = {},
 		last_rune_toast_key = nil,
@@ -3783,15 +3913,23 @@ local function refresh_disabled()
 	ui.use_items:Disabled(not on)
 	ui.linken_pop:Disabled(not on)
 	ui.item_rules_lbl:Disabled(not on)
-	ui.item_view:Disabled(not on)
-	ui.item_expanded:Disabled(not on)
+	local details = ui.menu_details:Get()
+	ui.menu_details:Disabled(not on)
+	ui.item_view:Visible(details)
+	ui.item_expanded:Visible(details)
+	ui.item_view:Disabled(not on or not details)
+	ui.item_expanded:Disabled(not on or not details)
 	ui.timer_style:Disabled(not on)
 	ui.timer_stack:Disabled(not on)
-	local section = ui.item_view:Get()
+	local section = details and ui.item_view:Get() or 0
+	ui.bkb_settings:Disabled(not on)
+	ui.bkb_settings:Visible(section == 0 or section == 1)
 	ui.bkb_enemies:Visible(section == 0 or section == 1)
 	ui.bkb_low:Visible(section == 0 or section == 1)
 	ui.bkb_radius:Visible(section == 0 or section == 1)
 	ui.sat_low:Visible(section == 0 or section == 1)
+	ui.blink_settings:Disabled(not on)
+	ui.blink_settings:Visible(section == 0 or section == 2)
 	ui.blink_mode:Visible(section == 0 or section == 2)
 	ui.blink_td_relay:Visible(section == 0 or section == 2)
 	ui.pike_mode:Visible(section == 0 or section == 2)
@@ -3815,7 +3953,7 @@ local function refresh_disabled()
 	ui.guard_counter:Disabled(not reflect)
 	ui.guard_mirror:Disabled(not reflect)
 	ui.blink_mode:Disabled(not on)
-	ui.blink_td_relay:Disabled(not (on and ui.blink_mode:Get() ~= 3))
+	ui.blink_td_relay:Disabled(not (on and ui.blink_mode:Get() < 2))
 	ui.pike_mode:Disabled(not on)
 	ui.manta_mode:Disabled(not on)
 	ui.manta_main:Disabled(not (on and (ui.manta_mode:Get() == 0 or ui.manta_mode:Get() == 2)))
@@ -3876,21 +4014,24 @@ local function refresh_disabled()
 	ui.farm_last_stand:Disabled(not on)
 	ui.farm_retreat_gank:Disabled(not on)
 	ui.farm_spark_ranged:Disabled(not on)
+	ui.rune_actions_lbl:Disabled(not on)
 	ui.rune_view_only:Disabled(not on)
+	ui.rune_pull:Visible(not ui.rune_view_only:Get())
+	ui.farm_auto_rune:Visible(not ui.rune_view_only:Get())
 	local rune_actions = on and not ui.rune_view_only:Get()
 	ui.farm_auto_rune:Disabled(not rune_actions)
-	ui.farm_usage:Disabled(not on)
+	local split = details or not ui.farm_tools_ready
+	ui.farm_tools:Visible(not split)
+	ui.farm_tools:Disabled(not on or split)
+	ui.farm_usage:Visible(split)
+	ui.farm_spells:Visible(split)
+	ui.farm_usage:Disabled(not on or not split)
+	ui.farm_spells:Disabled(not on or not split)
 	ui.save_me_key:Disabled(not on)
 	ui.save_auto:Disabled(not on)
 	local sv = on and ui.save_auto:Get()
 	ui.save_hp_pct:Disabled(not sv)
 	ui.save_items:Disabled(not on)
-	ui.midas_external:Disabled(not on)
-	local own_midas = not ui.midas_external:Get()
-	ui.auto_midas_main:Visible(own_midas)
-	ui.auto_midas_clone:Visible(own_midas)
-	ui.auto_midas_main:Disabled(not on or not own_midas)
-	ui.auto_midas_clone:Disabled(not on or not own_midas)
 	ui.clone_support_lbl:Disabled(not on)
 	ui.auto_linken:Disabled(not on)
 	ui.auto_solar:Disabled(not on)
@@ -3925,22 +4066,21 @@ local function refresh_disabled()
 	local hook = ui.ai_spells:Get(K.blocker_ids[1])
 	local roll = ui.ai_spells:Get(K.blocker_ids[2])
 	local other = ui.ai_spells:Get(K.blocker_ids[3]) or ui.ai_spells:Get(K.blocker_ids[4]) or ui.ai_spells:Get(K.blocker_ids[5])
-	ui.ai_hook:Visible(hook)
-	ui.ai_hook_allies:Visible(hook and ui.ai_hook:Get())
+	ui.ai_hook_allies:Visible(hook)
 	ui.ai_roll:Visible(roll)
-	ui.ai_skillshots:Visible(other)
-	ui.ai_hook:Disabled(not (ai_on and hook))
-	ui.ai_hook_allies:Disabled(not (ai_on and hook and ui.ai_hook:Get()))
+	ui.ai_hook_allies:Disabled(not (ai_on and hook))
 	ui.ai_roll:Disabled(not (ai_on and roll))
-	ui.ai_skillshots:Disabled(not (ai_on and other))
-	local can_block = (hook and ui.ai_hook:Get()) or (roll and ui.ai_roll:Get() > 0) or (other and ui.ai_skillshots:Get())
+	local can_block = hook or roll or other
 	ui.ai_use_ult:Disabled(not (ai_on and can_block and ui.td_policy:Get() == 0))
 	ui.td_verified:Disabled(not (ai_on and can_block and ui.td_policy:Get() == 0 and ui.ai_use_ult:Get()))
 	ui.td_verified:Visible(ui.ai_use_ult:Get() and ui.td_policy:Get() == 0 and can_block)
 	ui.ui_style:Disabled(not on)
 	ui.hide_under_menu:Disabled(not on)
-	ui.hud_edit:Disabled(not on)
-	local editing = on and ui.hud_edit:Get()
+	local can_edit = details and not ui.hide_under_menu:Get()
+	if not can_edit and ui.hud_edit:Get() then ui.hud_edit:Set(false) end
+	ui.hud_edit:Visible(details)
+	ui.hud_edit:Disabled(not on or not can_edit)
+	local editing = on and can_edit and ui.hud_edit:Get()
 	ui.hud_px:Disabled(not (editing and ui.clone_panel:Get()))
 	ui.hud_py:Disabled(not (editing and ui.clone_panel:Get()))
 	ui.hud_bx:Disabled(not (editing and ui.kb_panel:Get()))
@@ -3957,6 +4097,7 @@ local function refresh_disabled()
 	ui.kb_panel:Disabled(not on)
 	local kb = on and ui.kb_panel:Get()
 	ui.kb_only_active:Disabled(not kb)
+	ui.kb_spells:Disabled(not kb)
 	ui.kb_umbrella:Disabled(not kb)
 	ui.kb_scale:Disabled(not kb)
 	ui.kb_icons:Disabled(not kb)
@@ -3970,18 +4111,26 @@ local function refresh_disabled()
 	local vsp = on and ui.vis_spark:Get()
 	ui.vis_spark_radius:Disabled(not vsp)
 	ui.vis_spark_fx:Disabled(not (vsp and ui.vis_spark_radius:Get()))
+	ui.vis_spark_tint:Disabled(not (vsp and ui.vis_spark_radius:Get()))
+	ui.vis_spark_rgb:Visible(ui.vis_spark_tint:Get())
+	ui.vis_spark_rgb:Disabled(not (vsp and ui.vis_spark_radius:Get() and ui.vis_spark_tint:Get()))
 	ui.vis_spark_timer:Disabled(not vsp)
 	ui.vis_field:Disabled(not on)
 	local vfl = on and ui.vis_field:Get()
 	ui.vis_field_radius:Disabled(not vfl)
 	ui.vis_field_fx:Disabled(not (vfl and ui.vis_field_radius:Get()))
+	ui.vis_field_tint:Disabled(not (vfl and ui.vis_field_radius:Get()))
+	ui.vis_field_rgb:Visible(ui.vis_field_tint:Get())
+	ui.vis_field_rgb:Disabled(not (vfl and ui.vis_field_radius:Get() and ui.vis_field_tint:Get()))
 	ui.vis_field_timer:Disabled(not vfl)
 	ui.vis_rune_ring:Disabled(not on)
 	local vrn = on and ui.vis_rune_ring:Get()
 	ui.vis_rune_fx:Disabled(not vrn)
+	ui.vis_rune_tint:Disabled(not (vrn))
+	ui.vis_rune_rgb:Visible(ui.vis_rune_tint:Get())
+	ui.vis_rune_rgb:Disabled(not (vrn and ui.vis_rune_tint:Get()))
 	ui.vis_rune_line:Disabled(not on)
 	ui.vis_rune_icon:Disabled(not on)
-	ui.vis_rune_fog:Disabled(not vrn)
 	ui.vis_target:Disabled(not on)
 	local vt, vc = on and ui.vis_target:Get(), on and ui.vis_clone_head:Get()
 	ui.vis_target_mark:Disabled(not vt)
@@ -4023,6 +4172,20 @@ ui.orbwalk:SetCallback(refresh_disabled)
 ui.dfield_auto:SetCallback(refresh_disabled)
 ui.dfield_omnislash:SetCallback(refresh_disabled)
 ui.respect_bm:SetCallback(refresh_disabled)
+ui.menu_details:SetCallback(function()
+	if H.sync_combat_layout then H.sync_combat_layout() end
+	if H.sync_farm_tools and ui.farm_tools_ready then H.sync_farm_tools() end
+	refresh_disabled()
+end)
+ui.farm_tools:SetCallback(function()
+	if not ui.farm_tools_ready or ui.farm_syncing or ui.menu_details:Get() or not ui.enable:Get() then return end
+	for _, row in ipairs(K.MS_DEFAULTS.fu.rows) do
+		local id = row[1]
+		local w = id:sub(1, 5) == "item_" and ui.farm_usage or ui.farm_spells
+		local selected = ui.farm_tools:Get(id)
+		if w:Get(id) ~= selected then w:Set(id, selected) end
+	end
+end)
 ui.item_view:SetCallback(refresh_disabled)
 ui.respect_lotus:SetCallback(refresh_disabled)
 ui.item_expanded:SetCallback(function()
@@ -4042,9 +4205,7 @@ ui.solar_when:SetCallback(refresh_disabled)
 ui.auto_unsleep:SetCallback(refresh_disabled)
 ui.rune_click_cast:SetCallback(refresh_disabled)
 ui.anti_init:SetCallback(refresh_disabled)
-ui.ai_hook:SetCallback(refresh_disabled)
 ui.ai_spells:SetCallback(refresh_disabled)
-ui.ai_skillshots:SetCallback(refresh_disabled)
 ui.ai_roll:SetCallback(refresh_disabled)
 ui.blink_mode:SetCallback(refresh_disabled)
 ui.manta_mode:SetCallback(refresh_disabled)
@@ -4066,8 +4227,8 @@ ui.vis_rune_icon:SetCallback(refresh_disabled)
 ui.vis_rune_line:SetCallback(refresh_disabled)
 ui.vis_rune_remind:SetCallback(refresh_disabled)
 ui.hud_toasts:SetCallback(refresh_disabled)
-ui.midas_external:SetCallback(refresh_disabled)
 ui.clone_ks:SetCallback(refresh_disabled)
+ui.hide_under_menu:SetCallback(refresh_disabled)
 ui.hud_edit:SetCallback(refresh_disabled)
 ui.rune_view_only:SetCallback(refresh_disabled)
 ui.vis_target:SetCallback(refresh_disabled)
@@ -4075,6 +4236,9 @@ ui.vis_field_radius:SetCallback(refresh_disabled)
 ui.vis_spark_radius:SetCallback(refresh_disabled)
 ui.vis_target_mark:SetCallback(refresh_disabled)
 ui.vis_target_tint:SetCallback(refresh_disabled)
+ui.vis_spark_tint:SetCallback(refresh_disabled)
+ui.vis_field_tint:SetCallback(refresh_disabled)
+ui.vis_rune_tint:SetCallback(refresh_disabled)
 ui.vis_clone_head:SetCallback(refresh_disabled)
 ui.clone_above:SetCallback(refresh_disabled)
 ui.clone_cursor:SetCallback(refresh_disabled)
@@ -4665,8 +4829,7 @@ function H.sync_hero_binds(me)
 	local is_hero = me ~= nil and NPC.GetUnitName(me) == K.HERO_NAME
 	local on = ui.enable:Get()
 	local show_island = is_hero and on
-	local allow_bind = on and (me == nil or is_hero)
-	local sig = (show_island and 1 or 0) + (allow_bind and 2 or 0)
+	local sig = (show_island and 1 or 0) + (on and 2 or 0)
 	if state.binds_hero_sig == sig then return end
 	state.binds_hero_sig = sig
 	local binds = {
@@ -4681,7 +4844,7 @@ function H.sync_hero_binds(me)
 		local b = binds[i]
 		if b then
 			b:ShowInBindIsland(show_island)
-			b:Disabled(not allow_bind)
+			b:Disabled(not on)
 		end
 	end
 end
@@ -4702,6 +4865,7 @@ function H.reset_match_state()
 	state.visual_target, state.visual_main, state.visual_clone = nil, false, false
 	state.clone_manual_until = 0
 	state.clone_ref = nil
+	state.last_double_ref = nil
 	state.clone_born_ref = nil
 	state.clone_born_at = 0
 	state.clone_born_idx = 0
@@ -4753,6 +4917,7 @@ function H.reset_match_state()
 		state.hud.cpanel_btn_down = false
 		state.hud.cpanel_drag = nil
 		state.hud.kb_drag = nil
+	state.hud.menu_lmb, state.hud.menu_press = nil, nil
 		state.hud.cpanel_x_percent, state.hud.cpanel_y_percent = nil, nil
 		state.hud.kb_x_percent, state.hud.kb_y_percent = nil, nil
 		state.hud.farm_paused_auto = false
@@ -4764,7 +4929,6 @@ function H.reset_match_state()
 		H.farm_reset_ephemeral(false)
 	end
 	if state.util then
-		state.util.last_midas_at = -999
 		state.util.last_rune_pull_at = -999
 		state.util.rune_pull_spots = {}
 		state.util.last_rune_toast_key = nil
@@ -4791,6 +4955,7 @@ function H.reset_match_state()
 	R.inv_badge_cache = nil
 	R.clone_items, R.timer_boxes, R.toast_press, R.spark_ids = nil, nil, nil, nil
 	R.ring_world, R.kb_visible = nil, nil
+	R.spell_keys, R.kb_entries, R.kb_spell_hero = nil, nil, nil
 	R.inv_badge_cache_at = -999
 	R.inv_hits = {}
 	R.inv_swallow_up = false
@@ -5024,6 +5189,20 @@ function H.panel_frame(x, y, w, h, theme, color, radius, alpha, frameless, no_bl
 			Render.Blur(a, b, R.panel_blur_strength, al, rad, Enum.DrawFlags.RoundCornersAll)
 		end
 	end
+	if st == 4 and color then
+		local surface = H.panel_lerp_col(color, theme.primary, 0.065)
+		local opacity = math.floor(H.clamp(surface.a, 196, 224) * al + 0.5)
+		local base = Color(surface.r, surface.g, surface.b, opacity)
+		local gloss = H.panel_lerp_col(base, Color(255, 255, 255, opacity), 0.105)
+		local tint = H.panel_lerp_col(base, Color(theme.primary.r, theme.primary.g, theme.primary.b, opacity), 0.115)
+		Render.Gradient(a, b, gloss, base, base, tint, rad, Enum.DrawFlags.RoundCornersAll)
+		if not frameless then
+			local edge = Color(255, 255, 255, math.floor(112 * al + 0.5))
+			local haze = H.panel_alpha(theme.primary, 0.13 * al)
+			Render.OutlineGradient(a, b, edge, haze, haze, H.panel_alpha(theme.primary, 0.52 * al), rad, Enum.DrawFlags.RoundCornersAll, 1)
+		end
+		return
+	end
 	Render.FilledRect(a, b, H.panel_alpha(color, al), rad, Enum.DrawFlags.RoundCornersAll)
 	if st >= 1 and iw > rad * 2 + 8 and al >= 0.15 then
 		local sheen = math.floor(18 * al + 0.5)
@@ -5132,7 +5311,7 @@ function H.update_toast_lifetime(t, now)
 	return true
 end
 
-function H.draw_toasts(scr, now)
+function H.draw_toasts(scr, now, passive)
 	if not (ui.hud_toasts and ui.hud_toasts:Get()) then
 		if #state.toasts > 0 then state.toasts = {} end
 		R.toast_press = nil
@@ -5167,8 +5346,8 @@ function H.draw_toasts(scr, now)
 		local rem = math.max(0, (t.expire_at or now) - now)
 		local pct = H.clamp(rem / math.max(0.5, t.dur or 4.0), 0, 1)
 		local fade = H.clamp(rem / 0.25, 0, 1)
-		local hov = Input.IsCursorInRect(base_x, ty, tw, th)
-		t.rect = { x = base_x, y = ty, w = tw, h = th }
+		local hov = not passive and Input.IsCursorInRect(base_x, ty, tw, th)
+		t.rect = not passive and { x = base_x, y = ty, w = tw, h = th } or nil
 		local col_k = (t.kind == "warn") and Color(235, 95, 90, 255) or ((t.kind == "field") and Color(90, 215, 255, 255) or accent)
 		H.panel_frame(base_x, ty, tw, th, theme, theme.main_background, 6, fade * 0.92, false, true)
 		H.panel_fill(base_x + 2, ty + 5, 2, th - 10, H.panel_alpha(col_k, fade * 0.90), 1)
@@ -6265,8 +6444,6 @@ function H.cfg_schema()
 		{ k = "far", w = "farm_auto_rune", t = "b", def = true },
 		{ k = "sa", w = "save_auto", t = "b", def = true },
 		{ k = "shp", w = "save_hp_pct", t = "i", def = 38 },
-		{ k = "amm", w = "auto_midas_main", t = "b", def = true },
-		{ k = "amc", w = "auto_midas_clone", t = "b", def = true },
 		{ k = "al", w = "auto_linken", t = "b", def = true },
 		{ k = "as", w = "auto_solar", t = "b", def = true },
 		{ k = "bd", w = "before_death", t = "b", def = true },
@@ -6283,10 +6460,8 @@ function H.cfg_schema()
 		{ k = "rcm", w = "rune_cutoff_min", t = "i", def = 20 },
 		{ k = "rrs", w = "rune_remind_sec", t = "i", def = 15 },
 		{ k = "ai", w = "anti_init", t = "b", def = true },
-		{ k = "aih", w = "ai_hook", t = "b", def = true },
 		{ k = "aiha", w = "ai_hook_allies", t = "b", def = true },
 		{ k = "air", w = "ai_roll", t = "i", def = 1, min = 0, max = 3 },
-		{ k = "ais", w = "ai_skillshots", t = "b", def = true },
 		{ k = "aiu", w = "ai_use_ult", t = "b", def = true },
 		{ k = "aif", w = "ai_spells", t = "i", def = 31, min = 0, max = 31 },
 		{ k = "lte", w = "lotus_block", t = "i", def = 16383, min = 0, max = 16383 },
@@ -6298,7 +6473,7 @@ function H.cfg_schema()
 		{ k = "hrmin", w = "harpoon_min", t = "i", def = 320, min = 0, max = 700 },
 		{ k = "tmsty", w = "timer_style", t = "i", def = 0, min = 0, max = 2 },
 		{ k = "tmstk", w = "timer_stack", t = "b", def = true },
-		{ k = "uis", w = "ui_style", t = "i", def = 2 },
+		{ k = "uis", w = "ui_style", t = "i", def = 2, min = 0, max = 4 },
 		{ k = "hum", w = "hide_under_menu", t = "b", def = true },
 		{ k = "hcd", w = "hud_ctrl_drag", t = "b", def = true },
 		{ k = "cp", w = "clone_panel", t = "b", def = true },
@@ -6309,6 +6484,7 @@ function H.cfg_schema()
 		{ k = "hfc", w = "hud_farm_ctrl", t = "b", def = false },
 		{ k = "kbp", w = "kb_panel", t = "b", def = true },
 		{ k = "kbo", w = "kb_only_active", t = "b", def = false },
+		{ k = "kbsp", w = "kb_spells", t = "b", def = false },
 		{ k = "kbu", w = "kb_umbrella", t = "b", def = true },
 		{ k = "kbs", w = "kb_scale", t = "i", def = 100, min = 75, max = 150 },
 		{ k = "kbi", w = "kb_icons", t = "b", def = true },
@@ -6331,7 +6507,13 @@ function H.cfg_schema()
 		{ k = "vtm", w = "vis_target_mark", t = "i", def = 0, min = 0, max = 3 },
 		{ k = "vtl", w = "vis_target_lines", t = "b", def = true },
 		{ k = "vtt", w = "vis_target_tint", t = "b", def = false },
-		{ k = "vtr", w = "vis_target_rgb", t = "i", def = 16760405, min = 0, max = 16777215 },
+		{ k = "vtr", w = "vis_target_rgb", t = "i", rgb = true, def = 16760405, min = 0, max = 16777215 },
+		{ k = "vspt", w = "vis_spark_tint", t = "b", def = false },
+		{ k = "vspc", w = "vis_spark_rgb", t = "i", rgb = true, def = 6869759, min = 0, max = 16777215 },
+		{ k = "vflt", w = "vis_field_tint", t = "b", def = false },
+		{ k = "vflc", w = "vis_field_rgb", t = "i", rgb = true, def = 10719743, min = 0, max = 16777215 },
+		{ k = "vrut", w = "vis_rune_tint", t = "b", def = false },
+		{ k = "vruc", w = "vis_rune_rgb", t = "i", rgb = true, def = 16762452, min = 0, max = 16777215 },
 		{ k = "vrm", w = "vis_rune_remind", t = "b", def = true },
 		{ k = "vrc", w = "rune_cursor", t = "b", def = true },
 		{ k = "vrncard", w = "rune_card", t = "b", def = true },
@@ -6351,16 +6533,15 @@ function H.cfg_schema()
 		{ k = "mkm", w = "combo_key_mode", t = "i", def = 0, min = 0, max = 1 },
 		{ k = "cttl", w = "capture_ttl", t = "f", def = 5.0, min = 2.0, max = 10.0 },
 		{ k = "crng", w = "capture_range", t = "i", def = 1600, min = 900, max = 2200 },
-		{ k = "vrfx", w = "vis_ring_fx", t = "i", def = 1, min = 0, max = 12 },
-		{ k = "vsfx", w = "vis_spark_fx", t = "i", def = 0, min = 0, max = 13 },
+		{ k = "vrfx", w = "vis_ring_fx", t = "i", def = 1, min = 0, max = 13 },
+		{ k = "vsfx", w = "vis_spark_fx", t = "i", def = 0, min = 0, max = 14 },
 		{ k = "vst", w = "vis_spark_timer", t = "b", def = true },
-		{ k = "vffx", w = "vis_field_fx", t = "i", def = 0, min = 0, max = 13 },
+		{ k = "vffx", w = "vis_field_fx", t = "i", def = 0, min = 0, max = 14 },
 		{ k = "vft", w = "vis_field_timer", t = "b", def = true },
-		{ k = "vrnfx", w = "vis_rune_fx", t = "i", def = 0, min = 0, max = 13 },
+		{ k = "vrnfx", w = "vis_rune_fx", t = "i", def = 0, min = 0, max = 14 },
 		{ k = "vrl", w = "vis_rune_line", t = "b", def = true },
 		{ k = "vri", w = "vis_rune_icon", t = "b", def = true },
-		{ k = "vrf", w = "vis_rune_fog", t = "b", def = true },
-		{ k = "vtfx", w = "vis_target_fx", t = "i", def = 0, min = 0, max = 13 },
+		{ k = "vtfx", w = "vis_target_fx", t = "i", def = 0, min = 0, max = 14 },
 	}
 end
 
@@ -6384,16 +6565,17 @@ function H.cfg_capture_lists()
 		local valid = {}
 		for i = 1, #spec.rows do valid[spec.rows[i][1]] = true end
 		local seen = {}
-		if w and type(w.List) == "function" then
-			local cur = w:List() or {}
-			for i = 1, #cur do
-				local id = cur[i]
+		local function capture(control)
+			if not control or type(control.List) ~= "function" then return end
+			for _, id in ipairs(control:List() or {}) do
 				if valid[id] and not seen[id] then
 					seen[id] = true
-					arr[#arr + 1] = { id = id, on = (w:Get(id) == true) }
+					arr[#arr + 1] = { id = id, on = control:Get(id) == true }
 				end
 			end
 		end
+		capture(w)
+		if lk == "fu" then capture(ui.farm_spells) end
 		for i = 1, #spec.rows do
 			local id = spec.rows[i][1]
 			if not seen[id] then
@@ -6405,9 +6587,24 @@ function H.cfg_capture_lists()
 	return out
 end
 
+function H.sync_farm_tools()
+	if not ui.farm_tools or ui.farm_syncing then return end
+	ui.farm_syncing = true
+	local rows = {}
+	for i, row in ipairs(K.MS_DEFAULTS.fu.rows) do
+		local id = row[1]
+		local w = id:sub(1, 5) == "item_" and ui.farm_usage or ui.farm_spells
+		rows[i] = { id, row[2], w:Get(id) == true }
+	end
+	ui.farm_tools:Update(rows, true, false)
+	ui.farm_tools:DragAllowed(false)
+	ui.farm_syncing = nil
+	ui.farm_tools_ready = true
+end
+
 function H.sync_combat_layout()
 	local spec = K.MS_DEFAULTS.it
-	local expanded = ui.item_expanded:Get()
+	local expanded = ui.menu_details:Get() and ui.item_expanded:Get()
 	if spec.expanded == expanded then return end
 	local order = H.cfg_capture_lists()
 	if not order.it or #order.it ~= #spec.rows then return end
@@ -6442,7 +6639,18 @@ function H.cfg_apply_lists(lists)
 					rows[#rows + 1] = { src[1], src[2], src[3] == true }
 				end
 			end
-			w:Update(rows, spec.expanded == true, true)
+			if lk == "fu" then
+				local items, spells = {}, {}
+				for _, row in ipairs(rows) do
+					local list = row[1]:sub(1, 5) == "item_" and items or spells
+					list[#list + 1] = row
+				end
+				w:Update(items, true, true)
+				ui.farm_spells:Update(spells, true, true)
+				if ui.farm_tools_ready then H.sync_farm_tools() end
+			else
+				w:Update(rows, spec.expanded == true, true)
+			end
 		end
 	end
 end
@@ -6463,13 +6671,14 @@ function H.cfg_encode_lists(lists)
 				local r = arr[i]
 				local idn = r and idx_map[r.id] or nil
 				if idn then
-					toks[#toks + 1] = (r.on and "+" or "-") .. tostring(idn)
+					toks[#toks + 1] = (r.on and "+" or "-") .. tostring(lk == "fu" and idn + 1 or idn)
 					if idn ~= i or (r.on == true) ~= (spec.rows[i][3] == true) then
 						same = false
 					end
 				end
 			end
 			if not same and #toks == #spec.rows then
+				if lk == "fu" then table.insert(toks, 1, "-1") end
 				out[#out + 1] = "@" .. lk .. "=" .. table.concat(toks, ",")
 			end
 		end
@@ -6481,18 +6690,21 @@ function H.cfg_decode_list(lk, raw)
 	local spec = K.MS_DEFAULTS[lk]
 	if not spec or type(raw) ~= "string" then return nil end
 	local n = #spec.rows
+	local offset = lk == "fu" and 1 or 0
 	local seen = {}
 	local arr = {}
 	for tok in raw:gmatch("[^,]+") do
 		local sign, num_s = tok:match("^([%+%-])(%d+)$")
 		local idn = num_s and tonumber(num_s) or nil
-		if not sign or not idn or idn < 1 or idn > n or seen[idn] then
+		if not sign or not idn or idn < 1 or idn > n + offset or seen[idn] then
 			return nil
 		end
 		seen[idn] = true
-		arr[#arr + 1] = { id = spec.rows[idn][1], on = (sign == "+") }
+		if idn > offset then
+			arr[#arr + 1] = { id = spec.rows[idn - offset][1], on = (sign == "+") }
+		end
 	end
-	if #arr ~= n then return nil end
+	if #arr ~= n or (offset == 1 and not seen[1]) then return nil end
 	return arr
 end
 
@@ -6548,7 +6760,8 @@ function H.cfg_capture_current()
 			snap[sc.k] = mask
 		elseif w and type(w.Get) == "function" then
 			local val = w:Get()
-			if sc.k == "vtr" and type(val) ~= "number" then
+			if sc.k == "air" then val = val + 1 end
+			if sc.rgb and type(val) ~= "number" then
 				val = val.r * 65536 + val.g * 256 + val.b
 			end
 			snap[sc.k] = val
@@ -6575,8 +6788,9 @@ function H.cfg_apply_snapshot(snap, lists)
 				local nv = math.floor(tonumber(val) or sc.def)
 				if sc.min and nv < sc.min then nv = sc.min end
 				if sc.max and nv > sc.max then nv = sc.max end
+				if sc.k == "air" then nv = math.max(0, nv - 1) end
 				local ids = (sc.k == "aif" and K.blocker_ids) or (sc.k == "lte" and K.lotus_ids)
-			if sc.k == "vtr" then
+			if sc.rgb then
 				w:Set(Color(math.floor(nv / 65536), math.floor(nv / 256) % 256, nv % 256, 255))
 			elseif ids then
 					for j, id in ipairs(ids) do
@@ -6654,6 +6868,7 @@ function H.cfg_decode(code)
 	local is_v2 = (hdr == "AWP2")
 	local lists = is_v2 and H.cfg_default_lists() or nil
 	local seen_k = {}
+	local old_hook, old_shots = true, true
 	for tok in payload:gmatch("[^;]+") do
 		if is_v2 and tok:sub(1, 1) == "@" then
 			local lk, raw_l = tok:match("^@([a-z]+)=(.+)$")
@@ -6667,7 +6882,11 @@ function H.cfg_decode(code)
 			if not k or seen_k[k] then return nil, nil, nil, false end
 			seen_k[k] = true
 			local sc = by_k[k]
-			if sc then
+			if k == "aih" or k == "ais" then
+				if v ~= "1" and v ~= "true" and v ~= "0" and v ~= "false" then return nil, nil, nil, false end
+				local enabled = v == "1" or v == "true"
+				if k == "aih" then old_hook = enabled else old_shots = enabled end
+			elseif sc then
 				if sc.t == "b" then
 					if v == "1" or v == "true" then
 						snap[k] = true
@@ -6691,6 +6910,9 @@ function H.cfg_decode(code)
 			end
 		end
 	end
+	if not old_hook then snap.aif = snap.aif & 30 end
+	if not old_shots then snap.aif = snap.aif & 3 end
+	if snap.air == 0 then snap.aif, snap.air = snap.aif & 29, 1 end
 	return nm, snap, lists, (not is_v2)
 end
 
@@ -7841,10 +8063,13 @@ function H.send_td(me, ult, pos, now, tag, target, detail)
 	H.log_dbg("R order " .. why)
 	if ui.td_notify:Get() then
 		local reason = tag == "ult" and (state.capture and L("arc_td_capture") or L("arc_combo_key"))
-			or tag == "ult_cl" and L("arc_clone_combo_key") or tag == "ult_df" and L("arc_dfield_key")
+			or tag == "ult_cl" and L("arc_clone_combo_key") or tag == "ult_df" and L("arc_k_field")
 			or tag == "ult_save" and L("arc_save_me_key") or tag == "ult_push" and L("arc_td_push")
 			or tag == "blk_roll" and L("arc_td_roll") or L("arc_td_block")
-		H.push_toast("td", L("arc_td_order"), reason, nil, nil, "panorama/images/spellicons/arc_warden_tempest_double_png.vtex_c", 2.5, now)
+		local bind = H.spell_key("arc_warden_tempest_double", me)
+		local title = L("arc_td_order")
+		if bind then title = "[" .. bind .. "] " .. title end
+		H.push_toast("td", title, reason, nil, nil, "panorama/images/spellicons/arc_warden_tempest_double_png.vtex_c", 2.5, now)
 	end
 	return true
 end
@@ -9423,7 +9648,8 @@ function H.solve_td_spawn_pos(me, e)
 	end
 	local atk_r = H.attack_range(me)
 	local dist_e = H.dist2d_xy(mpos.x, mpos.y, e.x, e.y)
-	local far_relay = (ui.blink_td_relay and ui.blink_td_relay:Get()) and dist_e > atk_r + 180
+	local far_relay = dist_e > atk_r + 180 and ui.blink_td_relay:Get() and ui.blink_mode:Get() < 2
+		and ui.use_items:Get("item_blink") and H.find_item(me, "item_blink")
 	if smode == 2 or far_relay then
 		local dx, dy = e.x - mpos.x, e.y - mpos.y
 		local d = math.max(1, math.sqrt(dx * dx + dy * dy))
@@ -11103,7 +11329,7 @@ function H.tick_combat_unit(u, partner, e, now, is_clone, run_partner)
 			if (not is_clone) and H.td_allowed("ult", now) and not (partner and Entity.IsAlive(partner)) then
 				local ult = NPC.GetAbility(u, "arc_warden_tempest_double")
 				local blink_ok = ui.blink_td_relay and ui.blink_td_relay:Get()
-					and ui.use_items:Get("item_blink") and ui.blink_mode:Get() ~= 3
+					and ui.use_items:Get("item_blink") and ui.blink_mode:Get() < 2
 					and H.is_item_ready(u, H.find_item(u, "item_blink"), now)
 				local relay_ext = blink_ok and 2350 or 1650
 				if H.is_ability_ready(u, ult, now) and dist <= relay_ext then
@@ -11245,7 +11471,7 @@ function H.get_illusion_owner(il, me, clone, now)
 	state.illu_atk[idx] = nil
 	if Entity and type(Entity.GetOwner) == "function" then
 		local ow = Entity.GetOwner(il)
-		if clone and ow == clone then
+		if ow and (ow == clone or ow == state.last_double_ref) then
 			state.illu_owner[idx] = { ref = il, own = "clone" }
 			return "clone"
 		elseif me and ow == me then
@@ -11279,12 +11505,13 @@ function H.illusion_trace(il, kind, now, dest, target, delay)
 	local info = state.illu_owner[idx]
 	if not info or info.ref ~= il then return end
 	local tid = target and Entity.GetIndex(target) or 0
-	if info.action == kind and info.tid == tid and now - (info.logged or -99) < 3.0 then return end
-	info.action, info.tid, info.logged = kind, tid, now
+	local has_td = state.clone_ref ~= nil
+	if info.action == kind and info.tid == tid and info.had_td == has_td and now - (info.logged or -99) < 3.0 then return end
+	info.action, info.tid, info.logged, info.had_td = kind, tid, now, has_td
 	local x, y = Entity.GetAbsOriginXYZ(il)
 	local pos = dest or (target and H.get_pos(target))
-	local msg = string.format("MANTA t=%.2f id=%d owner=%s action=%s xy=%.0f,%.0f to=%.0f,%.0f target=%d dt=%.2f",
-		now, idx, info.own, kind, x, y, pos and pos.x or x, pos and pos.y or y, tid, delay or 0)
+	local msg = string.format("MANTA t=%.2f id=%d owner=%s action=%s xy=%.0f,%.0f to=%.0f,%.0f target=%d dt=%.2f td=%d",
+		now, idx, info.own, kind, x, y, pos and pos.x or x, pos and pos.y or y, tid, delay or 0, has_td and 1 or 0)
 	H.log_dbg(msg)
 	if not (ui.debug and ui.debug:Get()) and Log and Log.Write then Log.Write("[Arc Pro][TRACE] " .. msg) end
 end
@@ -11324,17 +11551,18 @@ function H.illusion_target(u)
 	return not (nm:find("watch_tower", 1, true) or nm:find("roshan", 1, true) or nm:find("miniboss", 1, true))
 end
 
-function H.illusion_push(pl, il, team, now, goal, fast)
+function H.illusion_push(pl, il, team, now, goal, fast, survivor)
 	if NPC.IsAttacking(il) or NPC.HasState(il, Enum.ModifierState.MODIFIER_STATE_ROOTED) then return false end
 	local idx = Entity.GetIndex(il)
 	local rec = state.illu_atk[idx]
+	if rec and rec.contact then rec = nil end
 	local dt = rec and now - rec.at or 99
 	local x, y = Entity.GetAbsOriginXYZ(il)
 	local dest, kind = goal, goal and "fmv" or "ipush"
 	local stuck, target = false, nil
 	if rec and rec.x then
 		local left = H.dist2d_xy(x, y, rec.dx, rec.dy)
-		local changed = goal and (rec.kind ~= "fmv" or H.dist2d_xy(goal.x, goal.y, rec.gx, rec.gy) > 320)
+		local changed = (survivor and rec.kind == "fmv") or (goal and (rec.kind ~= "fmv" or H.dist2d_xy(goal.x, goal.y, rec.gx, rec.gy) > 320))
 		if not changed and left > 120 then
 			if dt < 1.15 then return false end
 			if H.dist2d_xy(x, y, rec.x, rec.y) >= 50 then
@@ -11345,9 +11573,43 @@ function H.illusion_push(pl, il, team, now, goal, fast)
 			end
 		elseif dt < 0.55 then return false end
 	elseif rec and dt < (goal and 0.9 or 1.15) then return false end
+	local lane = survivor and H.farm_lane_forward_pos(x, y, team, nil)
+	if not dest and (not stuck or survivor) then
+		local near = NPCs.InRadius(H.ground_pos(x, y), 1500, team, Enum.TeamType.TEAM_ENEMY)
+		local best, reach = 1501, survivor and H.attack_range(il) or 0
+		local close, score
+		for i = 1, #near do
+			local u = near[i]
+			if H.illusion_target(u) then
+				local tx, ty = Entity.GetAbsOriginXYZ(u)
+				local d = H.dist2d_xy(x, y, tx, ty)
+				if survivor and d <= reach then
+					local same = rec and rec.tidx == Entity.GetIndex(u)
+					local priority = d - (same and 120 or 0)
+					if (not score or priority < score) and not NPC.HasState(u, Enum.ModifierState.MODIFIER_STATE_INVISIBLE)
+						and not (ui.respect_bm and ui.respect_bm:Get() and (not ui.bm_mode or ui.bm_mode:Get() == 0)
+							and not (ui.bm_clone_ignore and ui.bm_clone_ignore:Get()) and NPC.HasModifier(u, "modifier_item_blade_mail_reflect"))
+					then
+						close, score = u, priority
+					end
+				elseif not stuck and d > 120 and d < best
+					and (not lane or (tx - x) * (lane.x - x) + (ty - y) * (lane.y - y) >= 0)
+				then
+					dest, best, target = H.ground_pos(tx, ty), d, u
+				end
+			end
+		end
+		if close then
+			Player.AttackTarget(pl, il, close, false, false, fast, "arc_pro", false)
+			state.illu_atk[idx] = { kind = "iatk", tidx = Entity.GetIndex(close), at = now }
+			H.mark_bg_order(true)
+			H.illusion_trace(il, "iatk", now, nil, close, rec and dt or 0)
+			return true
+		end
+	end
 	local side = 0
 	if stuck then
-		local fwd = goal or H.farm_lane_forward_pos(x, y, team, nil)
+		local fwd = goal or lane or H.farm_lane_forward_pos(x, y, team, nil)
 		if fwd then
 			local dx, dy = fwd.x - x, fwd.y - y
 			local len = math.max(1, math.sqrt(dx * dx + dy * dy))
@@ -11358,25 +11620,12 @@ function H.illusion_push(pl, il, team, now, goal, fast)
 			local wx, wy = H.nearest_walkable_pos(ax, ay, 144)
 			if wx then dest = H.ground_pos(wx, wy) end
 		end
-	elseif not dest then
-		local near = NPCs.InRadius(H.ground_pos(x, y), 1500, team, Enum.TeamType.TEAM_ENEMY)
-		local best = 1501
-		for i = 1, #near do
-			local u = near[i]
-			if H.illusion_target(u) then
-				local tx, ty = Entity.GetAbsOriginXYZ(u)
-				local d = H.dist2d_xy(x, y, tx, ty)
-				if d > 120 and d < best then
-					dest, best, target = H.ground_pos(tx, ty), d, u
-				end
-			end
-		end
 	end
-	if not dest then dest = H.farm_lane_forward_pos(x, y, team, nil) end
+	if not dest then dest = lane or H.farm_lane_forward_pos(x, y, team, nil) end
 	if not dest or H.dist2d_xy(x, y, dest.x, dest.y) < 100 then return false end
 	local wx, wy = H.nearest_walkable_pos(dest.x, dest.y, 144)
 	if not wx or H.dist2d_xy(x, y, wx, wy) < 100 then
-		local lane = H.farm_lane_forward_pos(x, y, team, nil)
+		lane = lane or H.farm_lane_forward_pos(x, y, team, nil)
 		if lane then wx, wy = H.nearest_walkable_pos(lane.x, lane.y, 144) end
 		if not wx or H.dist2d_xy(x, y, wx, wy) < 100 then
 			H.illusion_trace(il, "blocked", now, dest, target)
@@ -11518,15 +11767,16 @@ function H.tick_manta_block(me, clone, e, now, owner_filter)
 	end
 end
 
-function H.tick_idle_manta_illusions(me, clone, now, clone_busy)
+function H.tick_idle_manta_illusions(me, clone, now, clone_busy, only_survivors)
 	if not (ui.manta_idle_push and ui.manta_idle_push:Get()) then return end
-	if not H.bg_budget_ok(clone, now, true) then return end
 	if (now - (state.last_manta_idle_at or -99)) < 0.55 then return end
+	if not H.bg_budget_ok(clone, now, true) then return end
 	if H.queue_len() >= 5 then return end
 	local pl = Players.GetLocal()
 	if not pl then return end
 	local pid = Player.GetPlayerID(pl)
 	local my_team = Entity.GetTeamNum(me)
+	local live_double = clone and Entity.IsAlive(clone)
 	local skip_clone_il = (clone_busy == true) or now < (state.clone_manual_until or 0)
 		or now < (state.combat.after_until or 0)
 	local all_h = Heroes.GetAll()
@@ -11541,13 +11791,17 @@ function H.tick_idle_manta_illusions(me, clone, now, clone_busy)
 			and Entity.GetTeamNum(il) == my_team
 			and NPC.IsIllusion(il) and NPC.GetUnitName(il) == K.HERO_NAME
 			and Entity.IsControllableByPlayer(il, pid)
-			and not NPC.IsAttacking(il)
 			and H.illusion_ready(il, now)
 		then
 			local own = H.get_illusion_owner(il, me, clone, now)
-			if not (skip_clone_il and own == "clone" and clone and Entity.IsAlive(clone))
-				and H.illusion_push(pl, il, my_team, now, nil, fast) then
-				issued = issued + 1
+			local survivor = own == "clone" and not live_double
+			if (not only_survivors or survivor) and not (skip_clone_il and own == "clone" and live_double) then
+				if NPC.IsAttacking(il) then
+					local rec = state.illu_atk[Entity.GetIndex(il)]
+					if rec and rec.kind == "ipush" then rec.contact = true end
+				elseif H.illusion_push(pl, il, my_team, now, nil, fast, survivor) then
+					issued = issued + 1
+				end
 			end
 		end
 	end
@@ -12410,28 +12664,6 @@ function H.fountain_pos(me)
 	return H.ground_pos(-7150, -6650)
 end
 
-function H.is_valid_midas_target(c, my_team)
-	if not c or not Entity.IsAlive(c) or Entity.IsDormant(c) then return false end
-	if Entity.GetTeamNum(c) == my_team then return false end
-	if Entity.IsHero(c) or NPC.IsIllusion(c) or NPC.IsStructure(c) or NPC.IsCourier(c) or NPC.IsWard(c) then return false end
-	if not NPC.IsCreep(c) then return false end
-	if NPC.IsAncient(c) or NPC.IsWaitingToSpawn(c) then return false end
-	if NPC.HasState(c, Enum.ModifierState.MODIFIER_STATE_INVULNERABLE)
-		or NPC.HasState(c, Enum.ModifierState.MODIFIER_STATE_MAGIC_IMMUNE)
-		or NPC.HasState(c, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE)
-		or NPC.HasState(c, Enum.ModifierState.MODIFIER_STATE_OUT_OF_GAME)
-	then
-		return false
-	end
-	local nm = tostring(NPC.GetUnitName(c) or ""):lower()
-	if nm:find("roshan", 1, true) or nm:find("miniboss", 1, true) or nm:find("tormentor", 1, true)
-		or nm:find("siege", 1, true) or nm:find("golem", 1, true) or nm:find("bear", 1, true)
-	then
-		return false
-	end
-	return true
-end
-
 function H.has_invis_or_fade(u, now, ignore_rune_invis)
 	if not u then return false end
 	local uidx = Entity.GetIndex(u)
@@ -12448,37 +12680,6 @@ function H.has_invis_or_fade(u, now, ignore_rune_invis)
 		return false
 	end
 	return NPC.HasState(u, Enum.ModifierState.MODIFIER_STATE_INVISIBLE)
-end
-
-function H.try_auto_midas_unit(u, my_team, now)
-	if ui.midas_external and ui.midas_external:Get() then return false end
-	if not u or not Entity.IsNPC(u) or not Entity.IsAlive(u) then return false end
-	if H.is_unit_channelling(u) or NPC.HasModifier(u, "modifier_teleporting") then return false end
-	if H.has_invis_or_fade(u, now, u == state.clone_ref) then return false end
-	local midas = NPC.GetItem(u, "item_hand_of_midas", true)
-	if not H.is_item_ready(u, midas, now) then return false end
-	local upos = H.get_pos(u)
-	if not upos then return false end
-	local cr = H.ability_range(u, midas, 600)
-	local creeps = NPCs.InRadius(upos, cr, my_team, Enum.TeamType.TEAM_ENEMY)
-	local best, best_xp = nil, -1
-	for i = 1, #creeps do
-		local c = creeps[i]
-		if H.is_valid_midas_target(c, my_team) then
-			local cx, cy = Entity.GetAbsOriginXYZ(c)
-			if H.dist2d_xy(upos.x, upos.y, cx, cy) <= cr then
-				local xp = (NPC.GetBountyXP(c) or 0) * 10 + (Entity.GetMaxHealth(c) or 0) * 0.05
-				if xp > best_xp then
-					best_xp = xp
-					best = c
-				end
-			end
-		end
-	end
-	if best then
-		return H.cast_target(u, midas, best, now, "midas")
-	end
-	return false
 end
 
 function H.pickup_rune_unit(u, rune, now)
@@ -13681,7 +13882,7 @@ function H.farm_pick_macro_goal(me, clone, rem, now, skip_tower)
 	if any_lane_allowed and (not skip_tower) and ui.farm_tower_push and ui.farm_tower_push:Get() then
 		local tws = H.farm_enemy_towers(my_team, now)
 		local w_ab = NPC.GetAbility(clone, "arc_warden_magnetic_field")
-		local w_rdy = ui.farm_usage:Get("arc_warden_magnetic_field") and H.is_ability_ready(clone, w_ab)
+		local w_rdy = ui.farm_spells:Get("arc_warden_magnetic_field") and H.is_ability_ready(clone, w_ab)
 		local mt_it = NPC.GetItem(clone, "item_manta", true)
 		local mt_rdy = ui.farm_usage:Get("item_manta") and H.is_item_ready(clone, mt_it)
 		for i = 1, #tws do
@@ -14004,7 +14205,7 @@ function H.tick_clone_farm(me, clone, now)
 
 	if ui.farm_tp_spark and ui.farm_tp_spark:Get() then
 		local spark = NPC.GetAbility(clone, "arc_warden_spark_wraith")
-		local can_sp = ui.farm_usage:Get("arc_warden_spark_wraith") and H.is_ability_ready(clone, spark, now)
+		local can_sp = ui.farm_spells:Get("arc_warden_spark_wraith") and H.is_ability_ready(clone, spark, now)
 		for k, tp_rec in pairs(state.enemy_tps) do
 			if (not tp_rec) or now >= (tp_rec.expire or 0) then
 				state.enemy_tps[k] = nil
@@ -14086,7 +14287,7 @@ function H.tick_clone_farm(me, clone, now)
 	state.clone_mode_str = "AUTO FARM"
 	local cl_invis = H.has_invis_or_fade(clone, now, true)
 	local w_ab = NPC.GetAbility(clone, "arc_warden_magnetic_field")
-	local w_ready = ui.farm_usage:Get("arc_warden_magnetic_field") and H.is_ability_ready(clone, w_ab, now)
+	local w_ready = ui.farm_spells:Get("arc_warden_magnetic_field") and H.is_ability_ready(clone, w_ab, now)
 
 	local field_buff_rem = 0
 	for bmod, _ in pairs(K.FIELD_BUFF_SET) do
@@ -14188,10 +14389,6 @@ function H.tick_clone_farm(me, clone, now)
 				end
 			end
 		end
-	end
-
-	if (not cl_invis) and not (ui.midas_external and ui.midas_external:Get()) and ui.farm_usage:Get("item_hand_of_midas") then
-		if H.try_auto_midas_unit(clone, my_team, now) then return true end
 	end
 
 	local allow_anc = (ui.farm_ancients and ui.farm_ancients:Get()) and (NPC.GetCurrentLevel(me) or 1) >= 13
@@ -14475,7 +14672,7 @@ function H.tick_clone_farm(me, clone, now)
 		end
 
 		local spark = NPC.GetAbility(clone, "arc_warden_spark_wraith")
-		local can_spark = ui.farm_usage:Get("arc_warden_spark_wraith") and (not H.is_winding_up(clone, now)) and H.is_ability_ready(clone, spark)
+		local can_spark = ui.farm_spells:Get("arc_warden_spark_wraith") and (not H.is_winding_up(clone, now)) and H.is_ability_ready(clone, spark)
 		local sp_cr = can_spark and H.ability_range(clone, spark, 2000) or 0
 		local best_c, best_sc = nil, -1e9
 		local sp_tgt, sp_cp, sp_dmg, sp_hp = nil, nil, 0, 0
@@ -14740,7 +14937,7 @@ function H.tick_clone_farm(me, clone, now)
 	if (not cl_invis) and not (ui.rune_view_only and ui.rune_view_only:Get()) and ui.farm_auto_rune and ui.farm_auto_rune:Get() and Runes and type(Runes.GetAll) == "function" then
 		local runes = Runes.GetAll()
 		local w_ab = NPC.GetAbility(clone, "arc_warden_magnetic_field")
-		local can_pull = ui.farm_usage:Get("arc_warden_magnetic_field")
+		local can_pull = ui.farm_spells:Get("arc_warden_magnetic_field")
 			and H.is_ability_ready(clone, w_ab)
 			and open_bldg == nil
 			and not H.farm_near_enemy_tower(cpos.x, cpos.y, 1750, my_team, now)
@@ -15343,21 +15540,6 @@ function H.tick_utilities(me, clone, in_combo, now, tick)
 	end
 
 	local main_quiet = (now - (state.last_user_main_at or 0)) >= 0.65
-	if (not in_combo) and not (ui.midas_external and ui.midas_external:Get()) and (now - (state.util.last_midas_at or 0)) >= 0.40 then
-		if main_quiet and (not H.is_umbrella_lh_busy(now)) and ui.auto_midas_main and ui.auto_midas_main:Get() and Entity.IsAlive(me) then
-			if H.try_auto_midas_unit(me, my_team, now) then
-				state.util.last_midas_at = now
-				return true
-			end
-		end
-		if ui.auto_midas_clone and ui.auto_midas_clone:Get() and clone and now >= (state.clone_manual_until or 0) then
-			if H.try_auto_midas_unit(clone, my_team, now) then
-				state.util.last_midas_at = now
-				return true
-			end
-		end
-	end
-
 	if (not in_combo) and not (ui.rune_view_only and ui.rune_view_only:Get()) and ui.rune_pull and ui.rune_pull:Get()
 		and (now - (state.util.last_rune_pull_at or 0)) >= 0.45
 		and Runes and type(Runes.GetAll) == "function"
@@ -15459,10 +15641,7 @@ K.blocker_slot = { hook = 1, roll = 2, arrow = 3, hookshot = 4, sharp = 5 }
 function H.blocker_enabled(kind)
 	local slot = K.blocker_slot[kind]
 	if not slot or not ui.anti_init:Get() then return false end
-	if not ui.ai_spells:Get(K.blocker_ids[slot]) then return false end
-	if kind == "hook" then return ui.ai_hook:Get() end
-	if kind == "roll" then return ui.ai_roll:Get() > 0 end
-	return ui.ai_skillshots:Get()
+	return ui.ai_spells:Get(K.blocker_ids[slot]) == true
 end
 
 function H.blocker_named(kind, data)
@@ -15654,7 +15833,7 @@ function H.tick_blocker(me, clone, now)
 		end
 	end
 
-	local rmode = ui.ai_roll and ui.ai_roll:Get() or 0
+	local rmode = ui.ai_roll and ui.ai_roll:Get() + 1 or 0
 	if blk.has_es and H.blocker_enabled("roll") then
 		for i = 1, #state.enemy_list do
 			local e = state.enemy_list[i]
@@ -15767,9 +15946,9 @@ function H.tick_background(me, clone, in_combo, now)
 				state.bg_mode = false
 			end
 		end
-		if state.manta_free then
+		if state.manta_free or not clone then
 			state.bg_mode = true
-			H.tick_idle_manta_illusions(me, clone, now, guard_cl)
+			H.tick_idle_manta_illusions(me, clone, now, guard_cl, not state.manta_free)
 			state.bg_mode = false
 		end
 		return
@@ -16007,7 +16186,7 @@ function H.sync_ring_particle(pkey, cx, cy, cz, radius, color, frame_id, fx)
 		Particle.SetControlPoint(rec.pid, 0, Vector(cx, cy, cz))
 		rec.x, rec.y, rec.z = cx, cy, cz
 	end
-	if math.abs(cr - rec.r) > 1 or math.abs(cg - rec.g) > 1 or math.abs(cb - rec.b) > 1 then
+	if cr ~= rec.r or cg ~= rec.g or cb ~= rec.b then
 		Particle.SetControlPoint(rec.pid, 1, Vector(cr, cg, cb))
 		rec.r, rec.g, rec.b = cr, cg, cb
 	end
@@ -16021,7 +16200,7 @@ end
 function H.draw_world_ring(cx, cy, cz, radius, color, thickness, fx_mode, pkey, frame_id)
 	local fx = fx_mode
 	if fx == nil then fx = (ui.vis_ring_fx and ui.vis_ring_fx:Get()) or 1 end
-	if fx >= 4 then
+	if fx >= 4 and fx <= 12 then
 		if pkey and H.sync_ring_particle(pkey, cx, cy, cz, radius, color, frame_id or R.fx_frame or 0, fx) then return end
 		fx = 1
 	end
@@ -16073,7 +16252,15 @@ function H.draw_world_ring(cx, cy, cz, radius, color, thickness, fx_mode, pkey, 
 	end
 	if not (vis_any and n_pts >= 4) then return end
 	local th = thickness or 1.6
-	if fx == 1 then
+	if fx == 13 then
+		pts[n_pts + 1] = pts[1]
+		local alpha = color.a or 255
+		local edge = Color(255, 255, 255, math.floor(alpha * 0.68 + 0.5))
+		Render.PolyLine(pts, Color(0, 0, 0, math.floor(alpha * 0.34 + 0.5)), th + 3.0)
+		Render.PolyLine(pts, H.panel_alpha(color, 0.80), th + 1.4)
+		Render.PolyLine(pts, edge, 0.90)
+		pts[n_pts + 1] = nil
+	elseif fx == 1 then
 		Render.PolyLine(pts, H.panel_alpha(color, 0.22), th + 4.5)
 		Render.PolyLine(pts, H.panel_alpha(color, 0.42), th + 2.0)
 		Render.PolyLine(pts, H.panel_alpha(color, 0.96), th)
@@ -16279,22 +16466,19 @@ function H.update_rune_memory(me, now)
 			end
 		end
 	end
-	local allow_fog = (ui.vis_rune_fog == nil) or ui.vis_rune_fog:Get()
 	local out = {}
 	for _, rec in pairs(ut.known_runes) do
-		if rec.live or allow_fog then
-			out[#out + 1] = {
-				idx = rec.idx, ent = rec.ent, spawner = rec.spawner,
-				x = rec.x,
-				y = rec.y,
-				z = rec.z,
-				live = rec.live,
-				kind = rec.live and "live" or "fog",
-				rtype = rec.rtype,
-			}
-		end
+		out[#out + 1] = {
+			idx = rec.idx, ent = rec.ent, spawner = rec.spawner,
+			x = rec.x,
+			y = rec.y,
+			z = rec.z,
+			live = rec.live,
+			kind = rec.live and "live" or "fog",
+			rtype = rec.rtype,
+		}
 	end
-	if allow_fog and cur_b_cyc ~= nil and cur_b_cyc >= 0 then
+	if cur_b_cyc ~= nil and cur_b_cyc >= 0 then
 		for j = 1, #ut.bounty_spawners do
 			local sp = ut.bounty_spawners[j]
 			if sp.taken_cycle ~= cur_b_cyc then
@@ -16567,6 +16751,31 @@ function H.timer_position(x, y, w, h)
 	return bx, by
 end
 
+function H.spell_key(id, me)
+	if not (Ability and type(Ability.GetKeybind) == "function" and NPC and type(NPC.GetAbility) == "function") then return nil end
+	me = me or (Heroes and Heroes.GetLocal and Heroes.GetLocal())
+	if not me then return nil end
+	local cache = R.spell_keys
+	if not cache or cache.hero ~= me then
+		cache = { hero = me }
+		R.spell_keys = cache
+	end
+	local now, item = os.clock(), cache[id]
+	if item and now >= item.at and now - item.at < 0.25 then return item.key end
+	local ab = NPC.GetAbility(me, id)
+	local key = ab and Ability.GetKeybind(ab)
+	if type(key) == "string" and not key:find("%c") then
+		key = key:match("^%s*(.-)%s*$"):upper():gsub("^KEY_", ""):gsub("^MOUSE_?(%d+)$", "M%1")
+		if key == "" or key == "NONE" or key == "UNBOUND" or key == "UNASSIGNED" or key == "INVALID" or key == "UNKNOWN" or key == "N/A" then key = nil end
+	else
+		key = nil
+	end
+	item = item or {}
+	item.at, item.key = now, key
+	cache[id] = item
+	return key
+end
+
 function H.timer_badge(key, text, sample, x, y, accent, anchor, badge_icon)
 	local fs, style = ui.timer_size:Get(), ui.timer_style:Get()
 	local bg = style == 1 and Color(18, 19, 23, 255) or H.panel_theme().main_background
@@ -16575,7 +16784,16 @@ function H.timer_badge(key, text, sample, x, y, accent, anchor, badge_icon)
 	local fill = Color(bg.r, bg.g, bg.b, opacity)
 	local ts = H.text_size(R.font_b, fs, text)
 	local spell = badge_icon ~= nil or style ~= 2 and (key == "fld" or key == "spk")
-	local inset = spell and fs + 4 or 0
+	local icon, bind
+	if spell then
+		local path = badge_icon or (key == "fld" and "panorama/images/spellicons/arc_warden_magnetic_field_png.vtex_c" or "panorama/images/spellicons/arc_warden_spark_wraith_png.vtex_c")
+		icon = H.img(path)
+		if not icon then
+			local id = path:match("/spellicons/(arc_warden_[%w_]+)_png%.vtex_c$")
+			if id then bind = H.spell_key(id) end
+		end
+	end
+	local inset = icon and fs + 4 or bind and math.ceil(H.text_size(R.font_b, fs, bind).x) + 4 or 0
 	local w = math.max(math.ceil(ts.x), H.fixed_timer_w(key, R.font_b, fs, sample)) + (style == 2 and 8 or 12) + inset
 	local h = math.ceil(ts.y) + (style == 2 and 4 or 6)
 	local sw, sh = R.scr_w or 1920, R.scr_h or 1080
@@ -16589,15 +16807,6 @@ function H.timer_badge(key, text, sample, x, y, accent, anchor, badge_icon)
 		local ox = math.floor(H.clamp(x - w * 0.5, 2, sw - w - 2))
 		local oy = math.floor(H.clamp(y - (anchor == "lens" and h or anchor == "lock" and 0 or h * 0.5), 2, sh - h - 2))
 		x, y = H.timer_position(ox, oy, w, h)
-		if x ~= ox or y ~= oy then
-			local left = x < ox or (x == ox and ox > 4)
-			local rail = left and ox - 3 or ox + w + 3
-			local end_x = ((x < ox or (x == ox and not left)) and x + w or x)
-			local start_y, end_y = oy + h * 0.5, y + h * 0.5
-			if math.abs(x - ox) > w + 6 then rail = end_x + (left and 3 or -3) end
-			if start_y ~= end_y then Render.Line(Vec2(rail, start_y), Vec2(rail, end_y), H.panel_alpha(accent, 0.78), 1) end
-			Render.Line(Vec2(rail, end_y), Vec2(end_x, end_y), accent, 1)
-		end
 	end
 	x, y = math.floor(x), math.floor(y)
 	H.panel_fill(x, y, w, h, fill, 4)
@@ -16606,13 +16815,12 @@ function H.timer_badge(key, text, sample, x, y, accent, anchor, badge_icon)
 	else
 		Render.Rect(Vec2(x, y), Vec2(x + w, y + h), Color(accent.r, accent.g, accent.b, 230), 4, Enum.DrawFlags.RoundCornersAll, 1)
 	end
-	if spell then
-		local icon = H.img(badge_icon or (key == "fld" and "panorama/images/spellicons/arc_warden_magnetic_field_png.vtex_c" or "panorama/images/spellicons/arc_warden_spark_wraith_png.vtex_c"))
+	if icon or bind then
 		local iy = math.floor(y + (h - fs) * 0.5)
 		if icon then
 			Render.Image(icon, Vec2(x + 4, iy), Vec2(fs, fs), Color(255, 255, 255, 255), 3, Enum.DrawFlags.RoundCornersAll, Vec2(0, 0), Vec2(1, 1), 0)
 		else
-			Render.Text(R.font_b, fs, badge_icon and "R" or key == "fld" and "W" or "E", Vec2(x + 4, iy), ink)
+			Render.Text(R.font_b, fs, bind, Vec2(x + 4, iy), ink)
 		end
 	end
 	local tx, ty = math.floor(x + (w + inset - ts.x) * 0.5), math.floor(y + (h - ts.y) * 0.5)
@@ -16635,7 +16843,7 @@ function H.clone_badge(clone, now, theme, x, y, anchor)
 		local mode = state.clone_mode_str
 		local icon = "panorama/images/spellicons/arc_warden_tempest_double_png.vtex_c"
 		if mode == "AUTO FARM" then
-			icon = "panorama/images/items/hand_of_midas_png.vtex_c"
+			icon = "panorama/images/items/quelling_blade_png.vtex_c"
 		elseif mode == "DOUBLE FIELD" then
 			icon = "panorama/images/spellicons/arc_warden_magnetic_field_png.vtex_c"
 		elseif mode == "COMBO" then
@@ -16685,7 +16893,7 @@ function H.field_already_shown(fields, i)
 	return false
 end
 
-function H.draw_world_visuals(me, clone, now)
+function H.draw_world_visuals(me, clone, now, hide_hud)
 	H.ensure_render()
 	R.timer_count = 0
 	local hits = R.rune_spot_hits or {}
@@ -16702,12 +16910,13 @@ function H.draw_world_visuals(me, clone, now)
 		local show_fr = ui.vis_field_radius:Get()
 		local show_ft = (ui.vis_field_timer == nil) or ui.vis_field_timer:Get()
 		local fields = (show_fr or show_ft) and H.active_fields_list(now) or {}
+		local field_color = show_fr and H.panel_alpha(ui.vis_field_tint and ui.vis_field_tint:Get() and ui.vis_field_rgb:Get() or ac, 0.80)
 		for i = 1, #fields do
 			if not H.field_already_shown(fields, i) then
 				local f = fields[i]
 				local rem = math.max(0, (f.die_time or now) - now)
 				local pkey = "f_" .. tostring(f.ent and Entity.GetIndex(f.ent) or i)
-				if show_fr then H.draw_world_ring(f.x, f.y, f.z or 128, f.r or 300, H.panel_alpha(ac, 0.80), 1.5, f_fx, pkey, fid) end
+				if show_fr then H.draw_world_ring(f.x, f.y, f.z or 128, f.r or 300, field_color, 1.5, f_fx, pkey, fid) end
 				if show_ft then
 					local sc, vis = Render.WorldToScreen(Vector(f.x, f.y, f.z or 128))
 					if vis and sc then
@@ -16745,6 +16954,8 @@ function H.draw_world_visuals(me, clone, now)
 		for i = #ids, count + 1, -1 do ids[i] = nil end
 		if count > 1 and show_st and ui.timer_stack:Get() then table.sort(ids) end
 		local charging, armed
+		local spark_tint = show_sr and ui.vis_spark_tint and ui.vis_spark_tint:Get() and ui.vis_spark_rgb:Get()
+		local custom_ring = spark_tint and H.panel_alpha(spark_tint, 0.82)
 		for i = 1, count do
 			local sidx = ids[i]
 			local spk = state.sparks[sidx]
@@ -16758,7 +16969,7 @@ function H.draw_world_visuals(me, clone, now)
 					armed = armed or H.panel_alpha(ac, 0.68)
 					col = armed
 				end
-				if show_sr then H.draw_world_ring(spk.x, spk.y, spk.z or 128, spk.r or 375, col, 1.35, s_fx, "sp_" .. tostring(sidx), fid) end
+				if show_sr then H.draw_world_ring(spk.x, spk.y, spk.z or 128, spk.r or 375, custom_ring or col, 1.35, s_fx, "sp_" .. tostring(sidx), fid) end
 				if show_st then
 					local sc, vis = Render.WorldToScreen(Vector(spk.x, spk.y, spk.z or 128))
 					if vis and sc then
@@ -16784,6 +16995,7 @@ function H.draw_world_visuals(me, clone, now)
 			local show_line = guide and ui.vis_rune_line:Get()
 			local show_icon = guide and ui.vis_rune_icon:Get()
 			local r_fx = H.resolve_ring_fx(ui.vis_rune_fx)
+			local rune_tint = show_rings and ui.vis_rune_tint and ui.vis_rune_tint:Get() and ui.vis_rune_rgb:Get()
 			local mx, my
 			if show_icon then mx, my = Input.GetCursorPos() end
 			local spots = H.update_rune_memory(me, now) or {}
@@ -16804,7 +17016,7 @@ function H.draw_world_visuals(me, clone, now)
 						end
 						if show_rings then
 							local r_pk = pt.idx and ("rn_live_" .. pt.idx) or "rn_" .. tostring(math.floor(pt.x)) .. "_" .. tostring(math.floor(pt.y))
-							H.draw_world_ring(pt.x, pt.y, (pt.z or 128) + 8, pull_r, r_col, 1.35, ((not pt.live and r_fx >= 4) and 2 or r_fx), r_pk, fid)
+							H.draw_world_ring(pt.x, pt.y, (pt.z or 128) + 8, pull_r, rune_tint and H.panel_alpha(rune_tint, pt.live and 0.80 or 0.43) or r_col, 1.35, ((not pt.live and r_fx >= 4 and r_fx <= 12) and 2 or r_fx), r_pk, fid)
 						end
 						if pt.live and (show_line or show_icon) and d_mr > 140 and d_mr <= pull_r + cr - 65 then
 							local dx, dy = pt.x - mp.x, pt.y - mp.y
@@ -16844,7 +17056,13 @@ function H.draw_world_visuals(me, clone, now)
 									if cooldown then
 										Render.Text(R.font_b, 11, cooldown, Vec2(math.floor(sx - cd_size.x * 0.5), math.floor(sy - cd_size.y * 0.5)), Color(255, 255, 255, 255))
 									elseif not field_icon then
-										Render.Text(R.font_b, 11, "W", Vec2(sx - 5, sy - 6), H.timer_ink(bg))
+											local label = H.spell_key("arc_warden_magnetic_field", me) or "MF"
+											local size = H.text_size(R.font_b, 11, label)
+											if size.x > hs * 2 - 4 then
+												label = "MF"
+												size = H.text_size(R.font_b, 11, label)
+											end
+											Render.Text(R.font_b, 11, label, Vec2(math.floor(sx - size.x * 0.5), math.floor(sy - size.y * 0.5)), H.timer_ink(bg))
 									end
 									Render.Rect(Vec2(sx - hs, sy - hs), Vec2(sx + hs, sy + hs), hov and ac or r_col, 6, Enum.DrawFlags.RoundCornersAll, hov and 1.5 or 1.1)
 									if allow_click then
@@ -16899,7 +17117,7 @@ function H.draw_world_visuals(me, clone, now)
 		end
 	end
 
-	if ui.vis_clone_head and ui.vis_clone_head:Get() and ui.clone_above:Get() and clone and Entity.IsNPC(clone) and Entity.IsAlive(clone) then
+	if not hide_hud and ui.vis_clone_head and ui.vis_clone_head:Get() and ui.clone_above:Get() and clone and Entity.IsNPC(clone) and Entity.IsAlive(clone) then
 		local cp = H.get_pos(clone)
 		if cp then
 			local height = NPC.GetHealthBarOffset and NPC.GetHealthBarOffset(clone, true) or 0
@@ -16941,7 +17159,7 @@ function H.draw_rune_cursor()
 	local rune = al and ui.vis_rune_remind:Get() and ui.rune_cursor:Get()
 	local clone = ui.vis_clone_head and ui.vis_clone_head:Get() and ui.clone_cursor:Get() and state.clone_ref
 	if not rune and not clone then return end
-	if Menu and Menu.Opened and Menu.Opened() then return end
+	if ui.hide_under_menu:Get() and Menu and Menu.Opened and Menu.Opened() then return end
 	if Input.IsInputCaptured() or (Input.IsPopupOpen and Input.IsPopupOpen()) then return end
 	local now = GameRules.GetGameTime()
 	local sec = rune and (al.spawn_at and math.ceil(al.spawn_at - now) or al.sec) or 0
@@ -17081,10 +17299,9 @@ function H.refresh_inv_rects(scr, now)
 	end
 end
 
-function H.draw_inventory_badges(me, clone, scr, now)
+function H.draw_inventory_badges(me, clone, scr, now, passive)
 	R.inv_hits = {}
 	if not (ui.inv_badges and ui.inv_badges:Get()) then return end
-	if Menu and type(Menu.Opened) == "function" and Menu.Opened() then return end
 	local hud_u = H.selected_hud_unit(me, clone)
 	if not hud_u then return end
 	H.ensure_render()
@@ -17101,10 +17318,7 @@ function H.draw_inventory_badges(me, clone, scr, now)
 			local it = NPC.GetItemByIndex(hud_u, slot)
 			if it then
 				local inm = Ability.GetName(it) or ""
-				local info = (inm == "item_hand_of_midas" and clone and hud_u == clone)
-					and { w = "auto_midas_clone" }
-					or K.HUD_INV_ITEMS[inm]
-				if inm == "item_hand_of_midas" and ui.midas_external:Get() then info = nil end
+				local info = K.HUD_INV_ITEMS[inm]
 				if info and ui[info.w] then
 					local is_on = false
 					if info.blink then
@@ -17158,14 +17372,14 @@ function H.draw_inventory_badges(me, clone, scr, now)
 				hw = math.min(b.x + b.w - hx, bw + 4)
 				hh = math.min(b.y + b.h - hy, bh + 4)
 			end
-			local hov = (not ctrl_req or ctrl_down) and (mx >= hx and mx <= hx + hw and my >= hy and my <= hy + hh)
+			local hov = not passive and (not ctrl_req or ctrl_down) and (mx >= hx and mx <= hx + hw and my >= hy and my <= hy + hh)
 			H.panel_fill(bx, by, bw, bh, H.panel_alpha(th.main_background, 0.92), 3)
 			if is_on then
 				H.panel_fill(bx, by, bw, bh, H.panel_alpha(accent, 0.16), 3)
 			end
 			Render.Rect(Vec2(bx, by), Vec2(bx + bw, by + bh), hov and accent or (is_on and H.panel_alpha(accent, 0.58) or th.outline), 3, Enum.DrawFlags.RoundCornersAll, 1.0)
 			Render.Text(R.font_b, fsz, lbl, Vec2(bx + math.floor((bw - tsz.x) * 0.5), by + math.floor((bh - tsz.y) * 0.5)), is_on and accent or th.primary_widgets_text)
-			if not ctrl_req or ctrl_down then
+			if not passive and (not ctrl_req or ctrl_down) then
 				R.inv_hits[#R.inv_hits + 1] = { x = hx, y = hy, w = hw, h = hh, slot = slot, info = info, unit = hud_u, item_nm = entry.item_nm }
 			end
 		end
@@ -17199,7 +17413,7 @@ function H.toggle_blink_badge(mode)
 	return items:Get(id) == true and mode:Get() ~= 3
 end
 
-function H.inv_badges_on_key(data)
+function H.inv_badges_on_key(data, in_menu)
 	if not state.is_hero_active or not data then return true end
 	if not (ui.inv_badges and ui.inv_badges:Get()) then return true end
 	if data.key ~= Enum.ButtonCode.KEY_MOUSE1 then return true end
@@ -17213,7 +17427,7 @@ function H.inv_badges_on_key(data)
 	end
 	if data.event ~= Enum.EKeyEvent.EKeyEvent_KEY_DOWN then return true end
 	if Input.IsInputCaptured() then return true end
-	if Menu and type(Menu.Opened) == "function" and Menu.Opened() then return true end
+	if not in_menu and Menu and type(Menu.Opened) == "function" and Menu.Opened() then return true end
 	if ui.inv_ctrl and ui.inv_ctrl:Get() and not H.ctrl_held() then return true end
 	local hits = R.inv_hits or {}
 	if #hits == 0 then return true end
@@ -17227,7 +17441,6 @@ function H.inv_badges_on_key(data)
 			local cur_it = (cur_u and h.slot ~= nil) and NPC.GetItemByIndex(cur_u, h.slot) or nil
 			local cur_nm = cur_it and (Ability.GetName(cur_it) or "") or ""
 			if cur_u ~= nil and cur_u == h.unit and cur_nm == h.item_nm then
-				if cur_nm == "item_hand_of_midas" and ui.midas_external:Get() then return true end
 				local clk = os.clock()
 				local wkey = h.info.item or h.info.w
 				local same_w = (R.inv_last_w == wkey)
@@ -17287,7 +17500,7 @@ function H.inv_badges_on_key(data)
 end
 
 function H.hud_editing()
-	return ui.hud_edit:Get() and Menu and Menu.Opened and Menu.Opened()
+	return ui.hud_edit:Get() and not ui.hide_under_menu:Get() and Menu and Menu.Opened and Menu.Opened()
 end
 
 function H.kb_default_pos(cp, scr, w, h)
@@ -17333,21 +17546,65 @@ function H.hud_place_axis(name, widget, key, span)
 	end
 end
 
-function H.hud_menu_drag()
-	if not H.hud_editing() or not H.ctrl_held() or Input.IsInputCaptured()
-		or (Input.IsPopupOpen and Input.IsPopupOpen()) then return true end
-	local mx, my = Input.GetCursorPos()
+function H.hud_menu_area(mx, my)
+	if Input.IsInputCaptured() or (Input.IsPopupOpen and Input.IsPopupOpen()) then return false end
+	if not Menu.Pos or not Menu.Size then return false end
 	local pos, size = Menu.Pos(), Menu.Size()
-	if not pos or not size then return true end
-	if mx >= pos.x and mx <= pos.x + size.x and my >= pos.y and my <= pos.y + size.y then return true end
-	for _, id in ipairs({ "kb", "cpanel" }) do
-		local r = state.hud[id .. "_rect"]
-		if r and mx >= r.x and mx <= r.x + r.w and my >= r.y and my <= r.y + r.h then
-			state.hud[id .. "_drag"] = { ox = mx - r.x, oy = my - r.y, editing = true }
-			return false
-		end
+	if not pos or not size or size.x <= 0 or size.y <= 0 then return false end
+	return mx < pos.x or mx > pos.x + size.x or my < pos.y or my > pos.y + size.y
+end
+
+function H.hud_menu_drag(data)
+	local mx, my = Input.GetCursorPos()
+	local allowed = not ui.hide_under_menu:Get() and H.hud_menu_area(mx, my)
+	local edit = H.hud_editing()
+	if data.event == Enum.EKeyEvent.EKeyEvent_KEY_UP then
+		local press = R.toast_press
+		if not press or press.key ~= data.key then return true end
+		if allowed and not edit then return H.toasts_on_key(data) end
+		R.toast_press = nil
+		return false
+	end
+	if not allowed or data.event ~= Enum.EKeyEvent.EKeyEvent_KEY_DOWN then return true end
+	if not edit and H.toasts_on_key(data) == false then return false end
+	if data.key ~= Enum.ButtonCode.KEY_MOUSE1 then return true end
+	if not edit and H.inv_badges_on_key(data, true) == false then return false end
+	local hud = state.hud
+	local kb = hud.kb_rect
+	if H.hud_contains(kb, mx, my) then
+		hud.kb_drag = { ox = mx - kb.x, oy = my - kb.y, editing = edit, menu = true }
+		return false
+	end
+	if not edit then return H.clone_panel_on_key(data, true) end
+	local r = hud.cpanel_rect
+	if H.hud_contains(r, mx, my) then
+		hud.cpanel_drag = { ox = mx - r.x, oy = my - r.y, editing = true, menu = true }
+		return false
 	end
 	return true
+end
+
+function H.poll_panel_input(open)
+	local hud = state.hud
+	if not open then
+		hud.menu_lmb = nil
+		if hud.menu_press and not Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true) then
+			hud.menu_press, hud.cpanel_btn_down, R.inv_swallow_up = nil, false, false
+			if R.toast_press and R.toast_press.key == Enum.ButtonCode.KEY_MOUSE1 then R.toast_press = nil end
+		end
+		return
+	end
+	local down = Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true)
+	if down and hud.menu_lmb == false and not hud.menu_press then
+		local data = { key = Enum.ButtonCode.KEY_MOUSE1, event = Enum.EKeyEvent.EKeyEvent_KEY_DOWN }
+		hud.menu_press = H.hud_menu_drag(data) == false
+	elseif not down and hud.menu_lmb then
+		if hud.menu_press then
+			H.hud_menu_drag({ key = Enum.ButtonCode.KEY_MOUSE1, event = Enum.EKeyEvent.EKeyEvent_KEY_UP })
+		end
+		hud.menu_press, hud.cpanel_btn_down, R.inv_swallow_up = nil, false, false
+	end
+	hud.menu_lmb = down
 end
 
 function H.clone_slot_bounds(s, bar_w, gap)
@@ -17489,7 +17746,7 @@ function H.draw_clone_panel(me, clone, scr, now)
 		state.hud.cpanel_x_percent, state.hud.cpanel_y_percent = nil, nil
 	end
 	if state.hud.cpanel_drag then
-		if (not state.hud.cpanel_drag.editing or H.hud_editing()) and Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true) then
+		if (not state.hud.cpanel_drag.editing or H.hud_editing()) and (not state.hud.cpanel_drag.menu or Menu.Opened()) and Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true) then
 			local mx, my = Input.GetCursorPos()
 			state.hud.cpanel_x = H.clamp(mx - state.hud.cpanel_drag.ox, 6, scr.x - w - 6)
 			state.hud.cpanel_y = H.clamp(my - state.hud.cpanel_drag.oy, 6, scr.y - (h + extra_h) - 6)
@@ -17506,8 +17763,9 @@ function H.draw_clone_panel(me, clone, scr, now)
 	state.hud.cpanel_rect = panel
 	H.panel_frame(px, py, w, h, theme, theme.main_background, 7, 0.96, false)
 	local mx_c, my_c = Input.GetCursorPos()
-	local interactive = not state.hud.cpanel_drag and not (Menu and Menu.Opened and Menu.Opened())
+	local interactive = not state.hud.cpanel_drag and not H.hud_editing()
 		and not Input.IsInputCaptured() and not (Input.IsPopupOpen and Input.IsPopupOpen())
+		and (not (Menu and Menu.Opened and Menu.Opened()) or H.hud_menu_area(mx_c, my_c))
 	local tx, top_y = px + pad + ic_sz + col_gap, py + pad
 	local right = px + w - pad
 	local room = right - tx
@@ -17545,7 +17803,15 @@ function H.draw_clone_panel(me, clone, scr, now)
 		H.text_size(R.font_b, f_sm, L("arc_hud_mode_farm_on")).x, H.text_size(R.font_b, f_sm, L("arc_hud_farm_pause")).x)
 	local fm_pw = math.min(math.floor(room * 0.45), math.ceil(fm_w) + 2 * inset)
 	local fm_x, fm_y = right - fm_pw, top_y + head_h - fm_ph
-	local sub, sub_font, sub_sz = fit_label(sub_t, f_ttl, fm_x - tx - col_gap)
+	local sub_room = fm_x - tx - col_gap
+	if not cl_alive then
+		local bind = H.spell_key("arc_warden_tempest_double", me)
+		if bind then
+			local caption = "[" .. bind .. "] " .. sub_t
+			if H.text_size(R.font_b, 7.5, caption).x <= sub_room then sub_t = caption end
+		end
+	end
+	local sub, sub_font, sub_sz = fit_label(sub_t, f_ttl, sub_room)
 	Render.Text(R.font_b, sub_font, sub, Vec2(tx, fm_y + math.floor((fm_ph - sub_sz.y) * 0.5)), sub_col)
 	do
 		local fm_t, fm_font, fm_sz = fit_label(fm_lbl, f_sm, fm_pw - 2 * inset)
@@ -17651,11 +17917,12 @@ function H.draw_clone_panel(me, clone, scr, now)
 		if t_hov then
 			Render.Rect(Vec2(px, ty), Vec2(px + w, ty + fd_tog_h), H.panel_alpha(theme.primary, 0.72), 5, Enum.DrawFlags.RoundCornersAll, 1)
 		end
-		local chev = state.hud.farm_drawer_open and "-" or "+"
-		local c_sz = H.text_size(R.font_b, f_ttl, chev)
+		local arm = math.max(3, math.floor(4 * sc + 0.5))
+		local mid_x, mid_y = right - arm - 1, math.floor(ty + fd_tog_h * 0.5)
+		local stroke = math.max(1, math.floor(1.5 * sc + 0.5))
 		local route = L("arc_hud_fd_route")
 		local label_sz = H.text_size(R.font_b, f_sm, route)
-		local route_right = right - c_sz.x - col_gap
+		local route_right = right - (arm * 2 + 2) - col_gap
 		local summary_w = route_right - bar_x
 		local show_title = label_sz.x + col_gap + H.text_size(R.font_b, f_sm, sum_t).x <= summary_w
 		if show_title then
@@ -17664,7 +17931,10 @@ function H.draw_clone_panel(me, clone, scr, now)
 		end
 		local summary, sf, ss = fit_label(sum_t, f_sm, summary_w)
 		Render.Text(R.font_b, sf, summary, Vec2(show_title and (route_right - ss.x) or bar_x, ty + math.floor((fd_tog_h - ss.y) * 0.5)), theme.active_widgets_text)
-		Render.Text(R.font_b, f_ttl, chev, Vec2(right - c_sz.x, ty + math.floor((fd_tog_h - c_sz.y) * 0.5)), theme.primary)
+		Render.Line(Vec2(mid_x - arm, mid_y), Vec2(mid_x + arm, mid_y), theme.primary, stroke)
+		if not state.hud.farm_drawer_open then
+			Render.Line(Vec2(mid_x, mid_y - arm), Vec2(mid_x, mid_y + arm), theme.primary, stroke)
+		end
 		local toggler = state.hud.cpanel_fd_tog_rect or {}
 		toggler.x, toggler.y, toggler.w, toggler.h = px, ty, w, fd_tog_h
 		state.hud.cpanel_fd_tog_rect = toggler
@@ -17838,10 +18108,13 @@ function H.refresh_kb_entries(now)
 	local lang = localization.GetLanguage()
 	local icons = ui.kb_icons:Get()
 	local hero_mode, clone_mode = ui.combo_key_mode:Get(), ui.clone_key_mode:Get()
-	if R.kb_entries and R.kb_lang == lang and R.kb_hero_mode == hero_mode and R.kb_clone_mode == clone_mode and R.kb_icons == icons and R.kb_ext == ui.kb_umbrella:Get() and (now - (R.kb_entries_at or -999)) < 0.25 and now >= (R.kb_entries_at or 0) then
+	local spells = ui.kb_spells and ui.kb_spells:Get()
+	local hero = spells and Heroes and Heroes.GetLocal and Heroes.GetLocal()
+	if R.kb_entries and R.kb_spells == spells and R.kb_spell_hero == hero and R.kb_lang == lang and R.kb_hero_mode == hero_mode and R.kb_clone_mode == clone_mode and R.kb_icons == icons and R.kb_ext == ui.kb_umbrella:Get() and (now - (R.kb_entries_at or -999)) < 0.25 and now >= (R.kb_entries_at or 0) then
 		return R.kb_entries
 	end
 	R.kb_entries_at = now
+	R.kb_spells, R.kb_spell_hero = spells, hero
 	R.kb_lang, R.kb_icons = lang, icons
 	R.kb_hero_mode, R.kb_clone_mode = hero_mode, clone_mode
 	R.kb_ext = ui.kb_umbrella:Get()
@@ -17855,9 +18128,21 @@ function H.refresh_kb_entries(now)
 	add("combo", L("arc_k_combo"), ui.combo_key, "arc", hero_mode == 1 and "capture" or "hold", "panorama/images/heroes/icons/npc_dota_hero_arc_warden_png.vtex_c")
 	add("cl_combo", L("arc_k_clone"), ui.clone_combo_key, "arc", clone_mode == 1 and "toggle" or "hold", "panorama/images/spellicons/arc_warden_tempest_double_png.vtex_c")
 	add("dfield", L("arc_k_field"), ui.dfield_key, "arc", "hold", "panorama/images/spellicons/arc_warden_magnetic_field_png.vtex_c")
-	add("farm", L("arc_k_farm"), ui.farm_key, "arc", "toggle", "panorama/images/items/hand_of_midas_png.vtex_c")
+	add("farm", L("arc_k_farm"), ui.farm_key, "arc", "toggle", "panorama/images/items/quelling_blade_png.vtex_c")
 	add("save", L("arc_k_save"), ui.save_me_key, "arc", "hold", "panorama/images/items/sphere_png.vtex_c")
 	add("epush", L("arc_k_retreat"), ui.escape_push_key, "arc", "hold", "panorama/images/items/hurricane_pike_png.vtex_c")
+	if hero then
+		local function spell(id, name)
+			local keys = H.spell_key(id, hero)
+			if not keys then return end
+			local icon = icons and H.img("panorama/images/spellicons/" .. id .. "_png.vtex_c") or nil
+			list[#list + 1] = { id = id, label = name, icon = icon, keys = keys, sec = "spell", mode = "spell" }
+		end
+		spell("arc_warden_flux", "Flux")
+		spell("arc_warden_magnetic_field", "Magnetic Field")
+		spell("arc_warden_spark_wraith", "Spark Wraith")
+		spell("arc_warden_tempest_double", "Tempest Double")
+	end
 	if ui.kb_umbrella and ui.kb_umbrella:Get() then
 		local umb = H.probe_umbrella_binds(now)
 		for i = 1, #umb do
@@ -17888,7 +18173,7 @@ function H.draw_keybinds_panel(scr, now)
 		local e = entries[i]
 		local is_tog = (e.mode == "toggle")
 		local is_cap = (e.mode == "capture")
-		local down = (not captured) and type(e.w.IsDown) == "function" and (e.w:IsDown() == true)
+		local down = e.w and (not captured) and type(e.w.IsDown) == "function" and (e.w:IsDown() == true)
 		local tog = is_tog and type(e.w.IsToggled) == "function" and (e.w:IsToggled() == true)
 		local active
 		if is_cap then
@@ -17922,11 +18207,7 @@ function H.draw_keybinds_panel(scr, now)
 	local f_ttl = math.max(10, 12 * sc)
 	local f_row = math.max(10, 11 * sc)
 	local f_sm = math.max(8, 10 * sc)
-	local has_arc, has_umb = false, false
-	for i = 1, #rows do
-		if rows[i].sec == "umb" then has_umb = true else has_arc = true end
-	end
-	local show_secs = has_arc and has_umb
+	local show_secs = #rows > 0 and (rows[1].sec == "spell" or rows[1].sec ~= rows[#rows].sec)
 	local icon_size = math.max(12, math.floor(14 * sc + 0.5))
 	local gutter = ui.kb_icons:Get() and (icon_size + math.floor(5 * sc)) or 0
 	local max_w = math.min(math.floor(325 * sc + 0.5), math.max(80, scr.x - 12))
@@ -17944,7 +18225,7 @@ function H.draw_keybinds_panel(scr, now)
 			r.key_text = H.fit_text(R.font_b, f_sm, r.keys, r.kw - 4)
 			r.key_size = H.text_size(R.font_b, f_sm, r.key_text)
 		end
-		local need = pad * 2 + 17 + (r.sec == "arc" and gutter or 0) + r.label_width + r.kw
+		local need = pad * 2 + 17 + (r.sec ~= "umb" and gutter or 0) + r.label_width + r.kw
 		local extra = show_mode and r.mode_size and r.mode_size.x + hint_pad * 2 or 0
 		r.hint_width = need + extra <= max_w and extra or 0
 		req_w = math.max(req_w, need + r.hint_width)
@@ -17997,7 +18278,7 @@ function H.draw_keybinds_panel(scr, now)
 	end
 	if state.hud.kb_drag then
 		state.hud.kb_auto_place = false
-		if (not state.hud.kb_drag.editing or H.hud_editing()) and Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true) then
+		if (not state.hud.kb_drag.editing or H.hud_editing()) and (not state.hud.kb_drag.menu or Menu.Opened()) and Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true) then
 			local mx, my = Input.GetCursorPos()
 			state.hud.kb_x = H.clamp(mx - state.hud.kb_drag.ox, 6, scr.x - w - 6)
 			state.hud.kb_y = H.clamp(my - state.hud.kb_drag.oy, 6, scr.y - h - 6)
@@ -18040,7 +18321,7 @@ function H.draw_keybinds_panel(scr, now)
 		local r = rows[i]
 		if show_secs and r.sec ~= prev_s then
 			if i > 1 then cy = cy + row_gap end
-			local sl = (r.sec == "umb") and L("arc_kb_sec_umb") or L("arc_kb_sec_arc")
+			local sl = r.sec == "spell" and L("arc_kb_sec_spells") or r.sec == "umb" and L("arc_kb_sec_umb") or L("arc_kb_sec_arc")
 			Render.Text(R.font_b, f_sm, sl, Vec2(px + pad, cy + 2), theme.section_group_text)
 			cy = cy + sec_h + row_gap
 			prev_s = r.sec
@@ -18062,7 +18343,7 @@ function H.draw_keybinds_panel(scr, now)
 		local key, kts = r.key_text, r.key_size
 		Render.Text(R.font_b, f_sm, key, Vec2(kx + (r.kw - kts.x) * 0.5, ky + (kh - kts.y) * 0.5), H.panel_lerp_col(theme.primary_widgets_text, theme.active_widgets_text, r.anim, 1))
 		local lx = rx + 9
-		if r.sec == "arc" and gutter > 0 then
+		if r.sec ~= "umb" and gutter > 0 then
 			if r.icon then
 				Render.Image(r.icon, Vec2(lx, cy + (row_h - icon_size) * 0.5), Vec2(icon_size, icon_size), Color(255, 255, 255, math.floor(195 + 60 * r.anim)), 3, Enum.DrawFlags.RoundCornersAll, Vec2(0, 0), Vec2(1, 1), 0)
 			end
@@ -18103,7 +18384,7 @@ function H.kb_panel_on_key(data)
 	return true
 end
 
-function H.clone_panel_on_key(data)
+function H.clone_panel_on_key(data, in_menu)
 	local r = state.hud.cpanel_rect
 	if not data or data.key ~= Enum.ButtonCode.KEY_MOUSE1 then return true end
 	if data.event == Enum.EKeyEvent.EKeyEvent_KEY_UP then
@@ -18116,7 +18397,7 @@ function H.clone_panel_on_key(data)
 	if data.event ~= Enum.EKeyEvent.EKeyEvent_KEY_DOWN then return true end
 	if state.hud.cpanel_btn_down then return false end
 	if not (ui.clone_panel and ui.clone_panel:Get()) or Input.IsInputCaptured() or (Input.IsPopupOpen and Input.IsPopupOpen())
-		or (Menu and type(Menu.Opened) == "function" and Menu.Opened()) then
+		or (not in_menu and Menu and type(Menu.Opened) == "function" and Menu.Opened()) then
 		return true
 	end
 	local clk = os.clock()
@@ -18222,8 +18503,8 @@ function H.clone_panel_on_key(data)
 			state.hud.cpanel_click_at = clk
 			return false
 		end
-		if H.can_drag_hud() then
-			state.hud.cpanel_drag = { ox = mx - r.x, oy = my - r.y }
+		if in_menu or H.can_drag_hud() then
+			state.hud.cpanel_drag = { ox = mx - r.x, oy = my - r.y, menu = in_menu }
 			state.hud.cpanel_click_at = clk
 			return false
 		end
@@ -18245,6 +18526,7 @@ function script.OnUpdate()
 	local me = Heroes.GetLocal()
 	if not me then
 		if state.is_hero_active then H.reset_match_state() end
+		H.sync_hero_binds(nil)
 		return
 	end
 	local is_arc = (NPC.GetUnitName(me) == K.HERO_NAME)
@@ -18334,6 +18616,7 @@ function script.OnUpdate()
 	if not clone then state.clone_manual_until = 0 end
 	state.clone_ref = clone
 	if clone then
+		state.last_double_ref = clone
 		local cidx = Entity.GetIndex(clone)
 		if state.clone_born_idx ~= cidx or state.clone_born_ref ~= clone then
 			state.clone_manual_until = 0
@@ -18370,6 +18653,9 @@ function script.OnUpdate()
 		state.visual_target, state.combat.target, state.capture = nil, nil, nil
 		state.was_in_combo, state.td_window = false, nil
 		state.clone_mode_str = "DEAD"
+		state.bg_mode = true
+		H.tick_idle_manta_illusions(me, nil, now, false)
+		state.bg_mode = false
 		return
 	end
 
@@ -18416,7 +18702,7 @@ function H.draw_hud_hint(scr, clk, clone)
 			local row = R.kb_visible[i]
 			if row and my >= row.y and my < row.y + row.h then
 				id, line = row.id, row.label .. "  ·  " .. row.keys
-				note = row.mode == "toggle" and L("arc_hint_toggle") or (row.mode == "capture" and L("arc_hint_capture") or L("arc_hint_hold"))
+				note = row.mode == "spell" and L("arc_hint_spell") or row.mode == "toggle" and L("arc_hint_toggle") or (row.mode == "capture" and L("arc_hint_capture") or L("arc_hint_hold"))
 				break
 			end
 		end
@@ -18455,19 +18741,33 @@ function script.OnDraw()
 	R.panel_dt = H.clamp(now_clk - (R.panel_time or now_clk), 0.001, 0.08)
 	R.panel_time = now_clk
 	local cl = (state.clone_ref and Entity.IsNPC(state.clone_ref) and Entity.IsAlive(state.clone_ref)) and state.clone_ref or nil
-	H.draw_world_visuals(me, cl, now)
-	if Menu and Menu.Opened and Menu.Opened() then R.hover_id = nil end
-	if ui.hide_under_menu:Get() and Menu and Menu.Opened and Menu.Opened() and not H.hud_editing() then
-		state.hud.cpanel_drag, state.hud.kb_drag = nil, nil
-		state.hud.cpanel_x_percent, state.hud.cpanel_y_percent = nil, nil
-		state.hud.kb_x_percent, state.hud.kb_y_percent = nil, nil
-		state.hud.kb_rect = nil
-		state.hud.cpanel_rect = nil
-		state.hud.cpanel_farm_rect = nil
-		state.hud.cpanel_fd_tog_rect = nil
-		state.hud.cpanel_fd_rect = nil
-		state.hud.cpanel_fd_btns = nil
-		R.inv_hits = {}
+	local menu_open = Menu and Menu.Opened and Menu.Opened()
+	local hide_hud = menu_open and ui.hide_under_menu:Get()
+	H.draw_world_visuals(me, cl, now, hide_hud)
+	H.poll_panel_input(menu_open)
+	if menu_open then R.hover_id = nil end
+	if hide_hud then
+		R.toast_press, R.inv_swallow_up = nil, false
+		local hud = state.hud
+		if hud.cpanel_drag and hud.cpanel_x and hud.cpanel_y then
+			H.upd_kv_set("hud_cp_x", tostring(math.floor(hud.cpanel_x)))
+			H.upd_kv_set("hud_cp_y", tostring(math.floor(hud.cpanel_y)))
+		end
+		if hud.kb_drag and hud.kb_x and hud.kb_y then
+			H.upd_kv_set("hud_kb_x", tostring(math.floor(hud.kb_x)))
+			H.upd_kv_set("hud_kb_y", tostring(math.floor(hud.kb_y)))
+		end
+		hud.cpanel_drag, hud.kb_drag, hud.cpanel_btn_down = nil, nil, false
+		R.kb_drawn = 0
+		hud.cpanel_x_percent, hud.cpanel_y_percent = nil, nil
+		hud.kb_x_percent, hud.kb_y_percent = nil, nil
+		hud.kb_rect = nil
+		hud.cpanel_rect = nil
+		hud.cpanel_farm_rect = nil
+		hud.cpanel_fd_tog_rect = nil
+		hud.cpanel_fd_rect = nil
+		hud.cpanel_fd_btns = nil
+		if R.inv_hits and #R.inv_hits > 0 then R.inv_hits = {} end
 		for ti = 1, #state.toasts do
 			if state.toasts[ti] then state.toasts[ti].rect = nil end
 		end
@@ -18475,13 +18775,9 @@ function script.OnDraw()
 	end
 	H.draw_clone_panel(me, cl, scr, now)
 	H.draw_keybinds_panel(scr, now)
-	if H.hud_editing() then
-		R.inv_hits = {}
-		for _, t in ipairs(state.toasts) do t.rect = nil end
-		return
-	end
-	H.draw_inventory_badges(me, cl, scr, now)
-	H.draw_toasts(scr, now)
+	local passive = menu_open and (H.hud_editing() or not H.hud_menu_area(Input.GetCursorPos()))
+	H.draw_inventory_badges(me, cl, scr, now, passive)
+	H.draw_toasts(scr, now, passive)
 	H.draw_hud_hint(scr, now_clk, cl)
 end
 
@@ -18502,11 +18798,27 @@ end
 function script.OnKeyEvent(data)
 	if H.upd_on_key(data) == false then return false end
 	if state.is_hero_active and ui.enable:Get() then
+		if data and data.key == Enum.ButtonCode.KEY_MOUSE1 and data.event == Enum.EKeyEvent.EKeyEvent_KEY_UP
+			and state.hud.menu_press then
+			if Menu and Menu.Opened and Menu.Opened() then
+				H.hud_menu_drag(data)
+			elseif R.toast_press and R.toast_press.key == data.key then
+				R.toast_press = nil
+			end
+			state.hud.menu_lmb, state.hud.menu_press, state.hud.cpanel_btn_down, R.inv_swallow_up = false, nil, false, false
+			return false
+		end
 		if Menu and Menu.Opened and Menu.Opened() then
-			R.toast_press = nil
+			if data and data.key == Enum.ButtonCode.KEY_MOUSE2 then return H.hud_menu_drag(data) end
 			if data and data.key == Enum.ButtonCode.KEY_MOUSE1 then
-				if data.event == Enum.EKeyEvent.EKeyEvent_KEY_DOWN then return H.hud_menu_drag() end
+				if data.event == Enum.EKeyEvent.EKeyEvent_KEY_DOWN then
+					state.hud.menu_lmb = true
+					if state.hud.menu_press then return false end
+					state.hud.menu_press = H.hud_menu_drag(data) == false
+					return not state.hud.menu_press
+				end
 				if data.event == Enum.EKeyEvent.EKeyEvent_KEY_UP then
+					state.hud.menu_lmb = false
 					state.hud.cpanel_btn_down, R.inv_swallow_up, state.util.rune_spot_captured = false, false, false
 					if state.hud.cpanel_drag or state.hud.kb_drag then return false end
 				end
@@ -18876,8 +19188,57 @@ function script.OnGameEnd()
 	H.reset_match_state()
 end
 
+function H.migrate_threats()
+	local old = ui.legacy_threats
+	if not old then return end
+	ui.legacy_threats = nil
+	if not old.hook:Get() then ui.ai_spells:Set(K.blocker_ids[1], false) end
+	if not old.shots:Get() then
+		for i = 3, 5 do ui.ai_spells:Set(K.blocker_ids[i], false) end
+	end
+	local dir = old.roll:Get()
+	if dir == 0 then ui.ai_spells:Set(K.blocker_ids[2], false)
+	elseif dir > 1 and dir <= 3 and ui.ai_roll:Get() == 0 then ui.ai_roll:Set(dir - 1) end
+	H.upd_kv_set("mig_threats_v2", "1")
+end
+
+function H.migrate_controls()
+	local function restore(group)
+		for name, pair in pairs(group) do
+			local previous, target = pair[1]:Get(), ui[name]
+			if type(previous) == type(pair[2]) and previous ~= pair[2] and target:Get() == pair[2] then
+				target:Set(previous)
+			end
+		end
+	end
+	if ui.legacy_spark then
+		restore(ui.legacy_spark)
+		ui.legacy_spark = nil
+		H.upd_kv_set("mig_spark_menu", "1")
+	end
+	if not ui.legacy_controls then return end
+	restore(ui.legacy_controls)
+	if ui.farm_usage and ui.farm_spells then
+		local choices = {}
+		for _, id in ipairs(ui.farm_usage:List() or {}) do
+			local allowed = ui.farm_usage:Get(id) == true
+			if id == "arc_warden_magnetic_field" or id == "arc_warden_spark_wraith" then
+				allowed = allowed and ui.farm_spells:Get(id) == true
+			end
+			choices[#choices + 1] = { id = id, on = allowed }
+		end
+		H.cfg_apply_lists({ fu = choices })
+	end
+	ui.legacy_controls = nil
+	H.upd_kv_set("mig_controls_v2", "1")
+	refresh_disabled()
+end
+
 function script.OnScriptsLoaded()
 	H.upd_dedup_on_load()
+	H.migrate_controls()
+	H.migrate_threats()
+	H.sync_farm_tools()
 	H.cfg_init()
 	H.sync_combat_layout()
 	H.sync_td_icon(false)
@@ -18887,6 +19248,7 @@ function script.OnScriptsLoaded()
 		end
 		H.upd_kv_set("mig_bttf_101", "1")
 	end
+	refresh_disabled()
 	H.upd_refresh_ui()
 end
 
