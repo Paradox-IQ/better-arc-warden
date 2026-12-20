@@ -1,3 +1,18 @@
+[v1.2.0]
+ru:
+- Меню переработано в 4 вкладки (Герой, Клон, Панели и метки, Конфиги) с полностью раздельными настройками героя и клона, кнопкой копирования комбо и миграцией старых профилей.
+- Переработан двойной купол (режимы Сразу и По угрозе), обновлены профили Legit, Standard и Rage, исправлен порядок Hex и Orchid на общей цели. Старые коды AWP2 сохраняйте для отката.
+- Новый дизайн панели клона: компактные HP/MP, слоты с правильными пропорциями, раздельные заряды и КД, плавные анимации раскрытия маршрута и полная синхронизация с темой Umbrella.
+- Обновлены статус над клоном (портрет цели, индикатор фарма и фикс таймера на 24с), плашка у курсора с адаптацией к краям экрана и единая отрисовка 13 стилей колец в тумане.
+- Доработана панель клавиш (режим удержания Last Hit Helper), убраны боковые уведомления, фильтр условий, устаревший щит отражения и лишние стили; напоминания о рунах богатства выключены по умолчанию.
+- Отдельная благодарность flatixxx за доработку визуалов и помощь в тестировании обновления.
+en:
+- Rebuilt the menu into 4 tabs (Hero, Clone, Panels & Markers, Configs) with fully independent hero and clone settings, combo copy button and automatic migration of older profiles.
+- Reworked double Magnetic Field (Immediate and On Threat modes), updated Legit, Standard and Rage presets, and fixed Hex/Orchid ordering on a shared target. Keep old AWP2 codes for rollback.
+- Redesigned the clone panel with compact HP/MP bars, proper item proportions, separated charges and cooldowns, smooth route animations and automatic Umbrella theme sync with light/dark contrast.
+- Updated clone world status (target portrait, farm badge and 24s lifetime timer fix), smooth edge-aware cursor pill and unified 13-style ring rendering in fog of war.
+- Improved the hotkeys panel (Last Hit Helper hold mode), removed side toasts, item filter, retired reflection shield and deprecated styles, and disabled Bounty reminders by default.
+- Special thanks to flatixxx for working on the visuals and helping test this release.
 [v1.1.1]
 ru:
 - Исправлена блокировка редактирования всех шести биндов при смене героя и выходе в главное меню. Панель клона и уведомления читают реальные клавиши способностей из Dota 2.

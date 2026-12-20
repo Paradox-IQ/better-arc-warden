@@ -1,10 +1,10 @@
 # Better Arc Warden (`Arc Pro`)
 
-Better Arc Warden (Patch 7.42) for Umbrella Dota 2: dual-body Main + Clone combo, hybrid TTL-aware Auto-Farm & Split-Push, Bodyguard Blocker, Auto Rune Pull, customizable HUD, and built-in auto-updater.
+Better Arc Warden (Patch 7.42) for Umbrella Dota 2: 4-tab menu with fully independent Hero & Clone combat setups, hybrid TTL-aware Auto-Farm & Split-Push, Bodyguard Blocker, Auto Rune Pull, animated Umbrella-themed Clone HUD, and built-in auto-updater.
 
-Better Arc Warden (Патч 7.42) для Umbrella (Dota 2): комбо Мейн + Клон, гибридный Автофарм и Сплитпуш по TTL, Телохранитель, Авто-притяжка рун, настраиваемый HUD и встроенное автообновление.
+Better Arc Warden (Патч 7.42) для Umbrella (Dota 2): меню на 4 вкладки с полностью раздельными настройками Героя и Клона, гибридный Автофарм и Сплитпуш по TTL, Телохранитель, Авто-притяжка рун, анимированная панель клона с темой Umbrella и встроенное автообновление.
 
-Latest Version: **v1.1.1** (`820471` bytes, SHA-256 `4A31EA6A459E6A97B536E9124AE978153CE86AEE8E86C66FBB867EB1F25F29EB`)
+Latest Version: **v1.2.0** (`848612` bytes, SHA-256 `36CE70773453C03C3BC460A221D0B1E5F1085A8324FA738DAEDB078C90DBB35C`)
 
 ---
 
@@ -12,7 +12,7 @@ Latest Version: **v1.1.1** (`820471` bytes, SHA-256 `4A31EA6A459E6A97B536E9124AE
 
 | Resource | Link |
 | --- | --- |
-| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.1.1](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
+| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.0](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
 | **Raw Mirror / Зеркало (Raw)** | [GitHub Raw](https://raw.githubusercontent.com/Paradox-IQ/better-arc-warden/main/arc_pro.lua) |
 | **Feature Guide / Описание функций** | [Русский](FEATURES.md) \| [English](FEATURES_EN.md) |
 | **Changelog / История обновлений** | [CHANGELOG.md](CHANGELOG.md) |
@@ -21,14 +21,17 @@ Latest Version: **v1.1.1** (`820471` bytes, SHA-256 `4A31EA6A459E6A97B536E9124AE
 
 ## Quick Start / Быстрый старт
 
-- **Menu / Меню:** `Heroes -> Arc Pro`
+- **Menu / Меню:** `Heroes -> Arc Pro` (4 вкладки: **Герой**, **Клон**, **Панели и метки**, **Конфиги** / **Hero**, **Clone**, **Panels & Markers**, **Configs**)
 - **RU:** Обязательно **отключите встроенный скрипт Arc Warden** в Umbrella, чтобы не было конфликтов ордеров.
 - **EN:** Make sure to **disable Umbrella's built-in Arc Warden script** to avoid order conflicts.
+- **RU:** Встроенный Авто-Мидас удалён: за Midas отвечает исключительно Umbrella. Для фарма задайте режим на вкладке **Клон**.
+- **EN:** Built-in Auto Midas has been removed: Midas is managed solely by Umbrella. Configure farming on the **Clone** tab.
 
-- Для автоматического старта на фарм выберите **Поведение клона -> Автофарм**. В режиме "Сопровождать" клон остаётся у героя. Встроенный Авто-Мидас удалён: за Midas отвечает исключительно Umbrella.
-- For automatic farming, select **Clone Idle Behavior -> Auto Push and Farm**. Escort keeps the clone nearby. Built-in Auto Midas has been removed: Midas is managed solely by Umbrella.
+> **Config Rollback Warning / Важно про откат конфигов:**
+> - **RU:** Новые коды `AWP2` в `v1.2.0` включают все 8 списков (в том числе 3 отдельных списка клона). Релиз `v1.1.1` их не прочитает - **сохраните старые коды профилей на случай отката**.
+> - **EN:** New `AWP2` codes in `v1.2.0` include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - **save your old profile codes before upgrading if you may need to roll back**.
 
-> **Beta / Публичный тест (v1.1.1):**
+> **Beta / Публичный тест (v1.2.0):**
 > - **RU:** Скрипт всё ещё активно развивается - баги и странное поведение могут встречаться. Пожалуйста, сообщайте о любых проблемах в тему с клипом и логом (`debug.log` после выхода из Dota 2 или лог подробного режима из меню).
 > - **EN:** The script is still in active development - bugs and quirks may appear. Please report any issues with a clip and your `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 
@@ -38,14 +41,38 @@ Latest Version: **v1.1.1** (`820471` bytes, SHA-256 `4A31EA6A459E6A97B536E9124AE
 
 | Module / Модуль | Русский | English |
 | --- | --- | --- |
-| **Dual-Body Combo** | Мейн + Клон, Захват цели, 5 режимов таргета, Спарк с коридорным шагом, 6 режимов Bloodthorn под Hex, 2 режима Blade Mail, 19 нейтралок 7.42 | Main + Clone combo, Capture mode, 5 target modes, corridor-stagger Spark Wraith, 6 Bloodthorn-under-Hex modes, 2 Blade Mail modes, 19 Patch 7.42 neutrals |
-| **Auto-Farm & Push** | Волны + лес по TTL с лимитом обхода и разведкой тумана, умный ТП (защита чужих лайнов до 14/22 мин), осада вышек в куполе (клон и манта), деагро, бег параллельно крипам, панель маршрутов | Lane waves + TTL jungle with detour budget & fog camp scout, smart TP (early ally lane protection), Magnetic Field tower siege (Clone & Manta), de-aggro, parallel lane pathing, route drawer |
-| **Defense & Runes** | Телохранитель (единый выбор угроз по иконкам), умный двойной купол, Авто-Сейв, Прощальный дар, постоянная память рун, авто-притяжка рун и режим только подсказок | Bodyguard Blocker (unified threat selector), smart Double Field, Auto-Save, Before-Death Gift, persistent rune memory, Auto Rune Pull and guides-only mode |
-| **HUD & Updater** | Пресеты Standard / Legit / Rage, стили Жидкое стекло и Аура Арка, реальные клавиши Dota 2, бейджи `ВКЛ/ВЫКЛ`, Панель биндов, HUD клона, коды `AWP2`/`AWP1` и автообновление через 4 зеркала | Standard / Legit / Rage presets, Liquid Glass & Arc Aura styles, real Dota 2 hotkeys, `ON/OFF` inventory badges, Keybinds Panel, live Clone HUD, `AWP2`/`AWP1` share codes and 4-mirror auto-updater |
+| **4-Tab Menu & Split Combo** | Вкладки Герой / Клон / Панели и метки / Конфиги, полностью раздельные предметы и условия, копирование комбо героя на клона, двойной купол **Сразу / По угрозе** | Hero / Clone / Panels & Markers / Configs tabs, fully independent hero & clone items and conditions, one-click combo copy, double Field **Immediate / On threat** |
+| **Auto-Farm & Push** | Волны + лес по TTL с разведкой тумана, умный ТП, осада вышек в куполе (клон и манта), деагро, бег параллельно крипам, единый ряд из 7 пунктов фарма | Lane waves + TTL jungle with fog scout, smart TP, Magnetic Field tower siege (Clone & Manta), de-aggro, parallel lane pathing, unified 7-icon farm row |
+| **Defense & Runes** | Телохранитель (единый выбор угроз по иконкам), Авто-Сейв, Прощальный дар, постоянная память рун, авто-притяжка, напоминания о рунах богатства выключены по умолчанию | Bodyguard Blocker (unified threat icons), Auto-Save, Before-Death Gift, persistent rune memory, Auto Rune Pull, Bounty reminders off by default |
+| **HUD, Styles & Updater** | Новая анимированная панель клона с темой Umbrella (светлый/тёмный контраст), плашка у курсора, 3 стиля HUD, 13 стилей колец в тумане, `AWP2`/`AWP1` и 4 зеркала | Redesigned animated Clone panel with Umbrella theme sync (light/dark contrast), edge-aware cursor pill, 3 HUD styles, 13 ring styles in fog, `AWP2`/`AWP1` & 4 mirrors |
 
 ---
 
-## What's New in v1.1.1 / Что нового в v1.1.1
+## What's New in v1.2.0 / Что нового в v1.2.0
+
+### Русский
+- Меню переработано в 4 вкладки (Герой, Клон, Панели и метки, Конфиги) с полностью раздельными настройками героя и клона, кнопкой копирования комбо и миграцией старых профилей.
+- Переработан двойной купол (режимы Сразу и По угрозе), обновлены профили Legit, Standard и Rage, исправлен порядок Hex и Orchid на общей цели. Старые коды AWP2 сохраняйте для отката.
+- Новый дизайн панели клона: компактные HP/MP, слоты с правильными пропорциями, раздельные заряды и КД, плавные анимации раскрытия маршрута и полная синхронизация с темой Umbrella.
+- Обновлены статус над клоном (портрет цели, индикатор фарма и фикс таймера на 24с), плашка у курсора с адаптацией к краям экрана и единая отрисовка 13 стилей колец в тумане.
+- Доработана панель клавиш (режим удержания Last Hit Helper), убраны боковые уведомления, фильтр условий, устаревший щит отражения (Mirror Shield) и лишние стили (**Жидкое стекло**, **Аура Арка**); напоминания о рунах богатства выключены по умолчанию.
+- Отдельная благодарность **flatixxx** за доработку визуалов и помощь в тестировании обновления.
+
+*Удалённые/перенесённые элементы меню:* `arc_td_notify`, `arc_item_view`, `arc_guard_mirror`, `arc_farm_tools`, `arc_hud_toasts`, `arc_gear_toast`, `arc_toast_scale`, `arc_rune_card`.
+
+### English
+- Rebuilt the menu into 4 tabs (Hero, Clone, Panels & Markers, Configs) with fully independent hero and clone settings, combo copy button and automatic migration of older profiles.
+- Reworked double Magnetic Field (Immediate and On Threat modes), updated Legit, Standard and Rage presets, and fixed Hex/Orchid ordering on a shared target. Keep old AWP2 codes for rollback.
+- Redesigned the clone panel with compact HP/MP bars, proper item proportions, separated charges and cooldowns, smooth route animations and automatic Umbrella theme sync with light/dark contrast.
+- Updated clone world status (target portrait, farm badge and 24s lifetime timer fix), smooth edge-aware cursor pill and unified 13-style ring rendering in fog of war.
+- Improved the hotkeys panel (Last Hit Helper hold mode), removed side toasts, item filter, retired Mirror Shield and deprecated styles (**Liquid Glass**, **Arc Aura**), and disabled Bounty reminders by default.
+- Special thanks to **flatixxx** for working on the visuals and helping test this release.
+
+*Removed/moved menu entries:* `arc_td_notify`, `arc_item_view`, `arc_guard_mirror`, `arc_farm_tools`, `arc_hud_toasts`, `arc_gear_toast`, `arc_toast_scale`, `arc_rune_card`.
+
+---
+
+## Previous: v1.1.1
 
 ### Русский
 - Исправлена блокировка редактирования всех шести биндов при смене героя и выходе в главное меню. Панель клона и уведомления читают реальные клавиши способностей из Dota 2.
@@ -55,8 +82,6 @@ Latest Version: **v1.1.1** (`820471` bytes, SHA-256 `4A31EA6A459E6A97B536E9124AE
 - Добавлены стили HUD и колец Жидкое стекло и Аура Арка, раздельные цвета колец и обновлённые подсказки на русском и английском.
 - Исправлены иллюзии Манты после исчезновения клона: ложный обход, возврат к старой точке фарма и управление во время комбо героя. Улучшена совместимость старых профилей.
 
-*Удалённые ключи меню:* `arc_midas_external`, `arc_auto_midas_main`, `arc_auto_midas_clone` (Авто-Мидас удалён) и `arc_vis_rune_fog` (память рун теперь работает постоянно).
-
 ### English
 - Fixed all six keybinds locking after hero switches or returning to the main menu. The clone panel and alerts now read real Dota 2 ability hotkeys.
 - Added an optional Dota 2 ability keys section to the hotkeys panel. Simplified menu with an advanced mode, reworked BKB, Blink, Manta, Pike and Lotus settings, and unified threat blocking.
@@ -64,8 +89,6 @@ Latest Version: **v1.1.1** (`820471` bytes, SHA-256 `4A31EA6A459E6A97B536E9124AE
 - Fixed hiding HUD under the menu for panels, inventory badges, alerts and timers, along with panel dragging, farm route clicks and overlapping timer separation.
 - Added Liquid Glass and Arc Aura styles for HUD and rings, individual ring colors, and updated tooltips in English and Russian.
 - Fixed Manta illusions after the clone expires: false detours, returning to old farm spots and orders during hero combos. Improved compatibility with older profiles.
-
-*Removed menu keys:* `arc_midas_external`, `arc_auto_midas_main`, `arc_auto_midas_clone` (Auto Midas removed) and `arc_vis_rune_fog` (rune memory is now always enabled).
 
 ---
 
