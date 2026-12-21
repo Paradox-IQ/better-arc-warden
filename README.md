@@ -4,7 +4,7 @@ Better Arc Warden (Patch 7.42) for Umbrella Dota 2: 4-tab menu with fully indepe
 
 Better Arc Warden (Патч 7.42) для Umbrella (Dota 2): меню на 4 вкладки с полностью раздельными настройками Героя и Клона, гибридный Автофарм и Сплитпуш по TTL, Телохранитель, Авто-притяжка рун, анимированная панель клона с темой Umbrella и встроенное автообновление.
 
-Latest Version: **v1.2.1** (`849443` bytes, SHA-256 `69F1710316A9E2572BEC1EEA49E4118BC0AA4FD0F3D95CDC178E5AA3E869797D`)
+Latest Version: **v1.2.2** (`884679` bytes, SHA-256 `6676814F10D4A2E86FBF8FC8C628176793FC7DF6C49005B74DA9E205754DF403`)
 
 ---
 
@@ -12,7 +12,7 @@ Latest Version: **v1.2.1** (`849443` bytes, SHA-256 `69F1710316A9E2572BEC1EEA49E
 
 | Resource | Link |
 | --- | --- |
-| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.1](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
+| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.2](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
 | **Raw Mirror / Зеркало (Raw)** | [GitHub Raw](https://raw.githubusercontent.com/Paradox-IQ/better-arc-warden/main/arc_pro.lua) |
 | **Feature Guide / Описание функций** | [Русский](FEATURES.md) \| [English](FEATURES_EN.md) |
 | **Changelog / История обновлений** | [CHANGELOG.md](CHANGELOG.md) |
@@ -31,7 +31,7 @@ Latest Version: **v1.2.1** (`849443` bytes, SHA-256 `69F1710316A9E2572BEC1EEA49E
 > - **RU:** Новые коды `AWP2` в `v1.2.0` включают все 8 списков (в том числе 3 отдельных списка клона). Релиз `v1.1.1` их не прочитает - **сохраните старые коды профилей на случай отката**.
 > - **EN:** New `AWP2` codes in `v1.2.0` include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - **save your old profile codes before upgrading if you may need to roll back**.
 
-> **Beta / Публичный тест (v1.2.1):**
+> **Beta / Публичный тест (v1.2.2):**
 > - **RU:** Скрипт всё ещё активно развивается - баги и странное поведение могут встречаться. Пожалуйста, сообщайте о любых проблемах в тему с клипом и логом (`debug.log` после выхода из Dota 2 или лог подробного режима из меню).
 > - **EN:** The script is still in active development - bugs and quirks may appear. Please report any issues with a clip and your `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 
@@ -42,13 +42,33 @@ Latest Version: **v1.2.1** (`849443` bytes, SHA-256 `69F1710316A9E2572BEC1EEA49E
 | Module / Модуль | Русский | English |
 | --- | --- | --- |
 | **4-Tab Menu & Split Combo** | Вкладки Герой / Клон / Панели и метки / Конфиги, полностью раздельные предметы и условия, копирование комбо героя на клона, двойной купол **Сразу / По угрозе** | Hero / Clone / Panels & Markers / Configs tabs, fully independent hero & clone items and conditions, one-click combo copy, double Field **Immediate / On threat** |
-| **Auto-Farm & Push** | Волны + лес по TTL с разведкой тумана, умный ТП, осада вышек в куполе (клон и манта), деагро, бег параллельно крипам, единый ряд из 7 пунктов фарма | Lane waves + TTL jungle with fog scout, smart TP, Magnetic Field tower siege (Clone & Manta), de-aggro, parallel lane pathing, unified 7-icon farm row |
-| **Defense & Runes** | Телохранитель (единый выбор угроз по иконкам), Авто-Сейв, Прощальный дар, постоянная память рун, авто-притяжка, напоминания о рунах богатства выключены по умолчанию | Bodyguard Blocker (unified threat icons), Auto-Save, Before-Death Gift, persistent rune memory, Auto Rune Pull, Bounty reminders off by default |
+| **Auto-Farm & Push** | Приоритет безопасной волны над лесом, сопровождение волны к башне, умный ТП/Blink, сброс агро, попытка фарма двух лагерей (тест в симуляциях) | Safe lane wave priority over jungle, allied wave escort to tower, smart TP/Blink, de-aggro, dual-camp farming attempts (simulation-tested) |
+| **Defense & Runes** | Телохранитель (Hook, Roll, Arrow, Sharpshooter; без Hookshot и красных линий), память рун на границе тумана, подбор безопасной руны по пути | Bodyguard Blocker (Hook, Roll, Arrow, Sharpshooter; Hookshot & red lines removed), fog-edge rune memory, safe on-route rune pickup |
 | **HUD, Styles & Updater** | Новая анимированная панель клона с темой Umbrella (светлый/тёмный контраст), плашка у курсора, 3 стиля HUD, 13 стилей колец в тумане, `AWP2`/`AWP1` и 4 зеркала | Redesigned animated Clone panel with Umbrella theme sync (light/dark contrast), edge-aware cursor pill, 3 HUD styles, 13 ring styles in fog, `AWP2`/`AWP1` & 4 mirrors |
 
 ---
 
-## What's New in v1.2.1 / Что нового в v1.2.1
+## What's New in v1.2.2 / Что нового в v1.2.2
+
+### Русский
+- Добавлен режим комбо клона **Переключать цель** (первый захват у курсора, затем ближайший видимый враг; старые бинды сохранены). Убран дубль **Призывать клона** (`arc_td_main`) - за призыв отвечает значок Tempest Double.
+- Исправлен преждевременный Spark перед связкой Blink и Hex у героя и клона. Доработан телохранитель и перехват Meat Hook; убраны Hookshot и красные индикаторы траекторий.
+- Переработаны приоритеты автофарма: ближайшая безопасная волна выше леса, ограничены дальние переходы пешком между линиями, добавлено сопровождение своей волны к башне.
+- Улучшены ТП, Blink, сброс агро башни, размещение Magnetic Field и использование последних секунд клона. Добавлена попытка одновременного фарма двух лагерей через атаку и Spark (проверено в симуляциях, гарантированная зачистка не обещается).
+- Исправлена память рун на границе обзора и добавлен подбор безопасной руны по пути без лишней траты Magnetic Field.
+- Разделены статусы **Фарм**, **Сплитпуш** и **Пуш** на панели клона и у курсора, расширена диагностика автофарма.
+
+### English
+- Added **Switch Target** clone combo mode (initial lock near cursor, then nearest visible enemy; old binds preserved). Removed duplicate **Summon Clone** toggle (`arc_td_main`) - Tempest Double icon in abilities now controls it.
+- Fixed premature Spark Wraith before Blink into Hex for both hero and clone. Improved Bodyguard and Meat Hook interception; removed Hookshot and red trajectory markers.
+- Reworked autofarm priorities: nearest safe lane wave beats jungle, restricted pointless long walks between lanes, and added escorting allied waves to towers.
+- Improved TP, Blink, tower de-aggro, Magnetic Field placement and late-lifetime clone decisions. Added dual-camp farming attempts using attacks on the near camp and Spark on the far camp (simulation-tested; clearing both camps is not guaranteed).
+- Fixed rune sighting memory at the fog-of-war edge and added safe on-route rune pickup without unnecessarily spending Magnetic Field.
+- Separated **Farming**, **Split push** and **Push** statuses on the clone panel and cursor pill, and expanded autofarm diagnostics.
+
+---
+
+## Previous: v1.2.1
 
 ### Русский
 - Полностью обновлён HUD по доработанному дизайну **flatixxx**: обновлённая панель клона (`224x91` px, `224x77` px без клона), шрифты, иконки, размеры предметов, отступы и выравнивание.

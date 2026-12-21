@@ -4,12 +4,12 @@
 
 ---
 
-> **v1.2.1 Status:** this script is in active development and may contain bugs. If you hit weird behavior, please share a clip along with `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
+> **v1.2.2 Status:** this script is in active development and may contain bugs. If you hit weird behavior, please share a clip along with `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 > **Config Rollback Warning:** new `AWP2` codes include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - keep your old profile codes saved if you may need to roll back.
 
 ## Quick Start
 
-1. Download [Better Arc Warden v1.2.1](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) and place it into Umbrella's `scripts` folder.
+1. Download [Better Arc Warden v1.2.2](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) and place it into Umbrella's `scripts` folder.
 2. **Disable Umbrella's built-in Arc Warden script** so order issuers do not conflict.
 3. Open menu: `Heroes -> Arc Pro`.
 4. Bind your hotkeys on the **Hero** and **Clone** tabs (Main+Clone combo, standalone Clone combo, Auto-Farm, Double Field, Escape Push, Save).
@@ -32,7 +32,8 @@
 
 - **Fully independent settings:** Hero and Clone have separate combat items, abilities, usage conditions, Linken breaker priority, Bloodthorn options, target priorities (for standalone clone combo and auto-fight), and kiting.
 - **Copy Hero Settings:** inside the Combo Key gear on the **Clone** tab, copy the hero's spells, items, Linken order, target and kiting settings in one click (excluding Tempest Double). Farm settings and assigned keys stay intact.
-- **Shared combo synergy:** during the main Hero combo, both units attack the same target. Fixed Hex and Orchid ordering on a shared target with chain control enabled; Bloodthorn accounts for the item owner's mode and the partner's Hex availability.
+- **Shared combo synergy & Blink -> Hex:** during the main Hero combo, both units attack the same target. Hero combo summoning is now controlled by the **Tempest Double** icon in the abilities list (the duplicate Summon Clone toggle was removed). Fixed premature Spark Wraith before Blink -> Hex for both hero and clone: when Blink and Hex are ready and allowed, both units approach, Blink, and open with Hex. Fixed Hex and Orchid ordering on a shared target with chain control enabled; Bloodthorn accounts for the item owner's mode and the partner's Hex availability.
+- **Clone combo mode `Switch Target`:** initial lock near the cursor, automatically switches to the nearest visible enemy within 1600 after the target dies, and cancels on a second press. Old binds and Hold/Toggle modes are preserved.
 - **Double Magnetic Field (Hero tab):** **In hero combo** and **When to cast** offer two modes:
   - **Immediate** - tries to drop two Fields on a visible enemy hero within 1100 when both bodies have Magnetic Field enabled and ready, a valid point, and order availability.
   - **On threat** - evaluates enemy roster, distance and damage.
@@ -51,27 +52,29 @@
 ## 2. Farm & Split-Push (Clone Tab)
 
 - **Unified `Usage` row:** all 7 farm items/abilities (5 items and 2 spells) sit in one row. Legacy selections migrate automatically on first launch (`mig_farm_row`).
-- **TTL-aware waves + jungle:** evaluates remaining Clone lifetime and clears nearby jungle camps only when the detour pays off. Fogged camp scouting moves cleanly without stalling.
-- **Smart TP:** supports TP Scroll and Boots of Travel. Before 14 min avoids ally lanes; before 22 min avoids lanes with a farming ally; skips backwards base TPs; prioritizes outer T1/T2 towers.
-- **Magnetic Field tower siege:** inside an active Magnetic Field, Clone and illusions keep hammering the standing tower (or in-range targets) instead of walking out.
-- **Tower de-aggro:** A-clicks only allied creeps/illusions at >= 50% HP (no accidental denies).
+- **Lane wave & jungle priorities:** the nearest safe lane wave (within 2100) takes priority over jungle camps. Auto mode restricts pointless long walks between lanes and adds escorting allied waves to the tower zone. The clone factors remaining lifetime and late-lifetime seconds carefully.
+- **Dual-camp farming attempts:** inside autofarm with jungle and Spark enabled (level 18+, 180+ damage, 72%+ HP, <= 0.55s attack interval, Maelstrom/Mjollnir in main slots, two normal camps with 2+ visible stationary neutrals), the clone tries to stand between the camps, attack the closer camp, and cast Spark at the farther camp while checking vision, armor, threats, incoming damage, and a 2.5s lifetime reserve (one attempt per clone lifetime; cancels if vision drops, danger appears, or time runs short). *Simulation-tested; clearing both camps simultaneously is not guaranteed and still requires live match testing.*
+- **Smart TP & Blink:** supports TP Scroll and Boots of Travel. Before 14 min avoids ally lanes; before 22 min avoids lanes with a farming ally; skips backwards base TPs; prioritizes outer T1/T2 towers. Blink keeps safe distance from visible neutrals, validates landing spots, and skips Blink on an empty route.
+- **Tower siege & Magnetic Field:** inside an active Magnetic Field, Clone and illusions keep hammering the standing tower (or in-range targets) instead of walking out. In jungle, Magnetic Field centers behind the clone with a 36-unit margin and saves W if visible neutrals would fall inside.
+- **Tower de-aggro:** checked even under Magnetic Field, restricts allied targets to tower range, and A-clicks only allied creeps/illusions at >= 50% HP (no accidental denies). Reduced Field offset near towers.
+- **Autofarm diagnostics:** detailed logs include `farm_route`, `farm_goal`, `farm_pair`, `farm_camp_w`, `farm_pack`, `farm_spark`, `farm_rune`.
 - **Parallel lane pathing, enemy TP Spark watch, and exact ranged-creep math:** preserved in full.
 
 ---
 
 ## 3. Defense, Escape, Midas & Runes
 
-- **Bodyguard Blocker:** unified icon selection with no duplicate clone-only toggles (Hook, Rolling Boulder, Arrow, Hookshot, Sharpshooter). Hook keeps its own ally setting; Rolling Boulder keeps its direction setting.
+- **Bodyguard Blocker:** unified icon selection with no duplicate clone-only toggles (**Meat Hook**, **Rolling Boulder**, **Sacred Arrow**, **Sharpshooter**; **Hookshot** and red trajectory markers were removed). Uses observed Meat Hook casts (live projectile data takes priority), a clone spawn buffer, and trajectory width filtering. Hook keeps its own ally setting; Rolling Boulder keeps its direction setting. In Fog of War without projectile data, interception is not guaranteed.
 - **Auto-Save & Before-Death Gift:** automatic and manual Main save (with fountain and real-threat checks), plus casting useful buffs/heals as Clone expires.
 - **Fast Escape Push (Hurricane Pike / Force Staff):** dedicated bind with optional clone summon and fountain direction.
 - **Midas:** built-in Auto Midas has been completely removed. Configure Midas exclusively inside Umbrella.
-- **Runes & persistent memory:** sighting memory for spotted runes is always active. Under **Hero -> Rune actions -> Guides only**, you can temporarily disable automatic actions and marker clicks while preserving your selections. Fogged invisible runes cannot be clicked. Capture rings show radii 800 / 1200 / 1600 / 2000.
+- **Runes & persistent memory:** rune sighting memory is fixed across the fog-of-war edge and ambiguous water-rune pickup messages. Added safe on-route rune pickup (factoring detour and time) without unnecessarily spending Magnetic Field; distant runes still use W pull. Under **Hero -> Rune actions -> Guides only**, you can temporarily disable automatic actions and marker clicks while preserving your selections. Fogged invisible runes cannot be clicked. Capture rings show radii 800 / 1200 / 1600 / 2000.
 
 ---
 
 ## 4. Panels & Markers (Redesigned HUD)
 
-- **Clone panel:** refreshed design (`224 x 91` px at 100% with items and route, `224 x 77` px without clone, `+46` px when the farm route drawer expands). Updated fonts, icons, item sizes (`H.hud_image`), spacing and alignment. Improved cooldown and charge display including two green charge dots for Midas (display only; Arc Pro does not cast Midas), with contrast backing for item cooldown timers on light themes. Redundant readiness elements are removed when no clone is active.
+- **Clone panel:** refreshed design (`224 x 91` px at 100% with items and route, `224 x 77` px without clone, `+46` px when the farm route drawer expands). Updated fonts, icons, item sizes (`H.hud_image`), spacing and alignment. The clone panel and cursor pill now separate **Farming** (jungle), **Split push** (lane/travel/TP), and **Push** (tower target) statuses. Improved cooldown and charge display including two green charge dots for Midas (display only; Arc Pro does not cast Midas), with contrast backing for item cooldown timers on light themes. Redundant readiness elements are removed when no clone is active.
 - **Animations & Umbrella theme sync:** `MuseoSansEx 500` font, smooth panel open/close transitions, animated Farm Route drawer (`+46` px), dynamic panel resizing, item changes, hover, and highlights. Clone panel, route drawer, and cursor pill automatically sync colors with Umbrella's theme and adapt contrast for light and dark themes.
 - **Clone world status:** displays the combo target portrait in combat and a blue icon during farm and push. Fixed both the `24.0s` lock and remaining-lifetime timer jumps when modifier data is briefly missed. Added an icon for the HP-bar offset slider.
 - **Cursor pill (no side toasts):** Arc Pro's own side toasts and side rune card were removed (updater alerts remain). Rune reminders and clone status share a single smooth cursor pill (smooth resizing, flips at screen edges). **Icon and time** now applies exclusively to the cursor pill. **Bounty rune reminders default to off** and can be enabled in the reminder gear.

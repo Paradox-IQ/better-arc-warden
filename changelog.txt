@@ -1,3 +1,18 @@
+[v1.2.2]
+ru:
+- Добавлен режим комбо клона Переключать цель (первый захват у курсора, затем ближайший видимый враг; старые бинды сохранены). Убран дубль Призывать клона - за призыв отвечает значок Tempest Double.
+- Исправлен преждевременный Spark перед связкой Blink и Hex у героя и клона. Доработан телохранитель и перехват Meat Hook; убраны Hookshot и красные индикаторы траекторий.
+- Переработаны приоритеты автофарма: ближайшая безопасная волна выше леса, ограничены дальние переходы пешком между линиями, добавлено сопровождение своей волны к башне.
+- Улучшены ТП, Blink, сброс агро башни, размещение Magnetic Field и использование последних секунд клона. Добавлена попытка одновременного фарма двух лагерей через атаку и Spark.
+- Исправлена память рун на границе обзора и добавлен подбор безопасной руны по пути без лишней траты Magnetic Field.
+- Разделены статусы Фарм, Сплитпуш и Пуш на панели клона и у курсора, расширена диагностика автофарма.
+en:
+- Added Switch Target clone combo mode (initial lock near cursor, then nearest visible enemy; old binds preserved). Removed duplicate Summon Clone toggle - Tempest Double icon in abilities now controls it.
+- Fixed premature Spark Wraith before Blink into Hex for both hero and clone. Improved Bodyguard and Meat Hook interception; removed Hookshot and red trajectory markers.
+- Reworked autofarm priorities: nearest safe lane wave beats jungle, restricted pointless long walks between lanes, and added escorting allied waves to towers.
+- Improved TP, Blink, tower de-aggro, Magnetic Field placement and late-lifetime clone decisions. Added dual-camp farming attempts using attacks on the near camp and Spark on the far camp.
+- Fixed rune sighting memory at the fog-of-war edge and added safe on-route rune pickup without unnecessarily spending Magnetic Field.
+- Separated Farming, Split push and Push statuses on the clone panel and cursor pill, and expanded autofarm diagnostics.
 [v1.2.1]
 ru:
 - Полностью обновлён HUD по доработанному дизайну flatixxx: обновлённая панель клона (224x91 px, 224x77 px без клона), шрифты, иконки, размеры предметов, отступы и выравнивание.
