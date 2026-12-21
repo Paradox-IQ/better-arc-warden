@@ -1,3 +1,18 @@
+[v1.2.1]
+ru:
+- Полностью обновлён HUD по доработанному дизайну flatixxx: обновлённая панель клона (224x91 px, 224x77 px без клона), шрифты, иконки, размеры предметов, отступы и выравнивание.
+- Доработаны плавные анимации, раскрытие маршрута фарма (+46 px), динамическое изменение размеров панелей и синхронизация с цветовой темой Umbrella (включая контраст таймеров на светлой теме).
+- Обновлены индикаторы над клоном (портрет цели в бою, синий значок при фарме и пуше) и плашка возле курсора (режим Иконка и время теперь относится только к ней).
+- Улучшено отображение перезарядок и зарядов предметов, включая две зелёные точки зарядов Midas (только отображение), и убраны лишние элементы при отсутствии клона.
+- Исправлен скачок таймера оставшегося времени жизни клона при временной потере данных модификатора и пропуск первого хука Pudge при устаревшем списке противников.
+- Полная совместимость конфигов, пресетов и ключей меню с v1.2.0 сохранена; уточнены подсказки и добавлена иконка отступа над HP.
+en:
+- Updated the HUD with flatixxx's refined design: refreshed clone panel (224x91 px, 224x77 px without clone), fonts, icons, item sizes, spacing and alignment.
+- Polished smooth animations, farm route drawer (+46 px), dynamic panel sizing and Umbrella theme color sync (including contrast backing for item timers on light themes).
+- Updated clone world indicators (combat target portrait in fights, blue icon during farm and push) and the cursor info pill (Icon and time now applies only to the cursor pill).
+- Improved item cooldown and charge display, including two green charge dots for Midas (display only), and removed redundant UI elements when no clone is active.
+- Fixed clone remaining-lifetime timer jumps when modifier data is briefly missed and fixed missing Pudge's first Meat Hook when the enemy roster cache is stale.
+- Full config, preset and menu compatibility with v1.2.0 is preserved; refined tooltips and added an icon for the HP-bar offset slider.
 [v1.2.0]
 ru:
 - Меню переработано в 4 вкладки (Герой, Клон, Панели и метки, Конфиги) с полностью раздельными настройками героя и клона, кнопкой копирования комбо и миграцией старых профилей.

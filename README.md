@@ -4,7 +4,7 @@ Better Arc Warden (Patch 7.42) for Umbrella Dota 2: 4-tab menu with fully indepe
 
 Better Arc Warden (Патч 7.42) для Umbrella (Dota 2): меню на 4 вкладки с полностью раздельными настройками Героя и Клона, гибридный Автофарм и Сплитпуш по TTL, Телохранитель, Авто-притяжка рун, анимированная панель клона с темой Umbrella и встроенное автообновление.
 
-Latest Version: **v1.2.0** (`848612` bytes, SHA-256 `36CE70773453C03C3BC460A221D0B1E5F1085A8324FA738DAEDB078C90DBB35C`)
+Latest Version: **v1.2.1** (`849443` bytes, SHA-256 `69F1710316A9E2572BEC1EEA49E4118BC0AA4FD0F3D95CDC178E5AA3E869797D`)
 
 ---
 
@@ -12,7 +12,7 @@ Latest Version: **v1.2.0** (`848612` bytes, SHA-256 `36CE70773453C03C3BC460A221D
 
 | Resource | Link |
 | --- | --- |
-| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.0](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
+| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.1](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
 | **Raw Mirror / Зеркало (Raw)** | [GitHub Raw](https://raw.githubusercontent.com/Paradox-IQ/better-arc-warden/main/arc_pro.lua) |
 | **Feature Guide / Описание функций** | [Русский](FEATURES.md) \| [English](FEATURES_EN.md) |
 | **Changelog / История обновлений** | [CHANGELOG.md](CHANGELOG.md) |
@@ -31,7 +31,7 @@ Latest Version: **v1.2.0** (`848612` bytes, SHA-256 `36CE70773453C03C3BC460A221D
 > - **RU:** Новые коды `AWP2` в `v1.2.0` включают все 8 списков (в том числе 3 отдельных списка клона). Релиз `v1.1.1` их не прочитает - **сохраните старые коды профилей на случай отката**.
 > - **EN:** New `AWP2` codes in `v1.2.0` include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - **save your old profile codes before upgrading if you may need to roll back**.
 
-> **Beta / Публичный тест (v1.2.0):**
+> **Beta / Публичный тест (v1.2.1):**
 > - **RU:** Скрипт всё ещё активно развивается - баги и странное поведение могут встречаться. Пожалуйста, сообщайте о любых проблемах в тему с клипом и логом (`debug.log` после выхода из Dota 2 или лог подробного режима из меню).
 > - **EN:** The script is still in active development - bugs and quirks may appear. Please report any issues with a clip and your `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 
@@ -48,7 +48,27 @@ Latest Version: **v1.2.0** (`848612` bytes, SHA-256 `36CE70773453C03C3BC460A221D
 
 ---
 
-## What's New in v1.2.0 / Что нового в v1.2.0
+## What's New in v1.2.1 / Что нового в v1.2.1
+
+### Русский
+- Полностью обновлён HUD по доработанному дизайну **flatixxx**: обновлённая панель клона (`224x91` px, `224x77` px без клона), шрифты, иконки, размеры предметов, отступы и выравнивание.
+- Доработаны плавные анимации, раскрытие маршрута фарма (`+46` px), динамическое изменение размеров панелей и синхронизация с цветовой темой Umbrella (включая контраст таймеров на светлой теме).
+- Обновлены индикаторы над клоном (портрет цели в бою, синий значок при фарме и пуше) и плашка возле курсора (режим **Иконка и время** теперь относится только к ней).
+- Улучшено отображение перезарядок и зарядов предметов, включая две зелёные точки зарядов Midas (только отображение), и убраны лишние элементы при отсутствии клона.
+- Исправлен скачок таймера оставшегося времени жизни клона при временной потере данных модификатора и пропуск первого хука Pudge при устаревшем списке противников.
+- Полная совместимость конфигов, пресетов и ключей меню с `v1.2.0` сохранена; уточнены подсказки и добавлена иконка отступа над HP.
+
+### English
+- Updated the HUD with **flatixxx**'s refined design: refreshed clone panel (`224x91` px, `224x77` px without clone), fonts, icons, item sizes, spacing and alignment.
+- Polished smooth animations, farm route drawer (`+46` px), dynamic panel sizing and Umbrella theme color sync (including contrast backing for item timers on light themes).
+- Updated clone world indicators (combat target portrait in fights, blue icon during farm and push) and the cursor info pill (**Icon and time** now applies only to the cursor pill).
+- Improved item cooldown and charge display, including two green charge dots for Midas (display only), and removed redundant UI elements when no clone is active.
+- Fixed clone remaining-lifetime timer jumps when modifier data is briefly missed and fixed missing Pudge's first Meat Hook when the enemy roster cache is stale.
+- Full config, preset and menu compatibility with `v1.2.0` is preserved; refined tooltips and added an icon for the HP-bar offset slider.
+
+---
+
+## Previous: v1.2.0
 
 ### Русский
 - Меню переработано в 4 вкладки (Герой, Клон, Панели и метки, Конфиги) с полностью раздельными настройками героя и клона, кнопкой копирования комбо и миграцией старых профилей.

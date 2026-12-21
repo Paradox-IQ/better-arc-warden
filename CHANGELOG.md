@@ -1,5 +1,27 @@
 # Changelog / История обновлений
 
+## v1.2.1
+
+### Русский
+- **Обновлённый HUD (по доработанному дизайну flatixxx):** обновлена панель клона (`224 x 91` px при 100% с предметами и маршрутом, `224 x 77` px без клона, `+46` px при раскрытии маршрута фарма). Обновлены шрифты, иконки, размеры предметов, отступы и выравнивание.
+- **Анимации, тема и контраст:** доработаны плавные анимации, раскрытие маршрута фарма и динамическое изменение размеров панелей. Обновлена синхронизация с цветовой темой Umbrella, добавлена контрастная подложка таймеров предметов на светлой теме.
+- **Индикаторы над клоном и плашка у курсора:** в бою над клоном отображается портрет цели, при фарме и пуше - синий значок. Доработана информационная плашка возле курсора; настройка **Иконка и время** теперь относится только к ней.
+- **Перезарядки, заряды и чистота UI:** улучшено отображение перезарядок и зарядов предметов, включая две зелёные точки для зарядов Midas (только отображение, сам Arc Pro по-прежнему не применяет Midas). Убраны лишние полоса и метка готовности при отсутствии клона.
+- **Исправления:** исправлен скачок таймера оставшегося времени жизни клона при временной потере данных модификатора (подтверждённое время исчезновения сохраняется до смены клона или матча). Исправлен пропуск первого события Meat Hook от Pudge при устаревшем списке противников (актуальность состава перепроверяется на следующем тике).
+- **Совместимость и меню:** сохранена полная совместимость конфигов (`AWP2`/`AWP1`), пресетов и ключей меню с `v1.2.0` (`0` предупреждений `--against v1.2.0`). Уточнены 4 пары подсказок и добавлена иконка отступа над HP.
+- **Примечание:** боевая логика Hex не изменялась (в симуляциях порядок Hex героя и клона совпал с `v1.2.0`). Полноценная проверка в живом клиенте после последних исправлений ещё не проводилась.
+- **Благодарность:** спасибо **flatixxx** за доработанный дизайн HUD и помощь с визуальной частью!
+
+### English
+- **Updated HUD (flatixxx's refined design):** refreshed the clone panel (`224 x 91` px at 100% with items and route, `224 x 77` px without clone, `+46` px when the farm route drawer expands). Updated fonts, icons, item sizes, spacing and alignment.
+- **Animations, Theme & Contrast:** polished smooth animations, the farm route drawer and dynamic panel sizing. Updated Umbrella theme color synchronization and added a contrast backing for item cooldown timers on light themes.
+- **World Indicators & Cursor Pill:** during combat the clone displays its target portrait; during farm and push it shows a blue icon. Refined the cursor info pill; **Icon and time** now applies exclusively to the cursor pill.
+- **Cooldowns, Charges & Cleaner UI:** improved item cooldown and charge display, including two green charge dots for Midas (display only; Arc Pro still does not cast Midas). Removed the redundant readiness bar and label when no clone is active.
+- **Fixes:** fixed clone remaining-lifetime timer jumps when modifier data is briefly missed (confirmed expiry time is kept until the clone or match changes). Fixed missing Pudge's first Meat Hook event when the cached enemy roster is stale (roster freshness is rechecked on the next tick).
+- **Compatibility & Menu:** preserved full compatibility of configs (`AWP2`/`AWP1`), presets and menu keys with `v1.2.0` (`0` warnings in `--against v1.2.0`). Refined 4 tooltip pairs and added an icon for the HP-bar offset slider.
+- **Note:** Hex combat ordering logic was not changed (simulations matched `v1.2.0`). Full live client verification after the latest fixes has not been performed yet.
+- **Thanks:** thanks to **flatixxx** for the refined HUD design and visual work!
+
 ## v1.2.0
 
 ### Русский

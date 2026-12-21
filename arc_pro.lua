@@ -795,7 +795,6 @@ local localization = qLocalization.new({
 		arc_rune_cursor = "Reminder at Cursor",
 		arc_bounty_alert = "Bounty reminders",
 		arc_bounty_alert_tip = "Include bounty runes in reminders.\nRing visibility and rune pickup are unchanged.",
-		arc_life_fmt = "Life %.1fs",
 		arc_farm_in = "Farm %.1fs",
 		arc_hud_wait_farm = "Seeking farm",
 		arc_gear_anti_init = "Bodyguard Settings",
@@ -822,7 +821,7 @@ local localization = qLocalization.new({
 		arc_hud_ctrl_drag = "Require Ctrl to Drag Panels",
 		arc_hud_ctrl_drag_tip = "With the menu closed, hold Ctrl to drag.\nA plain click focuses the live clone.\nWith the menu open you can always drag\nvisible panels outside it without Ctrl.",
 		arc_clone_panel = "Clone Info Panel",
-		arc_clone_panel_tip = "Click the status to pause or resume farming.\nThe timer shows the clone's remaining life.\nWhen the summon is ready, the bar is green.",
+		arc_clone_panel_tip = "Click the status to pause or resume farming.\nThe timer shows the clone's remaining life\nor the time until the next summon.",
 		arc_gear_cpanel = "Clone Panel Options",
 		arc_clone_panel_scale = "Panel Scale",
 		arc_clone_panel_scale_tip = "Resize the clone panel, including its text,\nbars, icons and buttons.",
@@ -859,18 +858,18 @@ local localization = qLocalization.new({
 		arc_vis_target = "Combo target indicator",
 		arc_vis_target_tip = "Highlight the current combo target.\nChoose the marker, colour and connecting lines\nin the gear menu.",
 		arc_vis_clone_head = "Clone status",
-		arc_vis_clone_head_tip = "Show the clone's mode and remaining lifetime.\nUse the gear to place it above the health bar,\nby the cursor or in both places.",
+		arc_vis_clone_head_tip = "Show the target or push icon above the clone.\nShow the mode and time by the cursor.",
 		arc_vis_radius = "Show Radius",
 		arc_vis_radius_tip = "Draw the radius on the map.\nTurn off to hide the ring and keep the timer.",
 		arc_gear_clone_mark = "Clone indicator",
 		arc_clone_above = "Show Above Clone",
-		arc_clone_above_tip = "Show the indicator above the clone's health.\nThe cursor indicator has its own switch.",
+		arc_clone_above_tip = "Show the target's portrait in combat and\na blue icon while farming or pushing.",
 		arc_clone_cursor = "Show at Cursor",
 		arc_clone_cursor_tip = "Shows the status and rune timer in one badge.\nHidden while typing or using a popup.",
 		arc_clone_lift = "Gap Above Health Bar",
 		arc_clone_lift_tip = "Raise the indicator by this many pixels\nto clear other bars above the clone.",
 		arc_clone_mini = "Icon and time",
-		arc_clone_mini_tip = "Show an icon and time instead of the full text.\nWhen off, the overhead marker shows the combo\ntarget or crossed swords during farming.",
+		arc_clone_mini_tip = "Hide the mode name by the cursor.\nKeep the icon and remaining time.",
 		arc_target_lines = "Tether lines",
 		arc_target_lines_tip = "Draw a line to the target from each unit\nparticipating in the combo.",
 		arc_target_mark = "Marker",
@@ -932,14 +931,11 @@ local localization = qLocalization.new({
 		arc_cfg_st_partial = "Imported (lists kept): %s",
 		arc_cfg_st_renamed = "Imported as copy: %s",
 		arc_hud_no_mana = "LOW MANA",
-		arc_hud_not_learned = "UNLEARNED",
 		arc_hud_mode_farm_paused = "FARM PAUSED",
 		arc_hud_sec_int_fmt = "%ds",
 		arc_kb_more = "+%d more",
 		arc_dump_fail = "Failed to save debug log",
 		arc_hud_clone_title = "TEMPEST DOUBLE",
-		arc_hud_ready = "READY",
-		arc_hud_cd_fmt = "CD %.0fs",
 		arc_hud_sec_fmt = "%.1fs",
 		arc_hud_mode_farm_on = "FARM ON",
 		arc_hud_mode_farm_off = "FARM OFF",
@@ -1545,7 +1541,6 @@ local localization = qLocalization.new({
 		arc_rune_cursor = "Напоминание у курсора",
 		arc_bounty_alert = "Руны богатства",
 		arc_bounty_alert_tip = "Добавить богатство в таймер у курсора.\nНа кольца и захват рун это не влияет.",
-		arc_life_fmt = "Жизнь %.1fс",
 		arc_farm_in = "Фарм %.1fс",
 		arc_hud_wait_farm = "Поиск фарма",
 		arc_gear_anti_init = "Настройки телохранителя",
@@ -1572,7 +1567,7 @@ local localization = qLocalization.new({
 		arc_hud_ctrl_drag = "Перетаскивать панели с Ctrl",
 		arc_hud_ctrl_drag_tip = "В игре двигайте панели с Ctrl и ЛКМ.\nОбычный клик покажет живого клона.\nПри открытом меню видимые панели можно\nдвигать за его пределами без Ctrl.",
 		arc_clone_panel = "Инфопанель клона",
-		arc_clone_panel_tip = "Клик по статусу ставит фарм на паузу\nили возобновляет его. Таймер показывает\nостаток жизни клона. Зелёная полоса означает,\nчто клон готов к призыву.",
+		arc_clone_panel_tip = "Клик по статусу ставит фарм на паузу\nили возобновляет его. Таймер показывает\nоставшееся время жизни клона или время\nдо следующего призыва.",
 		arc_gear_cpanel = "Настройки панели клона",
 		arc_clone_panel_scale = "Масштаб панели",
 		arc_clone_panel_scale_tip = "Меняет размер панели клона вместе с текстом,\nполосами, значками и кнопками.",
@@ -1609,18 +1604,18 @@ local localization = qLocalization.new({
 		arc_vis_target = "Индикатор цели комбо",
 		arc_vis_target_tip = "Выделяет текущую цель комбо.\nВ шестерёнке выберите метку, цвет и линии\nот героя и клона к цели.",
 		arc_vis_clone_head = "Статус клона",
-		arc_vis_clone_head_tip = "Показывает режим и остаток жизни клона.\nМетка может быть над полосой здоровья,\nу курсора или сразу в обоих местах.",
+		arc_vis_clone_head_tip = "Над клоном видна цель или значок пуша.\nУ курсора видны режим и время жизни.",
 		arc_vis_radius = "Показывать радиус",
 		arc_vis_radius_tip = "Показывает радиус на карте.\nМожно убрать кольцо и оставить таймер.",
 		arc_gear_clone_mark = "Индикатор клона",
 		arc_clone_above = "Показывать над клоном",
-		arc_clone_above_tip = "Показывает метку над здоровьем клона.\nМетка у курсора включается отдельно.",
+		arc_clone_above_tip = "В бою показывает портрет цели клона.\nНа фарме и при пуше виден синий значок.",
 		arc_clone_cursor = "Показывать у курсора",
 		arc_clone_cursor_tip = "Статус и таймер руны на одной плашке.\nСкрывается при вводе текста и во всплывающих\nокнах игры.",
 		arc_clone_lift = "Отступ над полосой здоровья",
 		arc_clone_lift_tip = "Поднимает метку над клоном на заданное число\nпикселей, чтобы её не закрывали другие полосы.",
 		arc_clone_mini = "Иконка и время",
-		arc_clone_mini_tip = "Оставляет значок и время без названия.\nЕсли выключено, над клоном в комбо видна\nцель, а на фарме видны скрещённые мечи.",
+		arc_clone_mini_tip = "Скрывает название режима у курсора.\nОставляет значок и время жизни клона.",
 		arc_target_lines = "Линии к цели",
 		arc_target_lines_tip = "Проводит линию к цели от героя и клона.\nЛиния есть только у участника комбо.",
 		arc_target_mark = "Метка",
@@ -1682,14 +1677,11 @@ local localization = qLocalization.new({
 		arc_cfg_st_partial = "Импорт (списки сохранены): %s",
 		arc_cfg_st_renamed = "Импортирован как копия: %s",
 		arc_hud_no_mana = "МАЛО МАНЫ",
-		arc_hud_not_learned = "НЕ ИЗУЧЕНА",
 		arc_hud_mode_farm_paused = "ФАРМ ПАУЗА",
 		arc_hud_sec_int_fmt = "%dс",
 		arc_kb_more = "еще %d",
 		arc_dump_fail = "Ошибка записи debug-лога",
 		arc_hud_clone_title = "КЛОН",
-		arc_hud_ready = "ГОТОВА",
-		arc_hud_cd_fmt = "КД %.0fс",
 		arc_hud_sec_fmt = "%.1fс",
 		arc_hud_mode_farm_on = "ФАРМ ВКЛ",
 		arc_hud_mode_farm_off = "ФАРМ ВЫКЛ",
@@ -1821,27 +1813,46 @@ local K = {
 	SCRIPT_TITLE = "Better Arc Warden",
 	DB_KEY = "arc_pro",
 	FINGERPRINT_KEY = "arc_group_main",
-	VERSION = "v1.2.0",
+	VERSION = "v1.2.1",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Меню переработано в 4 вкладки (Герой, Клон, Панели и метки, Конфиги) с полностью раздельными настройками героя и клона, кнопкой копирования комбо и миграцией старых профилей.",
-			"Переработан двойной купол (режимы Сразу и По угрозе), обновлены профили Legit, Standard и Rage, исправлен порядок Hex и Orchid на общей цели. Старые коды AWP2 сохраняйте для отката.",
-			"Новый дизайн панели клона: компактные HP/MP, слоты с правильными пропорциями, раздельные заряды и КД, плавные анимации раскрытия маршрута и полная синхронизация с темой Umbrella.",
-			"Обновлены статус над клоном (портрет цели, индикатор фарма и фикс таймера на 24с), плашка у курсора с адаптацией к краям экрана и единая отрисовка 13 стилей колец в тумане.",
-			"Доработана панель клавиш (режим удержания Last Hit Helper), убраны боковые уведомления, фильтр условий, устаревший щит отражения и лишние стили; напоминания о рунах богатства выключены по умолчанию.",
-			"Отдельная благодарность flatixxx за доработку визуалов и помощь в тестировании обновления.",
+			"Полностью обновлён HUD по доработанному дизайну flatixxx: обновлённая панель клона (224x91 px, 224x77 px без клона), шрифты, иконки, размеры предметов, отступы и выравнивание.",
+			"Доработаны плавные анимации, раскрытие маршрута фарма (+46 px), динамическое изменение размеров панелей и синхронизация с цветовой темой Umbrella (включая контраст таймеров на светлой теме).",
+			"Обновлены индикаторы над клоном (портрет цели в бою, синий значок при фарме и пуше) и плашка возле курсора (режим Иконка и время теперь относится только к ней).",
+			"Улучшено отображение перезарядок и зарядов предметов, включая две зелёные точки зарядов Midas (только отображение), и убраны лишние элементы при отсутствии клона.",
+			"Исправлен скачок таймера оставшегося времени жизни клона при временной потере данных модификатора и пропуск первого хука Pudge при устаревшем списке противников.",
+			"Полная совместимость конфигов, пресетов и ключей меню с v1.2.0 сохранена; уточнены подсказки и добавлена иконка отступа над HP.",
 		},
 		en = {
-			"Rebuilt the menu into 4 tabs (Hero, Clone, Panels & Markers, Configs) with fully independent hero and clone settings, combo copy button and automatic migration of older profiles.",
-			"Reworked double Magnetic Field (Immediate and On Threat modes), updated Legit, Standard and Rage presets, and fixed Hex/Orchid ordering on a shared target. Keep old AWP2 codes for rollback.",
-			"Redesigned the clone panel with compact HP/MP bars, proper item proportions, separated charges and cooldowns, smooth route animations and automatic Umbrella theme sync with light/dark contrast.",
-			"Updated clone world status (target portrait, farm badge and 24s lifetime timer fix), smooth edge-aware cursor pill and unified 13-style ring rendering in fog of war.",
-			"Improved the hotkeys panel (Last Hit Helper hold mode), removed side toasts, item filter, retired reflection shield and deprecated styles, and disabled Bounty reminders by default.",
-			"Special thanks to flatixxx for working on the visuals and helping test this release.",
+			"Updated the HUD with flatixxx's refined design: refreshed clone panel (224x91 px, 224x77 px without clone), fonts, icons, item sizes, spacing and alignment.",
+			"Polished smooth animations, farm route drawer (+46 px), dynamic panel sizing and Umbrella theme color sync (including contrast backing for item timers on light themes).",
+			"Updated clone world indicators (combat target portrait in fights, blue icon during farm and push) and the cursor info pill (Icon and time now applies only to the cursor pill).",
+			"Improved item cooldown and charge display, including two green charge dots for Midas (display only), and removed redundant UI elements when no clone is active.",
+			"Fixed clone remaining-lifetime timer jumps when modifier data is briefly missed and fixed missing Pudge's first Meat Hook when the enemy roster cache is stale.",
+			"Full config, preset and menu compatibility with v1.2.0 is preserved; refined tooltips and added an icon for the HP-bar offset slider.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.1",
+			ru = {
+				"Полностью обновлён HUD по доработанному дизайну flatixxx: обновлённая панель клона (224x91 px, 224x77 px без клона), шрифты, иконки, размеры предметов, отступы и выравнивание.",
+				"Доработаны плавные анимации, раскрытие маршрута фарма (+46 px), динамическое изменение размеров панелей и синхронизация с цветовой темой Umbrella (включая контраст таймеров на светлой теме).",
+				"Обновлены индикаторы над клоном (портрет цели в бою, синий значок при фарме и пуше) и плашка возле курсора (режим Иконка и время теперь относится только к ней).",
+				"Улучшено отображение перезарядок и зарядов предметов, включая две зелёные точки зарядов Midas (только отображение), и убраны лишние элементы при отсутствии клона.",
+				"Исправлен скачок таймера оставшегося времени жизни клона при временной потере данных модификатора и пропуск первого хука Pudge при устаревшем списке противников.",
+				"Полная совместимость конфигов, пресетов и ключей меню с v1.2.0 сохранена; уточнены подсказки и добавлена иконка отступа над HP.",
+			},
+			en = {
+				"Updated the HUD with flatixxx's refined design: refreshed clone panel (224x91 px, 224x77 px without clone), fonts, icons, item sizes, spacing and alignment.",
+				"Polished smooth animations, farm route drawer (+46 px), dynamic panel sizing and Umbrella theme color sync (including contrast backing for item timers on light themes).",
+				"Updated clone world indicators (combat target portrait in fights, blue icon during farm and push) and the cursor info pill (Icon and time now applies only to the cursor pill).",
+				"Improved item cooldown and charge display, including two green charge dots for Midas (display only), and removed redundant UI elements when no clone is active.",
+				"Fixed clone remaining-lifetime timer jumps when modifier data is briefly missed and fixed missing Pudge's first Meat Hook when the enemy roster cache is stale.",
+				"Full config, preset and menu compatibility with v1.2.0 is preserved; refined tooltips and added an icon for the HP-bar offset slider.",
+			},
+		},
 		{
 			ver = "v1.2.0",
 			ru = {
@@ -3547,6 +3558,7 @@ do
 	ui.clone_above = g_vcl:Switch("arc_clone_above", true, "\u{f062}")
 	ui.clone_above:ToolTip("arc_clone_above_tip")
 	ui.clone_lift = g_vcl:Slider("arc_clone_lift", 0, 100, 12, "%d px")
+	ui.clone_lift:Icon("\u{f338}")
 	ui.clone_lift:ToolTip("arc_clone_lift_tip")
 	ui.clone_cursor = g_vcl:Switch("arc_clone_cursor", false, "\u{f245}")
 	ui.clone_cursor:ToolTip("arc_clone_cursor_tip")
@@ -4247,7 +4259,7 @@ local function refresh_disabled()
 	ui.clone_cursor:Disabled(not vc)
 	ui.clone_lift:Visible(ui.clone_above:Get())
 	ui.clone_lift:Disabled(not (vc and ui.clone_above:Get()))
-	ui.clone_mini:Disabled(not (vc and (ui.clone_above:Get() or ui.clone_cursor:Get())))
+	ui.clone_mini:Disabled(not (vc and ui.clone_cursor:Get()))
 	ui.vis_rune_remind:Disabled(not on)
 	state.binds_hero_sig = nil
 end
@@ -4811,10 +4823,18 @@ function H.double_remaining(clone, now)
 			rem = math.max(rem, dt - now)
 		end
 	end
-	if rem <= 0 and (state.clone_born_at or 0) > 0 then
+	local current = clone == state.clone_born_ref
+	if rem > 0 then
+		if rem > dur and rem <= 32 then dur = rem end
+		if current then
+			state.clone_expires_at = now + rem
+			state.clone_dur = dur
+		end
+	elseif current and state.clone_expires_at then
+		rem = math.max(0, state.clone_expires_at - now)
+	elseif (state.clone_born_at or 0) > 0 or (current and state.clone_born_at) then
 		rem = math.max(0, (state.clone_born_at + dur) - now)
 	end
-	if rem > dur and rem <= 32 then dur = rem end
 	return rem, math.max(1, dur)
 end
 
@@ -4963,6 +4983,7 @@ function H.reset_match_state()
 	state.last_double_ref = nil
 	state.clone_born_ref = nil
 	state.clone_born_at = 0
+	state.clone_expires_at = nil
 	state.clone_born_idx = 0
 	state.clone_prev_idx = 0
 	state.clone_dur = 18
@@ -5004,7 +5025,7 @@ function H.reset_match_state()
 	if state.hud then
 		state.hud.kb_rect = nil
 		state.hud.cpanel_rect = nil
-	R.hud_cursor, R.clone_motion, R.clone_over, state.hud.route_shield = nil, nil, nil, nil
+	R.hud_cursor, R.clone_motion, state.hud.route_shield = nil, nil, nil
 	R.hud_ratios = nil
 	R.kb_motion, R.hint_motion, R.clone_layout = nil, nil, nil
 		state.hud.cpanel_farm_rect = nil
@@ -5202,6 +5223,11 @@ function H.panel_theme()
 		local s = (Menu and Menu.Style and Menu.Style()) or {}
 		local fb_pri = s.primary or H.primary_color()
 		R.panel_theme = {
+			additional_background = s.additional_background or s.main_background or Color(15, 15, 15, 200),
+			healthbar_ally = s.healthbar_ally or Color(43,119,86,255),
+			healthbar_enemy = s.healthbar_enemy or Color(170,63,66,255),
+			manabar = s.manabar or Color(53,110,165,255),
+			slider_background = s.slider_background or Color(37,43,52,255),
 			main_background = s.main_background or Color(14, 16, 22, 236),
 			left_tabs_background = s.left_tabs_background or Color(19, 22, 30, 244),
 			group_background = s.group_background or Color(22, 26, 36, 215),
@@ -5223,7 +5249,7 @@ function H.panel_theme()
 		local bval = R.panel_blur and R.panel_blur:Get() or 0
 		R.panel_blur_strength = H.clamp(tonumber(bval) or 0, 0, 1.5)
 		R.panel_theme_menu = m_open
-		R.panel_theme_next = clk + (m_open and 0.15 or 1.50)
+		R.panel_theme_next = clk + (m_open and 0.05 or 0.5)
 	end
 	return R.panel_theme
 end
@@ -5236,7 +5262,7 @@ function H.panel_fill(x, y, w, h, color, radius)
 	Render.FilledRect(Vec2(ix, iy), Vec2(ix + iw, iy + ih), color, radius or 0, Enum.DrawFlags.RoundCornersAll)
 end
 
-function H.panel_frame(x, y, w, h, theme, color, radius, alpha, frameless, no_blur)
+function H.panel_frame(x, y, w, h, theme, color, radius, alpha, frameless, no_blur, hud_blur)
 	local ix = math.floor(x + 0.5)
 	local iy = math.floor(y + 0.5)
 	local iw = math.max(2, math.floor(w + 0.5))
@@ -5252,9 +5278,9 @@ function H.panel_frame(x, y, w, h, theme, color, radius, alpha, frameless, no_bl
 		elseif st == 2 then
 			Render.Shadow(a, b, H.panel_alpha(theme.primary, 0.40 * al), 16, rad, Enum.DrawFlags.ShadowCutOutShapeBackground, Vec2(0, 0))
 		end
-		if (not no_blur) and (R.panel_blur_strength or 0) > 0.02 and ((color and color.a or 255) * al) < 235 then
-			Render.Blur(a, b, R.panel_blur_strength, al, rad, Enum.DrawFlags.RoundCornersAll)
-		end
+	end
+	if (st >= 1 or hud_blur) and not no_blur and al >= 0.08 and iw >= 6 and ih >= 6 and R.panel_blur_strength > 0.02 and color.a < 255 then
+		Render.Blur(a, b, R.panel_blur_strength, al, rad, Enum.DrawFlags.RoundCornersAll)
 	end
 	Render.FilledRect(a, b, H.panel_alpha(color, al), rad, Enum.DrawFlags.RoundCornersAll)
 	if st >= 1 and iw > rad * 2 + 8 and al >= 0.15 then
@@ -11228,6 +11254,7 @@ end
 
 function H.tick_combat_unit(u, partner, e, now, is_clone, run_partner, paired)
 	if not u or not Entity.IsAlive(u) or not e or not e.ent then return end
+	if is_clone then state.clone_hud_target = e.ent end
 	local cast_busy = H.check_order_ack(u, now) or H.is_unit_in_cast_phase(u)
 	local upos = H.get_pos(u)
 	if not upos then return end
@@ -16785,8 +16812,7 @@ end
 
 function H.clone_palette(theme)
 	if R.clone_colors and R.clone_colors.theme == theme then return R.clone_colors end
-	local surface = theme.main_background
-	local bg = Color(surface.r, surface.g, surface.b, 251)
+	local bg = theme.additional_background
 	local base = H.hud_luminance(bg)
 	local edge = base >= 0.179 and Color(0,0,0,255) or Color(255,255,255,255)
 	local function readable(ink, lum)
@@ -16813,14 +16839,15 @@ function H.clone_palette(theme)
 		return bg
 	end
 	local hot = wash(primary, 0.19)
-	local route = H.panel_lerp_col(bg, hot, 0.36)
+	local route = theme.button_background
 	local active = wash(primary, 0.17)
 	local jungle = wash(good, 0.17)
 	local pressed = H.hud_luminance(hot)
 	local colors = {
 		theme = theme, bg = bg, text = normal, muted = readable(secondary), accent = primary,
-		rail = H.panel_lerp_col(bg, normal, 0.14), farm = readable(good),
-		warn = readable(Color(255,183,86,255)), danger = readable(Color(255,137,132,255)),
+		slot = theme.group_background, farm = readable(good),
+		light_slot = H.hud_luminance(theme.group_background or bg) >= 0.179,
+		warn = readable(Color(255,183,86,255)), danger = readable(theme.indication_inactive),
 		route = route, hot = hot, link = readable(primary, pressed), summary = readable(secondary, pressed),
 		active = active, jungle = jungle,
 		selected = readable(primary, H.hud_luminance(active)), forest = readable(good, H.hud_luminance(jungle)),
@@ -16928,7 +16955,7 @@ function H.spell_key(id, me)
 	return key
 end
 
-function H.hud_image(tex, pos, size, tint, radius)
+function H.hud_image(tex, pos, size, tint, radius, corners)
 	if not tex or size.x <= 0 or size.y <= 0 then return end
 	local cache = R.hud_ratios
 	if not cache then cache = {} R.hud_ratios = cache end
@@ -16943,7 +16970,7 @@ function H.hud_image(tex, pos, size, tint, radius)
 	local fit = ratio and (size.x / size.y) / ratio or 1
 	local u = (1 - math.min(1, fit)) * 0.5
 	local v = (1 - math.min(1, 1 / fit)) * 0.5
-	Render.Image(tex, pos, size, tint, radius or 0, Enum.DrawFlags.RoundCornersAll, Vec2(u,v), Vec2(1-u,1-v), 0)
+	Render.Image(tex, pos, size, tint, radius or 0, corners or Enum.DrawFlags.RoundCornersAll, Vec2(u,v), Vec2(1-u,1-v), 0)
 end
 
 function H.timer_badge(key, text, sample, x, y, accent, anchor, badge_icon)
@@ -17074,6 +17101,15 @@ function H.clone_hud_text(text, fs, x, y, width, row_h, color, align, fit_height
 	Render.Text(font, fs, text, Vec2(math.floor(x + dx + 0.5), math.floor(y + (row_h - ts.y) * 0.5 + 0.5)), color)
 end
 
+function H.clone_target_hero(me, clone)
+	local target = state.clone_hud_target
+	if not target then
+		local marked, _, partner = H.combo_marker(me, clone)
+		if partner then target = marked end
+	end
+	return target and Entity.IsNPC(target) and Entity.IsAlive(target) and not Entity.IsDormant(target) and Entity.IsHero(target) and NPC.GetUnitName(target)
+end
+
 function H.clone_hud_mode(me, clone, now, theme, skin)
 	if not clone then
 		local label = ui.td_policy:Get() == 2 and L("arc_hud_r_manual") or L("arc_hud_panel_absent")
@@ -17081,11 +17117,9 @@ function H.clone_hud_mode(me, clone, now, theme, skin)
 	end
 	local mode = state.clone_mode_str
 	if mode == "COMBO" then
-		local target, _, partner = H.combo_marker(me, clone)
-		local hero = partner and target and Entity.IsNPC(target) and Entity.IsAlive(target) and not Entity.IsDormant(target) and Entity.IsHero(target)
-			and NPC.GetUnitName(target)
+		local hero = H.clone_target_hero(me, clone)
 		local art = hero and H.img("panorama/images/heroes/icons/" .. hero .. "_png.vtex_c")
-		return L("arc_hud_panel_combo"), "\u{f71d}", skin and skin.accent or Color(206, 176, 255, 255), art, nil, hero
+		return L("arc_hud_panel_combo"), "\u{f71d}", skin and skin.accent or Color(206, 176, 255, 255), art
 	end
 	if mode == "AUTO FARM" then return L("arc_hud_panel_farm"), "\u{f724}", skin and skin.farm or Color(140, 227, 190, 255) end
 	if mode == "PUSH" then return L("arc_hud_panel_push"), "\u{f70c}", skin and skin.warn or Color(255, 206, 131, 255) end
@@ -17123,52 +17157,26 @@ function H.hud_art(a, key, art, x, y, w, h, alpha, time, radius)
 	H.hud_image(art, pos, size, Color(255, 255, 255, math.floor(255 * alpha * p)), radius or 0)
 end
 
-function H.clone_badge(clone, now, theme, x, y, anchor)
-	H.ensure_clone_hud()
-	local label, glyph, color, art, sample, hero = H.clone_hud_mode(Heroes.GetLocal(), clone, now, theme)
-	local rem, dur = H.double_remaining(clone, now)
+function H.clone_badge(me, clone)
 	local mode = state.clone_mode_str
-	local mini = ui.clone_mini:Get()
-	local a = R.clone_over or {}
-	R.clone_over = a
-	local time = os.clock()
-	local p = H.hud_swap(a, hero or art or mode, time, 0.14)
-	if not mini and (hero or art or mode == "AUTO FARM") then
-		local scale = H.clamp((R.scr_h or 1080) / 1080, 0.8, 1.5)
-		local w, h = math.floor(40 * scale), math.floor(23 * scale)
-		local left = math.floor(H.clamp(x - w * 0.5, 2, (R.scr_w or 1920) - w - 2))
-		local top = math.floor(math.max(2, y - h - 1 - (1 - p) * 2))
-		H.panel_fill(left - 1, top - 1, w + 2, h + 2, Color(9, 15, 23, 235), 4)
-		if hero or art then
-			local portrait = hero and H.img("panorama/images/heroes/" .. hero .. "_png.vtex_c")
-			if portrait then H.hud_art(a, "portrait", portrait, left, top, w, h, 1, time, 3)
-			else H.clone_hud_mark(glyph, art, left + (w - h) / 2, top, h, color, 1) end
-		else
-			a.portrait, a.previous = nil, nil
-			local cy = top + h * 0.48
-			local ink = Color(172, 236, 255, math.floor(170 + 85 * p))
-			for dir = -1, 1, 2 do
-				local function point(dx, dy) return Vec2(left + w * 0.5 + dir * dx * scale, cy + dy * scale) end
-				Render.Line(point(-6, 6), point(6, -6), ink, 2.4 * scale)
-				Render.Line(point(-6.5, 1), point(-1, 6.5), ink, 1.8 * scale)
-				Render.Line(point(5, -5), point(7, -7), ink, 1.4 * scale)
-			end
-		end
-		local life = H.clamp(rem / math.max(1, dur), 0, 1)
-		H.panel_fill(left, top + h - 2, w, 2, Color(5, 10, 14, 190), 0)
-		if life > 0 then H.panel_fill(left, top + h - 2, w * life, 2, rem <= 3 and Color(255, 137, 132, 255) or color, 0) end
-		return
+	local image
+	if mode == "COMBO" or mode == "LAST STAND" then
+		local hero = H.clone_target_hero(me, clone)
+		if hero then image = H.img("panorama/images/heroes/" .. hero .. "_png.vtex_c") end
+	elseif mode == "AUTO FARM" or mode == "PUSH" then
+		image = H.img("panorama/images/econ/tools/mlg_columbus_battle_bonus_png.vtex_c")
 	end
-	a.portrait, a.previous = nil, nil
-	if mini then
-		local icon = art or (mode == "AUTO FARM" and "panorama/images/items/quelling_blade_png.vtex_c")
-			or ("panorama/images/spellicons/" .. (mode == "DOUBLE FIELD" and "arc_warden_magnetic_field" or "arc_warden_tempest_double") .. "_png.vtex_c")
-		H.timer_badge("cl_mini", string.format(L("arc_hud_sec_fmt"), rem), string.format(L("arc_hud_sec_fmt"), 88.8), x, y, color, anchor, icon)
-	else
-		local txt = label .. " | " .. string.format(L("arc_life_fmt"), rem)
-		local width = (sample or label) .. " | " .. string.format(L("arc_life_fmt"), 88.8)
-		H.timer_badge("cl_" .. width, txt, width, x, y, color, anchor)
-	end
+	if not image then return end
+	local cp = H.get_pos(clone)
+	if not cp then return end
+	local height = (NPC.GetHealthBarOffset and NPC.GetHealthBarOffset(clone, true)) or 0
+	local pos, visible = Render.WorldToScreen(Vector(cp.x, cp.y, cp.z + (height > 0 and height or 185)))
+	if not visible then return end
+	local scale = R.scr_h / 1080
+	local w, h = math.floor(45 * scale + 0.5), math.floor(25 * scale + 0.5)
+	local x = math.floor(pos.x - w * 0.5 + 0.5)
+	local y = math.floor(pos.y - 18 * scale - ui.clone_lift:Get() - h + 0.5)
+	H.hud_image(image, Vec2(x,y), Vec2(w,h), Color(255,255,255,255), 5 * scale, Enum.DrawFlags.RoundCornersTop)
 end
 
 function H.target_reticle(point, mark, ink)
@@ -17428,17 +17436,7 @@ function H.draw_world_visuals(me, clone, now, hide_hud)
 		end
 	end
 
-	if not hide_hud and ui.vis_clone_head and ui.vis_clone_head:Get() and ui.clone_above:Get() and clone and Entity.IsNPC(clone) and Entity.IsAlive(clone) then
-		local cp = H.get_pos(clone)
-		if cp then
-			local height = NPC.GetHealthBarOffset and NPC.GetHealthBarOffset(clone, true) or 0
-			local sc, vc = Render.WorldToScreen(Vector(cp.x, cp.y, cp.z + (height > 0 and height or 185)))
-			if vc and sc then
-				local py = sc.y - math.ceil(22 * (R.scr_h or 1080) / 1080) - ui.clone_lift:Get()
-				if py >= ui.timer_size:Get() + 12 then H.clone_badge(clone, now, theme, sc.x, py, "bottom") end
-			end
-		end
-	end
+	if not hide_hud and clone and ui.vis_clone_head:Get() and ui.clone_above:Get() then H.clone_badge(me, clone) end
 
 	if ui.anti_init and ui.anti_init:Get() and state.blocker.has_any then
 		for _, sh in pairs(state.blocker.shots) do
@@ -17545,7 +17543,9 @@ function H.draw_rune_cursor()
 	elseif my + dy + height < sh - 22 then a.flip_y = false end
 	local x = math.floor(H.clamp(a.flip_x and mx - dx - width or mx + dx, 4, sw - width - 4))
 	local y = math.floor(H.clamp(a.flip_y and my - dy - height or my + dy, 4, sh - height - 5))
-	H.panel_fill(x, y + 2, width, height, Color(0, 0, 0, math.floor(74 * fade)), 5)
+	if R.panel_blur_strength > 0.02 and skin.bg.a < 255 and width >= 6 then
+		Render.Blur(Vec2(x,y), Vec2(x+width,y+height), R.panel_blur_strength, fade, 5, Enum.DrawFlags.RoundCornersAll)
+	end
 	H.panel_fill(x, y, width, height, H.panel_alpha(skin.bg, fade), 5)
 	x = x + pad
 	if left > 0 then
@@ -18028,10 +18028,11 @@ function H.clone_item_slots(clone, now)
 					rec.nm = nm
 					rec.short = nm:gsub("^item_", ""):sub(1, 2):upper()
 					rec.tex = H.img("panorama/images/items/" .. nm:gsub("^item_", "") .. "_png.vtex_c")
-				rec.max_charges = Item and Item.GetInitialCharges and Item.GetInitialCharges(it) or 0
+					rec.max_charges = nm == "item_hand_of_midas" and 2 or (Item and Item.GetInitialCharges and Item.GetInitialCharges(it)) or 0
 				end
 				rec.ready = now + (Ability.GetCooldown(it) or 0)
 				rec.ch = (Item and Item.GetCurrentCharges and Item.GetCurrentCharges(it)) or 0
+				if nm == "item_hand_of_midas" then rec.ch = math.max(rec.ch, (Ability.GetCurrentCharges and Ability.GetCurrentCharges(it)) or 0) end
 				cache.slots[slot], cache.any = rec, true
 			else
 				cache.slots[slot] = nil
@@ -18041,33 +18042,25 @@ function H.clone_item_slots(clone, now)
 	return cache.slots, cache.any
 end
 
-function H.clone_readiness(me, clone, now, theme)
-	local skin = H.clone_palette(theme)
+function H.clone_readiness(me, clone, now, skin)
 	if clone then
-		local rem, dur = H.double_remaining(clone, now)
-		local urgent = rem <= 3 and skin.warn or nil
-		return string.format(L("arc_hud_sec_fmt"), rem), urgent or skin.text, H.clamp(rem / math.max(0.01, dur), 0, 1), urgent or skin.accent
+		local rem = H.double_remaining(clone, now)
+		return string.format(L("arc_hud_sec_fmt"), rem), rem <= 3 and skin.warn or skin.text
 	end
 	local ult = NPC.GetAbility(me, "arc_warden_tempest_double")
-	local muted = skin.muted
-	if not ult or (Ability.GetLevel(ult) or 0) <= 0 then return L("arc_hud_not_learned"), muted, 0, muted end
-	local cd = Ability.GetCooldown(ult) or 0
-	if cd > 0 then
-		local span = math.max(1, Ability.GetCooldownLength(ult) or 50)
-		return string.format(L("arc_hud_cd_fmt"), math.ceil(cd)), muted, H.clamp(1 - cd / span, 0, 1), H.panel_alpha(muted, 0.72)
-	end
-	local mana = NPC.GetMana(me) or 0
+	if not ult or Ability.GetLevel(ult) <= 0 then return end
+	local cd = Ability.GetCooldown(ult)
+	if cd > 0 then return string.format(L("arc_hud_sec_int_fmt"), math.ceil(cd)), skin.muted end
 	if Entity.IsAlive(me) then
-		if mana < (Ability.GetManaCost(ult) or 0) then return L("arc_hud_no_mana"), skin.warn, 0, muted end
-		if Ability.IsCastable(ult, mana) then
-			return L("arc_hud_ready"), skin.farm, 1, H.panel_alpha(skin.farm, 0.85), true
-		end
+		local mana = NPC.GetMana(me)
+		if mana < Ability.GetManaCost(ult) then return L("arc_hud_no_mana"), skin.warn end
+		if Ability.IsCastable(ult, mana) then return end
 	end
-	return L("arc_hud_blocked"), muted, 0, muted
+	return L("arc_hud_blocked"), skin.muted
 end
 
-function H.draw_clone_items(a, items, now, time, x, y, w, sc, shown)
-	local pad, gap, slot_h = math.floor(4 * sc + 0.5), math.ceil(2 * sc), math.floor(21 * sc + 0.5)
+function H.draw_clone_items(a, items, now, time, x, y, w, sc, shown, skin)
+	local pad, gap, slot_h = math.floor(5 * sc + 0.5), math.floor(3 * sc + 0.5), math.floor(25 * sc + 0.5)
 	local bar_w = w - pad * 2
 	local iy = y + math.floor(2 * sc + 0.5)
 	local opacity = math.min(1, shown * 1.15)
@@ -18077,7 +18070,7 @@ function H.draw_clone_items(a, items, now, time, x, y, w, sc, shown)
 		local item = items and items[slot]
 		local m = a[slot] or {}
 		a[slot] = m
-		H.panel_fill(ix, iy, sw, slot_h, Color(8, 10, 14, math.floor(240 * opacity)), 3 * sc)
+		H.panel_fill(ix, iy, sw, slot_h, H.panel_alpha(skin.slot, opacity), 3 * sc)
 		local visible = H.hud_tween(m, "presence", item and 1 or 0, time, 0.13)
 		local alpha = opacity * visible
 		if item then
@@ -18090,21 +18083,21 @@ function H.draw_clone_items(a, items, now, time, x, y, w, sc, shown)
 			local count = item.max_charges or 0
 			local pips = count >= 2 and count <= 4
 			local caption = cd > 0 and tostring(cd) or (not item.tex and item.short)
-			local dots_h = math.floor(6 * sc + 0.5)
+			local dots_h = math.floor(8 * sc + 0.5)
 			local charge_h = math.floor(slot_h * 0.48)
 			if caption then
 				local upper = slot_h - (pips and dots_h or item.ch > 0 and charge_h or 0)
-				if item.tex and item.ch > 0 then H.panel_fill(ix, iy, sw, upper, Color(0,0,0,math.floor(162*alpha)), 2 * sc) end
+				if skin.light_slot or (item.tex and item.ch > 0) then H.panel_fill(ix, iy, sw, upper, Color(0,0,0,math.floor(162*alpha)), 2 * sc) end
 				H.clone_hud_text(caption, 12 * sc, ix, iy, sw, upper, Color(255,255,255,math.floor(255 * alpha)), "center", true)
 			end
 			if pips then
-				local step = math.min(6 * sc, (sw - 2 * sc) / count)
+				local step = math.min(8 * sc, (sw - 4 * sc) / count)
 				local dx = ix + (sw - count * step) * 0.5
 				local dy = iy + slot_h - dots_h
-				H.panel_fill(dx - sc, dy, count * step + 2 * sc, 5 * sc, Color(9,10,14,math.floor(232 * alpha)), 3 * sc)
+				H.panel_fill(dx - sc, dy, count * step + 2 * sc, 7 * sc, Color(9,10,14,math.floor(245 * alpha)), 4 * sc)
 				for i=1,count do
-					local ink = i <= item.ch and Color(255, 207, 85, 255) or Color(70, 72, 81, 255)
-					Render.FilledCircle(Vec2(dx + (i - 0.5) * step, dy + 2.5 * sc), 1.55 * sc, H.panel_alpha(ink, alpha))
+					local ink = i <= item.ch and (item.nm == "item_hand_of_midas" and Color(79, 235, 131, 255) or Color(255, 207, 85, 255)) or Color(80, 84, 94, 255)
+					Render.FilledCircle(Vec2(dx + (i - 0.5) * step, dy + 3.5 * sc), 2.5 * sc, H.panel_alpha(ink, alpha))
 				end
 			elseif item.ch > 0 then
 				local count_text = tostring(item.ch)
@@ -18130,8 +18123,7 @@ function H.draw_clone_route(a, time, x, y, w, sc, height, reveal, interactive, m
 	local hover = interactive and H.hud_contains(toggle, mx, my)
 	local lit = H.hud_tween(a, "route_hover", (hover or open) and 1 or 0, time, 0.12)
 	local bg = H.panel_lerp_col(skin.route,skin.hot,lit)
-	H.panel_fill(x, y, w, route_h, bg, 4 * sc * (1 - reveal))
-	H.panel_fill(x, y, w, route_h * 0.5, bg, 0)
+	Render.FilledRect(Vec2(x,y), Vec2(x+w,y+route_h), bg, 6 * sc * (1 - reveal), Enum.DrawFlags.RoundCornersBottom or Enum.DrawFlags.RoundCornersAll)
 	local auto, top, mid, bot, jungle = ui.farm_tp_auto:Get(), ui.farm_tp_top:Get(), ui.farm_tp_mid:Get(), ui.farm_tp_bot:Get(), ui.farm_jungle:Get()
 	local parts = {}
 	if auto then parts[1] = L("arc_hud_fd_auto")
@@ -18229,7 +18221,8 @@ function H.draw_clone_panel(me, clone, scr, now)
 	if clone and not (Entity.IsNPC(clone) and Entity.IsAlive(clone)) then clone = nil end
 	local theme = H.panel_theme()
 	local sc = H.clamp(ui.clone_panel_scale:Get() * 0.01, 0.75, 1.5)
-	local w, header, pad = math.floor(186 * sc + 0.5), math.ceil(36 * sc), math.floor(6 * sc + 0.5)
+	local vitals = clone and ui.cp_vitals:Get()
+	local w, header, pad = math.floor(224 * sc + 0.5), math.ceil((vitals and 40 or 26) * sc), math.floor(7 * sc + 0.5)
 	local show_route = ui.hud_farm_ctrl:Get()
 	if show_route and hud.farm_drawer_open == nil then hud.farm_drawer_open = H.upd_kv_get("hud_fdraw","0") == "1" end
 	local items, has_items = H.clone_item_slots(ui.cp_items:Get() and (clone or me) or nil, now)
@@ -18238,7 +18231,7 @@ function H.draw_clone_panel(me, clone, scr, now)
 	local reveal = H.hud_tween(a,"route",open and 1 or 0,time,open and 0.21 or 0.16)
 	local bar = H.hud_tween(a,"bar",show_route and 1 or 0,time,0.16)
 	local drawer_h = math.floor(46 * sc * reveal + 0.5)
-	local h = header + math.floor(26 * sc * show_items + 0.5)
+	local h = header + math.floor(31 * sc * show_items + 0.5)
 	local bar_h = math.floor(20 * sc + 0.5)
 	local extra_h = math.floor((bar_h + drawer_h) * bar + 0.5)
 	local full_h = h + extra_h
@@ -18279,24 +18272,15 @@ function H.draw_clone_panel(me, clone, scr, now)
 	local white = Color(255,255,255,255)
 	local skin = H.clone_palette(theme)
 	local visible_h = math.max(1, math.floor(full_h * presence + 0.5))
-	H.panel_frame(px, py, w, visible_h, theme, skin.bg, math.min(6 * sc, visible_h / 2), presence, false, presence < 1)
+	H.panel_frame(px, py, w, visible_h, theme, skin.bg, math.min(6 * sc, visible_h / 2), presence, false, presence < 1, true)
 	if presence < 1 then Render.PushClip(Vec2(px,py),Vec2(px+w,py+visible_h),false) end
 	local label, glyph, ink, art = H.clone_hud_mode(me, clone, now, theme, skin)
-	local clock, clock_col, progress, bar_col, ready = H.clone_readiness(me, clone, now, theme)
-	local fs = math.floor(13 * sc + 0.5)
-	local row = math.ceil(16 * sc)
-	local top = py + math.floor(3 * sc)
+	local clock, clock_col = H.clone_readiness(me, clone, now, skin)
+	local fs = math.floor(14 * sc + 0.5)
+	local row = math.ceil(18 * sc)
+	local top = py + math.floor(4 * sc)
 	local right = px + w - pad
 	local max_clock = math.floor(w * 0.51)
-	if ready then
-		clock = nil
-	elseif not clone then
-		local bind = H.spell_key("arc_warden_tempest_double", me)
-		if bind then
-			local caption = "[" .. bind .. "] " .. clock
-			if H.text_size(R.clone_hud_font, fs, caption).x <= max_clock then clock = caption end
-		end
-	end
 	local clock_w = clock and math.min(max_clock, math.ceil(H.text_size(R.clone_hud_font, fs, clock).x) + 1) or 0
 	local button = hud.cpanel_farm_rect or {}
 	button.x, button.y, button.w, button.h = px + pad, top, w - pad * 2 - math.max(math.floor(42 * sc),clock_w) - math.ceil(4 * sc), row
@@ -18310,13 +18294,11 @@ function H.draw_clone_panel(me, clone, scr, now)
 	H.clone_hud_mark(glyph,art,button.x,top + (row-icon)*0.5,icon,ink,0.58+0.42*change,true)
 	H.clone_hud_text(label,fs,start,top,right-clock_w-start-5*sc,row,H.panel_alpha(ink,0.58+0.42*change))
 	H.clone_hud_text(clock,fs,right-clock_w,top,clock_w,row,clock_col,"right")
-	local rail = skin.rail
-	local bar_w = w - pad * 2
-	local by = py + math.ceil(22 * sc)
-	local bh = header - math.ceil(22 * sc) - math.ceil(3 * sc)
 	if a.unit ~= clone then a.hp, a.mp, a.unit = nil, nil, clone end
-	if clone and ui.cp_vitals:Get() then
-		local cell = math.floor((bar_w - 4 * sc) / 2)
+	if vitals then
+		local by = py + math.ceil(25 * sc)
+		local bh = header - math.ceil(25 * sc) - math.ceil(3 * sc)
+		local cell = math.floor((w - pad * 2 - 4 * sc) / 2)
 		for i=1,2 do
 			local hp = i == 1
 			local value = hp and Entity.GetHealth(clone) or NPC.GetMana(clone)
@@ -18327,21 +18309,18 @@ function H.draw_clone_panel(me, clone, scr, now)
 			local fill = prev and (prev + (pct-prev) * (1-math.exp(-22 * (R.panel_dt or 0.016)))) or pct
 			a[key] = fill
 			local bx = hp and px + pad or right - cell
-			local tone = hp and (pct <= 0.23 and Color(170,63,66,255) or Color(43,119,86,255)) or Color(53,110,165,255)
-			H.panel_fill(bx,by,cell,bh,Color(37,43,52,255),bh*0.5)
+			local tone = hp and (pct <= 0.23 and theme.healthbar_enemy or theme.healthbar_ally) or theme.manabar
+			H.panel_fill(bx,by,cell,bh,theme.slider_background,bh*0.5)
 			if fill * cell >= 0.5 then H.panel_fill(bx,by,cell*fill,bh,tone,math.min(bh,cell*fill)*0.5) end
-			H.clone_hud_text(tostring(math.floor(value)),11*sc,bx,by,cell,bh,white,"center")
+			local number = tostring(math.floor(value))
+			H.clone_hud_text(number,11*sc,bx,by+1,cell,bh,Color(0,0,0,185),"center")
+			H.clone_hud_text(number,11*sc,bx,by,cell,bh,white,"center")
 		end
-	else
-		local height = math.ceil(4 * sc)
-		by = by + math.floor((bh - height) * 0.5)
-		H.panel_fill(px+pad,by,bar_w,height,rail,height*0.5)
-		if progress > 0 then H.panel_fill(px+pad,by,bar_w*progress,height,bar_col,height*0.5) end
 	end
 	if has_items then a.last_items = items end
 	if h > header then
 		if show_items < 1 then Render.PushClip(Vec2(px,py+header),Vec2(px+w,py+h),true) end
-		H.draw_clone_items(a, a.last_items, now, time, px, py+header, w, sc, show_items)
+		H.draw_clone_items(a, a.last_items, now, time, px, py+header, w, sc, show_items, skin)
 		if show_items < 1 then Render.PopClip() end
 	else a.last_items = nil end
 	if extra_h > 0 then
@@ -19010,7 +18989,7 @@ function script.OnUpdate()
 
 	local clone = H.find_double(me)
 	if not clone then state.clone_manual_until = 0 end
-	state.clone_ref = clone
+	state.clone_ref, state.clone_hud_target = clone, nil
 	if clone then
 		state.last_double_ref = clone
 		local cidx = Entity.GetIndex(clone)
@@ -19026,6 +19005,7 @@ function script.OnUpdate()
 			state.clone_born_ref = clone
 			state.clone_prev_idx = cidx
 			state.clone_born_at = now
+			state.clone_expires_at = nil
 			H.farm_reset_ephemeral(true)
 			state.farm.idle_since = now
 			state.orders[cidx] = nil
@@ -19042,6 +19022,7 @@ function script.OnUpdate()
 		end
 		state.clone_born_idx = 0
 		state.clone_born_ref = nil
+		state.clone_expires_at = nil
 	end
 	H.update_enemies(me, now)
 	H.prune_thinkers(now)
@@ -19140,7 +19121,7 @@ end
 function script.OnDraw()
 	if R.pending_axes then H.flush_hud_axes(not H.hud_editing()) end
 	if not state.is_hero_active or not ui.enable:Get() then
-		R.clone_motion, R.clone_over = nil, nil
+		R.clone_motion = nil
 		R.kb_motion, R.hint_motion, R.clone_layout = nil, nil, nil
 		return
 	end
@@ -19180,7 +19161,7 @@ function script.OnDraw()
 		hud.cpanel_fd_tog_rect = nil
 		hud.cpanel_fd_rect = nil
 		hud.cpanel_fd_btns = nil
-		hud.route_shield, R.clone_motion, R.clone_over = nil, nil, nil
+		hud.route_shield, R.clone_motion = nil, nil
 		R.kb_motion, R.hint_motion, R.clone_layout = nil, nil, nil
 		if R.inv_hits and #R.inv_hits > 0 then R.inv_hits = {} end
 		return
@@ -19418,7 +19399,7 @@ end
 
 function script.OnLinearProjectileCreate(data)
 	if not state.is_hero_active or not data or not ui.enable:Get() then return end
-	if not (ui.anti_init and ui.anti_init:Get() and state.blocker.has_any) then return end
+	if not (ui.anti_init and ui.anti_init:Get()) then return end
 	local src = data.source
 	local me = Heroes.GetLocal()
 	if not me or not src or (not Entity.IsEntity(src)) or (not Entity.IsNPC(src)) or Entity.GetTeamNum(src) == Entity.GetTeamNum(me) then return end
@@ -19427,6 +19408,7 @@ function script.OnLinearProjectileCreate(data)
 	if not kind or not H.blocker_enabled(kind) or not data.origin or not data.velocity then return end
 	local vlen = data.velocity:Length2D()
 	if vlen < 200 then return end
+	if not state.blocker.has_any then state.blocker.roster_at = -999 end
 	local now = GameRules.GetGameTime()
 	local max_d = math.max(900, data.distance or 1600)
 	local spd = math.max(600, data.maxSpeed or vlen)

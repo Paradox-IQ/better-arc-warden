@@ -4,12 +4,12 @@
 
 ---
 
-> **v1.2.0 Status:** this script is in active development and may contain bugs. If you hit weird behavior, please share a clip along with `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
+> **v1.2.1 Status:** this script is in active development and may contain bugs. If you hit weird behavior, please share a clip along with `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 > **Config Rollback Warning:** new `AWP2` codes include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - keep your old profile codes saved if you may need to roll back.
 
 ## Quick Start
 
-1. Download [Better Arc Warden v1.2.0](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) and place it into Umbrella's `scripts` folder.
+1. Download [Better Arc Warden v1.2.1](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) and place it into Umbrella's `scripts` folder.
 2. **Disable Umbrella's built-in Arc Warden script** so order issuers do not conflict.
 3. Open menu: `Heroes -> Arc Pro`.
 4. Bind your hotkeys on the **Hero** and **Clone** tabs (Main+Clone combo, standalone Clone combo, Auto-Farm, Double Field, Escape Push, Save).
@@ -71,10 +71,10 @@
 
 ## 4. Panels & Markers (Redesigned HUD)
 
-- **Clone panel:** compact `186 x 82` px layout at 100% (`128` px with expanded route drawer). Mode and timer at top, HP/MP bars below, then `28 x 21` px item slots preserving texture proportions (`H.hud_image`). Separated areas for charge counts and cooldown timers. When the clone is absent, hero slots and Tempest Double readiness/cooldown are shown.
-- **Animations & Umbrella theme sync:** `MuseoSansEx 500` font, smooth panel open/close transitions, animated Farm Route drawer (`210ms` / `160ms`), item changes, hover, and highlights. Clone panel, route drawer, and cursor pill automatically sync colors with Umbrella's theme and adapt contrast for light and dark themes.
-- **Clone world status:** displays the combo target portrait in combat, crossed swords during auto-farm, and a bottom lifetime bar. Fixed the clone lifetime timer getting stuck at `24.0s`. `Icon and time` keeps a compact numeric countdown.
-- **Cursor pill (no side toasts):** Arc Pro's own side toasts and side rune card were removed (updater alerts remain). Rune reminders and clone status share a single smooth cursor pill (`170ms` width transition, flips at screen edges). **Bounty rune reminders default to off** and can be enabled in the reminder gear.
+- **Clone panel:** refreshed design (`224 x 91` px at 100% with items and route, `224 x 77` px without clone, `+46` px when the farm route drawer expands). Updated fonts, icons, item sizes (`H.hud_image`), spacing and alignment. Improved cooldown and charge display including two green charge dots for Midas (display only; Arc Pro does not cast Midas), with contrast backing for item cooldown timers on light themes. Redundant readiness elements are removed when no clone is active.
+- **Animations & Umbrella theme sync:** `MuseoSansEx 500` font, smooth panel open/close transitions, animated Farm Route drawer (`+46` px), dynamic panel resizing, item changes, hover, and highlights. Clone panel, route drawer, and cursor pill automatically sync colors with Umbrella's theme and adapt contrast for light and dark themes.
+- **Clone world status:** displays the combo target portrait in combat and a blue icon during farm and push. Fixed both the `24.0s` lock and remaining-lifetime timer jumps when modifier data is briefly missed. Added an icon for the HP-bar offset slider.
+- **Cursor pill (no side toasts):** Arc Pro's own side toasts and side rune card were removed (updater alerts remain). Rune reminders and clone status share a single smooth cursor pill (smooth resizing, flips at screen edges). **Icon and time** now applies exclusively to the cursor pill. **Bounty rune reminders default to off** and can be enabled in the reminder gear.
 - **HUD & ring styles:** three locked panel styles - `Minimal` (0), `Classic` (1), and `Glow` (2) (Liquid Glass and Arc Aura were removed; legacy indices migrate to Glow). Unified 13-style ring rendering respects Fog of War (preserving shape with adjusted opacity) and supports individual ring colors.
 - **Hide HUD & arrangement:** **Hide HUD under menu** takes priority over Arrange HUD (hides panels, status, badges and cursor pill, blocking clicks). Advanced menu unlocks the expanded combat grid and X/Y arrangement sliders.
 - **Hotkeys panel:** reads real Dota 2 ability bindings via `Ability.GetKeybind` (optional Dota 2 section inside the Hotkeys gear, off by default), accurately tracks Last Hit Helper hold mode, and respects overlapping tooltip priority.
