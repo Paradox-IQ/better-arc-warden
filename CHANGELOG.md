@@ -1,5 +1,25 @@
 # Changelog / История обновлений
 
+## v1.2.3
+
+### Русский
+- **Приоритет комбо над автофармом:** исправлен уход клона на фарм посреди драки при активном комбо. Основное комбо и комбо клона теперь имеют приоритет над автофармом: клон может отменить собственный автоматический ТП на фарм, если появилась доступная видимая цель комбо. Добавлена защита от преждевременного возврата к фарму при кратковременной потере цели. Сохранены ручные команды, отслеживание текущего клона и возможность независимого сплитпуша вдали от героя.
+- **Улучшение предикта Spark Wraith:** уменьшено избыточное упреждение при остановках и резких разворотах противника; улучшен расчёт движения с учётом оставшегося времени обездвиживания (рута) и времени разворота кастующего. Переработано распределение спарков героя и клона; ограничено суммарное смещение точки применения при обходе крипов. Другие вражеские герои больше не считаются крипами при выборе позиции Spark.
+- **Улучшение приоритета физических атак:** в ближнем бою учитываются скорость атаки, физический урон, броня, уклонение противника и время до срабатывания Spark. Герой и клон стараются добивать противника с руки, если это быстрее; добавлена защита от прерывания замаха ради применения Spark. При нулевых порогах уровня и минуты дополнительно оценивается эффективность физических атак вблизи. Сохранено применение магии против бесплотных (Ethereal/Ghost) целей и при разоружении; обновлены RU/EN подсказки.
+- **Двойной Magnetic Field:** улучшена оценка угрозы от нескольких одновременно атакующих в ближнем бою (включая клонов Meepo) с учётом их суммарного физического урона. Пользовательские настройки минимального количества врагов сохранены.
+- **Стабильность автофарма:** исправлены метания клона между лесным лагерем и линией. Добавлена короткая память направления движения к последнему видимому нейтральному крипу при потере обзора с сохранением пересмотра маршрута при появлении более приоритетной цели или опасности.
+- **Диагностика:** расширено логирование решений для Spark Wraith, двойных куполов, приоритета комбо и отмены автоматического ТП (дистанция, движение/скорость, HP, статус бесплотности и невосприимчивости к атакам, число активных куполов над героем, расчётная точка Spark и причины решений по куполам и ТП).
+- **Примечание о проверке:** офлайн-проверка пройдена (4548 автоматических проверок Lua 5.4, 864 комбинации движения Spark, 0 предупреждений статической проверки и `--against v1.2.2`, 695 RU/EN ключей, 64 top-level locals). Полная проверка в реальных матчах Dota 2 ещё не проводилась - гарантированная точность в каждом игровом сценарии не обещается.
+
+### English
+- **Combo Priority over Auto-Farm:** fixed the clone leaving for farm mid-fight during an active combo. Main combo and clone combo now take priority over autofarm: the clone can cancel its own automatic farm TP when a visible combo target becomes available. Added guards against returning to farm prematurely on brief target loss. Manual orders, active clone tracking, and distant independent split-push remain preserved.
+- **Spark Wraith Prediction:** reduced over-leading on stops and sharp turns; improved motion calculation using remaining root/immobilize time and caster turn time. Reworked hero/clone Spark offset distribution and capped combined creep-avoidance displacement. Other enemy heroes are no longer treated as creeps when choosing Spark placement.
+- **Physical Attack Priority:** close-range checks factor attack speed, physical damage, armor, enemy evasion, and Spark activation delay. Both bodies prefer finishing with right-clicks when faster, and an attack windup guard prevents cancelling an active swing for Spark. When level and minute thresholds are set to 0, close-range physical DPS effectiveness is evaluated additionally. Spell casting stays enabled against Ethereal/Ghost targets and while disarmed; RU/EN tooltips were updated.
+- **Double Magnetic Field:** improved threat evaluation for multiple simultaneous melee attackers (including Meepo clones) by factoring combined physical damage while preserving the user's minimum enemy count settings.
+- **Auto-Farm Stability:** fixed ping-ponging between a jungle camp and a lane. Added short-term memory of movement direction toward the last visible neutral creep upon losing vision, while keeping route re-evaluation whenever a higher-priority target or danger appears.
+- **Diagnostics:** expanded debug logging for Spark Wraith decisions, double fields, combo priority, and automatic TP cancellation (target distance, movement/speed, HP, ethereal/attack-immunity state, active field count over hero, calculated Spark position, and field/TP decision reasons).
+- **Verification note:** offline checks passed (4548 Lua 5.4 automated checks, 864 Spark motion combinations, 0 static warnings including `--against v1.2.2`, 695 RU/EN keys, 64 top-level locals). Full live-match testing in Dota 2 has not been completed yet - guaranteed accuracy across every scenario is not promised.
+
 ## v1.2.2
 
 ### Русский

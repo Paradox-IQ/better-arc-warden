@@ -4,12 +4,12 @@
 
 ---
 
-> **v1.2.2 Status:** this script is in active development and may contain bugs. If you hit weird behavior, please share a clip along with `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
+> **v1.2.3 Status:** this script is in active development and may contain bugs. Full live-match testing of `v1.2.3` has not been completed yet (offline: 4548 checks, 864 Spark motion combinations, 0 warnings). If you hit weird behavior, please share a clip along with `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 > **Config Rollback Warning:** new `AWP2` codes include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - keep your old profile codes saved if you may need to roll back.
 
 ## Quick Start
 
-1. Download [Better Arc Warden v1.2.2](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) and place it into Umbrella's `scripts` folder.
+1. Download [Better Arc Warden v1.2.3](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) and place it into Umbrella's `scripts` folder.
 2. **Disable Umbrella's built-in Arc Warden script** so order issuers do not conflict.
 3. Open menu: `Heroes -> Arc Pro`.
 4. Bind your hotkeys on the **Hero** and **Clone** tabs (Main+Clone combo, standalone Clone combo, Auto-Farm, Double Field, Escape Push, Save).
@@ -34,13 +34,14 @@
 - **Copy Hero Settings:** inside the Combo Key gear on the **Clone** tab, copy the hero's spells, items, Linken order, target and kiting settings in one click (excluding Tempest Double). Farm settings and assigned keys stay intact.
 - **Shared combo synergy & Blink -> Hex:** during the main Hero combo, both units attack the same target. Hero combo summoning is now controlled by the **Tempest Double** icon in the abilities list (the duplicate Summon Clone toggle was removed). Fixed premature Spark Wraith before Blink -> Hex for both hero and clone: when Blink and Hex are ready and allowed, both units approach, Blink, and open with Hex. Fixed Hex and Orchid ordering on a shared target with chain control enabled; Bloodthorn accounts for the item owner's mode and the partner's Hex availability.
 - **Clone combo mode `Switch Target`:** initial lock near the cursor, automatically switches to the nearest visible enemy within 1600 after the target dies, and cancels on a second press. Old binds and Hold/Toggle modes are preserved.
+- **Combo priority over Auto-Farm (v1.2.3):** main combo and clone combo take priority over autofarm. The clone stays in fights instead of leaving to farm, can cancel its own automatic farm TP when a visible combo target appears, and avoids returning on brief target loss. Manual orders, active clone tracking, and distant independent split-push remain preserved.
 - **Double Magnetic Field (Hero tab):** **In hero combo** and **When to cast** offer two modes:
   - **Immediate** - tries to drop two Fields on a visible enemy hero within 1100 when both bodies have Magnetic Field enabled and ready, a valid point, and order availability.
-  - **On threat** - evaluates enemy roster, distance and damage.
+  - **On threat** - evaluates enemy roster, distance and damage; `v1.2.3` improves threat evaluation for multiple simultaneous melee attackers (including Meepo clones) by factoring combined physical damage while keeping minimum enemy count settings.
   - The manual Double Field hotkey and Duel / Omnislash defense keep separate rules.
 - **Speed profiles & built-in presets:** `Standard` and `Rage` use **Immediate** double Field (`Rage` also sets clone target priorities), while `Legit` uses **On threat** and disables clone auto-fight. Changing the tempo selector alone does not load a preset.
 - **Keybind editing:** all six Arc Pro hotkeys remain editable after switching heroes or returning to the main menu (Binds Island still displays them only on Arc Warden).
-- **Smart Spark Wraith:** trajectory-based interception math, corridor stagger, edge-of-cast-range firing, creep avoidance, anti-strafe, late-game Spark skip (auto-overridden vs Ethereal/Ghost, Astral, Eul, traps, and lethal hits), and slow-extend casts on fleeing targets.
+- **Smart Spark Wraith & physical attack priority (v1.2.3):** trajectory-based interception with reduced over-leading on stops and sharp turns, remaining root and caster turn-time factors, reworked hero/clone Spark spread, capped creep-avoidance offset (other enemy heroes are no longer treated as creeps), edge-of-cast-range firing, anti-strafe, and slow-extend casts. Close-range logic factors attack speed, physical damage, armor, evasion, and Spark activation delay; both units prefer right-click finishing when faster and avoid interrupting an attack windup for Spark. At zero level/minute thresholds, close-range physical DPS is evaluated additionally; spell casting stays enabled vs Ethereal/Ghost and while disarmed.
 - **Item conditions:** all groups are visible immediately for both hero and clone with no category filter, starting with BKB. BKB and Blink have separate gears (followed by Pike, Manta, Satanic, Harpoon and Lotus at the end). Disabled Blink or clone Blink settings do not extend hero engage range. Reflection protection retains Counterspell and 14 Lotus Orb exclusions (retired Mirror Shield was removed).
 - **Bloodthorn under Hex (6 modes):** `Chain (After Hex)`, `Instant DPS`, `Lethal Only`, `Anti-Evasion`, `Adaptive`, and `Manual Only`. Teamfight and repeat-silence settings sit in the gear.
 - **Blade Mail (2 modes):** `Full Stop` and `Smart` (evaluates HP, incoming damage, barriers, and remaining Clone TTL), plus an option for Clone to ignore Blade Mail.
@@ -57,7 +58,7 @@
 - **Smart TP & Blink:** supports TP Scroll and Boots of Travel. Before 14 min avoids ally lanes; before 22 min avoids lanes with a farming ally; skips backwards base TPs; prioritizes outer T1/T2 towers. Blink keeps safe distance from visible neutrals, validates landing spots, and skips Blink on an empty route.
 - **Tower siege & Magnetic Field:** inside an active Magnetic Field, Clone and illusions keep hammering the standing tower (or in-range targets) instead of walking out. In jungle, Magnetic Field centers behind the clone with a 36-unit margin and saves W if visible neutrals would fall inside.
 - **Tower de-aggro:** checked even under Magnetic Field, restricts allied targets to tower range, and A-clicks only allied creeps/illusions at >= 50% HP (no accidental denies). Reduced Field offset near towers.
-- **Autofarm diagnostics:** detailed logs include `farm_route`, `farm_goal`, `farm_pair`, `farm_camp_w`, `farm_pack`, `farm_spark`, `farm_rune`.
+- **Auto-Farm stability & diagnostics (v1.2.3):** reduced ping-ponging between jungle camps and lanes and added short-term direction memory toward the last visible neutral creep in fog, keeping route re-evaluation on higher-priority targets or danger. Detailed logs include `farm_route`, `farm_goal`, `farm_pair`, `farm_camp_w`, `farm_pack`, `farm_spark`, `farm_rune`, plus expanded logging for Spark Wraith, double fields, combo priority, and automatic TP cancellation (distance, movement/speed, HP, ethereal/attack-immunity state, active field count over hero, calculated Spark point, and field/TP decision reasons).
 - **Parallel lane pathing, enemy TP Spark watch, and exact ranged-creep math:** preserved in full.
 
 ---

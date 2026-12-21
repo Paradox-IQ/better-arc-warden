@@ -566,7 +566,7 @@ local localization = qLocalization.new({
 		arc_spark_stagger = "Alternate Hero and Clone Sparks",
 		arc_spark_stagger_tip = "If two Sparks would land almost together\nwithin 1.15 s, the second moves closer\nto the running target to cover more of its path.",
 		arc_spark_skip_late = "Prioritize Attacks",
-		arc_spark_skip_late_tip = "Favors attacks with Blink and Bloodthorn\nor from a set level or minute. In attack range,\nBloodthorn and 1.2 s of control or silence also\nqualify. Keeps Spark for traps and kills.",
+		arc_spark_skip_late_tip = "Favors attacks with Blink and Bloodthorn, with\nBloodthorn and 1.2s of control or silence, or at\nthe chosen level or minute. Checks close kills.\nBoth at 0 also weigh attack damage and speed.",
 		arc_spark_skip_lvl = "From level",
 		arc_spark_skip_lvl_tip = "From this level on, attacks take priority\nover Spark. Set to 0 to ignore level only.",
 		arc_spark_skip_min = "From minute",
@@ -1312,7 +1312,7 @@ local localization = qLocalization.new({
 		arc_spark_stagger = "Чередовать Spark героя и клона",
 		arc_spark_stagger_tip = "При повторе в течение 1,15 с второй Spark\nсдвигается ближе к бегущей цели, если точки\nпочти совпадают. Так проще перекрыть путь.",
 		arc_spark_skip_late = "Приоритет атак",
-		arc_spark_skip_late_tip = "Атаки важнее с Blink и Bloodthorn, с нужного\nуровня или минуты. В радиусе атаки хватит\nBloodthorn и контроля или безмолвия от 1,2 с.\nSpark остаётся для ловушек и добивания.",
+		arc_spark_skip_late_tip = "Атаки важнее с Blink и Bloodthorn, с заданного\nуровня или минуты, с Bloodthorn и контролем\nили безмолвием от 1,2 с. Вблизи добивает с руки.\nПри двух нулях учитывает урон и скорость атак.",
 		arc_spark_skip_lvl = "С уровня",
 		arc_spark_skip_lvl_tip = "С этого уровня атаки важнее Spark.\nПри 0 не учитывается только уровень.",
 		arc_spark_skip_min = "С минуты",
@@ -1813,27 +1813,46 @@ local K = {
 	SCRIPT_TITLE = "Better Arc Warden",
 	DB_KEY = "arc_pro",
 	FINGERPRINT_KEY = "arc_group_main",
-	VERSION = "v1.2.2",
+	VERSION = "v1.2.3",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Добавлен режим комбо клона Переключать цель (первый захват у курсора, затем ближайший видимый враг; старые бинды сохранены). Убран дубль Призывать клона - за призыв отвечает значок Tempest Double.",
-			"Исправлен преждевременный Spark перед связкой Blink и Hex у героя и клона. Доработан телохранитель и перехват Meat Hook; убраны Hookshot и красные индикаторы траекторий.",
-			"Переработаны приоритеты автофарма: ближайшая безопасная волна выше леса, ограничены дальние переходы пешком между линиями, добавлено сопровождение своей волны к башне.",
-			"Улучшены ТП, Blink, сброс агро башни, размещение Magnetic Field и использование последних секунд клона. Добавлена попытка одновременного фарма двух лагерей через атаку и Spark.",
-			"Исправлена память рун на границе обзора и добавлен подбор безопасной руны по пути без лишней траты Magnetic Field.",
-			"Разделены статусы Фарм, Сплитпуш и Пуш на панели клона и у курсора, расширена диагностика автофарма.",
+			"Приоритет комбо над автофармом: клон не уходит фармить посреди драки, умеет отменять свой авто-ТП ради видимой цели комбо и не срывается обратно при короткой потере цели, сохраняя дальний сплитпуш.",
+			"Предикт Spark Wraith: уменьшено переупреждение на остановках и разворотах, учтены остаток рута и время разворота кастера, переработано распределение спарков, ограничен обход крипов, вражеские герои больше не считаются крипами.",
+			"Приоритет тычек с руки: вблизи учтены скорость атаки, физ. урон, броня, уклонение и задержка Spark; добавлена защита замаха, добивание с руки, оценка DPS при нулевых порогах и сохранена магия против Ethereal/разоружения.",
+			"Двойной Magnetic Field: улучшена оценка угрозы от нескольких ближних атакующих одновременно (включая клонов Meepo) с учетом их суммарного физ. урона и настроек минимального числа врагов.",
+			"Стабильность автофарма: устранены метания клона между лесом и линией и добавлена короткая память направления к последнему видимому нейтралу в тумане без блокировки смены маршрута.",
+			"Расширена диагностика в логах для Spark Wraith, двойных куполов, приоритета комбо и отмены авто-ТП; обновлены RU/EN подсказки. Полная проверка в реальных матчах еще не проводилась.",
 		},
 		en = {
-			"Added Switch Target clone combo mode (initial lock near cursor, then nearest visible enemy; old binds preserved). Removed duplicate Summon Clone toggle - Tempest Double icon in abilities now controls it.",
-			"Fixed premature Spark Wraith before Blink into Hex for both hero and clone. Improved Bodyguard and Meat Hook interception; removed Hookshot and red trajectory markers.",
-			"Reworked autofarm priorities: nearest safe lane wave beats jungle, restricted pointless long walks between lanes, and added escorting allied waves to towers.",
-			"Improved TP, Blink, tower de-aggro, Magnetic Field placement and late-lifetime clone decisions. Added dual-camp farming attempts using attacks on the near camp and Spark on the far camp.",
-			"Fixed rune sighting memory at the fog-of-war edge and added safe on-route rune pickup without unnecessarily spending Magnetic Field.",
-			"Separated Farming, Split push and Push statuses on the clone panel and cursor pill, and expanded autofarm diagnostics.",
+			"Combo priority over Auto-Farm: clone stays in fights instead of leaving to farm, can cancel its own auto-farm TP for a visible combo target, and avoids returning on brief target loss while keeping distant split-push.",
+			"Spark Wraith prediction: reduced over-leading on stops and sharp turns, factored remaining root and caster turn time, reworked hero/clone Spark spread, capped creep-avoidance offset, and stopped treating enemy heroes as creeps.",
+			"Physical attack priority: close-range logic factors attack speed, physical damage, armor, evasion, and Spark delay; added attack windup protection, right-click finishing, zero-threshold DPS evaluation, and kept magic vs Ethereal/disarm.",
+			"Double Magnetic Field: improved threat check against multiple simultaneous melee attackers (including Meepo clones) using combined physical damage while keeping minimum enemy count settings.",
+			"Auto-Farm stability: reduced ping-ponging between jungle camps and lanes and added short-term direction memory toward the last seen neutral creep in fog without blocking higher-priority route switches.",
+			"Expanded debug diagnostics for Spark Wraith, double fields, combo priority, and auto-TP cancel; updated RU/EN tooltips. Full live-match testing has not been completed yet.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.3",
+			ru = {
+				"Приоритет комбо над автофармом: клон не уходит фармить посреди драки, умеет отменять свой авто-ТП ради видимой цели комбо и не срывается обратно при короткой потере цели, сохраняя дальний сплитпуш.",
+				"Предикт Spark Wraith: уменьшено переупреждение на остановках и разворотах, учтены остаток рута и время разворота кастера, переработано распределение спарков, ограничен обход крипов, вражеские герои больше не считаются крипами.",
+				"Приоритет тычек с руки: вблизи учтены скорость атаки, физ. урон, броня, уклонение и задержка Spark; добавлена защита замаха, добивание с руки, оценка DPS при нулевых порогах и сохранена магия против Ethereal/разоружения.",
+				"Двойной Magnetic Field: улучшена оценка угрозы от нескольких ближних атакующих одновременно (включая клонов Meepo) с учетом их суммарного физ. урона и настроек минимального числа врагов.",
+				"Стабильность автофарма: устранены метания клона между лесом и линией и добавлена короткая память направления к последнему видимому нейтралу в тумане без блокировки смены маршрута.",
+				"Расширена диагностика в логах для Spark Wraith, двойных куполов, приоритета комбо и отмены авто-ТП; обновлены RU/EN подсказки. Полная проверка в реальных матчах еще не проводилась.",
+			},
+			en = {
+				"Combo priority over Auto-Farm: clone stays in fights instead of leaving to farm, can cancel its own auto-farm TP for a visible combo target, and avoids returning on brief target loss while keeping distant split-push.",
+				"Spark Wraith prediction: reduced over-leading on stops and sharp turns, factored remaining root and caster turn time, reworked hero/clone Spark spread, capped creep-avoidance offset, and stopped treating enemy heroes as creeps.",
+				"Physical attack priority: close-range logic factors attack speed, physical damage, armor, evasion, and Spark delay; added attack windup protection, right-click finishing, zero-threshold DPS evaluation, and kept magic vs Ethereal/disarm.",
+				"Double Magnetic Field: improved threat check against multiple simultaneous melee attackers (including Meepo clones) using combined physical damage while keeping minimum enemy count settings.",
+				"Auto-Farm stability: reduced ping-ponging between jungle camps and lanes and added short-term direction memory toward the last seen neutral creep in fog without blocking higher-priority route switches.",
+				"Expanded debug diagnostics for Spark Wraith, double fields, combo priority, and auto-TP cancel; updated RU/EN tooltips. Full live-match testing has not been completed yet.",
+			},
+		},
 		{
 			ver = "v1.2.2",
 			ru = {
@@ -7193,6 +7212,7 @@ function H.update_enemies(me, now)
 			local rvx = (x - e.x) / dt
 			local rvy = (y - e.y) / dt
 			local rspd = math.sqrt(rvx * rvx + rvy * rvy)
+			e.spark_static = not is_running or rspd < 18 or rspd > 1350
 			if e.uname == "npc_dota_hero_earth_spirit" and dt <= 0.12 and rspd > 520 and rspd <= 2000 then
 				e.roll_speed, e.roll_dx, e.roll_dy = rspd, rvx / rspd, rvy / rspd
 			end
@@ -7213,6 +7233,8 @@ function H.update_enemies(me, now)
 			else
 				local old_spd = e.spd or 0
 				local sharp_turn = old_spd > 45 and ((rvx * (e.vx or 0) + rvy * (e.vy or 0)) / math.max(1, rspd * old_spd)) < 0.60
+				if sharp_turn or old_spd < 35 then e.straight_since = now end
+				if sharp_turn and now - (e.spark_turn_at or -1) > 0.30 then e.spark_turn_at = now end
 				if sharp_turn then
 					e.vx, e.vy = rvx, rvy
 				else
@@ -7235,6 +7257,7 @@ function H.update_enemies(me, now)
 			end
 		elseif dt > 0.45 or e.dormant then
 			e.vx, e.vy, e.spd, e.strafe_score = 0, 0, 0, 0
+			e.spark_static, e.zigzag_until, e.spark_turn_at = nil, nil, nil
 			e.straight_since = now
 		end
 		e.ent = h
@@ -8222,19 +8245,25 @@ function H.enemy_has_instant_escape(e)
 	return true, math.max(0, Ability.GetCastPoint(ab) or 0)
 end
 
-function H.should_skip_spark_late(u, ab, e, now)
-	if not (ui.spark_skip_late and ui.spark_skip_late:Get()) then return false end
+function H.should_skip_spark_late(u, ab, e, now, combat_attack)
+	if not (ui.spark_skip_late and ui.spark_skip_late:Get()) then return false, "priority_off" end
 	if not u or not e or not e.ent then return false end
-	if e.dormant or e.ethereal or e.invuln or (e.trap_rem or 0) > 0 then return false end
-	if (e.bkb_rem or 0) > 0.05 then return false end
+	if e.dormant then return false, "fog" end
+	if e.ethereal then return false, "attack_immune" end
+	if e.invuln or (e.trap_rem or 0) > 0 then return false, "trap" end
+	if (e.bkb_rem or 0) > 0.05 then return false, "bkb_expiry" end
 	local upos = H.get_pos(u)
 	if not upos then return false end
 	local atk_r = H.attack_range(u)
 	local dist = H.dist2d_xy(upos.x, upos.y, e.x, e.y)
 	local skip_lim = ui.spark_skip_dist and ui.spark_skip_dist:Get() or 0
 	local lim = (skip_lim > 0) and skip_lim or (atk_r + 35)
-	if dist > lim then return false end
-	if (e.hp or 9999) <= H.spark_damage(u, ab, e.ent) * 1.15 then return false end
+	if dist > lim then return false, "distance" end
+	if NPC.HasState(u, Enum.ModifierState.MODIFIER_STATE_DISARMED) then return false, "disarmed" end
+	if e.blade_mail and H.bm_blocks_attack(u, e, now) then return false, "attack_unsafe" end
+	local spark = H.spark_damage(u, ab, e.ent)
+	local hp = e.hp or 9999
+	local finish = hp <= spark * 1.15
 	local has_blink = H.find_item(u, "item_blink") ~= nil
 	local has_bt = H.find_item(u, "item_bloodthorn") ~= nil
 	local lvl_thr = ui.spark_skip_lvl and ui.spark_skip_lvl:Get() or 0
@@ -8243,7 +8272,31 @@ function H.should_skip_spark_late(u, ab, e, now)
 	local min_hit = min_thr > 0 and (H.dota_time() / 60) >= min_thr
 	local would_skip = (has_blink and has_bt) or lvl_hit or min_hit
 		or (((e.cc_rem or 0) >= 1.2 or (e.sil_rem or 0) >= 1.2) and has_bt and dist <= atk_r)
-	if not would_skip then return false end
+	if combat_attack and dist <= math.min(350, atk_r) and e.visible and not e.is_summon then
+		local ping = H.ping_out()
+		local turn = math.max(0, NPC.GetTimeToFacePosition(u, H.ground_pos(e.x, e.y)) or 0)
+		local cast = Ability.GetCastPoint(ab) or 0.3
+		local window = ping + turn + cast + H.ability_sv(ab, "base_activation_delay", 1.5)
+		local hits, early, extra = H.bt_window_hits(u, e, now, window, turn + ping, ping, true)
+		local n = hits + early + (extra or 0)
+		local hit = math.max(0, NPC.GetTrueDamage(u) or 0) * math.max(0, NPC.GetArmorDamageMultiplier(e.ent) or 0)
+		if n > 0 and hit > 0 then
+			hit = hit * (1 - H.enemy_evasion(e) / 100)
+			if hit * n >= hp * 1.10 then return true, "attack_finish" end
+			if H.is_winding_up(u, now) and hit > 0 then return true, "attack_windup" end
+			if not would_skip and lvl_thr == 0 and min_thr == 0 and not finish then
+				local interval = math.max(0.14, NPC.GetSecondsPerAttack(u, false) or 1)
+				local a = state.atk and state.atk[Entity.GetIndex(u)]
+				local gap = math.max(0, (a and a.next_ready_at or 0) - now - ping - turn)
+				local lost = hit * math.max(0, cast - gap) / interval
+				if lost >= spark or (e.attacking and n >= 3 and n * hit >= spark * 2 and lost > 0) then
+					would_skip = true
+				end
+			end
+		end
+	end
+	if finish then return false, "spark_finish" end
+	if not would_skip then return false, "normal" end
 	if (ui.spark_chase_slow == nil or ui.spark_chase_slow:Get())
 		and dist >= math.max(300, atk_r * 0.52)
 		and (e.cc_rem or 0) < 0.35 and e.running and (e.spd or 0) >= 180
@@ -8256,11 +8309,11 @@ function H.should_skip_spark_late(u, ab, e, now)
 			local fx_mod = NPC.GetModifier(e.ent, "modifier_arc_warden_flux")
 			local fx_rem = fx_mod and ((Modifier.GetDieTime(fx_mod) or 0) - now) or 0
 			if (not recent_sp) and sp_rem <= 0.55 and (fx_rem <= 1.65 or dist >= atk_r * 0.70) then
-				return false
+				return false, "chase_slow"
 			end
 		end
 	end
-	return true
+	return true, dist <= 350 and "attack_close" or "skip_late"
 end
 
 function H.solve_spark_pos(u, ab, e, now, is_clone)
@@ -8319,12 +8372,14 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 		return nil
 	end
 
+	local arrival_x, arrival_y
 	local move_dir_x, move_dir_y = 0, 0
 	local is_moving_pred = false
 	local move_t = 0
 	if (not is_trap) and smart then
-		move_t = math.max(0, total_delay - (e.cc_rem or 0))
-		if e.attacking or e.channeling or (not e.running) then
+		local turn = math.max(0, NPC.GetTimeToFacePosition(u, H.ground_pos(e.x, e.y)) or 0)
+		move_t = math.max(0, total_delay + turn - math.max(e.cc_rem or 0, e.root_rem or 0))
+		if e.attacking or e.channeling or not e.running or e.spark_static then
 			move_t = 0
 		end
 		if move_t > 0 then
@@ -8343,13 +8398,15 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 			local erratic = false
 			if ui.spark_anti_strafe and ui.spark_anti_strafe:Get() then
 				local dot_f = nx * fx + ny * fy
-				local is_zig = now < (e.zigzag_until or 0)
+				local is_zig = now < (e.zigzag_until or 0) and now - (e.straight_since or now) < 0.10
+				if lead > 0 and move_t * spd > radius and now - (e.spark_turn_at or -1) < 0.10 then
+					H.trace_decision(u, "spark", e.ent, "SKIP", "sample_turn", now)
+					return nil
+				end
 				if e.turning or dot_f < 0.72 then
 					erratic = true
-					if dot_f < 0.25 and e.running then
-						nx, ny = fx, fy
-					else
-						local bx, by = nx * 0.35 + fx * 0.65, ny * 0.35 + fy * 0.65
+					if dot_f >= 0.25 then
+						local bx, by = nx * 0.7 + fx * 0.3, ny * 0.7 + fy * 0.3
 						local bl = math.max(0.001, math.sqrt(bx * bx + by * by))
 						nx, ny = bx / bl, by / bl
 					end
@@ -8386,6 +8443,12 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 			if disp > max_disp then
 				disp = max_disp
 			end
+			if not erratic and lead >= 0.65 and lead <= 1.30 then
+				arrival_x, arrival_y = e.x + nx * raw_d, e.y + ny * raw_d
+			end
+			if (e.spd or 0) < 35 then
+				disp, arrival_x, arrival_y = math.min(disp, radius * 0.65), nil, nil
+			end
 			move_dir_x, move_dir_y = nx, ny
 			is_moving_pred = disp > 20
 			local dx, dy = nx * disp, ny * disp
@@ -8401,6 +8464,7 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 				end
 			end
 			px, py = last_x, last_y
+			if last_x ~= e.x + dx or last_y ~= e.y + dy then arrival_x, arrival_y = nil, nil end
 		end
 	elseif not is_trap then
 		local t_fb = math.max(0, total_delay * 0.65 - (e.cc_rem or 0))
@@ -8411,6 +8475,9 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 	end
 
 	local pred_x, pred_y = px, py
+	local anchor_x, anchor_y = arrival_x or px, arrival_y or py
+	local error_d = H.dist2d_xy(px, py, anchor_x, anchor_y)
+	local budget = math.max(error_d, radius * 0.72)
 	local cb = state.combat
 	if smart and (not is_trap) and is_moving_pred and move_t > 0.25 and e.running and (e.spd or 0) >= 120
 		and (e.cc_rem or 0) < 0.5 and ui.spark_stagger and ui.spark_stagger:Get()
@@ -8419,7 +8486,7 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 		local dprev = H.dist2d_xy(px, py, cb.last_spark_pos.x, cb.last_spark_pos.y)
 		if dprev < radius * 0.65 then
 			local cur_lead_d = H.dist2d_xy(e.x, e.y, pred_x, pred_y)
-			local back_step = math.min(cur_lead_d, radius * 0.88)
+			local back_step = math.min(cur_lead_d, radius * 0.46, math.max(0, budget - error_d))
 			local bx = pred_x - move_dir_x * back_step
 			local by = pred_y - move_dir_y * back_step
 			if H.is_walkable(bx, by) then
@@ -8434,11 +8501,8 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 		local clx = upos.x + ((px - upos.x) / dpx) * (cast_r - 8)
 		local cly = upos.y + ((py - upos.y) / dpx) * (cast_r - 8)
 		local miss_d = H.dist2d_xy(clx, cly, pred_x, pred_y)
-		local de_u = H.dist2d_xy(upos.x, upos.y, e.x, e.y)
-		local edge_allow = radius + 45
-		if de_u <= cast_r + 60 and (e.has_flux or (e.hp_pct or 1) <= 0.35 or (e.cc_rem or 0) > 0) then
-			edge_allow = radius + 115
-		end
+		local edge_allow = radius
+		if arrival_x and H.dist2d_xy(clx, cly, anchor_x, anchor_y) > radius then return nil end
 		if miss_d > edge_allow then
 			return nil
 		end
@@ -8454,6 +8518,7 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 		for i = 1, #units do
 			local c = units[i]
 			if c and c ~= e.ent and Entity.IsAlive(c) and not Entity.IsDormant(c)
+				and not Entity.IsHero(c)
 				and not NPC.IsStructure(c) and not NPC.IsCourier(c)
 				and not NPC.HasState(c, Enum.ModifierState.MODIFIER_STATE_INVULNERABLE)
 			then
@@ -8464,10 +8529,11 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 		end
 		if nc > 0 then
 			local base_dh = H.dist2d_xy(px, py, pred_x, pred_y)
-			local max_dh = math.max(radius * 0.90, base_dh + 12)
+			local max_dh = math.max(radius * 0.72, base_dh)
+			local max_anchor = math.max(budget, H.dist2d_xy(px, py, anchor_x, anchor_y))
 			local cands = { { px, py } }
 			local r1 = radius * 0.42
-			local r2 = radius * 0.76
+			local r2 = radius * 0.66
 			for k = 0, 7 do
 				local a = k * (math.pi * 0.25)
 				cands[#cands + 1] = { px + math.cos(a) * r1, py + math.sin(a) * r1 }
@@ -8483,7 +8549,8 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 				local cx, cy = cands[i][1], cands[i][2]
 				if H.dist2d_xy(upos.x, upos.y, cx, cy) <= cast_r then
 					local dh = H.dist2d_xy(cx, cy, pred_x, pred_y)
-					if dh <= max_dh then
+					if dh <= max_dh and H.dist2d_xy(cx, cy, anchor_x, anchor_y) <= max_anchor
+						and (i == 1 or H.is_walkable(cx, cy)) then
 						local blockers = 0
 						local in_ring = 0
 						local min_margin = 9999
@@ -8640,13 +8707,14 @@ function H.bm_hold_fire(u, e, now, stay_pos, in_bubble_mode, upos, atk_r, dist)
 	end
 end
 
-function H.try_spark_wraith(u, e, now, is_clone)
+function H.try_spark_wraith(u, e, now, is_clone, combat_attack)
 	local rules = H.combat_ui(u, is_clone)
 	if not rules.abilities_main:Get("arc_warden_spark_wraith") then return false end
 	local ab = NPC.GetAbility(u, "arc_warden_spark_wraith")
 	if not H.is_ability_ready(u, ab, now) then return false end
-	if H.should_skip_spark_late(u, ab, e, now) then
-		H.trace_decision(u, "spark", e.ent, "SKIP", "skip_late", now)
+	local skip, reason = H.should_skip_spark_late(u, ab, e, now, combat_attack)
+	if skip then
+		H.trace_decision(u, "spark", e.ent, "SKIP", reason or "skip_late", now)
 		return false
 	end
 	local act_delay = H.ability_sv(ab, "base_activation_delay", 1.5)
@@ -8670,7 +8738,19 @@ function H.try_spark_wraith(u, e, now, is_clone)
 		state.combat.last_spark_at = now
 		state.combat.last_spark_target = e.ent
 		state.combat.last_spark_pos = pos
-		H.trace_decision(u, "spark", e.ent, "CAST", "ok", now)
+		if ui.trace and ui.trace:Get() then
+			local p = H.get_pos(u)
+			local d = p and H.dist2d_xy(p.x, p.y, e.x, e.y) or -1
+			local eta = total_delay + math.max(0, NPC.GetTimeToFacePosition(u, pos) or 0)
+			local fields = 0
+			for _, f in pairs(state.fields or {}) do
+				if p and (f.die_time or 0) > now and H.dist2d_xy(p.x, p.y, f.x, f.y) <= (f.r or 300) then fields = fields + 1 end
+			end
+			local info = string.format("%s id=%d dist=%.0f hp=%.0f ghost=%d fields=%d target=%.0f,%.0f v=%.0f,%.0f aim=%.0f,%.0f eta=%.2f",
+				reason or "normal", e.idx or 0, d, e.hp or -1, e.ethereal and 1 or 0, fields,
+				e.x, e.y, e.vx or 0, e.vy or 0, pos.x, pos.y, eta)
+			H.trace_decision(u, "spark", e.ent, "CAST", info, now)
+		end
 		return true
 	end
 	return false
@@ -8995,9 +9075,8 @@ end
 function H.solve_double_field(me, clone, now)
 	local w_me = NPC.GetAbility(me, "arc_warden_magnetic_field")
 	local w_cl = clone and NPC.GetAbility(clone, "arc_warden_magnetic_field") or nil
-	if not (H.is_ability_ready(me, w_me, now) and H.is_ability_ready(clone, w_cl, now)) then
-		return nil
-	end
+	if not H.is_ability_ready(me, w_me, now) then return nil, "main_w_unavailable" end
+	if not H.is_ability_ready(clone, w_cl, now) then return nil, "clone_w_unavailable" end
 	local mpos = H.get_pos(me)
 	local cpos = H.get_pos(clone)
 	if not mpos or not cpos then return nil end
@@ -9063,7 +9142,7 @@ function H.solve_double_field(me, clone, now)
 			end
 		end
 	end
-	if not best_c1 then return nil end
+	if not best_c1 then return nil, "cast_range" end
 	return { c1 = best_c1, c2 = best_c2, anchor = H.ground_pos(ax, ay), r = r1, w_me = w_me, w_cl = w_cl }
 end
 
@@ -9075,15 +9154,17 @@ function H.needs_auto_double_field(me, clone, fields, now, target)
 		return true
 	end
 	if not (ui.dfield_auto and ui.dfield_auto:Get()) then return false end
-	if not clone then return false end
+	if not clone then return false, "no_clone" end
 	local cpos = H.get_pos(clone)
 	if not cpos then return false end
 	if ui.dfield_trigger and ui.dfield_trigger:Get() == 1 then
-		return target ~= nil and target.ent ~= nil and target.visible == true
-			and not target.is_summon and not target.invuln
-			and H.dist2d_xy(mpos.x, mpos.y, target.x, target.y) <= 1100
+		if not target or not target.ent or not target.visible or target.is_summon or target.invuln then
+			return false, "no_visible_target"
+		end
+		if H.dist2d_xy(mpos.x, mpos.y, target.x, target.y) > 1100 then return false, "target_far" end
+		return true, "immediate"
 	end
-	if H.dist2d(mpos, cpos) > 880 then return false end
+	if H.dist2d(mpos, cpos) > 880 then return false, "clone_far" end
 
 	local my_hp = math.max(1, Entity.GetHealth(me) or 1)
 	local my_max = math.max(1, Entity.GetMaxHealth(me) or 1)
@@ -9092,15 +9173,22 @@ function H.needs_auto_double_field(me, clone, fields, now, target)
 	local me_bt_marked = NPC.HasModifier(me, "modifier_bloodthorn_debuff")
 	local elist = state.enemy_list
 	local close_danger = 0
+	local melee_count, melee_dps, extra_melee = 0, 0, 0
 	local proactive_melee = false
 	for i = 1, #elist do
 		local e = elist[i]
-		if e and (not e.is_summon) and (not e.has_mkb) and (not me_bt_marked) and (e.cc_rem or 0) < 0.45 then
+		if e and e.visible ~= false and not e.dormant and not e.invuln and not e.is_summon
+			and not e.has_mkb and not me_bt_marked and (e.cc_rem or 0) < 0.45 then
 			local dm = H.dist2d_xy(mpos.x, mpos.y, e.x, e.y)
 			local dps = e.phys_dps or 60
 			local real_phys = (dps >= 115) or (dps >= my_hp * 0.14) or (my_hp_pct < 0.36 and dps >= 65)
 			if real_phys and ((e.is_melee and dm <= 520) or dm <= 420) then
 				close_danger = close_danger + 1
+			end
+			if e.is_melee and dm <= 520 and e.attacking then
+				melee_count = melee_count + 1
+				melee_dps = melee_dps + dps
+				if not real_phys then extra_melee = extra_melee + 1 end
 			end
 			local heavy_melee = e.is_melee and ((dps >= 130) or (dps >= my_hp * 0.14) or (my_hp_pct < 0.36 and dps >= 80))
 			if heavy_melee and dm <= 860 then
@@ -9119,23 +9207,42 @@ function H.needs_auto_double_field(me, clone, fields, now, target)
 		end
 	end
 
-	if proactive_melee then
-		return true
-	end
+	if proactive_melee then return true, "heavy_melee" end
 	local min_e = H.clamp(ui.dfield_enemies and ui.dfield_enemies:Get() or 2, 1, 5)
-	return close_danger >= min_e
+	if melee_count >= 2 and (melee_dps >= 115 or melee_dps >= my_hp * 0.14) then
+		close_danger = close_danger + extra_melee
+	end
+	local detail
+	if ui.trace and ui.trace:Get() then
+		detail = string.format("threats=%d/%d melee_attacking=%d", close_danger, min_e, melee_count)
+	end
+	return close_danger >= min_e, detail
 end
 
 function H.tick_double_field(me, clone, in_combo, now, target)
-	if clone and now < (state.clone_manual_until or 0) then return false end
+	local df = state.combat.dfield
+	local trace = ui.trace and ui.trace:Get()
+	local function report(result, reason)
+		if not trace then return end
+		if result == "SKIP" and now < (df.log_after or 0) then return end
+		df.log_after = now + 0.45
+		H.trace_decision(me, "double_field", target and target.ent, result, reason, now)
+	end
+	if clone and now < (state.clone_manual_until or 0) then
+		if in_combo then report("SKIP", "manual_pause") end
+		return false
+	end
 	local key_down = ui.dfield_key and ui.dfield_key:IsDown() and not state.capture_wait_up and not Input.IsInputCaptured()
 	local mpos = H.get_pos(me)
 	if not mpos or not Entity.IsAlive(me) then return false end
 
-	local df = state.combat.dfield
 	local fields = H.active_fields_list(now)
-	local want_auto = (not key_down) and in_combo and H.needs_auto_double_field(me, clone, fields, now, target)
+	local want_auto, trigger
+	if not key_down and in_combo then
+		want_auto, trigger = H.needs_auto_double_field(me, clone, fields, now, target)
+	end
 	if not (key_down or want_auto) then
+		if trigger then report("SKIP", trigger) end
 		df.wait_since = nil
 		df.active = false
 		return false
@@ -9212,7 +9319,12 @@ function H.tick_double_field(me, clone, in_combo, now, target)
 	local field_id = "arc_warden_magnetic_field"
 	local hero_w = key_down or ui.abilities_main:Get(field_id)
 	local clone_w = key_down or H.combat_ui(clone).abilities_main:Get(field_id)
-	local sol = hero_w and clone_w and H.solve_double_field(me, clone, now)
+	local sol, unavailable
+	if hero_w and clone_w then
+		sol, unavailable = H.solve_double_field(me, clone, now)
+	else
+		unavailable = hero_w and "clone_w_off" or "main_w_off"
+	end
 	if not sol then
 		if want_auto and hero_w and clone_w and state.clone_born_ref == clone and now - (state.clone_born_at or -999) < 0.35 then
 			df.wait_since = df.wait_since or now
@@ -9284,6 +9396,7 @@ function H.tick_double_field(me, clone, in_combo, now, target)
 						if ppos and H.dist2d_xy(ppos.x, ppos.y, c2x, c2y) <= cr - 8
 							and H.is_walkable(lens_x, lens_y) and ready_eta + 0.15 < f1_rem then
 							if H.cast_pos(partner, pab, H.ground_pos(c2x, c2y), now, "dfield2", nil) then
+							report("ORDER", "complete_second")
 								df.active = true
 								df.pair_sent_at = now
 								df.protect_until = now + 1.2
@@ -9298,6 +9411,7 @@ function H.tick_double_field(me, clone, in_combo, now, target)
 				end
 			end
 		end
+		report("SKIP", unavailable or "no_solution")
 		if key_down then
 			local cpos = H.get_pos(clone)
 			local w_cl = NPC.GetAbility(clone, "arc_warden_magnetic_field")
@@ -9311,9 +9425,13 @@ function H.tick_double_field(me, clone, in_combo, now, target)
 	end
 
 	local queue_cap = (ui.combo_mode and ui.combo_mode:Get() == 2) and 10 or 7
-	if (H.queue_len and not state.bg_mode and H.queue_len() + 2 > queue_cap)
-		or not (H.can_order(me, now, false) and H.can_order(clone, now, false))
-		or (H.ability_in_backoff and (H.ability_in_backoff(me, sol.w_me, now) or H.ability_in_backoff(clone, sol.w_cl, now))) then
+	local blocked
+	if H.queue_len and not state.bg_mode and H.queue_len() + 2 > queue_cap then blocked = "queue"
+	elseif not H.can_order(me, now, false) then blocked = "main_busy"
+	elseif not H.can_order(clone, now, false) then blocked = "clone_busy"
+	elseif H.ability_in_backoff and (H.ability_in_backoff(me, sol.w_me, now) or H.ability_in_backoff(clone, sol.w_cl, now)) then blocked = "backoff" end
+	if blocked then
+		report("SKIP", blocked)
 		df.wait_since = df.wait_since or now
 		if key_down then
 			state.clone_handled_tick = (GlobalVars and GlobalVars.GetServerTick) and GlobalVars.GetServerTick() or -1
@@ -9328,6 +9446,9 @@ function H.tick_double_field(me, clone, in_combo, now, target)
 	df.r = sol.r
 	local c1_ok = H.cast_pos(me, sol.w_me, sol.c1, now, "dfield1", nil)
 	local c2_ok = H.cast_pos(clone, sol.w_cl, sol.c2, now, "dfield2", nil)
+	if c1_ok and c2_ok then report("ORDER", trigger or (key_down and "manual" or "defense"))
+	elseif c1_ok or c2_ok then report("ORDER", c1_ok and "main_only" or "clone_only")
+	else report("SKIP", "orders_rejected") end
 	if c1_ok and c2_ok then
 		df.active = true
 		df.pair_sent_at = now
@@ -11448,7 +11569,7 @@ function H.tick_combat_unit(u, partner, e, now, is_clone, run_partner, paired)
 				if ui.trace and ui.trace:Get() then
 					H.trace_decision(u, "spark", e.ent, "SKIP", string.format("blink_hex_approach reach=%.0f", blink_reach), now)
 				end
-			elseif H.try_spark_wraith(u, e, now, is_clone) then
+			elseif H.try_spark_wraith(u, e, now, is_clone, true) then
 				return
 			end
 		end
@@ -12553,7 +12674,8 @@ function H.tick_combo(me, clone, now)
 		elseif not farm_on then
 			max_join = cl_blink and 2350 or (cl_sp_rdy and 2100 or 1850)
 		else
-			max_join = cl_blink and 1650 or 1250
+			local local_fight = mpos and H.dist2d_xy(mpos.x, mpos.y, cpos_now.x, cpos_now.y) <= 2200
+			max_join = local_fight and (cl_blink and 2350 or (cl_sp_rdy and 2100 or 1850)) or (cl_blink and 1650 or 1250)
 		end
 		return d_cl_e <= max_join
 	end
@@ -12917,6 +13039,7 @@ function H.farm_reset_ephemeral(keep_empty)
 	local fm = state.farm
 	if not fm then return end
 	fm.idle_since = 0
+	fm.own_tp, fm.tp_unsafe_until, fm.fight_until, fm.camp_approach, fm.combo_path = nil, nil, nil, nil, nil
 	fm.dest_pos = nil
 	fm.dest_kind = nil
 	fm.locked_creep = nil
@@ -13610,7 +13733,11 @@ function H.farm_try_tp(me, clone, rem, wave_pos, now)
 	if rem <= via_tp + 2.0 then return false, "channel_time" end
 	local cpos = H.get_pos(clone)
 	if not cpos then return false, "no_pos" end
-	if H.count_enemies_near(cpos.x, cpos.y, 1300) > 0 then return false, "enemy_nearby" end
+	if H.count_enemies_near(cpos.x, cpos.y, 1300) > 0 then
+		state.farm.tp_unsafe_until = now + 1.5
+		return false, "enemy_nearby"
+	end
+	if now < (state.farm.tp_unsafe_until or 0) then return false, "enemy_recent" end
 	state.farm.tp_eval_at = now
 
 	local auto_tp = (not ui.farm_tp_auto) or ui.farm_tp_auto:Get()
@@ -13879,6 +14006,8 @@ function H.farm_try_tp(me, clone, rem, wave_pos, now)
 	if best_anchor then
 		if H.cast_pos(clone, tp_it, best_anchor, now, "farm_tp", nil, true) then
 			state.farm.last_tp_at = now
+			state.farm.own_tp = { unit = clone, at = now, expires = now + tp_cost + 0.8 }
+			state.farm.camp_approach = nil
 			state.farm.macro_at = -999
 			state.farm.macro_goal = nil
 			state.farm.macro_kind = nil
@@ -14500,7 +14629,7 @@ function H.farm_group_neutrals(cpos, pack, focus)
 		local pp = H.get_pos(pack[i])
 		if pp then
 			local d = H.dist2d(cpos, pp)
-			if pack[i] == focus and (d < 880 or state.farm.pair_plan) then anchor = pp break end
+			if pack[i] == focus and (d < 880 or state.farm.pair_plan or state.farm.camp_approach) then anchor = pp break end
 			if d < best then anchor, best = pp, d end
 		end
 	end
@@ -14837,8 +14966,78 @@ function H.farm_pack_log(clone, now, cpos, kind, pack, wave, neuts, rem)
 	else H.log_dbg("AutoFarm: " .. msg) end
 end
 
+function H.farm_recall_range(clone, dist, e)
+	if not e.ethereal and dist <= H.attack_range(clone) and not NPC.HasState(clone, Enum.ModifierState.MODIFIER_STATE_DISARMED) then return true end
+	if NPC.HasState(clone, Enum.ModifierState.MODIFIER_STATE_SILENCED) then return false end
+	if ui.respect_bkb and ui.respect_bkb:Get() and (e.magic_immune or e.debuff_immune) then return false end
+	local rules = H.combat_ui(clone)
+	for _, id in ipairs({ "arc_warden_flux", "arc_warden_spark_wraith" }) do
+		local ab = rules.abilities_main:Get(id) and NPC.GetAbility(clone, id)
+		if ab and Ability.GetLevel(ab) > 0 and (Ability.GetCooldown(ab) or 0) <= 0
+			and (NPC.GetMana(clone) or 0) >= (Ability.GetManaCost(ab) or 0)
+			and dist <= H.ability_range(clone, ab, id == "arc_warden_flux" and 500 or 2000) then
+			return true
+		end
+	end
+	return false
+end
+
+function H.farm_combat_priority(me, clone, now, tick, combo, main_key, clone_key)
+	local fm = state.farm
+	local tp = fm.own_tp
+	if tp and (tp.unit ~= clone or now > tp.expires or now < tp.at or now < (state.clone_manual_until or 0)) then
+		fm.own_tp, tp = nil, nil
+	end
+	local channel = tp and NPC.HasModifier(clone, "modifier_teleporting")
+	if tp and not channel and (tp.seen or now - tp.at > 0.70) then
+		fm.own_tp, tp = nil, nil
+	elseif channel then
+		tp.seen = true
+	end
+	if now < (state.clone_manual_until or 0) then return end
+	local used = state.clone_in_main_combo or state.visual_clone or (state.clone_handled_tick == (tick or -1))
+	local engaged = combo and (main_key or clone_key or state.visual_clone_key or state.capture or state.clone_switch)
+	local target = engaged and state.visual_target
+	local e = target and state.enemies[Entity.GetIndex(target)]
+	local cp = engaged and H.get_pos(clone)
+	local mp = cp and H.get_pos(me)
+	local close = cp and mp and H.dist2d_xy(cp.x, cp.y, mp.x, mp.y) <= 2200
+	local dist = cp and e and e.ent == target and e.visible and not e.dormant and not e.invuln
+		and not e.is_summon and H.dist2d_xy(cp.x, cp.y, e.x, e.y)
+	local reachable = dist and (channel or (not close and not used and dist > 1850)) and H.farm_recall_range(clone, dist, e)
+	local recall = channel and reachable
+	if used or reachable or (engaged and (close or clone_key or (dist and dist <= 1850))) then
+		fm.idle_since = now
+		fm.fight_until = now + 1.25
+		fm.camp_approach = nil
+		if combo and not used then state.clone_mode_str = "COMBO" end
+	end
+	if ui.trace and ui.trace:Get() then
+		local mode = not engaged and "none" or (state.visual_clone_key or clone_key) and "clone" or state.capture and "capture" or "main"
+		local hold = now < (fm.fight_until or 0)
+		local path = mode .. (hold and "_hold" or "_free") .. (channel and "_tp" or "")
+		if path ~= (fm.combo_path or "none_free") then
+			fm.combo_path = path
+			H.trace_decision(clone, "farm_priority", target, hold and "HOLD" or "RELEASE", path, now)
+		end
+	end
+	if not recall or (tp.stop_at and (now - tp.stop_at < 0.35 or tp.retried)) then return end
+	local pl = Players.GetLocal()
+	if not pl then return end
+	tp.retried, tp.stop_at = tp.stop_at ~= nil, now
+	Player.PrepareUnitOrders(pl, Enum.UnitOrder.DOTA_UNIT_ORDER_STOP, nil, Vector(0, 0, 0), nil,
+		Enum.PlayerOrderIssuer.DOTA_ORDER_ISSUER_PASSED_UNIT_ONLY, clone, false, false, false,
+		ui.fast_orders and ui.fast_orders:Get() == true, "arc_pro", false)
+	H.trace_decision(clone, "farm_tp_cancel", target, "ORDER", string.format("combo=%s dist=%.0f age=%.2f", state.visual_clone_key and "clone" or "main", dist, now - tp.at), now)
+end
+
 function H.tick_clone_farm(me, clone, now)
 	if not clone or not Entity.IsAlive(clone) then return false end
+	if now < (state.farm.fight_until or 0) then return true end
+	if state.farm.own_tp and state.farm.own_tp.unit == clone and now - state.farm.own_tp.at <= 0.70 then
+		state.clone_mode_str = "SPLIT"
+		return true
+	end
 	H.prune_farm_caches(now)
 	if NPC.HasModifier(clone, "modifier_teleporting") then
 		state.clone_mode_str = "SPLIT"
@@ -15065,6 +15264,37 @@ function H.tick_clone_farm(me, clone, now)
 			pack = lane_creeps
 		end
 	end
+	local approach = state.farm.camp_approach
+	if approach then
+		local d = H.dist2d(cpos, approach.pos)
+		local follow = not cl_invis and not open_bldg_tp and not approach_wave and ui.farm_jungle:Get()
+			and (#pack == 0 or pack == neut_creeps) and now - approach.at <= 1.35 and d > atk_r + 5
+			and (d - atk_r) / math.max(1, NPC.GetMoveSpeed(clone) or 310) + 0.6 < rem
+		if not follow then
+			state.farm.camp_approach = nil
+		else
+			local visible, closer = false, false
+			for i = 1, #neut_creeps do
+				local np = H.get_pos(neut_creeps[i])
+				if np and H.dist2d(np, approach.pos) <= 540 then visible = true end
+				if np and H.dist2d(np, cpos) <= atk_r + 5 then closer = true end
+			end
+			if closer then
+				state.farm.camp_approach = nil
+			elseif not visible then
+				local seen_empty = d <= 1380 and FogOfWar and FogOfWar.IsPointVisible and FogOfWar.IsPointVisible(approach.pos)
+				if not seen_empty and H.farm_enemies_near_safe(approach.pos.x, approach.pos.y, 1250, now) == 0
+					and not H.farm_near_enemy_tower(approach.pos.x, approach.pos.y, 920, my_team, now) then
+					state.clone_mode_str = "AUTO FARM"
+					local dest = H.farm_standoff_pos(cpos, approach.pos, math.max(220, atk_r - 85))
+					H.move_unit(clone, dest or approach.pos, now, false, 0.24)
+					H.farm_route_log(clone, "jungle", approach.pos, "last_seen", now)
+					return true
+				end
+				state.farm.camp_approach = nil
+			end
+		end
+	end
 	if state.farm.pair_plan and (pack ~= neut_creeps or #pack < 2) then
 		state.farm.pair_plan, state.farm.pair_done = nil, true
 		H.farm_pair_event(clone, now, "SKIP", "target_changed")
@@ -15131,7 +15361,8 @@ function H.tick_clone_farm(me, clone, now)
 	if #pack > 0 then
 		local is_jungle_pack = (#neut_creeps > 0 and pack == neut_creeps)
 		if is_jungle_pack and #pack > 1 then
-			pack = H.farm_group_neutrals(cpos, pack, state.farm.pair_plan and state.farm.pair_plan.focus or state.farm.locked_creep)
+			local focus = state.farm.pair_plan or state.farm.camp_approach
+			pack = H.farm_group_neutrals(cpos, pack, focus and focus.focus or state.farm.locked_creep)
 			if not open_bldg_tp and not has_field_buff and #lane_creeps == 0 then
 				if H.farm_pull_second(clone, cpos, my_team, now, rem, atk_r, atk_dmg_base, pack) then return true end
 			elseif not state.farm.pair_done then
@@ -15370,10 +15601,18 @@ function H.tick_clone_farm(me, clone, now)
 			end
 			local d_best = bp and H.dist2d(cpos, bp) or 9999
 			if bp and ((has_field_buff and d_best > atk_r + 20) or ((not has_field_buff) and d_best > atk_r + 5)) then
+				if is_jungle_pack and not open_bldg_tp then
+					local fm = state.farm
+					fm.camp_approach = { focus = best_c, pos = H.ground_pos(bp.x, bp.y), at = now }
+					if fm.macro_kind == "jungle" and fm.macro_goal and H.dist2d(fm.macro_goal, bp) > 540 then
+						fm.macro_goal, fm.macro_kind, fm.macro_at, fm.macro_lock_until = nil, nil, -999, 0
+					end
+				end
 				local keep_r = has_field_buff and math.max(180, atk_r - 12) or is_jungle_pack and math.max(220, atk_r - 85) or math.max(180, atk_r - 75)
 				local st_c = H.farm_standoff_pos(cpos, bp, keep_r, has_field_buff or open_bldg_tp ~= nil)
 				H.move_unit(clone, st_c or bp, now, false, 0.24)
 			else
+				state.farm.camp_approach = nil
 				state.farm.locked_creep = best_c
 				H.attack_unit(clone, best_c, now)
 			end
@@ -19689,6 +19928,11 @@ function script.OnUpdate()
 	end
 
 	local in_combo = H.tick_combo(me, clone, now)
+	if clone then
+		local input = not captured and not state.capture_wait_up
+		H.farm_combat_priority(me, clone, now, tick, in_combo, input and not cap_mode and ks.combo,
+			input and not switching and ks.clone and ui.clone_combo_key:IsDown())
+	end
 	H.tick_background(me, clone, in_combo, now)
 end
 
@@ -20158,6 +20402,9 @@ function script.OnPrepareUnitOrders(data)
 		and data.position and data.position.x and data.position.y
 	then
 		H.record_rune_pull(data.position.x, data.position.y, now, hit_clone and not hit_me, 0.9)
+	end
+	if hit_clone and state.farm and state.farm.own_tp and not data.queue then
+		state.farm.own_tp = nil
 	end
 	if type(data.identifier) == "string" and data.identifier ~= "" then
 		if data.npc and data.npc ~= me and data.npc ~= cl and data.orderIssuer == Enum.PlayerOrderIssuer.DOTA_ORDER_ISSUER_PASSED_UNIT_ONLY then

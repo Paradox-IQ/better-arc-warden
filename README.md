@@ -4,7 +4,7 @@ Better Arc Warden (Patch 7.42) for Umbrella Dota 2: 4-tab menu with fully indepe
 
 Better Arc Warden (Патч 7.42) для Umbrella (Dota 2): меню на 4 вкладки с полностью раздельными настройками Героя и Клона, гибридный Автофарм и Сплитпуш по TTL, Телохранитель, Авто-притяжка рун, анимированная панель клона с темой Umbrella и встроенное автообновление.
 
-Latest Version: **v1.2.2** (`884679` bytes, SHA-256 `6676814F10D4A2E86FBF8FC8C628176793FC7DF6C49005B74DA9E205754DF403`)
+Latest Version: **v1.2.3** (`901013` bytes, SHA-256 `81DB82105AC96201AA4B89DD757FCBC32B9B09CBEB63136AE5E5DB1DF288C53C`)
 
 ---
 
@@ -12,7 +12,7 @@ Latest Version: **v1.2.2** (`884679` bytes, SHA-256 `6676814F10D4A2E86FBF8FC8C62
 
 | Resource | Link |
 | --- | --- |
-| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.2](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
+| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.3](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
 | **Raw Mirror / Зеркало (Raw)** | [GitHub Raw](https://raw.githubusercontent.com/Paradox-IQ/better-arc-warden/main/arc_pro.lua) |
 | **Feature Guide / Описание функций** | [Русский](FEATURES.md) \| [English](FEATURES_EN.md) |
 | **Changelog / История обновлений** | [CHANGELOG.md](CHANGELOG.md) |
@@ -31,7 +31,7 @@ Latest Version: **v1.2.2** (`884679` bytes, SHA-256 `6676814F10D4A2E86FBF8FC8C62
 > - **RU:** Новые коды `AWP2` в `v1.2.0` включают все 8 списков (в том числе 3 отдельных списка клона). Релиз `v1.1.1` их не прочитает - **сохраните старые коды профилей на случай отката**.
 > - **EN:** New `AWP2` codes in `v1.2.0` include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - **save your old profile codes before upgrading if you may need to roll back**.
 
-> **Beta / Публичный тест (v1.2.2):**
+> **Beta / Публичный тест (v1.2.3):**
 > - **RU:** Скрипт всё ещё активно развивается - баги и странное поведение могут встречаться. Пожалуйста, сообщайте о любых проблемах в тему с клипом и логом (`debug.log` после выхода из Dota 2 или лог подробного режима из меню).
 > - **EN:** The script is still in active development - bugs and quirks may appear. Please report any issues with a clip and your `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 
@@ -48,7 +48,27 @@ Latest Version: **v1.2.2** (`884679` bytes, SHA-256 `6676814F10D4A2E86FBF8FC8C62
 
 ---
 
-## What's New in v1.2.2 / Что нового в v1.2.2
+## What's New in v1.2.3 / Что нового в v1.2.3
+
+### Русский
+- **Приоритет комбо над автофармом:** клон не уходит фармить посреди драки, умеет отменять свой авто-ТП ради видимой цели комбо и не срывается обратно при короткой потере цели, сохраняя дальний сплитпуш и ручные команды.
+- **Предикт Spark Wraith:** уменьшено переупреждение на остановках и резких разворотах, учтены остаток рута и время разворота кастера, переработано распределение спарков, ограничен обход крипов, вражеские герои больше не считаются крипами.
+- **Приоритет тычек с руки:** вблизи учтены скорость атаки, физ. урон, броня, уклонение и задержка Spark; добавлена защита замаха, добивание с руки, оценка DPS при нулевых порогах и сохранена магия против Ethereal/разоружения.
+- **Двойной Magnetic Field:** улучшена оценка угрозы от нескольких ближних атакующих одновременно (включая клонов Meepo) с учетом их суммарного физ. урона и настроек минимального числа врагов.
+- **Стабильность автофарма:** устранены метания клона между лесом и линией и добавлена короткая память направления к последнему видимому нейтралу в тумане без блокировки смены маршрута.
+- **Диагностика:** расширено логирование для Spark Wraith, двойных куполов, приоритета комбо и отмены авто-ТП; обновлены RU/EN подсказки. Пройдены офлайн-проверки (4548 проверок, 864 комбинации движения Spark, 0 предупреждений); полная проверка в реальных матчах еще не проводилась.
+
+### English
+- **Combo priority over Auto-Farm:** clone stays in fights instead of leaving to farm, can cancel its own auto-farm TP for a visible combo target, and avoids returning on brief target loss while keeping distant split-push and manual orders.
+- **Spark Wraith prediction:** reduced over-leading on stops and sharp turns, factored remaining root and caster turn time, reworked hero/clone Spark spread, capped creep-avoidance offset, and stopped treating enemy heroes as creeps.
+- **Physical attack priority:** close-range logic factors attack speed, physical damage, armor, evasion, and Spark delay; added attack windup protection, right-click finishing, zero-threshold DPS evaluation, and kept magic vs Ethereal/disarm.
+- **Double Magnetic Field:** improved threat check against multiple simultaneous melee attackers (including Meepo clones) using combined physical damage while keeping minimum enemy count settings.
+- **Auto-Farm stability:** reduced ping-ponging between jungle camps and lanes and added short-term direction memory toward the last seen neutral creep in fog without blocking higher-priority route switches.
+- **Diagnostics:** expanded debug logging for Spark Wraith, double fields, combo priority, and auto-TP cancel; updated RU/EN tooltips. Offline checks passed (4548 checks, 864 Spark motion combinations, 0 warnings); full live-match testing has not been completed yet.
+
+---
+
+## Previous: v1.2.2
 
 ### Русский
 - Добавлен режим комбо клона **Переключать цель** (первый захват у курсора, затем ближайший видимый враг; старые бинды сохранены). Убран дубль **Призывать клона** (`arc_td_main`) - за призыв отвечает значок Tempest Double.

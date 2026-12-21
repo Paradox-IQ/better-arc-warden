@@ -1,3 +1,18 @@
+[v1.2.3]
+ru:
+- Приоритет комбо над автофармом: клон не уходит фармить посреди драки, умеет отменять свой авто-ТП ради видимой цели комбо и не срывается обратно при короткой потере цели, сохраняя дальний сплитпуш.
+- Предикт Spark Wraith: уменьшено переупреждение на остановках и разворотах, учтены остаток рута и время разворота кастера, переработано распределение спарков, ограничен обход крипов, вражеские герои больше не считаются крипами.
+- Приоритет тычек с руки: вблизи учтены скорость атаки, физ. урон, броня, уклонение и задержка Spark; добавлена защита замаха, добивание с руки, оценка DPS при нулевых порогах и сохранена магия против Ethereal/разоружения.
+- Двойной Magnetic Field: улучшена оценка угрозы от нескольких ближних атакующих одновременно (включая клонов Meepo) с учетом их суммарного физ. урона и настроек минимального числа врагов.
+- Стабильность автофарма: устранены метания клона между лесом и линией и добавлена короткая память направления к последнему видимому нейтралу в тумане без блокировки смены маршрута.
+- Расширена диагностика в логах для Spark Wraith, двойных куполов, приоритета комбо и отмены авто-ТП; обновлены RU/EN подсказки. Полная проверка в реальных матчах еще не проводилась.
+en:
+- Combo priority over Auto-Farm: clone stays in fights instead of leaving to farm, can cancel its own auto-farm TP for a visible combo target, and avoids returning on brief target loss while keeping distant split-push.
+- Spark Wraith prediction: reduced over-leading on stops and sharp turns, factored remaining root and caster turn time, reworked hero/clone Spark spread, capped creep-avoidance offset, and stopped treating enemy heroes as creeps.
+- Physical attack priority: close-range logic factors attack speed, physical damage, armor, evasion, and Spark delay; added attack windup protection, right-click finishing, zero-threshold DPS evaluation, and kept magic vs Ethereal/disarm.
+- Double Magnetic Field: improved threat check against multiple simultaneous melee attackers (including Meepo clones) using combined physical damage while keeping minimum enemy count settings.
+- Auto-Farm stability: reduced ping-ponging between jungle camps and lanes and added short-term direction memory toward the last seen neutral creep in fog without blocking higher-priority route switches.
+- Expanded debug diagnostics for Spark Wraith, double fields, combo priority, and auto-TP cancel; updated RU/EN tooltips. Full live-match testing has not been completed yet.
 [v1.2.2]
 ru:
 - Добавлен режим комбо клона Переключать цель (первый захват у курсора, затем ближайший видимый враг; старые бинды сохранены). Убран дубль Призывать клона - за призыв отвечает значок Tempest Double.
