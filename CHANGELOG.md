@@ -1,5 +1,15 @@
 # Changelog / История обновлений
 
+## v1.2.5
+
+### Русский
+- **Карточка обновлений:** включён блюр темы Umbrella (как у Tinker и Invoker) во всех стилях HUD, включая **Минимализм**, когда в настройках Umbrella активен `Menu Blur`. Если `Menu Blur` отключён, карточка сохраняет непрозрачный фон цвета темы (`alpha = 255`, с тёмным откатом на светлой теме) и тень в стиле **Минимализм**.
+- **Примечание о проверке:** офлайн-проверка пройдена (4642 проверки Lua 5.4, 0 предупреждений статической проверки и `--against v1.2.4`).
+
+### English
+- **Update Card:** enabled Umbrella theme blur (matching Tinker and Invoker) across all HUD styles, including **Minimal**, whenever Umbrella `Menu Blur` is active. When `Menu Blur` is disabled, the card falls back to an opaque theme-colored background (`alpha = 255`, dark fallback on light themes) with a **Minimal**-style drop shadow.
+- **Verification note:** offline checks passed (4642 Lua 5.4 checks, 0 static warnings including `--against v1.2.4`).
+
 ## v1.2.4
 
 ### Русский

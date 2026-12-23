@@ -4,12 +4,12 @@
 
 ---
 
-> **v1.2.4 Status:** this script is in active development and may contain bugs. Full live-match testing of `v1.2.4` has not been completed yet (offline: 4641 checks, 0 warnings). If you hit weird behavior, please share a clip along with `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
+> **v1.2.5 Status:** this script is in active development and may contain bugs. Full live-match testing of the latest changes has not been completed yet (offline: 4642 checks, 0 warnings). If you hit weird behavior, please share a clip along with `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 > **Config Rollback Warning:** new `AWP2` codes include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - keep your old profile codes saved if you may need to roll back.
 
 ## Quick Start
 
-1. Download [Better Arc Warden v1.2.4](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) and place it into Umbrella's `scripts` folder.
+1. Download [Better Arc Warden v1.2.5](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) and place it into Umbrella's `scripts` folder.
 2. **Disable Umbrella's built-in Arc Warden script** so order issuers do not conflict.
 3. Open menu: `Heroes -> Arc Pro`.
 4. Bind your hotkeys on the **Hero** and **Clone** tabs (Main+Clone combo, standalone Clone combo, Auto-Farm, Double Field, Escape Push, Save).
@@ -90,4 +90,4 @@
 
 - **Storage & migration:** uses Umbrella `db` keys prefixed with `arc_pro_` only (legacy `Config` removed). One-time `mig_layout_v3` migrates legacy `Auto Usage` settings and creates an initial `My Backup`.
 - **Share codes (`AWP2` / `AWP1`):** new `AWP2` codes store all 8 lists (including three separate clone lists). Legacy `AWP1` and `AWP2` imports still work. **Save your old profile codes before upgrading if you may need to roll back to `v1.1.1`.**
-- **Auto-updater:** checks 4 mirrors (GitHub Raw + 3 jsDelivr CDNs), includes an opaque `What's New` card (keeps dark Umbrella theme RGB with dark fallback on light themes and a Minimal-style drop shadow), and guards against duplicate script files inside `scripts`.
+- **Auto-updater:** checks 4 mirrors (GitHub Raw + 3 jsDelivr CDNs), includes a `What's New` card (uses Umbrella theme blur when `Menu Blur` is active and an opaque fallback with dark light-theme protection when disabled, plus a Minimal-style drop shadow), and guards against duplicate script files inside `scripts`.

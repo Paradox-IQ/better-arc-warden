@@ -1813,23 +1813,30 @@ local K = {
 	SCRIPT_TITLE = "Better Arc Warden",
 	DB_KEY = "arc_pro",
 	FINGERPRINT_KEY = "arc_group_main",
-	VERSION = "v1.2.4",
+	VERSION = "v1.2.5",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Карточка обновлений: убрана прозрачность фона (сохраняется цвет темной темы Umbrella с полной непрозрачностью и темным откатом на светлой теме), добавлена тень в стиле Минимализм и выровнены кнопки как у Tinker.",
-			"Улучшен предикт Spark Wraith в бою и по туману войны: добавлены проверки устаревания и неопределенности в тумане, учет коротких пауз/разгона/виляний, уточнение разворота кастера и лог проверки попадания spark_check.",
-			"Умный выход из Nethertoxin (Viper): при безопасном запасе HP герой и клон могут добить цель в радиусе тычкой или Spark либо доиграть комбо вместо мгновенного отхода.",
-			"Исправлен расчет таймера рун богатства до выхода крипов (учет фактического старта матча). Полная проверка в реальных матчах еще не проводилась.",
+			"Карточка обновлений: включен блюр темы Umbrella (как у Tinker и Invoker) во всех стилях HUD, включая Минимализм, когда в настройках Umbrella активен Menu Blur.",
+			"Если блюр в Umbrella отключен, карточка сохраняет непрозрачный фон цвета темы (с темным откатом на светлой теме) и тень в стиле Минимализм.",
 		},
 		en = {
-			"Update card: removed background transparency (keeps dark Umbrella theme RGB at full opacity with dark fallback on light themes), added a drop shadow in Minimal style, and synced button styling with Tinker.",
-			"Refined Spark Wraith prediction in combat and Fog of War: added fog-stale/uncertain guards, brief pause/start-run/weave sampling, refined caster turn-time aim check, and spark_check hit/miss diagnostic logging.",
-			"Smarter Viper Nethertoxin handling in AoE Danger Escape: with safe HP margin, hero and clone can finish an in-range lethal target with right-click or Spark or hold combo instead of walking out immediately.",
-			"Fixed pre-horn Bounty rune cycle timing (now waits for actual match start). Full live-match testing has not been completed yet.",
+			"Update card: enabled Umbrella theme blur (matching Tinker and Invoker) across all HUD styles, including Minimal, whenever Umbrella Menu Blur is active.",
+			"When Menu Blur is disabled in Umbrella, the card falls back to an opaque theme-colored background (dark fallback on light themes) with a Minimal-style drop shadow.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.5",
+			ru = {
+				"Карточка обновлений: включен блюр темы Umbrella (как у Tinker и Invoker) во всех стилях HUD, включая Минимализм, когда в настройках Umbrella активен Menu Blur.",
+				"Если блюр в Umbrella отключен, карточка сохраняет непрозрачный фон цвета темы (с темным откатом на светлой теме) и тень в стиле Минимализм.",
+			},
+			en = {
+				"Update card: enabled Umbrella theme blur (matching Tinker and Invoker) across all HUD styles, including Minimal, whenever Umbrella Menu Blur is active.",
+				"When Menu Blur is disabled in Umbrella, the card falls back to an opaque theme-colored background (dark fallback on light themes) with a Minimal-style drop shadow.",
+			},
+		},
 		{
 			ver = "v1.2.4",
 			ru = {
@@ -6093,14 +6100,22 @@ function H.upd_draw_card()
 	u.card_rect = { x = px, y = py, w = w, h = h }
 	u.btns = {}
 
-	local src_bg = theme.main_background or Color(14, 16, 22, 255)
-	local card_bg = (H.hud_luminance and H.hud_luminance(src_bg) >= 0.35)
-		and Color(14, 16, 22, 255)
-		or Color(src_bg.r or 14, src_bg.g or 16, src_bg.b or 22, 255)
+	local src_bg = theme.main_background or Color(14, 16, 22, 236)
+	local has_blur = (R.panel_blur_strength or 0) > 0.02
+	local card_bg = src_bg
+	local card_al = e * 0.96
+	local no_blur = false
+	if not has_blur then
+		card_bg = (H.hud_luminance and H.hud_luminance(src_bg) >= 0.35)
+			and Color(14, 16, 22, 255)
+			or Color(src_bg.r or 14, src_bg.g or 16, src_bg.b or 22, 255)
+		card_al = e
+		no_blur = true
+	end
 	if H.panel_style() == 0 and e >= 0.08 then
 		Render.Shadow(Vec2(px, py), Vec2(px + w, py + h), Color(0, 0, 0, math.floor(105 * e + 0.5)), 12, 10, Enum.DrawFlags.ShadowCutOutShapeBackground, Vec2(0, 2))
 	end
-	H.panel_frame(px, py, w, h, theme, card_bg, 10, e, false, true)
+	H.panel_frame(px, py, w, h, theme, card_bg, 10, card_al, false, no_blur, true)
 
 	local ih = H.img(K.HERO_ICON)
 	local ix = px + pad

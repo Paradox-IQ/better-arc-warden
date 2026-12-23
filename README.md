@@ -4,7 +4,7 @@ Better Arc Warden (Patch 7.42) for Umbrella Dota 2: 4-tab menu with fully indepe
 
 Better Arc Warden (Патч 7.42) для Umbrella (Dota 2): меню на 4 вкладки с полностью раздельными настройками Героя и Клона, гибридный Автофарм и Сплитпуш по TTL, Телохранитель, Авто-притяжка рун, анимированная панель клона с темой Umbrella и встроенное автообновление.
 
-Latest Version: **v1.2.4** (`910075` bytes, SHA-256 `55D2C56A4DCFA326E99FB134A5B8B77D00576ED694D807044BA1BE841EA7DEC3`)
+Latest Version: **v1.2.5** (`909915` bytes, SHA-256 `2A9CDA6BACCA8DEE3D23F6B714563E0542728E8DB6820F2EF49E13E1C3848232`)
 
 ---
 
@@ -12,7 +12,7 @@ Latest Version: **v1.2.4** (`910075` bytes, SHA-256 `55D2C56A4DCFA326E99FB134A5B
 
 | Resource | Link |
 | --- | --- |
-| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.4](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
+| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.5](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
 | **Raw Mirror / Зеркало (Raw)** | [GitHub Raw](https://raw.githubusercontent.com/Paradox-IQ/better-arc-warden/main/arc_pro.lua) |
 | **Feature Guide / Описание функций** | [Русский](FEATURES.md) \| [English](FEATURES_EN.md) |
 | **Changelog / История обновлений** | [CHANGELOG.md](CHANGELOG.md) |
@@ -31,7 +31,7 @@ Latest Version: **v1.2.4** (`910075` bytes, SHA-256 `55D2C56A4DCFA326E99FB134A5B
 > - **RU:** Новые коды `AWP2` в `v1.2.0` включают все 8 списков (в том числе 3 отдельных списка клона). Релиз `v1.1.1` их не прочитает - **сохраните старые коды профилей на случай отката**.
 > - **EN:** New `AWP2` codes in `v1.2.0` include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - **save your old profile codes before upgrading if you may need to roll back**.
 
-> **Beta / Публичный тест (v1.2.4):**
+> **Beta / Публичный тест (v1.2.5):**
 > - **RU:** Скрипт всё ещё активно развивается - баги и странное поведение могут встречаться. Пожалуйста, сообщайте о любых проблемах в тему с клипом и логом (`debug.log` после выхода из Dota 2 или лог подробного режима из меню).
 > - **EN:** The script is still in active development - bugs and quirks may appear. Please report any issues with a clip and your `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 
@@ -48,7 +48,19 @@ Latest Version: **v1.2.4** (`910075` bytes, SHA-256 `55D2C56A4DCFA326E99FB134A5B
 
 ---
 
-## What's New in v1.2.4 / Что нового в v1.2.4
+## What's New in v1.2.5 / Что нового в v1.2.5
+
+### Русский
+- **Карточка обновлений:** включён блюр темы Umbrella (как у Tinker и Invoker) во всех стилях HUD, включая **Минимализм**, когда в настройках Umbrella активен `Menu Blur`.
+- Если блюр в Umbrella отключён, карточка сохраняет непрозрачный фон цвета темы (с тёмным откатом на светлой теме) и тень в стиле **Минимализм**.
+
+### English
+- **Update card:** enabled Umbrella theme blur (matching Tinker and Invoker) across all HUD styles, including **Minimal**, whenever Umbrella `Menu Blur` is active.
+- When `Menu Blur` is disabled in Umbrella, the card falls back to an opaque theme-colored background (dark fallback on light themes) with a **Minimal**-style drop shadow.
+
+---
+
+## Previous: v1.2.4
 
 ### Русский
 - **Карточка обновлений:** убрана прозрачность фона (сохраняется цвет тёмной темы Umbrella с полной непрозрачностью и тёмным откатом на светлой теме), добавлена тень в стиле **Минимализм** и выровнены кнопки как у Tinker.
