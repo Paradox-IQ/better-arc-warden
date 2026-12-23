@@ -1,5 +1,21 @@
 # Changelog / История обновлений
 
+## v1.2.4
+
+### Русский
+- **Карточка обновлений:** убрана прозрачность фона (на тёмной теме Umbrella сохраняется её RGB с полной непрозрачностью `alpha = 255`, на светлой теме используется тёмный непрозрачный откат для читаемости текста), добавлена тень в стиле **Минимализм** и выровнены цвета рамок/текста кнопок как у Tinker.
+- **Предикт Spark Wraith в бою и тумане войны:** добавлены проверки устаревания и неопределённости движения в тумане, учёт коротких пауз, начала разбега и виляний цели, уточнение времени разворота кастующего, защита от лишних бросков по краю пути и диагностический лог проверки попадания `spark_check`.
+- **Выход из Nethertoxin (Viper):** при безопасном запасе HP герой и клон могут добить цель в радиусе атаки тычкой или Spark либо продолжить комбо вместо немедленного отхода.
+- **Руны богатства до выхода крипов:** исправлен расчёт цикла до фактического старта матча.
+- **Примечание о проверке:** офлайн-проверка пройдена (4641 автоматическая проверка Lua 5.4, 0 предупреждений статической проверки и `--against v1.2.3`, 695 RU/EN ключей, 64 top-level locals). Полная проверка в реальных матчах Dota 2 ещё не проводилась - гарантированная точность в каждом игровом сценарии не обещается.
+
+### English
+- **Update Card:** removed background transparency (keeps dark Umbrella theme RGB at full opacity `alpha = 255`, falls back to dark opaque background on light themes for readable text), added a drop shadow in **Minimal** style, and aligned button border/text styling with Tinker.
+- **Spark Wraith Prediction (Combat & Fog of War):** added fog-stale and fog-uncertain guards, brief pause/start-run/weave sampling, refined caster turn-time aim checks, cut-short path guards, and `spark_check` hit/miss diagnostic logging.
+- **Viper Nethertoxin Handling:** in AoE Danger Escape with a safe HP margin, hero and clone can finish an in-range lethal target with right-click or Spark or hold combo instead of walking out immediately.
+- **Pre-horn Bounty Rune Timing:** fixed Bounty cycle calculation before actual match start.
+- **Verification note:** offline checks passed (4641 Lua 5.4 automated checks, 0 static warnings including `--against v1.2.3`, 695 RU/EN keys, 64 top-level locals). Full live-match testing in Dota 2 has not been completed yet - guaranteed accuracy across every scenario is not promised.
+
 ## v1.2.3
 
 ### Русский

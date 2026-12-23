@@ -1813,27 +1813,38 @@ local K = {
 	SCRIPT_TITLE = "Better Arc Warden",
 	DB_KEY = "arc_pro",
 	FINGERPRINT_KEY = "arc_group_main",
-	VERSION = "v1.2.3",
+	VERSION = "v1.2.4",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Приоритет комбо над автофармом: клон не уходит фармить посреди драки, умеет отменять свой авто-ТП ради видимой цели комбо и не срывается обратно при короткой потере цели, сохраняя дальний сплитпуш.",
-			"Предикт Spark Wraith: уменьшено переупреждение на остановках и разворотах, учтены остаток рута и время разворота кастера, переработано распределение спарков, ограничен обход крипов, вражеские герои больше не считаются крипами.",
-			"Приоритет тычек с руки: вблизи учтены скорость атаки, физ. урон, броня, уклонение и задержка Spark; добавлена защита замаха, добивание с руки, оценка DPS при нулевых порогах и сохранена магия против Ethereal/разоружения.",
-			"Двойной Magnetic Field: улучшена оценка угрозы от нескольких ближних атакующих одновременно (включая клонов Meepo) с учетом их суммарного физ. урона и настроек минимального числа врагов.",
-			"Стабильность автофарма: устранены метания клона между лесом и линией и добавлена короткая память направления к последнему видимому нейтралу в тумане без блокировки смены маршрута.",
-			"Расширена диагностика в логах для Spark Wraith, двойных куполов, приоритета комбо и отмены авто-ТП; обновлены RU/EN подсказки. Полная проверка в реальных матчах еще не проводилась.",
+			"Карточка обновлений: убрана прозрачность фона (сохраняется цвет темной темы Umbrella с полной непрозрачностью и темным откатом на светлой теме), добавлена тень в стиле Минимализм и выровнены кнопки как у Tinker.",
+			"Улучшен предикт Spark Wraith в бою и по туману войны: добавлены проверки устаревания и неопределенности в тумане, учет коротких пауз/разгона/виляний, уточнение разворота кастера и лог проверки попадания spark_check.",
+			"Умный выход из Nethertoxin (Viper): при безопасном запасе HP герой и клон могут добить цель в радиусе тычкой или Spark либо доиграть комбо вместо мгновенного отхода.",
+			"Исправлен расчет таймера рун богатства до выхода крипов (учет фактического старта матча). Полная проверка в реальных матчах еще не проводилась.",
 		},
 		en = {
-			"Combo priority over Auto-Farm: clone stays in fights instead of leaving to farm, can cancel its own auto-farm TP for a visible combo target, and avoids returning on brief target loss while keeping distant split-push.",
-			"Spark Wraith prediction: reduced over-leading on stops and sharp turns, factored remaining root and caster turn time, reworked hero/clone Spark spread, capped creep-avoidance offset, and stopped treating enemy heroes as creeps.",
-			"Physical attack priority: close-range logic factors attack speed, physical damage, armor, evasion, and Spark delay; added attack windup protection, right-click finishing, zero-threshold DPS evaluation, and kept magic vs Ethereal/disarm.",
-			"Double Magnetic Field: improved threat check against multiple simultaneous melee attackers (including Meepo clones) using combined physical damage while keeping minimum enemy count settings.",
-			"Auto-Farm stability: reduced ping-ponging between jungle camps and lanes and added short-term direction memory toward the last seen neutral creep in fog without blocking higher-priority route switches.",
-			"Expanded debug diagnostics for Spark Wraith, double fields, combo priority, and auto-TP cancel; updated RU/EN tooltips. Full live-match testing has not been completed yet.",
+			"Update card: removed background transparency (keeps dark Umbrella theme RGB at full opacity with dark fallback on light themes), added a drop shadow in Minimal style, and synced button styling with Tinker.",
+			"Refined Spark Wraith prediction in combat and Fog of War: added fog-stale/uncertain guards, brief pause/start-run/weave sampling, refined caster turn-time aim check, and spark_check hit/miss diagnostic logging.",
+			"Smarter Viper Nethertoxin handling in AoE Danger Escape: with safe HP margin, hero and clone can finish an in-range lethal target with right-click or Spark or hold combo instead of walking out immediately.",
+			"Fixed pre-horn Bounty rune cycle timing (now waits for actual match start). Full live-match testing has not been completed yet.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.4",
+			ru = {
+				"Карточка обновлений: убрана прозрачность фона (сохраняется цвет темной темы Umbrella с полной непрозрачностью и темным откатом на светлой теме), добавлена тень в стиле Минимализм и выровнены кнопки как у Tinker.",
+				"Улучшен предикт Spark Wraith в бою и по туману войны: добавлены проверки устаревания и неопределенности в тумане, учет коротких пауз/разгона/виляний, уточнение разворота кастера и лог проверки попадания spark_check.",
+				"Умный выход из Nethertoxin (Viper): при безопасном запасе HP герой и клон могут добить цель в радиусе тычкой или Spark либо доиграть комбо вместо мгновенного отхода.",
+				"Исправлен расчет таймера рун богатства до выхода крипов (учет фактического старта матча). Полная проверка в реальных матчах еще не проводилась.",
+			},
+			en = {
+				"Update card: removed background transparency (keeps dark Umbrella theme RGB at full opacity with dark fallback on light themes), added a drop shadow in Minimal style, and synced button styling with Tinker.",
+				"Refined Spark Wraith prediction in combat and Fog of War: added fog-stale/uncertain guards, brief pause/start-run/weave sampling, refined caster turn-time aim check, and spark_check hit/miss diagnostic logging.",
+				"Smarter Viper Nethertoxin handling in AoE Danger Escape: with safe HP margin, hero and clone can finish an in-range lethal target with right-click or Spark or hold combo instead of walking out immediately.",
+				"Fixed pre-horn Bounty rune cycle timing (now waits for actual match start). Full live-match testing has not been completed yet.",
+			},
+		},
 		{
 			ver = "v1.2.3",
 			ru = {
@@ -4446,12 +4457,13 @@ function H.dist2d_xy(ax, ay, bx, by)
 	return math.sqrt(dx * dx + dy * dy)
 end
 
-function H.dota_time()
+function H.dota_time(require_start)
 	local gt = (GameRules and GameRules.GetGameTime) and GameRules.GetGameTime() or 0
 	local st = (GameRules and GameRules.GetGameStartTime) and GameRules.GetGameStartTime() or 0
 	if st and st > 0 then
 		return gt - st
 	end
+	if require_start then return -1 end
 	return gt
 end
 
@@ -5062,6 +5074,7 @@ function H.reset_match_state()
 	end
 	if state.trace then
 		state.trace.last = {}
+		state.trace.spark_checks = nil
 	end
 	if state.farm then
 		H.farm_reset_ephemeral(false)
@@ -5882,12 +5895,12 @@ function H.upd_draw_btn(id, bx, by, bw, bh, label, accent_fill, e, ac)
 		txt = Color(255, 255, 255, math.floor(255 * e))
 	elseif accent_fill == "soft" then
 		bg = Color(255, 255, 255, math.floor((hov and 26 or 14) * e))
-		bdr = Color(255, 255, 255, math.floor((hov and 46 or 24) * e))
+		bdr = Color(255, 255, 255, math.floor((hov and 48 or 24) * e))
 		txt = Color(230, 234, 242, math.floor(245 * e))
 	else
-		bg = Color(255, 255, 255, math.floor((hov and 18 or 6) * e))
-		bdr = Color(255, 255, 255, math.floor((hov and 30 or 14) * e))
-		txt = Color(168, 175, 190, math.floor(235 * e))
+		bg = Color(255, 255, 255, math.floor((hov and 16 or 6) * e))
+		bdr = Color(255, 255, 255, math.floor((hov and 30 or 12) * e))
+		txt = Color(175, 182, 196, math.floor((hov and 245 or 200) * e))
 	end
 	Render.FilledRect(Vec2(bx, by), Vec2(bx + bw, by + bh), bg, 6, Enum.DrawFlags.RoundCornersAll)
 	Render.Rect(Vec2(bx, by), Vec2(bx + bw, by + bh), bdr, 6, Enum.DrawFlags.RoundCornersAll, 1)
@@ -6080,7 +6093,14 @@ function H.upd_draw_card()
 	u.card_rect = { x = px, y = py, w = w, h = h }
 	u.btns = {}
 
-	H.panel_frame(px, py, w, h, theme, theme.main_background, 10, e * 0.96, false)
+	local src_bg = theme.main_background or Color(14, 16, 22, 255)
+	local card_bg = (H.hud_luminance and H.hud_luminance(src_bg) >= 0.35)
+		and Color(14, 16, 22, 255)
+		or Color(src_bg.r or 14, src_bg.g or 16, src_bg.b or 22, 255)
+	if H.panel_style() == 0 and e >= 0.08 then
+		Render.Shadow(Vec2(px, py), Vec2(px + w, py + h), Color(0, 0, 0, math.floor(105 * e + 0.5)), 12, 10, Enum.DrawFlags.ShadowCutOutShapeBackground, Vec2(0, 2))
+	end
+	H.panel_frame(px, py, w, h, theme, card_bg, 10, e, false, true)
 
 	local ih = H.img(K.HERO_ICON)
 	local ix = px + pad
@@ -7208,13 +7228,21 @@ function H.update_enemies(me, now)
 		local yaw = (yaw_deg or 0) * (math.pi / 180)
 		local dt = now - (e.last_t or now)
 		if e.roll_speed then e.roll_speed = nil end
-		if dt >= 0.015 and dt <= 0.45 and e.x and not e.dormant and is_vis then
+		if dt >= 0.015 and dt <= 0.45 and e.x and not e.dormant and e.visible ~= false and is_vis then
 			local rvx = (x - e.x) / dt
 			local rvy = (y - e.y) / dt
 			local rspd = math.sqrt(rvx * rvx + rvy * rvy)
 			e.spark_static = not is_running or rspd < 18 or rspd > 1350
 			if e.uname == "npc_dota_hero_earth_spirit" and dt <= 0.12 and rspd > 520 and rspd <= 2000 then
 				e.roll_speed, e.roll_dx, e.roll_dy = rspd, rvx / rspd, rvy / rspd
+			end
+			if e.spark_static then
+				if is_running and rspd < 18 and e.spark_run_at and (e.spd or 0) >= 120 then
+					e.spark_pause_at = now
+				end
+				e.spark_run_at = nil
+			else
+				e.spark_pause_at = nil
 			end
 			if (not is_running) or rspd > 1350 then
 				if (e.spd or 0) > 60 and not is_running then
@@ -7232,10 +7260,13 @@ function H.update_enemies(me, now)
 				end
 			else
 				local old_spd = e.spd or 0
-				local sharp_turn = old_spd > 45 and ((rvx * (e.vx or 0) + rvy * (e.vy or 0)) / math.max(1, rspd * old_spd)) < 0.60
+				local alignment = (rvx * (e.vx or 0) + rvy * (e.vy or 0)) / math.max(1, rspd * old_spd)
+				local sharp_turn = old_spd > 45 and alignment < 0.60
 				if sharp_turn or old_spd < 35 then e.straight_since = now end
-				if sharp_turn and now - (e.spark_turn_at or -1) > 0.30 then e.spark_turn_at = now end
+				if not e.spark_run_at or old_spd < 35 or alignment < 0.94 then e.spark_run_at = now end
 				if sharp_turn then
+					if e.spark_turn_at and now - e.spark_turn_at < 0.5 then e.spark_weave_until = now + 0.35 end
+					e.spark_turn_at = now
 					e.vx, e.vy = rvx, rvy
 				else
 					local alpha = 0.65
@@ -7255,9 +7286,10 @@ function H.update_enemies(me, now)
 				e.zigzag_until = now + 0.55
 				e.straight_since = now
 			end
-		elseif dt > 0.45 or e.dormant then
+		elseif dt > 0.45 or e.dormant or not is_vis or e.visible == false then
 			e.vx, e.vy, e.spd, e.strafe_score = 0, 0, 0, 0
 			e.spark_static, e.zigzag_until, e.spark_turn_at = nil, nil, nil
+			e.spark_run_at, e.spark_weave_until, e.spark_pause_at = nil, nil, nil
 			e.straight_since = now
 		end
 		e.ent = h
@@ -7267,6 +7299,7 @@ function H.update_enemies(me, now)
 		e.dormant = false
 		e.visible = is_vis
 		if is_vis then
+			e.spark_fog_sent = nil
 			e.x, e.y, e.z = x, y, z
 			e.last_seen_x, e.last_seen_y = x, y
 			e.last_seen_at = now
@@ -7533,6 +7566,27 @@ function H.update_enemies(me, now)
 end
 
 function H.prune_thinkers(now)
+	local checks = state.trace and state.trace.spark_checks
+	if checks and not (ui.trace and ui.trace:Get()) then
+		state.trace.spark_checks = nil
+	elseif checks then
+		for i = #checks, 1, -1 do
+			local shot = checks[i]
+			if now >= shot.due then
+				local e = state.enemies[shot.idx]
+				local status = shot.r and "UNSEEN" or "UNCONFIRMED"
+				local detail = string.format("order=%.2f id=%d", shot.order, shot.idx)
+				if shot.r and e and e.ent == shot.target and e.visible and not e.dormant and now - shot.due < 0.15 then
+					local gap = H.dist2d_xy(e.x, e.y, shot.x, shot.y)
+					status = gap <= shot.r and "IN_RADIUS" or "OUTSIDE"
+					detail = detail .. string.format(" dist=%.0f r=%.0f target=%.0f,%.0f", gap, shot.r, e.x, e.y)
+				end
+				H.trace_decision(shot.caster, "spark_check", shot.target, status, detail, now)
+				table.remove(checks, i)
+			end
+		end
+		if #checks == 0 then state.trace.spark_checks = nil end
+	end
 	for k, f in pairs(state.fields) do
 		if (not f) or (f.die_time and now > f.die_time + 0.1) or (f.ent and ((not Entity.IsEntity(f.ent)) or (not Entity.IsAlive(f.ent)))) then
 			state.fields[k] = nil
@@ -8329,25 +8383,42 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 	local smart = ui.spark_smart and ui.spark_smart:Get()
 
 	local px, py = e.x, e.y
+	local hold = math.max(e.cc_rem or 0, e.root_rem or 0)
+	if e.running and (e.spd or 0) >= 35 and (e.hex_rem or 0) >= hold then hold = e.root_rem or 0 end
 	if e.dormant then
-		local fog_el = math.max(0, now - (e.last_seen_at or now))
+		if e.spark_fog_sent or not e.last_seen_at then return nil end
+		local fog_el = math.max(0, now - e.last_seen_at)
 		local fvx, fvy = e.fog_vx or 0, e.fog_vy or 0
 		local flen = math.sqrt(fvx * fvx + fvy * fvy)
-		local ext_t = math.min(1.65, fog_el + math.max(0, total_delay * 0.65 - (e.cc_rem or 0)))
-		if flen >= 40 and ext_t > 0.05 then
-			local use_spd = math.min(flen, (e.ms or 300) * 1.02)
-			local dx = (fvx / flen) * use_spd * ext_t
-			local dy = (fvy / flen) * use_spd * ext_t
-			local lx, ly = e.last_seen_x or e.x, e.last_seen_y or e.y
+		local speed = math.min(flen, (e.ms or 300) * 1.02)
+		if fog_el > math.min(0.90, radius * 0.8 / math.max(1, e.ms or speed))
+			or (ui.fog_memory and fog_el > ui.fog_memory:Get()) then
+			H.trace_decision(u, "spark", e.ent, "SKIP", "fog_stale", now)
+			return nil
+		end
+		px, py = e.last_seen_x or e.x, e.last_seen_y or e.y
+		if smart and ui.spark_anti_strafe and ui.spark_anti_strafe:Get() and e.running
+			and (flen < 40 or (e.spd or 0) < 35 or e.spark_static or now < (e.spark_weave_until or 0)
+				or (e.spark_run_at and e.last_seen_at - e.spark_run_at < 0.10)) then
+			H.trace_decision(u, "spark", e.ent, "SKIP", "fog_uncertain", now)
+			return nil
+		end
+		if speed >= 40 then
+			local turn = math.max(0, NPC.GetTimeToFacePosition(u, H.ground_pos(px, py)) or 0)
+			local elapsed = math.max(0, fog_el - hold)
+			local future = math.max(0, total_delay + turn - math.max(0, hold - fog_el))
+			local travel = speed * (elapsed + future)
+			local lead = smart and (ui.spark_lead and ui.spark_lead:Get() or 95) * 0.01 or 0.65
+			local dist = math.min(1150, speed * (elapsed + future * lead))
+			if lead >= 0.65 and travel - dist > radius * 0.75 then return nil end
+			local dx, dy = fvx / flen * dist, fvy / flen * dist
+			local lx, ly = px, py
 			for step = 1, 8 do
-				local frac = step / 8
-				local tx, ty = (e.last_seen_x or e.x) + dx * frac, (e.last_seen_y or e.y) + dy * frac
-				if H.is_walkable(tx, ty) then
-					lx, ly = tx, ty
-				else
-					break
-				end
+				local tx, ty = px + dx * (step / 8), py + dy * (step / 8)
+				if not H.is_walkable(tx, ty) then break end
+				lx, ly = tx, ty
 			end
+			if H.dist2d_xy(lx, ly, px + dx, py + dy) > radius * 0.65 then return nil end
 			px, py = lx, ly
 		end
 		if H.dist2d_xy(upos.x, upos.y, px, py) > cast_r then
@@ -8376,14 +8447,25 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 	local move_dir_x, move_dir_y = 0, 0
 	local is_moving_pred = false
 	local move_t = 0
+	local moving_cast = false
 	if (not is_trap) and smart then
 		local turn = math.max(0, NPC.GetTimeToFacePosition(u, H.ground_pos(e.x, e.y)) or 0)
-		move_t = math.max(0, total_delay + turn - math.max(e.cc_rem or 0, e.root_rem or 0))
-		if e.attacking or e.channeling or not e.running or e.spark_static then
+		move_t = math.max(0, total_delay + turn - hold)
+		local lead = (ui.spark_lead and ui.spark_lead:Get() or 95) * 0.01
+		local anti = ui.spark_anti_strafe and ui.spark_anti_strafe:Get()
+		local run_age = e.spark_run_at and now - e.spark_run_at
+		local steady = run_age and run_age >= 0.20
+		moving_cast = e.running and not e.channeling and not e.spark_static
+			and (not e.attacking or (steady and (e.spd or 0) >= 120))
+		if not moving_cast then
+			if anti and lead > 0 and e.running and not e.attacking and not e.channeling and e.spark_pause_at
+				and now - e.spark_pause_at < 0.055 and move_t * (e.ms or 0) > radius then
+				H.trace_decision(u, "spark", e.ent, "SKIP", "sample_stop", now)
+				return nil
+			end
 			move_t = 0
 		end
 		if move_t > 0 then
-			local lead = (ui.spark_lead and ui.spark_lead:Get() or 95) * 0.01
 			local vx, vy = e.vx or 0, e.vy or 0
 			local spd = e.spd or 0
 			local fx, fy = math.cos(e.yaw or 0), math.sin(e.yaw or 0)
@@ -8395,28 +8477,28 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 			if spd >= 35 then
 				nx, ny = vx / spd, vy / spd
 			end
-			local erratic = false
-			if ui.spark_anti_strafe and ui.spark_anti_strafe:Get() then
+			local erratic, weaving = false, false
+			local requested_lead = lead
+			if anti then
 				local dot_f = nx * fx + ny * fy
 				local is_zig = now < (e.zigzag_until or 0) and now - (e.straight_since or now) < 0.10
-				if lead > 0 and move_t * spd > radius and now - (e.spark_turn_at or -1) < 0.10 then
-					H.trace_decision(u, "spark", e.ent, "SKIP", "sample_turn", now)
-					return nil
-				end
-				if e.turning or dot_f < 0.72 then
-					erratic = true
-					if dot_f >= 0.25 then
-						local bx, by = nx * 0.7 + fx * 0.3, ny * 0.7 + fy * 0.3
-						local bl = math.max(0.001, math.sqrt(bx * bx + by * by))
-						nx, ny = bx / bl, by / bl
+				weaving = now < (e.spark_weave_until or 0) and not steady
+				if not weaving and lead > 0 and move_t * math.max(spd, e.ms or 0) > radius then
+					if now - (e.spark_turn_at or -1) < 0.10 then
+						H.trace_decision(u, "spark", e.ent, "SKIP", "sample_turn", now)
+						return nil
 					end
-					lead = lead * (is_zig and 0.48 or 0.62)
-				elseif is_zig then
-					erratic = true
-					lead = lead * 0.60
-				else
-					local turn_damp = 1.0 / (1.0 + (e.strafe_score or 0) * 0.35)
-					lead = lead * turn_damp
+					if (run_age and run_age < 0.07 and now - (e.straight_since or now) < 0.10)
+						or (e.last_t and not run_age and (e.spd or 0) < 35) then
+						H.trace_decision(u, "spark", e.ent, "SKIP", "sample_run", now)
+						return nil
+					end
+				end
+				erratic = not steady and (weaving or e.turning or dot_f < 0.72 or is_zig)
+				if erratic then
+					lead = lead * 0.85
+				elseif not steady then
+					lead = lead / (1 + math.min(0.15, (e.strafe_score or 0) * 0.12))
 				end
 			end
 			local use_spd = math.min(math.max(spd, (e.running and (e.ms or 300) * 0.85 or spd)), (e.ms or 320) * 1.05)
@@ -8430,24 +8512,25 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 					use_spd = use_spd * ((fx_rem + (move_t - fx_rem) * 1.18) / move_t)
 				end
 			end
-			local trig_r = radius + 16
+			if lead > 0 and (e.spd or 0) >= 35 then
+				local d = math.min(cast_r, use_spd * move_t * lead)
+				local aim = H.ground_pos(e.x + nx * d, e.y + ny * d)
+				local face = math.max(0, NPC.GetTimeToFacePosition(u, aim) or 0)
+				move_t = math.max(0, total_delay + face - hold)
+			end
 			local raw_d = use_spd * move_t
-			local disp = raw_d * lead
-			if (not erratic) and (now - (e.straight_since or now)) >= 0.22 and e.running and lead >= 0.65 then
-				disp = math.max(disp, math.max(0, raw_d - trig_r * 0.60))
-			end
-			if erratic then
-				disp = math.min(disp, trig_r * 0.90)
-			end
-			local max_disp = erratic and (trig_r * 0.90) or math.min(1150, radius * 3.05)
-			if disp > max_disp then
-				disp = max_disp
-			end
-			if not erratic and lead >= 0.65 and lead <= 1.30 then
-				arrival_x, arrival_y = e.x + nx * raw_d, e.y + ny * raw_d
-			end
+			local disp = math.min(raw_d * lead, 1150, radius * 3.05)
 			if (e.spd or 0) < 35 then
-				disp, arrival_x, arrival_y = math.min(disp, radius * 0.65), nil, nil
+				disp = math.min(disp, radius * 0.65)
+			elseif weaving then
+				disp = math.min(disp, radius * 0.35)
+			elseif requested_lead >= 0.65 then
+				disp = math.min(math.max(disp, raw_d - radius * 0.36), 1150, radius * 3.05)
+				if raw_d - disp > radius * 0.75 then
+					H.trace_decision(u, "spark", e.ent, "SKIP", "beyond_prediction", now)
+					return nil
+				end
+				arrival_x, arrival_y = e.x + nx * raw_d, e.y + ny * raw_d
 			end
 			move_dir_x, move_dir_y = nx, ny
 			is_moving_pred = disp > 20
@@ -8464,7 +8547,11 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 				end
 			end
 			px, py = last_x, last_y
-			if last_x ~= e.x + dx or last_y ~= e.y + dy then arrival_x, arrival_y = nil, nil end
+			if arrival_x and (last_x ~= e.x + dx or last_y ~= e.y + dy)
+				and H.dist2d_xy(px, py, arrival_x, arrival_y) > radius * 0.60 then
+				H.trace_decision(u, "spark", e.ent, "SKIP", "path_cut_short", now)
+				return nil
+			end
 		end
 	elseif not is_trap then
 		local t_fb = math.max(0, total_delay * 0.65 - (e.cc_rem or 0))
@@ -8477,19 +8564,22 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 	local pred_x, pred_y = px, py
 	local anchor_x, anchor_y = arrival_x or px, arrival_y or py
 	local error_d = H.dist2d_xy(px, py, anchor_x, anchor_y)
-	local budget = math.max(error_d, radius * 0.72)
+	local budget = math.max(error_d, radius * (arrival_x and 0.50 or 0.72))
 	local cb = state.combat
 	if smart and (not is_trap) and is_moving_pred and move_t > 0.25 and e.running and (e.spd or 0) >= 120
 		and (e.cc_rem or 0) < 0.5 and ui.spark_stagger and ui.spark_stagger:Get()
 		and cb.last_spark_target == e.ent and cb.last_spark_pos and (now - (cb.last_spark_at or 0)) < 1.15
 	then
 		local dprev = H.dist2d_xy(px, py, cb.last_spark_pos.x, cb.last_spark_pos.y)
-		if dprev < radius * 0.65 then
+		if dprev < radius * 0.40 and arrival_x then
 			local cur_lead_d = H.dist2d_xy(e.x, e.y, pred_x, pred_y)
-			local back_step = math.min(cur_lead_d, radius * 0.46, math.max(0, budget - error_d))
+			local back_step = math.min(cur_lead_d, radius * 0.32, math.max(0, budget - error_d))
 			local bx = pred_x - move_dir_x * back_step
 			local by = pred_y - move_dir_y * back_step
-			if H.is_walkable(bx, by) then
+			if H.dist2d_xy(bx, by, cb.last_spark_pos.x, cb.last_spark_pos.y) <= dprev then
+				bx, by = anchor_x, anchor_y
+			end
+			if H.dist2d_xy(bx, by, cb.last_spark_pos.x, cb.last_spark_pos.y) > dprev and H.is_walkable(bx, by) then
 				px, py = bx, by
 				pred_x, pred_y = bx, by
 			end
@@ -8532,6 +8622,7 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 			local max_dh = math.max(radius * 0.72, base_dh)
 			local max_anchor = math.max(budget, H.dist2d_xy(px, py, anchor_x, anchor_y))
 			local cands = { { px, py } }
+			if arrival_x then cands[2] = { arrival_x, arrival_y } end
 			local r1 = radius * 0.42
 			local r2 = radius * 0.66
 			for k = 0, 7 do
@@ -8548,16 +8639,14 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 			for i = 1, #cands do
 				local cx, cy = cands[i][1], cands[i][2]
 				if H.dist2d_xy(upos.x, upos.y, cx, cy) <= cast_r then
-					local dh = H.dist2d_xy(cx, cy, pred_x, pred_y)
-					if dh <= max_dh and H.dist2d_xy(cx, cy, anchor_x, anchor_y) <= max_anchor
+					local dh = H.dist2d_xy(cx, cy, anchor_x, anchor_y)
+					if dh <= max_anchor and H.dist2d_xy(cx, cy, pred_x, pred_y) <= max_dh
 						and (i == 1 or H.is_walkable(cx, cy)) then
 						local blockers = 0
-						local in_ring = 0
 						local min_margin = 9999
 						for j = 1, nc do
 							local dc = H.dist2d_xy(cx, cy, creeps[j].x, creeps[j].y)
 							if dc <= radius + 24 then
-								in_ring = in_ring + 1
 								local margin = dc - dh
 								if margin < min_margin then min_margin = margin end
 								if dc <= dh + 28 then
@@ -8565,14 +8654,13 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 								end
 							end
 						end
-						local sc = 0
-						if blockers == 0 then sc = sc + 10000 end
-						if in_ring == 0 then sc = sc + 2500 end
-						sc = sc - blockers * 1800 - in_ring * 120
-						if min_margin < 9999 then
-							sc = sc + math.min(400, min_margin) * 2.5
+						if i == 1 and blockers == 0 then
+							best_x, best_y, best_blocked = cx, cy, false
+							break
 						end
-						sc = sc - dh * 0.65
+						local sc = -blockers * 1800 - dh - H.dist2d_xy(cx, cy, px, py) * 0.25
+						if blockers == 0 then sc = sc + 10000 end
+						sc = sc + math.min(64, min_margin) * 0.5
 						if sc > best_score then
 							best_score = sc
 							best_x, best_y = cx, cy
@@ -8597,7 +8685,12 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 		end
 	end
 
-	if not is_trap and (not e.running or e.attacking or e.channeling or (e.cc_rem or 0) >= total_delay) and H.dist2d_xy(px, py, e.x, e.y) > radius then
+	if arrival_x and H.dist2d_xy(px, py, arrival_x, arrival_y) > radius * 0.90 then
+		H.trace_decision(u, "spark", e.ent, "SKIP", "outside_prediction", now)
+		return nil
+	end
+	if not is_trap and not moving_cast and (not e.running or e.attacking or e.channeling or hold >= total_delay)
+		and H.dist2d_xy(px, py, e.x, e.y) > radius then
 		H.trace_decision(u, "spark", e.ent, "SKIP", "outside_trigger", now)
 		return nil
 	end
@@ -8735,6 +8828,7 @@ function H.try_spark_wraith(u, e, now, is_clone, combat_attack)
 	local pos = H.solve_spark_pos(u, ab, e, now, is_clone)
 	if not pos then return false end
 	if H.cast_pos(u, ab, pos, now, "spark", e.ent) then
+		if e.dormant then e.spark_fog_sent = true end
 		state.combat.last_spark_at = now
 		state.combat.last_spark_target = e.ent
 		state.combat.last_spark_pos = pos
@@ -8750,6 +8844,12 @@ function H.try_spark_wraith(u, e, now, is_clone, combat_attack)
 				reason or "normal", e.idx or 0, d, e.hp or -1, e.ethereal and 1 or 0, fields,
 				e.x, e.y, e.vx or 0, e.vy or 0, pos.x, pos.y, eta)
 			H.trace_decision(u, "spark", e.ent, "CAST", info, now)
+			if state.trace and e.idx then
+				local checks = state.trace.spark_checks or {}
+				state.trace.spark_checks = checks
+				checks[#checks + 1] = { caster = u, idx = e.idx, target = e.ent, order = now,
+					x = pos.x, y = pos.y, due = now + eta }
+			end
 		end
 		return true
 	end
@@ -9853,7 +9953,54 @@ function H.can_target_spell(e, pierces_bkb, is_single_target, is_burst, u, exp_d
 	return true
 end
 
-function H.try_aoe_danger_escape(u, now)
+function H.viper_pool_action(u, e, now, upos, rules)
+	if state.bg_mode or not e or state.visual_target ~= e.ent or not e.visible or e.dormant or not e.ent or not e.killable or e.invuln or e.is_summon
+		or e.blade_mail or not e.hp or e.hp <= 0 or not Entity.IsAlive(e.ent) then return nil end
+	local hp, max_hp = Entity.GetHealth(u), Entity.GetMaxHealth(u)
+	if not hp or not max_hp or max_hp <= 0 or hp <= max_hp * 0.35 then return nil end
+	local remaining = hp - H.get_incoming_dmg(u, 0.8, now)
+	if remaining <= max_hp * 0.25 then return nil end
+	local slot = H.order_slot(u)
+	local idx = Entity.GetIndex(u)
+	local atk = state.atk[idx]
+	if now < (slot.zone_shot_until or 0) and slot.last_atk_idx == e.idx
+		and (not atk or not atk.released) then return "shot" end
+	local dist = H.dist2d_xy(upos.x, upos.y, e.x, e.y)
+	local can_attack = not e.ethereal and dist <= H.attack_range(u)
+		and not NPC.HasState(u, Enum.ModifierState.MODIFIER_STATE_DISARMED)
+	local fallback = can_attack and remaining > max_hp * 0.45 and "combo" or nil
+	if now < (slot.zone_finish_until or 0) then return fallback end
+	local phys, magic, all = H.get_barriers(e.ent)
+	local hit = can_attack and (NPC.GetTrueDamage(u) or 0) * (NPC.GetArmorDamageMultiplier(e.ent) or 0) >= e.hp + phys + all
+		and H.enemy_evasion(e) <= 0
+	local sp = not e.debuff_immune and not e.magic_immune and rules.abilities_main:Get("arc_warden_spark_wraith")
+		and NPC.GetAbility(u, "arc_warden_spark_wraith")
+	local cast = sp and H.is_ability_ready(u, sp, now) and H.spark_damage(u, sp, e.ent) >= e.hp + magic + all
+	if not hit and not cast then return fallback end
+	local turn = math.max(0, NPC.GetTimeToFacePosition(u, H.ground_pos(e.x, e.y)) or 0)
+	local delay = turn + H.ping_out()
+	local limit = 0.60
+	if hit then
+		local spa = NPC.GetSecondsPerAttack(u, false) or 1
+		local release = delay + math.max(0.06, math.min(spa * 0.65, (NPC.GetAttackAnimPoint(u) or 0.30) * spa))
+		if H.is_winding_up(u, now) and slot.last_atk_idx == e.idx then return "shot" end
+		if release <= limit and (not atk or now >= (atk.next_ready_at or 0)) and H.attack_unit(u, e.ent, now) then
+			slot.zone_shot_until = now + math.min(limit, release + 0.06)
+			slot.zone_finish_until = now + 1.15
+			H.trace_decision(u, "aoe_escape", e.ent, "ATTACK", "finish_in_range", now)
+			return "shot"
+		end
+	end
+	if cast and delay + (Ability.GetCastPoint(sp) or 0.3) <= limit and not H.is_winding_up(u, now)
+		and H.try_spark_wraith(u, e, now, u == state.clone_ref, false) then
+		slot.zone_finish_until = now + 1.15
+		H.trace_decision(u, "aoe_escape", e.ent, "CAST", "finish_spark", now)
+		return "shot"
+	end
+	return fallback
+end
+
+function H.try_aoe_danger_escape(u, now, e)
 	local rules = H.combat_ui(u)
 	if not (rules.aoe_escape and rules.aoe_escape:Get()) then return false end
 	if not u or not Entity.IsAlive(u) then return false end
@@ -9874,6 +10021,22 @@ function H.try_aoe_danger_escape(u, now)
 	end
 	if not NPC.HasAnyModifier(u, K.DANGER_AOE_SET) then
 		return false
+	end
+	local zone
+	for i = 1, #K.DANGER_AOE_MODS do
+		local name = K.DANGER_AOE_MODS[i]
+		if NPC.HasModifier(u, name) then
+			zone = name
+			if zone ~= "modifier_viper_nethertoxin" then break end
+		end
+	end
+	if zone == "modifier_viper_nethertoxin" then
+		local action = H.viper_pool_action(u, e, now, upos, rules)
+		if action == "shot" then return true end
+		if action == "combo" then
+			H.trace_decision(u, "aoe_escape", e.ent, "HOLD", "nethertoxin_in_range", now)
+			return false
+		end
 	end
 	local fpos = H.fountain_pos(u)
 	local dx, dy = fpos.x - upos.x, fpos.y - upos.y
@@ -9902,7 +10065,7 @@ function H.try_aoe_danger_escape(u, now)
 	local wx, wy = H.nearest_walkable_pos(upos.x + dx * 280, upos.y + dy * 280, 140)
 	if wx then
 		if H.move_unit(u, H.ground_pos(wx, wy), now, false, 0.14) then
-			H.trace_decision(u, "aoe_escape", nil, "MOVE", "danger_aoe", now)
+			H.trace_decision(u, "aoe_escape", e and e.ent, "MOVE", zone or "danger_aoe", now)
 			return true
 		end
 		local s = H.order_slot(u)
@@ -11411,7 +11574,7 @@ function H.tick_combat_unit(u, partner, e, now, is_clone, run_partner, paired)
 
 	if H.try_smart_saves(u, e, now) then return end
 	if cast_busy then return end
-	if H.try_aoe_danger_escape(u, now) then return end
+	if H.try_aoe_danger_escape(u, now, e) then return end
 
 	local bm_no_atk = H.bm_blocks_attack(u, e, now)
 	if NPC.HasModifier(u, "modifier_item_silver_edge_windwalk") and dist <= atk_r + 45 then
@@ -17338,7 +17501,7 @@ function H.draw_world_ring(cx, cy, cz, radius, color, thickness, fx_mode, pkey, 
 end
 
 function H.get_bounty_cycle()
-	local dt = H.dota_time()
+	local dt = H.dota_time(true)
 	local b_init, b_int = 0, 240
 	local xr = _G and _G["XHelpers"] and _G["XHelpers"].XRune
 	if type(xr) == "table" then
@@ -20162,6 +20325,17 @@ function script.OnModifierCreate(entity, mod)
 			local r = H.ability_sv(ab, "radius", 375) + (caster and H.unit_aoe_bonus(caster) or 0)
 			local act = H.ability_sv(ab, "base_activation_delay", 1.5)
 			local idx = Entity.GetIndex(entity)
+			local checks = state.trace and state.trace.spark_checks
+			if checks and caster then
+				for i = #checks, 1, -1 do
+					local shot = checks[i]
+					if not shot.r and shot.caster == caster and now - shot.order <= 1.2
+						and H.dist2d_xy(shot.x, shot.y, x, y) <= 64 then
+						shot.x, shot.y, shot.r, shot.due = x, y, r, now + act
+						break
+					end
+				end
+			end
 			state.sparks[idx] = {
 				ent = entity,
 				x = x, y = y, z = z,

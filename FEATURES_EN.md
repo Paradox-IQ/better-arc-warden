@@ -4,12 +4,12 @@
 
 ---
 
-> **v1.2.3 Status:** this script is in active development and may contain bugs. Full live-match testing of `v1.2.3` has not been completed yet (offline: 4548 checks, 864 Spark motion combinations, 0 warnings). If you hit weird behavior, please share a clip along with `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
+> **v1.2.4 Status:** this script is in active development and may contain bugs. Full live-match testing of `v1.2.4` has not been completed yet (offline: 4641 checks, 0 warnings). If you hit weird behavior, please share a clip along with `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 > **Config Rollback Warning:** new `AWP2` codes include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - keep your old profile codes saved if you may need to roll back.
 
 ## Quick Start
 
-1. Download [Better Arc Warden v1.2.3](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) and place it into Umbrella's `scripts` folder.
+1. Download [Better Arc Warden v1.2.4](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) and place it into Umbrella's `scripts` folder.
 2. **Disable Umbrella's built-in Arc Warden script** so order issuers do not conflict.
 3. Open menu: `Heroes -> Arc Pro`.
 4. Bind your hotkeys on the **Hero** and **Clone** tabs (Main+Clone combo, standalone Clone combo, Auto-Farm, Double Field, Escape Push, Save).
@@ -41,7 +41,7 @@
   - The manual Double Field hotkey and Duel / Omnislash defense keep separate rules.
 - **Speed profiles & built-in presets:** `Standard` and `Rage` use **Immediate** double Field (`Rage` also sets clone target priorities), while `Legit` uses **On threat** and disables clone auto-fight. Changing the tempo selector alone does not load a preset.
 - **Keybind editing:** all six Arc Pro hotkeys remain editable after switching heroes or returning to the main menu (Binds Island still displays them only on Arc Warden).
-- **Smart Spark Wraith & physical attack priority (v1.2.3):** trajectory-based interception with reduced over-leading on stops and sharp turns, remaining root and caster turn-time factors, reworked hero/clone Spark spread, capped creep-avoidance offset (other enemy heroes are no longer treated as creeps), edge-of-cast-range firing, anti-strafe, and slow-extend casts. Close-range logic factors attack speed, physical damage, armor, evasion, and Spark activation delay; both units prefer right-click finishing when faster and avoid interrupting an attack windup for Spark. At zero level/minute thresholds, close-range physical DPS is evaluated additionally; spell casting stays enabled vs Ethereal/Ghost and while disarmed.
+- **Smart Spark Wraith & physical attack priority (v1.2.4):** trajectory-based interception with reduced over-leading on stops and sharp turns, fog-stale/uncertain guards, brief pause/start-run/weave sampling, remaining root and caster turn-time factors, reworked hero/clone Spark spread, capped creep-avoidance offset (other enemy heroes are no longer treated as creeps), edge-of-cast-range firing, anti-strafe, slow-extend casts, and `spark_check` hit/miss logging. Close-range logic factors attack speed, physical damage, armor, evasion, and Spark activation delay; both units prefer right-click finishing when faster and avoid interrupting an attack windup for Spark. At zero level/minute thresholds, close-range physical DPS is evaluated additionally; spell casting stays enabled vs Ethereal/Ghost and while disarmed. Inside Viper's Nethertoxin, with safe HP margin, hero and clone can finish an in-range lethal target or hold combo instead of walking out immediately.
 - **Item conditions:** all groups are visible immediately for both hero and clone with no category filter, starting with BKB. BKB and Blink have separate gears (followed by Pike, Manta, Satanic, Harpoon and Lotus at the end). Disabled Blink or clone Blink settings do not extend hero engage range. Reflection protection retains Counterspell and 14 Lotus Orb exclusions (retired Mirror Shield was removed).
 - **Bloodthorn under Hex (6 modes):** `Chain (After Hex)`, `Instant DPS`, `Lethal Only`, `Anti-Evasion`, `Adaptive`, and `Manual Only`. Teamfight and repeat-silence settings sit in the gear.
 - **Blade Mail (2 modes):** `Full Stop` and `Smart` (evaluates HP, incoming damage, barriers, and remaining Clone TTL), plus an option for Clone to ignore Blade Mail.
@@ -90,4 +90,4 @@
 
 - **Storage & migration:** uses Umbrella `db` keys prefixed with `arc_pro_` only (legacy `Config` removed). One-time `mig_layout_v3` migrates legacy `Auto Usage` settings and creates an initial `My Backup`.
 - **Share codes (`AWP2` / `AWP1`):** new `AWP2` codes store all 8 lists (including three separate clone lists). Legacy `AWP1` and `AWP2` imports still work. **Save your old profile codes before upgrading if you may need to roll back to `v1.1.1`.**
-- **Auto-updater:** checks 4 mirrors (GitHub Raw + 3 jsDelivr CDNs), includes a `What's New` card, and guards against duplicate script files inside `scripts`.
+- **Auto-updater:** checks 4 mirrors (GitHub Raw + 3 jsDelivr CDNs), includes an opaque `What's New` card (keeps dark Umbrella theme RGB with dark fallback on light themes and a Minimal-style drop shadow), and guards against duplicate script files inside `scripts`.

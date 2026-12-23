@@ -1,3 +1,14 @@
+[v1.2.4]
+ru:
+- Карточка обновлений: убрана прозрачность фона (сохраняется цвет темной темы Umbrella с полной непрозрачностью и темным откатом на светлой теме), добавлена тень в стиле Минимализм и выровнены кнопки как у Tinker.
+- Улучшен предикт Spark Wraith в бою и по туману войны: добавлены проверки устаревания и неопределенности в тумане, учет коротких пауз/разгона/виляний, уточнение разворота кастера и лог проверки попадания spark_check.
+- Умный выход из Nethertoxin (Viper): при безопасном запасе HP герой и клон могут добить цель в радиусе тычкой или Spark либо доиграть комбо вместо мгновенного отхода.
+- Исправлен расчет таймера рун богатства до выхода крипов (учет фактического старта матча). Полная проверка в реальных матчах еще не проводилась.
+en:
+- Update card: removed background transparency (keeps dark Umbrella theme RGB at full opacity with dark fallback on light themes), added a drop shadow in Minimal style, and synced button styling with Tinker.
+- Refined Spark Wraith prediction in combat and Fog of War: added fog-stale/uncertain guards, brief pause/start-run/weave sampling, refined caster turn-time aim check, and spark_check hit/miss diagnostic logging.
+- Smarter Viper Nethertoxin handling in AoE Danger Escape: with safe HP margin, hero and clone can finish an in-range lethal target with right-click or Spark or hold combo instead of walking out immediately.
+- Fixed pre-horn Bounty rune cycle timing (now waits for actual match start). Full live-match testing has not been completed yet.
 [v1.2.3]
 ru:
 - Приоритет комбо над автофармом: клон не уходит фармить посреди драки, умеет отменять свой авто-ТП ради видимой цели комбо и не срывается обратно при короткой потере цели, сохраняя дальний сплитпуш.

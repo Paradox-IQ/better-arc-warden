@@ -4,7 +4,7 @@ Better Arc Warden (Patch 7.42) for Umbrella Dota 2: 4-tab menu with fully indepe
 
 Better Arc Warden (Патч 7.42) для Umbrella (Dota 2): меню на 4 вкладки с полностью раздельными настройками Героя и Клона, гибридный Автофарм и Сплитпуш по TTL, Телохранитель, Авто-притяжка рун, анимированная панель клона с темой Umbrella и встроенное автообновление.
 
-Latest Version: **v1.2.3** (`901013` bytes, SHA-256 `81DB82105AC96201AA4B89DD757FCBC32B9B09CBEB63136AE5E5DB1DF288C53C`)
+Latest Version: **v1.2.4** (`910075` bytes, SHA-256 `55D2C56A4DCFA326E99FB134A5B8B77D00576ED694D807044BA1BE841EA7DEC3`)
 
 ---
 
@@ -12,7 +12,7 @@ Latest Version: **v1.2.3** (`901013` bytes, SHA-256 `81DB82105AC96201AA4B89DD757
 
 | Resource | Link |
 | --- | --- |
-| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.3](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
+| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.4](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
 | **Raw Mirror / Зеркало (Raw)** | [GitHub Raw](https://raw.githubusercontent.com/Paradox-IQ/better-arc-warden/main/arc_pro.lua) |
 | **Feature Guide / Описание функций** | [Русский](FEATURES.md) \| [English](FEATURES_EN.md) |
 | **Changelog / История обновлений** | [CHANGELOG.md](CHANGELOG.md) |
@@ -31,7 +31,7 @@ Latest Version: **v1.2.3** (`901013` bytes, SHA-256 `81DB82105AC96201AA4B89DD757
 > - **RU:** Новые коды `AWP2` в `v1.2.0` включают все 8 списков (в том числе 3 отдельных списка клона). Релиз `v1.1.1` их не прочитает - **сохраните старые коды профилей на случай отката**.
 > - **EN:** New `AWP2` codes in `v1.2.0` include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - **save your old profile codes before upgrading if you may need to roll back**.
 
-> **Beta / Публичный тест (v1.2.3):**
+> **Beta / Публичный тест (v1.2.4):**
 > - **RU:** Скрипт всё ещё активно развивается - баги и странное поведение могут встречаться. Пожалуйста, сообщайте о любых проблемах в тему с клипом и логом (`debug.log` после выхода из Dota 2 или лог подробного режима из меню).
 > - **EN:** The script is still in active development - bugs and quirks may appear. Please report any issues with a clip and your `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 
@@ -48,7 +48,23 @@ Latest Version: **v1.2.3** (`901013` bytes, SHA-256 `81DB82105AC96201AA4B89DD757
 
 ---
 
-## What's New in v1.2.3 / Что нового в v1.2.3
+## What's New in v1.2.4 / Что нового в v1.2.4
+
+### Русский
+- **Карточка обновлений:** убрана прозрачность фона (сохраняется цвет тёмной темы Umbrella с полной непрозрачностью и тёмным откатом на светлой теме), добавлена тень в стиле **Минимализм** и выровнены кнопки как у Tinker.
+- **Предикт Spark Wraith:** добавлены проверки устаревания и неопределённости в тумане войны, учёт коротких пауз/разгона/виляний, уточнение разворота кастера и лог проверки попадания `spark_check`.
+- **Выход из Nethertoxin (Viper):** при безопасном запасе HP герой и клон могут добить цель в радиусе тычкой или Spark либо продолжить комбо вместо немедленного отхода.
+- **Руны богатства:** исправлен расчёт таймера до выхода крипов (учёт фактического старта матча). Пройдены офлайн-проверки (4641 проверка, 0 предупреждений); полная проверка в реальных матчах ещё не проводилась.
+
+### English
+- **Update card:** removed background transparency (keeps dark Umbrella theme RGB at full opacity with dark fallback on light themes), added a drop shadow in **Minimal** style, and synced button styling with Tinker.
+- **Spark Wraith prediction:** added fog-stale/uncertain guards, brief pause/start-run/weave sampling, refined caster turn-time aim check, and `spark_check` hit/miss diagnostic logging.
+- **Viper Nethertoxin handling:** with safe HP margin in AoE Danger Escape, hero and clone can finish an in-range lethal target with right-click or Spark or hold combo instead of walking out immediately.
+- **Bounty runes:** fixed pre-horn Bounty cycle timing (waits for actual match start). Offline checks passed (4641 checks, 0 warnings); full live-match testing has not been completed yet.
+
+---
+
+## Previous: v1.2.3
 
 ### Русский
 - **Приоритет комбо над автофармом:** клон не уходит фармить посреди драки, умеет отменять свой авто-ТП ради видимой цели комбо и не срывается обратно при короткой потере цели, сохраняя дальний сплитпуш и ручные команды.
