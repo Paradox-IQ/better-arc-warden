@@ -1,3 +1,14 @@
+[v1.2.6]
+ru:
+- Оптимизация FPS и устранение статтеров: убран лишний полноэкранный блюр с маленькой плашки у курсора (с сохранением читаемого фона на прозрачных темах), добавлен двухуровневый кэш замеров текста без массовых сбросов и переиспользование цветов панели клавиш.
+- Ускорена отрисовка мировых колец и HUD: добавлено отсечение колец за экраном по позиции камеры и ранний выход при невидимом контуре, кэш цветов обводок, а также 10 Гц кэширование проверок Panorama для бейджей инвентаря и кэш подписей панели клона.
+- Снижена нагрузка в OnUpdate: кэширование имени героя и плоская проверка клавиш без аллокаций на каждый кадр, кэш состава матча и своих иллюзий в update_enemies, троттлинг сканов предметов врагов и саммонов, ускорение макро-выбора фарма и find_double.
+- Офлайн-проверка пройдена (4653 проверки Lua 5.4, 0 предупреждений статической проверки); замер прироста FPS в реальных матчах Dota 2 еще требуется.
+en:
+- FPS and stutter optimization: removed full-screen blur from the small cursor pill (keeping readable alpha on translucent themes), split text measurement caching into static and dynamic tiers to prevent cache-wipe hitches, and cached steady-state keybinds panel colors.
+- Faster world rings and HUD rendering: added camera-distance frustum culling and Pass-1 early exit for off-screen rings, cached stroke colors and compact visible segment lists, cached Panorama visibility checks at 10 Hz for inventory badges, and cached clone panel route/HP strings.
+- Lower OnUpdate CPU load: cached hero identity and zero-allocation key polling before the 30 Hz gate, added match roster and friendly illusion caching in update_enemies, throttled enemy item/summon scans, and optimized autofarm macro scoring and find_double.
+- Offline checks passed (4653 Lua 5.4 checks, 0 static warnings); live-match FPS verification in Dota 2 is still pending.
 [v1.2.5]
 ru:
 - Карточка обновлений: включен блюр темы Umbrella (как у Tinker и Invoker) во всех стилях HUD, включая Минимализм, когда в настройках Umbrella активен Menu Blur.

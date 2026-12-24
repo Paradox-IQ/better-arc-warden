@@ -1,5 +1,21 @@
 # Changelog / История обновлений
 
+## v1.2.6
+
+### Русский
+- **Оптимизация FPS и устранение статтеров:** убран лишний полноэкранный блюр с маленькой плашки у курсора (с сохранением читаемого фона на прозрачных темах), добавлен двухуровневый кэш замеров текста (`R.tsz_cache` / `R.tsz_dyn`) без массовых сбросов статических подписей и переиспользование цветов панели клавиш (`R.kb_colors`).
+- **Ускорена отрисовка мировых колец и HUD:** добавлено отсечение колец за экраном по позиции камеры и ранний выход при невидимом контуре, кэш цветов обводок (`rec.strokes`) и компактный список видимых отсечённых сегментов, а также `10 Гц` кэширование проверок Panorama (`IsValid`/`IsVisible`) для бейджей инвентаря и кэш строк маршрута/HP/MP панели клона.
+- **Снижена нагрузка в `OnUpdate`:** кэширование имени героя и плоская проверка клавиш без аллокаций на каждый кадр, кэш состава матча (`state.roster`) и своих иллюзий (`state.my_illusions`) в `update_enemies`, троттлинг сканов предметов врагов (`0.60s`) и саммонов (`1.5s`), ускорение макро-выбора фарма (`K.LANE_SEG_LEN`, `camp_meta`, повторное использование `R.live_runes_cache`, троттлинг `farm_pull_second`) и `find_double`.
+- **Предрелизные исправления:** устранена потенциальная блокировка `R.lower_hud_vis` в `selected_hud_unit` (самообновление раз в `0.10s`), добавлена мгновенная проверка ручного каста `Tempest Double` в `find_double` и проверка валидности позиции камеры перед отсечением колец.
+- **Примечание о проверке:** офлайн-проверка пройдена (`4653` проверки Lua 5.4, `0` предупреждений статической проверки и `--against v1.2.5`, `695` RU/EN ключей, `64` top-level locals). Замер прироста FPS в реальных матчах Dota 2 ещё требуется.
+
+### English
+- **FPS & Stutter Optimization:** removed full-screen blur from the small cursor pill (keeping readable alpha on translucent themes), split text measurement caching into static and dynamic tiers (`R.tsz_cache` / `R.tsz_dyn`) to prevent cache-wipe hitches, and cached steady-state keybinds panel colors (`R.kb_colors`).
+- **Faster World Rings & HUD Rendering:** added camera-distance frustum culling and Pass-1 early exit for off-screen rings, cached stroke colors (`rec.strokes`) and compact visible segment lists, cached Panorama visibility checks (`IsValid`/`IsVisible`) at `10 Hz` for inventory badges, and cached clone panel route/HP/MP strings.
+- **Lower `OnUpdate` CPU Load:** cached hero identity and zero-allocation key polling before the `30 Hz` gate, added match roster (`state.roster`) and friendly illusion (`state.my_illusions`) caching in `update_enemies`, throttled enemy item (`0.60s`) and summon (`1.5s`) scans, and optimized autofarm macro scoring (`K.LANE_SEG_LEN`, `camp_meta`, reusing `R.live_runes_cache`, throttling `farm_pull_second`) and `find_double`.
+- **Pre-release fixes:** fixed a potential `R.lower_hud_vis` deadlock in `selected_hud_unit` (refreshes every `0.10s`), bypassed the `find_double` scan throttle on recent manual `Tempest Double` casts, and validated camera coordinates before frustum culling.
+- **Verification note:** offline checks passed (`4653` Lua 5.4 checks, `0` static warnings including `--against v1.2.5`, `695` RU/EN keys, `64` top-level locals). Live-match FPS measurement in Dota 2 is still pending.
+
 ## v1.2.5
 
 ### Русский

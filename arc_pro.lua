@@ -1813,19 +1813,38 @@ local K = {
 	SCRIPT_TITLE = "Better Arc Warden",
 	DB_KEY = "arc_pro",
 	FINGERPRINT_KEY = "arc_group_main",
-	VERSION = "v1.2.5",
+	VERSION = "v1.2.6",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Карточка обновлений: включен блюр темы Umbrella (как у Tinker и Invoker) во всех стилях HUD, включая Минимализм, когда в настройках Umbrella активен Menu Blur.",
-			"Если блюр в Umbrella отключен, карточка сохраняет непрозрачный фон цвета темы (с темным откатом на светлой теме) и тень в стиле Минимализм.",
+			"Оптимизация FPS и устранение статтеров: убран лишний полноэкранный блюр с маленькой плашки у курсора (с сохранением читаемого фона на прозрачных темах), добавлен двухуровневый кэш замеров текста без массовых сбросов и переиспользование цветов панели клавиш.",
+			"Ускорена отрисовка мировых колец и HUD: добавлено отсечение колец за экраном по позиции камеры и ранний выход при невидимом контуре, кэш цветов обводок, а также 10 Гц кэширование проверок Panorama для бейджей инвентаря и кэш подписей панели клона.",
+			"Снижена нагрузка в OnUpdate: кэширование имени героя и плоская проверка клавиш без аллокаций на каждый кадр, кэш состава матча и своих иллюзий в update_enemies, троттлинг сканов предметов врагов и саммонов, ускорение макро-выбора фарма и find_double.",
+			"Офлайн-проверка пройдена (4653 проверки Lua 5.4, 0 предупреждений статической проверки); замер прироста FPS в реальных матчах Dota 2 еще требуется.",
 		},
 		en = {
-			"Update card: enabled Umbrella theme blur (matching Tinker and Invoker) across all HUD styles, including Minimal, whenever Umbrella Menu Blur is active.",
-			"When Menu Blur is disabled in Umbrella, the card falls back to an opaque theme-colored background (dark fallback on light themes) with a Minimal-style drop shadow.",
+			"FPS and stutter optimization: removed full-screen blur from the small cursor pill (keeping readable alpha on translucent themes), split text measurement caching into static and dynamic tiers to prevent cache-wipe hitches, and cached steady-state keybinds panel colors.",
+			"Faster world rings and HUD rendering: added camera-distance frustum culling and Pass-1 early exit for off-screen rings, cached stroke colors and compact visible segment lists, cached Panorama visibility checks at 10 Hz for inventory badges, and cached clone panel route/HP strings.",
+			"Lower OnUpdate CPU load: cached hero identity and zero-allocation key polling before the 30 Hz gate, added match roster and friendly illusion caching in update_enemies, throttled enemy item/summon scans, and optimized autofarm macro scoring and find_double.",
+			"Offline checks passed (4653 Lua 5.4 checks, 0 static warnings); live-match FPS verification in Dota 2 is still pending.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.6",
+			ru = {
+				"Оптимизация FPS и устранение статтеров: убран лишний полноэкранный блюр с маленькой плашки у курсора (с сохранением читаемого фона на прозрачных темах), добавлен двухуровневый кэш замеров текста без массовых сбросов и переиспользование цветов панели клавиш.",
+				"Ускорена отрисовка мировых колец и HUD: добавлено отсечение колец за экраном по позиции камеры и ранний выход при невидимом контуре, кэш цветов обводок, а также 10 Гц кэширование проверок Panorama для бейджей инвентаря и кэш подписей панели клона.",
+				"Снижена нагрузка в OnUpdate: кэширование имени героя и плоская проверка клавиш без аллокаций на каждый кадр, кэш состава матча и своих иллюзий в update_enemies, троттлинг сканов предметов врагов и саммонов, ускорение макро-выбора фарма и find_double.",
+				"Офлайн-проверка пройдена (4653 проверки Lua 5.4, 0 предупреждений статической проверки); замер прироста FPS в реальных матчах Dota 2 еще требуется.",
+			},
+			en = {
+				"FPS and stutter optimization: removed full-screen blur from the small cursor pill (keeping readable alpha on translucent themes), split text measurement caching into static and dynamic tiers to prevent cache-wipe hitches, and cached steady-state keybinds panel colors.",
+				"Faster world rings and HUD rendering: added camera-distance frustum culling and Pass-1 early exit for off-screen rings, cached stroke colors and compact visible segment lists, cached Panorama visibility checks at 10 Hz for inventory badges, and cached clone panel route/HP strings.",
+				"Lower OnUpdate CPU load: cached hero identity and zero-allocation key polling before the 30 Hz gate, added match roster and friendly illusion caching in update_enemies, throttled enemy item/summon scans, and optimized autofarm macro scoring and find_double.",
+				"Offline checks passed (4653 Lua 5.4 checks, 0 static warnings); live-match FPS verification in Dota 2 is still pending.",
+			},
+		},
 		{
 			ver = "v1.2.5",
 			ru = {
@@ -4446,6 +4465,32 @@ K.DANGER_AOE_SET = {}
 for i = 1, #K.DANGER_AOE_MODS do
 	K.DANGER_AOE_SET[K.DANGER_AOE_MODS[i]] = true
 end
+K.LANE_SEG_LEN = {}
+for lane = 1, 3 do
+	local pts = K.LANE_ROUTES[lane]
+	local dx1, dy1 = pts[2][1] - pts[1][1], pts[2][2] - pts[1][2]
+	local dx2, dy2 = pts[3][1] - pts[2][1], pts[3][2] - pts[2][2]
+	local d1 = math.sqrt(dx1 * dx1 + dy1 * dy1)
+	local d2 = math.sqrt(dx2 * dx2 + dy2 * dy2)
+	K.LANE_SEG_LEN[lane] = { d1, d2, math.max(1, d1 + d2) }
+end
+K.SUMMON_HEROES = {
+	npc_dota_hero_lone_druid = true,
+	npc_dota_hero_warlock = true,
+	npc_dota_hero_brewmaster = true,
+	npc_dota_hero_visage = true,
+	npc_dota_hero_beastmaster = true,
+	npc_dota_hero_rubick = true,
+	npc_dota_hero_morphling = true,
+}
+K.BIG_CC_HEROES = {
+	npc_dota_hero_faceless_void = true,
+	npc_dota_hero_enigma = true,
+	npc_dota_hero_magnataur = true,
+	npc_dota_hero_legion_commander = true,
+	npc_dota_hero_mars = true,
+	npc_dota_hero_rubick = true,
+}
 
 function H.clamp(v, lo, hi)
 	if v < lo then return lo end
@@ -4815,11 +4860,21 @@ end
 function H.find_double(me)
 	if not me then return nil end
 	local ult = NPC.GetAbility(me, "arc_warden_tempest_double")
-	if ult and CustomEntities and type(CustomEntities.GetTempestDouble) == "function" then
+	if not ult or (Ability.GetLevel(ult) or 0) <= 0 then return nil end
+	if CustomEntities and type(CustomEntities.GetTempestDouble) == "function" then
 		local td = CustomEntities.GetTempestDouble(ult)
 		if td and Entity.IsNPC(td) and Entity.IsAlive(td) and not Entity.IsDormant(td) then
 			return td
 		end
+		if state.clone_ref and Entity.IsNPC(state.clone_ref) and Entity.IsAlive(state.clone_ref) and not Entity.IsDormant(state.clone_ref) then
+			return state.clone_ref
+		end
+		local now = (GameRules and type(GameRules.GetGameTime) == "function") and GameRules.GetGameTime() or 0
+		local ult_recent = Ability.SecondsSinceLastUse and ((Ability.SecondsSinceLastUse(ult) or 99) < 1.5) or false
+		if (not ult_recent) and (not (state.td_last and not state.td_last.seen)) and now >= (state.double_scan_at or 0) and (now - (state.double_scan_at or -99)) < 0.35 then
+			return nil
+		end
+		state.double_scan_at = now
 	end
 	local my_team = Entity.GetTeamNum(me)
 	local pl = Players.GetLocal()
@@ -4978,8 +5033,13 @@ function H.sync_ks_warn(clk)
 	ui.ks_warn:Visible(ks ~= nil and type(ks.Get) == "function" and ks:Get() == true)
 end
 
-function H.sync_hero_binds(me)
-	local is_hero = me ~= nil and NPC.GetUnitName(me) == K.HERO_NAME
+function H.sync_hero_binds(me, is_arc_known)
+	local is_hero
+	if is_arc_known ~= nil then
+		is_hero = is_arc_known == true
+	else
+		is_hero = me ~= nil and NPC.GetUnitName(me) == K.HERO_NAME
+	end
 	local on = ui.enable:Get()
 	local show_island = is_hero and on
 	local sig = (show_island and 1 or 0) + (on and 2 or 0)
@@ -5031,6 +5091,14 @@ function H.reset_match_state()
 	state.last_sim_now = nil
 	state.last_game_time = nil
 	state.binds_hero_sig = nil
+	state.local_hero_ref = nil
+	state.local_hero_is_arc = false
+	state.double_scan_at = -99
+	state.roster = nil
+	state.my_illusions = nil
+	state.my_illusions_tick = nil
+	state.summon_scan_at = -99
+	state.enemy_seen = nil
 	state.enemies = {}
 	state.enemy_list = {}
 	state.fields = {}
@@ -5165,6 +5233,13 @@ function H.reset_match_state()
 	cb.widen = 0
 	R.tsz_cache = {}
 	R.tsz_count = 0
+	R.tsz_dyn = nil
+	R.tsz_dyn_count = 0
+	R.kb_colors = nil
+	R.inv_lbl_cache = nil
+	R.lower_hud_vis = nil
+	R.lower_hud_vis_at = nil
+	R.cam_pos = nil
 	H.sync_hero_binds(nil)
 end
 
@@ -5191,16 +5266,63 @@ function H.img(path)
 end
 
 function H.text_size(font, sz, txt)
-	local k = tostring(font) .. ":" .. tostring(sz) .. ":" .. tostring(txt)
-	local v = R.tsz_cache[k]
-	if v then return v end
-	if R.tsz_count > 512 then
-		R.tsz_cache = {}
+	if R.tsz_count == 0 and R.tsz_dyn ~= nil then
+		R.tsz_dyn = nil
+		R.tsz_dyn_count = 0
+	end
+	local is_dyn = (type(txt) == "string" and txt:find("%d") ~= nil)
+	local root
+	if is_dyn then
+		root = R.tsz_dyn
+		if not root then
+			root = {}
+			R.tsz_dyn = root
+			R.tsz_dyn_count = 0
+		end
+	else
+		root = R.tsz_cache
+		if not root then
+			root = {}
+			R.tsz_cache = root
+			R.tsz_count = 0
+		end
+	end
+	local by_font = root[font]
+	if by_font then
+		local by_sz = by_font[sz]
+		if by_sz then
+			local v = by_sz[txt]
+			if v then return v end
+		end
+	end
+	if is_dyn then
+		if (R.tsz_dyn_count or 0) > 512 then
+			root = {}
+			R.tsz_dyn = root
+			R.tsz_dyn_count = 0
+		end
+	elseif (R.tsz_count or 0) > 1024 then
+		root = {}
+		R.tsz_cache = root
 		R.tsz_count = 0
 	end
-	v = Render.TextSize(font, sz, txt)
-	R.tsz_cache[k] = v
-	R.tsz_count = R.tsz_count + 1
+	by_font = root[font]
+	if not by_font then
+		by_font = {}
+		root[font] = by_font
+	end
+	local by_sz = by_font[sz]
+	if not by_sz then
+		by_sz = {}
+		by_font[sz] = by_sz
+	end
+	local v = Render.TextSize(font, sz, txt)
+	by_sz[txt] = v
+	if is_dyn then
+		R.tsz_dyn_count = (R.tsz_dyn_count or 0) + 1
+	else
+		R.tsz_count = (R.tsz_count or 0) + 1
+	end
 	return v
 end
 
@@ -7214,16 +7336,60 @@ function H.update_enemies(me, now)
 	local heroes = Heroes.GetAll()
 	local elist = state.enemy_list
 	local n_out = 0
-	local seen = {}
+	local seen = state.enemy_seen
+	if not seen then
+		seen = {}
+		state.enemy_seen = seen
+	else
+		for k in pairs(seen) do seen[k] = nil end
+	end
+
+	local roster = state.roster
+	if not roster or roster.count ~= #heroes or now < (roster.at or 0) or (now - (roster.at or -999)) >= 3.0 then
+		roster = {
+			at = now,
+			count = #heroes,
+			has_venge = false,
+			has_summoner = false,
+			has_lc = false,
+			has_big_cc = false,
+		}
+		for i = 1, #heroes do
+			local h = heroes[i]
+			if h and not NPC.IsIllusion(h) then
+				local un = NPC.GetUnitName(h) or ""
+				local et = Entity.GetTeamNum(h)
+				if et ~= my_team then
+					if un == "npc_dota_hero_vengefulspirit" then roster.has_venge = true end
+					if K.SUMMON_HEROES[un] then roster.has_summoner = true end
+				else
+					if K.BIG_CC_HEROES[un] then roster.has_big_cc = true end
+				end
+				if un == "npc_dota_hero_legion_commander" or un == "npc_dota_hero_rubick" then roster.has_lc = true end
+			end
+		end
+		state.roster = roster
+	end
+
+	local my_illu = state.my_illusions
+	if not my_illu then
+		my_illu = {}
+		state.my_illusions = my_illu
+	end
+	local n_il = 0
+	local pl_u = Players and Players.GetLocal and Players.GetLocal() or nil
+	local pid_u = pl_u and Player.GetPlayerID(pl_u) or nil
 
 	local real_venge_dead = false
-	for i = 1, #heroes do
-		local h = heroes[i]
-		if h and Entity.GetTeamNum(h) ~= my_team and not NPC.IsIllusion(h)
-			and NPC.GetUnitName(h) == "npc_dota_hero_vengefulspirit"
-		then
-			if not Entity.IsAlive(h) then
-				real_venge_dead = true
+	if roster.has_venge then
+		for i = 1, #heroes do
+			local h = heroes[i]
+			if h and Entity.GetTeamNum(h) ~= my_team and not NPC.IsIllusion(h)
+				and NPC.GetUnitName(h) == "npc_dota_hero_vengefulspirit"
+			then
+				if not Entity.IsAlive(h) then
+					real_venge_dead = true
+				end
 			end
 		end
 	end
@@ -7308,7 +7474,7 @@ function H.update_enemies(me, now)
 			e.straight_since = now
 		end
 		e.ent = h
-		e.uname = NPC.GetUnitName(h) or ""
+		e.uname = (e.uname and e.uname ~= "") and e.uname or (NPC.GetUnitName(h) or "")
 		e.is_summon = is_summon == true
 		e.is_venge_ghost = is_venge_ghost == true
 		e.dormant = false
@@ -7366,20 +7532,29 @@ function H.update_enemies(me, now)
 		end
 		e.bkb_rem = math.max(0, bkb_rem)
 
-		local cc_rem = 0
 		local st_cc = NPC.GetStatesDuration(h, K.CC_STATE_SET, true)
+		local cc_rem = 0
 		local hex_rem = type(st_cc) == "table" and tonumber(st_cc[Enum.ModifierState.MODIFIER_STATE_HEXED]) or 0
 		if type(st_cc) == "table" then
 			for _, v in pairs(st_cc) do
 				if type(v) == "number" and v > cc_rem then cc_rem = v end
 			end
 		end
-		for m_i = 1, #K.HARD_CC_MODS do
-			local m = NPC.GetModifier(h, K.HARD_CC_MODS[m_i])
-			if m then
-				local rem = (Modifier.GetDieTime(m) or 0) - now
-				if K.HEX_MODS[K.HARD_CC_MODS[m_i]] and rem > hex_rem then hex_rem = rem end
-				if rem > cc_rem then cc_rem = rem end
+		local st_root = NPC.GetStatesDuration(h, K.ROOT_STATE_SET, true)
+		local root_rem = 0
+		if type(st_root) == "table" then
+			for _, v in pairs(st_root) do
+				if type(v) == "number" and v > root_rem then root_rem = v end
+			end
+		end
+		if cc_rem > 0 or root_rem > 0 or st_cc == nil then
+			for m_i = 1, #K.HARD_CC_MODS do
+				local m = NPC.GetModifier(h, K.HARD_CC_MODS[m_i])
+				if m then
+					local rem = (Modifier.GetDieTime(m) or 0) - now
+					if K.HEX_MODS[K.HARD_CC_MODS[m_i]] and rem > hex_rem then hex_rem = rem end
+					if rem > cc_rem then cc_rem = rem end
+				end
 			end
 		end
 		e.cc_rem = math.max(0, cc_rem)
@@ -7398,42 +7573,39 @@ function H.update_enemies(me, now)
 			local raw = tonumber(st_sil[Enum.ModifierState.MODIFIER_STATE_SILENCED]) or 0
 			if raw > e.hex_rem + 0.03 then separate_sil = raw end
 		end
-		for m_i = 1, #K.SILENCE_MODS do
-			local m = NPC.GetModifier(h, K.SILENCE_MODS[m_i])
-			if m then
-				local rem = (Modifier.GetDieTime(m) or 0) - now
-				if rem > sil_rem then sil_rem = rem end
-				if rem > separate_sil then separate_sil = rem end
-				if K.SILENCE_MODS[m_i] ~= "modifier_silence" and rem > item_sil then item_sil = rem end
+		if sil_rem > 0 or st_sil == nil then
+			for m_i = 1, #K.SILENCE_MODS do
+				local m = NPC.GetModifier(h, K.SILENCE_MODS[m_i])
+				if m then
+					local rem = (Modifier.GetDieTime(m) or 0) - now
+					if rem > sil_rem then sil_rem = rem end
+					if rem > separate_sil then separate_sil = rem end
+					if K.SILENCE_MODS[m_i] ~= "modifier_silence" and rem > item_sil then item_sil = rem end
+				end
 			end
 		end
 		e.sil_rem = math.max(0, sil_rem)
 		e.separate_sil_rem, e.item_sil_rem = separate_sil, item_sil
 
-		local root_rem = 0
-		local st_root = NPC.GetStatesDuration(h, K.ROOT_STATE_SET, true)
-		if type(st_root) == "table" then
-			for _, v in pairs(st_root) do
-				if type(v) == "number" and v > root_rem then root_rem = v end
-			end
-		end
 		e.root_rem = math.max(0, root_rem)
 
 		local trap_rem = 0
-		local non_static = false
-		for mod_nm in pairs(K.NON_STATIC_BANISH) do
-			if NPC.HasModifier(h, mod_nm) then
-				non_static = true
-				break
+		if e.invuln then
+			local non_static = false
+			for mod_nm in pairs(K.NON_STATIC_BANISH) do
+				if NPC.HasModifier(h, mod_nm) then
+					non_static = true
+					break
+				end
 			end
-		end
-		if not non_static then
-			for m_i = 1, #K.INVULN_MODS do
-				local m = NPC.GetModifier(h, K.INVULN_MODS[m_i])
-				if m then
-					local rem = (Modifier.GetDieTime(m) or 0) - now
-					if rem > 0.05 and rem > trap_rem then
-						trap_rem = rem
+			if not non_static then
+				for m_i = 1, #K.INVULN_MODS do
+					local m = NPC.GetModifier(h, K.INVULN_MODS[m_i])
+					if m then
+						local rem = (Modifier.GetDieTime(m) or 0) - now
+						if rem > 0.05 and rem > trap_rem then
+							trap_rem = rem
+						end
 					end
 				end
 			end
@@ -7442,21 +7614,31 @@ function H.update_enemies(me, now)
 
 		e.linken = (not is_summon) and (NPC.IsLinkensProtected(h) or NPC.HasModifier(h, "modifier_item_sphere_target"))
 		e.lotus = NPC.HasModifier(h, "modifier_item_lotus_orb_active")
-		e.counterspell = NPC.HasModifier(h, "modifier_antimage_counterspell")
+		e.counterspell = (e.uname == "npc_dota_hero_antimage" or e.uname == "npc_dota_hero_rubick" or e.uname == "npc_dota_hero_morphling")
+			and NPC.HasModifier(h, "modifier_antimage_counterspell")
 		e.blade_mail = NPC.HasModifier(h, "modifier_item_blade_mail_reflect")
-		e.has_mkb = (not is_summon) and NPC.HasItem(h, "item_monkey_king_bar", true)
-		e.has_gapclose = (not is_summon) and (
-			K.MELEE_GAPCLOSE_HEROES[e.uname] == true
-			or H.find_item(h, "item_blink") ~= nil
-			or NPC.HasItem(h, "item_harpoon", true)
-			or NPC.HasItem(h, "item_abyssal_blade", true)
-			or NPC.HasItem(h, "item_silver_edge", true)
-		)
-		e.allied_big_cc = NPC.HasAnyModifier(h, K.ALLIED_BIG_CC_SET)
-		e.is_omnislash = NPC.HasModifier(h, "modifier_juggernaut_omnislash")
-			or NPC.HasModifier(h, "modifier_juggernaut_omnislash_invulnerability")
-			or NPC.HasModifier(h, "modifier_juggernaut_swift_slash")
-		e.is_duel = NPC.HasModifier(h, "modifier_legion_commander_duel")
+		if (not is_summon) then
+			if (not e.inv_chk_at) or now < e.inv_chk_at or (now - e.inv_chk_at) >= 0.60 then
+				e.inv_chk_at = now
+				e.has_mkb = NPC.HasItem(h, "item_monkey_king_bar", true)
+				e.has_gapclose = (
+					K.MELEE_GAPCLOSE_HEROES[e.uname] == true
+					or H.find_item(h, "item_blink") ~= nil
+					or NPC.HasItem(h, "item_harpoon", true)
+					or NPC.HasItem(h, "item_abyssal_blade", true)
+					or NPC.HasItem(h, "item_silver_edge", true)
+				)
+			end
+		else
+			e.has_mkb = false
+			e.has_gapclose = false
+		end
+		e.allied_big_cc = roster.has_big_cc and NPC.HasAnyModifier(h, K.ALLIED_BIG_CC_SET) or false
+		e.is_omnislash = (e.uname == "npc_dota_hero_juggernaut" or e.uname == "npc_dota_hero_rubick" or e.uname == "npc_dota_hero_morphling")
+			and (NPC.HasModifier(h, "modifier_juggernaut_omnislash")
+				or NPC.HasModifier(h, "modifier_juggernaut_omnislash_invulnerability")
+				or NPC.HasModifier(h, "modifier_juggernaut_swift_slash"))
+		e.is_duel = roster.has_lc and NPC.HasModifier(h, "modifier_legion_commander_duel") or false
 		e.has_flux = NPC.HasModifier(h, "modifier_arc_warden_flux")
 		e.has_eblade = NPC.HasModifier(h, "modifier_item_ethereal_blade_ethereal")
 		e.has_break = NPC.HasModifier(h, "modifier_silver_edge_debuff")
@@ -7480,56 +7662,71 @@ function H.update_enemies(me, now)
 
 	for i = 1, #heroes do
 		local h = heroes[i]
-		if h and Entity.IsAlive(h) and Entity.GetTeamNum(h) ~= my_team then
-			local is_illu = NPC.IsIllusion(h)
-			if not Entity.IsDormant(h) then
-				if not is_illu then
-					record_unit(h, false, false)
-				elseif H.is_venge_scepter_ghost(h, real_venge_dead) then
-					record_unit(h, false, true)
-				end
-			elseif (not is_illu) and has_dorm_pos and has_dorm_time then
-				local dpos = xh:GetDormantPosition(h)
-				local dt_d = xh:GetDormantTime(h)
-				if dpos and type(dpos.x) == "number" and type(dpos.y) == "number"
-					and (math.abs(dpos.x) > 1 or math.abs(dpos.y) > 1)
-					and type(dt_d) == "number" and dt_d >= 0 and dt_d <= 6.0
-				then
-					local seen_t = now - dt_d
-					local hidx = Entity.GetIndex(h)
-					if (seen_t + 6.0) > now and state.farm and state.farm.danger_mem then
-						local dm_cur = state.farm.danger_mem[hidx]
-						if (not dm_cur) or (seen_t + 6.0) > (dm_cur.until_t or 0) then
-							state.farm.danger_mem[hidx] = { x = dpos.x, y = dpos.y, until_t = seen_t + 6.0 }
-						end
+		if h and Entity.IsAlive(h) then
+			if Entity.GetTeamNum(h) ~= my_team then
+				local is_illu = NPC.IsIllusion(h)
+				if not Entity.IsDormant(h) then
+					if not is_illu then
+						record_unit(h, false, false)
+					elseif roster.has_venge and H.is_venge_scepter_ghost(h, real_venge_dead) then
+						record_unit(h, false, true)
 					end
-					if fog_win > 0.05 and (now - seen_t) <= fog_win then
-						local e = state.enemies[hidx]
-						if (not e) or e.ent ~= h or seen_t > (e.last_seen_at or -99) then
-							local keep_vel = (e ~= nil and e.ent == h and e.x ~= nil and e.y ~= nil and H.dist2d_xy(e.x, e.y, dpos.x, dpos.y) <= 30)
-							e = (e and e.ent == h) and e or { idx = hidx, ent = h, vx = 0, vy = 0, spd = 0, strafe_score = 0, yaw = 0, last_t = seen_t, straight_since = seen_t }
-							e.ent = h
-							e.idx = hidx
-							e.uname = NPC.GetUnitName(h) or e.uname or ""
-							e.is_summon = false
-							e.dormant = true
-							e.visible = false
-							e.x, e.y, e.z = dpos.x, dpos.y, dpos.z or e.z or 128
-							e.last_seen_x, e.last_seen_y = dpos.x, dpos.y
-							e.last_seen_at = seen_t
-							if not keep_vel then
-								e.fog_vx, e.fog_vy = 0, 0
+				elseif (not is_illu) and has_dorm_pos and has_dorm_time then
+					local dpos = xh:GetDormantPosition(h)
+					local dt_d = xh:GetDormantTime(h)
+					if dpos and type(dpos.x) == "number" and type(dpos.y) == "number"
+						and (math.abs(dpos.x) > 1 or math.abs(dpos.y) > 1)
+						and type(dt_d) == "number" and dt_d >= 0 and dt_d <= 6.0
+					then
+						local seen_t = now - dt_d
+						local hidx = Entity.GetIndex(h)
+						if (seen_t + 6.0) > now and state.farm and state.farm.danger_mem then
+							local dm_cur = state.farm.danger_mem[hidx]
+							if (not dm_cur) or (seen_t + 6.0) > (dm_cur.until_t or 0) then
+								state.farm.danger_mem[hidx] = { x = dpos.x, y = dpos.y, until_t = seen_t + 6.0 }
 							end
-							state.enemies[hidx] = e
-							seen[hidx] = true
+						end
+						if fog_win > 0.05 and (now - seen_t) <= fog_win then
+							local e = state.enemies[hidx]
+							if (not e) or e.ent ~= h or seen_t > (e.last_seen_at or -99) then
+								local keep_vel = (e ~= nil and e.ent == h and e.x ~= nil and e.y ~= nil and H.dist2d_xy(e.x, e.y, dpos.x, dpos.y) <= 30)
+								e = (e and e.ent == h) and e or { idx = hidx, ent = h, vx = 0, vy = 0, spd = 0, strafe_score = 0, yaw = 0, last_t = seen_t, straight_since = seen_t }
+								e.ent = h
+								e.idx = hidx
+								e.uname = (e.uname and e.uname ~= "") and e.uname or (NPC.GetUnitName(h) or "")
+								e.is_summon = false
+								e.dormant = true
+								e.visible = false
+								e.x, e.y, e.z = dpos.x, dpos.y, dpos.z or e.z or 128
+								e.last_seen_x, e.last_seen_y = dpos.x, dpos.y
+								e.last_seen_at = seen_t
+								if not keep_vel then
+									e.fog_vx, e.fog_vy = 0, 0
+								end
+								state.enemies[hidx] = e
+								seen[hidx] = true
+							end
 						end
 					end
 				end
+			elseif h ~= me and not Entity.IsDormant(h) and NPC.IsIllusion(h)
+				and NPC.GetUnitName(h) == K.HERO_NAME
+				and (not pid_u or Entity.IsControllableByPlayer(h, pid_u))
+			then
+				n_il = n_il + 1
+				my_illu[n_il] = h
 			end
 		end
 	end
+	for j = #my_illu, n_il + 1, -1 do
+		my_illu[j] = nil
+	end
+	state.my_illusions_tick = state.last_sim_tick
 
-	if ui.target_summons and ui.target_summons:Get() then
+	if ui.target_summons and ui.target_summons:Get()
+		and (roster.has_summoner or now < (state.summon_scan_at or 0) or (now - (state.summon_scan_at or -99)) >= 1.5)
+	then
+		state.summon_scan_at = now
 		local mpos = H.get_pos(me)
 		if mpos then
 			local near_u = NPCs.InRadius(mpos, 2600, my_team, Enum.TeamType.TEAM_ENEMY)
@@ -12033,32 +12230,69 @@ function H.tick_manta_block(me, clone, e, now, owner_filter)
 	state.last_manta_tick_at = now
 
 	local scan_pts = {}
-	local mp = (me and Entity.IsAlive(me)) and H.get_pos(me) or nil
-	local cp = (clone and Entity.IsAlive(clone)) and H.get_pos(clone) or nil
-	if mp then
-		scan_pts[#scan_pts + 1] = mp
-	elseif e and e.x and e.y then
-		scan_pts[#scan_pts + 1] = H.ground_pos(e.x, e.y)
-	end
-	if cp and ((not mp) or H.dist2d(mp, cp) > 900) then
-		scan_pts[#scan_pts + 1] = cp
-	end
 	local illus = {}
 	local seen_il = {}
-	for si = 1, #scan_pts do
-		local units = NPCs.InRadius(scan_pts[si], 1550, my_team, Enum.TeamType.TEAM_FRIEND)
-		for i = 1, #units do
-			local u = units[i]
-			if u and u ~= me and u ~= clone and Entity.IsAlive(u)
-				and NPC.IsIllusion(u) and NPC.GetUnitName(u) == K.HERO_NAME and not Entity.IsDormant(u) and H.illusion_ready(u, now)
-				and Entity.IsControllableByPlayer(u, pid)
-			then
-				local ii = Entity.GetIndex(u)
-				if not seen_il[ii] then
-					seen_il[ii] = true
+	local il_fresh = (state.my_illusions ~= nil) and (state.last_sim_tick ~= nil) and (state.my_illusions_tick == state.last_sim_tick)
+	if il_fresh then
+		local pool = state.my_illusions
+		if #pool == 0 then return end
+		local mp = (me and Entity.IsAlive(me)) and H.get_pos(me) or nil
+		local cp = (clone and Entity.IsAlive(clone)) and H.get_pos(clone) or nil
+		if mp then
+			scan_pts[#scan_pts + 1] = mp
+		elseif e and e.x and e.y then
+			scan_pts[#scan_pts + 1] = H.ground_pos(e.x, e.y)
+		end
+		if cp and ((not mp) or H.dist2d(mp, cp) > 900) then
+			scan_pts[#scan_pts + 1] = cp
+		end
+		for i = 1, #pool do
+			local u = pool[i]
+			if u and u ~= me and u ~= clone and Entity.IsAlive(u) and not Entity.IsDormant(u) and H.illusion_ready(u, now) then
+				local ux, uy = Entity.GetAbsOriginXYZ(u)
+				local near_any = false
+				if ux and uy then
+					for si = 1, #scan_pts do
+						if H.dist2d_xy(ux, uy, scan_pts[si].x, scan_pts[si].y) <= 1550 then
+							near_any = true
+							break
+						end
+					end
+				end
+				if near_any then
 					local own = H.get_illusion_owner(u, me, clone, now)
 					if (not owner_filter) or owner_filter == "both" or own == owner_filter then
 						illus[#illus + 1] = u
+					end
+				end
+			end
+		end
+	else
+		local mp = (me and Entity.IsAlive(me)) and H.get_pos(me) or nil
+		local cp = (clone and Entity.IsAlive(clone)) and H.get_pos(clone) or nil
+		if mp then
+			scan_pts[#scan_pts + 1] = mp
+		elseif e and e.x and e.y then
+			scan_pts[#scan_pts + 1] = H.ground_pos(e.x, e.y)
+		end
+		if cp and ((not mp) or H.dist2d(mp, cp) > 900) then
+			scan_pts[#scan_pts + 1] = cp
+		end
+		for si = 1, #scan_pts do
+			local units = NPCs.InRadius(scan_pts[si], 1550, my_team, Enum.TeamType.TEAM_FRIEND)
+			for i = 1, #units do
+				local u = units[i]
+				if u and u ~= me and u ~= clone and Entity.IsAlive(u)
+					and NPC.IsIllusion(u) and NPC.GetUnitName(u) == K.HERO_NAME and not Entity.IsDormant(u) and H.illusion_ready(u, now)
+					and Entity.IsControllableByPlayer(u, pid)
+				then
+					local ii = Entity.GetIndex(u)
+					if not seen_il[ii] then
+						seen_il[ii] = true
+						local own = H.get_illusion_owner(u, me, clone, now)
+						if (not owner_filter) or owner_filter == "both" or own == owner_filter then
+							illus[#illus + 1] = u
+						end
 					end
 				end
 			end
@@ -12156,7 +12390,9 @@ function H.tick_idle_manta_illusions(me, clone, now, clone_busy, only_survivors)
 	local live_double = clone and Entity.IsAlive(clone)
 	local skip_clone_il = (clone_busy == true) or now < (state.clone_manual_until or 0)
 		or now < (state.combat.after_until or 0)
-	local all_h = Heroes.GetAll()
+	local il_fresh = (state.my_illusions ~= nil) and (state.last_sim_tick ~= nil) and (state.my_illusions_tick == state.last_sim_tick)
+	if il_fresh and #state.my_illusions == 0 then return end
+	local all_h = il_fresh and state.my_illusions or Heroes.GetAll()
 	if not all_h then return end
 	local fast = ui.fast_orders and ui.fast_orders:Get() == true
 	state.last_manta_idle_at = now
@@ -12165,9 +12401,9 @@ function H.tick_idle_manta_illusions(me, clone, now, clone_busy, only_survivors)
 		if issued >= 2 or H.queue_len() >= 5 then return end
 		local il = all_h[i]
 		if il and il ~= me and il ~= clone and Entity.IsAlive(il) and not Entity.IsDormant(il)
-			and Entity.GetTeamNum(il) == my_team
-			and NPC.IsIllusion(il) and NPC.GetUnitName(il) == K.HERO_NAME
-			and Entity.IsControllableByPlayer(il, pid)
+			and (il_fresh or (Entity.GetTeamNum(il) == my_team
+				and NPC.IsIllusion(il) and NPC.GetUnitName(il) == K.HERO_NAME
+				and Entity.IsControllableByPlayer(il, pid)))
 			and H.illusion_ready(il, now)
 		then
 			local own = H.get_illusion_owner(il, me, clone, now)
@@ -12200,15 +12436,18 @@ function H.farm_command_clone_illusions(me, clone, target_ent, dest_pos, now, si
 	local sb_pos = sb_alive and H.get_pos(siege_bldg) or nil
 	local sb_hull = (sb_alive and NPC.GetHullRadius and NPC.GetHullRadius(siege_bldg)) or 120
 	if sb_hull <= 0 then sb_hull = 120 end
-	local units = NPCs.InRadius(cpos, 1300, my_team, Enum.TeamType.TEAM_FRIEND)
+	local il_fresh = (state.my_illusions ~= nil) and (state.last_sim_tick ~= nil) and (state.my_illusions_tick == state.last_sim_tick)
+	if il_fresh and #state.my_illusions == 0 then return end
+	local units = il_fresh and state.my_illusions or NPCs.InRadius(cpos, 1300, my_team, Enum.TeamType.TEAM_FRIEND)
 	local fast = ui.fast_orders and ui.fast_orders:Get() == true
 	local issued = 0
 	for i = 1, #units do
 		if issued >= 2 or H.queue_len() >= 6 then return end
 		local il = units[i]
 		if il and il ~= me and il ~= clone and Entity.IsAlive(il)
-			and NPC.IsIllusion(il) and NPC.GetUnitName(il) == K.HERO_NAME and not Entity.IsDormant(il)
-			and Entity.IsControllableByPlayer(il, pid)
+			and (not il_fresh or (not Entity.IsDormant(il) and H.dist2d(cpos, H.get_pos(il)) <= 1300))
+			and (il_fresh or (NPC.IsIllusion(il) and NPC.GetUnitName(il) == K.HERO_NAME and not Entity.IsDormant(il)
+				and Entity.IsControllableByPlayer(il, pid)))
 			and H.illusion_ready(il, now)
 			and H.get_illusion_owner(il, me, clone, now) == "clone"
 		then
@@ -13239,7 +13478,7 @@ function H.farm_reset_ephemeral(keep_empty)
 	fm.tp_eval_at = -999
 	fm.last_no_goal_log, fm.last_goal_debug, fm.tp_reason = nil, nil, nil
 	fm.last_pack_kind, fm.last_pack_time, fm.pair_done, fm.pair_plan = nil, nil, nil, nil
-	fm.pair_message, fm.pair_log_at, fm.pair_check_at, fm.pair_attack_until = nil, nil, nil, nil
+	fm.pair_message, fm.pair_log_at, fm.pair_check_at, fm.pair_attack_until, fm.pair_recheck_at = nil, nil, nil, nil, nil
 	fm.lane_lock = nil
 	fm.stuck_at = 0
 	fm.stuck_dist = 1e9
@@ -13260,6 +13499,7 @@ function H.farm_reset_ephemeral(keep_empty)
 		fm.home_lane_at = -999
 		fm.enemy_towers = {}
 		fm.enemy_towers_at = -999
+		fm.camp_meta = {}
 		fm.prune_at = 0
 	end
 end
@@ -13758,9 +13998,15 @@ function H.farm_project_lane(x, y, pref_lane, only_lane, my_team)
 	for lane = 1, 3 do
 		if (not only_lane) or lane == only_lane then
 			local pts = routes[lane]
-			local d1 = H.dist2d_xy(pts[1][1], pts[1][2], pts[2][1], pts[2][2])
-			local d2 = H.dist2d_xy(pts[2][1], pts[2][2], pts[3][1], pts[3][2])
-			local tot = math.max(1, d1 + d2)
+			local sl = K.LANE_SEG_LEN and K.LANE_SEG_LEN[lane]
+			local d1, d2, tot
+			if sl then
+				d1, d2, tot = sl[1], sl[2], sl[3]
+			else
+				d1 = H.dist2d_xy(pts[1][1], pts[1][2], pts[2][1], pts[2][2])
+				d2 = H.dist2d_xy(pts[2][1], pts[2][2], pts[3][1], pts[3][2])
+				tot = math.max(1, d1 + d2)
+			end
 			for seg = 1, 2 do
 				local ax, ay = pts[seg][1], pts[seg][2]
 				local bx, by = pts[seg + 1][1], pts[seg + 1][2]
@@ -14368,6 +14614,7 @@ function H.farm_pick_macro_goal(me, clone, rem, now, skip_tower)
 	end
 
 	local best_wave, best_wave_sc, best_wave_dist = nil, -1e12, 1e9
+	local best_wave_x, best_wave_y = nil, nil
 	if any_lane_allowed then
 		local lgm = _G and _G["LaneGroupsManager"]
 		local waves_checked = 0
@@ -14404,7 +14651,7 @@ function H.farm_pick_macro_goal(me, clone, rem, now, skip_tower)
 									elseif lmode == 3 and st then sc = sc + (1.0 - st.prog) * 1400 end
 									if sc > best_wave_sc then
 										best_wave_sc = sc
-										best_wave = H.ground_pos(wp.x, wp.y)
+										best_wave_x, best_wave_y = wp.x, wp.y
 										best_wave_dist = d_cl
 									end
 								end
@@ -14435,7 +14682,7 @@ function H.farm_pick_macro_goal(me, clone, rem, now, skip_tower)
 							elseif lmode == 3 and st then sc = sc + (1.0 - st.prog) * 1400 end
 							if sc > best_wave_sc then
 								best_wave_sc = sc
-								best_wave = H.ground_pos(cx, cy)
+								best_wave_x, best_wave_y = cx, cy
 								best_wave_dist = d_cl
 							end
 						end
@@ -14443,6 +14690,7 @@ function H.farm_pick_macro_goal(me, clone, rem, now, skip_tower)
 				end
 			end
 		end
+		if best_wave_x then best_wave = H.ground_pos(best_wave_x, best_wave_y) end
 	end
 
 	local escort, escort_d = nil, 3200
@@ -14507,6 +14755,7 @@ function H.farm_pick_macro_goal(me, clone, rem, now, skip_tower)
 
 	local best_camp, best_camp_sc = nil, -1e12
 	local best_side_camp, best_side_camp_sc = nil, -1e12
+	local best_camp_x, best_camp_y, best_side_x, best_side_y = nil, nil, nil, nil
 	local allow_side = (lane_obj ~= nil)
 		and (lane_obj_kind ~= "tower" or lane_obj_d > 1400)
 		and (lane_obj_kind ~= "lane" or lane_obj_d > 1100)
@@ -14524,7 +14773,7 @@ function H.farm_pick_macro_goal(me, clone, rem, now, skip_tower)
 				local sc = vis_bonus - d_cl + hyst
 				if sc > best_camp_sc then
 					best_camp_sc = sc
-					best_camp = H.ground_pos(cx, cy)
+					best_camp_x, best_camp_y = cx, cy
 				end
 				if allow_side and d_cl <= 1150 then
 					local detour = math.max(0, d_cl + H.dist2d_xy(cx, cy, lane_obj.x, lane_obj.y) - lane_obj_d)
@@ -14532,7 +14781,7 @@ function H.farm_pick_macro_goal(me, clone, rem, now, skip_tower)
 						local ssc = vis_bonus - d_cl - detour * 0.65 + hyst
 						if ssc > best_side_camp_sc then
 							best_side_camp_sc = ssc
-							best_side_camp = H.ground_pos(cx, cy)
+							best_side_x, best_side_y = cx, cy
 						end
 					end
 				end
@@ -14544,40 +14793,51 @@ function H.farm_pick_macro_goal(me, clone, rem, now, skip_tower)
 		for i = 1, #neuts do
 			local c = neuts[i]
 			if c and Entity.IsAlive(c) and not Entity.IsDormant(c) and NPC.IsNeutral(c) and ((not NPC.IsAncient(c)) or allow_anc) then
-				local nm = tostring(NPC.GetUnitName(c) or ""):lower()
-				if not nm:find("roshan", 1, true) and not nm:find("miniboss", 1, true) then
-					local cx, cy = Entity.GetAbsOriginXYZ(c)
-					if eval_camp_cand(cx, cy, 450) then
-						seen_camps[#seen_camps + 1] = { x = cx, y = cy }
-					end
-				end
-			end
-		end
-		if rem >= 3.8 and Camps and type(Camps.GetAll) == "function" then
-			local all_c = Camps.GetAll()
-			for i = 1, #all_c do
-				local camp = all_c[i]
-				if camp then
-					local is_anc = (Camp.GetType(camp) == 3)
-					local is_clr = (type(Camp.IsKnownClear) == "function") and (Camp.IsKnownClear(camp) == true) or false
-					if (not is_clr) and ((not is_anc) or allow_anc) then
-						local cx, cy = H.farm_camp_center(camp)
-						if cx and cy then
-							local dup = false
-							for si = 1, #seen_camps do
-								if H.dist2d_xy(cx, cy, seen_camps[si].x, seen_camps[si].y) <= 450 then
-									dup = true
-									break
-								end
-							end
-							if not dup then
-								eval_camp_cand(cx, cy, 0)
-							end
+				local cx, cy = Entity.GetAbsOriginXYZ(c)
+				if H.dist2d_xy(cpos.x, cpos.y, cx, cy) <= 2400 then
+					local nm = tostring(NPC.GetUnitName(c) or ""):lower()
+					if not nm:find("roshan", 1, true) and not nm:find("miniboss", 1, true) then
+						if eval_camp_cand(cx, cy, 450) then
+							seen_camps[#seen_camps + 1] = { x = cx, y = cy }
 						end
 					end
 				end
 			end
 		end
+		if rem >= 3.8 and Camps and type(Camps.GetAll) == "function" then
+			local cmeta = fm.camp_meta
+			if not cmeta then
+				cmeta = {}
+				fm.camp_meta = cmeta
+			end
+			local all_c = Camps.GetAll()
+			for i = 1, #all_c do
+				local camp = all_c[i]
+				if camp then
+					local m = cmeta[camp]
+					if not m then
+						local cx, cy = H.farm_camp_center(camp)
+						m = { cx = cx, cy = cy, is_anc = (Camp.GetType(camp) == 3) }
+						cmeta[camp] = m
+					end
+					local is_clr = (type(Camp.IsKnownClear) == "function") and (Camp.IsKnownClear(camp) == true) or false
+					if (not is_clr) and ((not m.is_anc) or allow_anc) and m.cx and m.cy then
+						local dup = false
+						for si = 1, #seen_camps do
+							if H.dist2d_xy(m.cx, m.cy, seen_camps[si].x, seen_camps[si].y) <= 450 then
+								dup = true
+								break
+							end
+						end
+						if not dup then
+							eval_camp_cand(m.cx, m.cy, 0)
+						end
+					end
+				end
+			end
+		end
+		if best_camp_x then best_camp = H.ground_pos(best_camp_x, best_camp_y) end
+		if best_side_x then best_side_camp = H.ground_pos(best_side_x, best_side_y) end
 	end
 
 	local goal, gkind, lock_dur = nil, nil, 0
@@ -14940,6 +15200,14 @@ function H.farm_pull_second(clone, cpos, team, now, rem, reach, dmg, near)
 	if NPC.HasState(clone, Enum.ModifierState.MODIFIER_STATE_DISARMED)
 		or NPC.HasState(clone, Enum.ModifierState.MODIFIER_STATE_ROOTED) then return reject("disabled") end
 	if plan and (now < plan.at or now > plan.deadline) then return reject("approach_timeout") end
+	if plan and H.dist2d(cpos, plan.mid) > 120 then
+		if now < (fm.pair_recheck_at or 0) and now >= (fm.pair_recheck_at or 0) - 0.50 then
+			if H.is_winding_up(clone, now) then return true end
+			H.move_unit(clone, plan.mid, now, false, 0.25)
+			return true
+		end
+		fm.pair_recheck_at = now + 0.15
+	end
 	local hp, max_hp = Entity.GetHealth(clone) or 0, Entity.GetMaxHealth(clone) or 0
 	local spa = NPC.GetSecondsPerAttack(clone, false) or 0
 	if max_hp <= 0 or hp < 0.72 * max_hp or spa < 0.1 or spa > 0.55 then
@@ -15948,7 +16216,17 @@ function H.tick_clone_farm(me, clone, now)
 		return goal, kind
 	end
 	if (not cl_invis) and not (ui.rune_view_only and ui.rune_view_only:Get()) and ui.farm_auto_rune and ui.farm_auto_rune:Get() and Runes and type(Runes.GetAll) == "function" then
-		local runes = Runes.GetAll()
+		local runes
+		if R and R.live_runes_cache and R.live_runes_at and now >= R.live_runes_at and (now - R.live_runes_at) < 0.15 then
+			runes = {}
+			local rc = R.live_runes_cache
+			for ri = 1, #rc do
+				local rr = rc[ri]
+				if rr and rr.live and rr.ent then runes[#runes + 1] = rr.ent end
+			end
+		else
+			runes = Runes.GetAll()
+		end
 		local near_tower = open_bldg ~= nil or H.farm_near_enemy_tower(cpos.x, cpos.y, 1750, my_team, now)
 		local can_pull = w_ready and not open_bldg_siege and rem > 0.9
 			and (not near_tower or (not H.farm_near_enemy_tower(cpos.x, cpos.y, 950, my_team, now)
@@ -16844,7 +17122,7 @@ function H.tick_blocker(me, clone, now)
 		return false
 	end
 
-	if LinearProjectiles and type(LinearProjectiles.GetAll) == "function" then
+	if (blk.has_pudge or blk.has_mirana or blk.has_hood or (blk.has_pudge == nil and blk.has_mirana == nil and blk.has_hood == nil)) and LinearProjectiles and type(LinearProjectiles.GetAll) == "function" then
 		local lps = LinearProjectiles.GetAll()
 		for i = 1, #lps do
 			local p = lps[i]
@@ -17355,6 +17633,18 @@ function H.ring_project(rec, unit, radius, offset)
 				end
 			end
 		end
+		if pass == 1 and count == 0 then
+			local cv = rec.center
+			if not cv then
+				cv = Vector(rec.x, rec.y, rec.z)
+				rec.center = cv
+			end
+			local cs, con = Render.WorldToScreen(cv)
+			local cx, cy = cs and cs.x, cs and cs.y
+			local cvalid = cx and cy and math.abs(cx) < 16 * w and math.abs(cy) < 16 * h
+			if not cvalid or (not con and (cx == -1 and cy == -1)) then return nil end
+			if cx < -w * 0.5 or cx > w * 1.5 or cy < -h * 0.5 or cy > h * 1.5 then return nil end
+		end
 		if pass == 1 and count == 8 then
 			local px, py = 16 + (xmax - xmin) * 0.15, 16 + (ymax - ymin) * 0.15
 			if xmax < -px or xmin > w + px or ymax < -py or ymin > h + py then return nil end
@@ -17362,7 +17652,12 @@ function H.ring_project(rec, unit, radius, offset)
 	end
 	for i = #pts, n + 1, -1 do pts[i] = nil end
 	if full then return true end
-	local any, budget = false, 8
+	local vis_idx = R.ring_vis_idx
+	if not vis_idx then
+		vis_idx = {}
+		R.ring_vis_idx = vis_idx
+	end
+	local any, budget, vis_n = false, 8, 0
 	for i = 1, n do
 		local j = i % n + 1
 		local a, b = pts[i], pts[j]
@@ -17381,10 +17676,13 @@ function H.ring_project(rec, unit, radius, offset)
 		end
 		if a and b and a ~= b then
 			arcs[i], arcs[i + n], any = a, b, true
+			vis_n = vis_n + 1
+			vis_idx[vis_n] = i
 		else
 			arcs[i], arcs[i + n] = false, false
 		end
 	end
+	R.ring_vis_n = vis_n
 	if any then return false end
 end
 
@@ -17393,8 +17691,17 @@ function H.ring_stroke(n, full, color, thickness)
 		Render.PolyLine(R.ring_pts, color, thickness)
 	else
 		local arcs = R.ring_edges
-		for i = 1, n do
-			if arcs[i] then Render.Line(arcs[i], arcs[i + n], color, thickness) end
+		local vis = R.ring_vis_idx
+		local vn = R.ring_vis_n
+		if vis and vn then
+			for k = 1, vn do
+				local i = vis[k]
+				Render.Line(arcs[i], arcs[i + n], color, thickness)
+			end
+		else
+			for i = 1, n do
+				if arcs[i] then Render.Line(arcs[i], arcs[i + n], color, thickness) end
+			end
 		end
 	end
 end
@@ -17470,6 +17777,7 @@ end
 
 function H.draw_world_ring(cx, cy, cz, radius, color, thickness, fx_mode, pkey, frame_id)
 	if not (radius and radius > 0 and radius < math.huge) or not color or color.a == 0 then return end
+	if R.cam_pos and H.dist2d_xy(R.cam_pos.x, R.cam_pos.y, cx, cy) > radius + 4800 then return end
 	local fx = fx_mode or H.resolve_ring_fx()
 	if fx < 0 or fx > 12 then fx = 1 end
 	local n = radius <= 120 and 24 or radius <= 500 and 48 or radius <= 1200 and 72 or 96
@@ -17484,9 +17792,15 @@ function H.draw_world_ring(cx, cy, cz, radius, color, thickness, fx_mode, pkey, 
 	end
 	R.ring_world = R.ring_world or {}
 	local rec = pkey and R.ring_world[pkey]
-	if not rec or rec.x ~= cx or rec.y ~= cy or rec.z ~= cz or rec.rad ~= radius then
-		rec = { x = cx, y = cy, z = cz, rad = radius, ramp = rec and rec.ramp }
+	if not rec then
+		rec = { x = cx, y = cy, z = cz, rad = radius }
 		if pkey then R.ring_world[pkey] = rec end
+	elseif rec.x ~= cx or rec.y ~= cy or rec.z ~= cz or rec.rad ~= radius then
+		rec.x, rec.y, rec.z, rec.rad = cx, cy, cz, radius
+		rec.center = nil
+		for k in pairs(rec) do
+			if type(k) == "number" then rec[k] = nil end
+		end
 	end
 	rec.seen = frame_id or R.fx_frame
 	local full = H.ring_project(rec, unit, radius, 0)
@@ -17496,20 +17810,46 @@ function H.draw_world_ring(cx, cy, cz, radius, color, thickness, fx_mode, pkey, 
 		H.ring_stroke(n, full, color, fx == 0 and 1 or th + 1)
 	elseif fx == 1 or fx == 6 or fx == 11 then
 		local soft = fx == 11
-		H.ring_stroke(n, full, H.panel_alpha(color, soft and 0.10 or 0.20), th + (soft and 13 or 5))
-		H.ring_stroke(n, full, H.panel_alpha(color, soft and 0.18 or 0.42), th + (soft and 7 or 2))
-		H.ring_stroke(n, full, soft and H.panel_alpha(color, 0.56) or color, soft and th + 2 or th)
-		if fx == 6 then H.ring_stroke(n, full, Color(255, 255, 255, math.floor(color.a * 0.65)), 1) end
+		local st = rec.strokes
+		if not st or st.fx ~= fx or st.r ~= color.r or st.g ~= color.g or st.b ~= color.b or st.a ~= color.a then
+			st = {
+				fx = fx, r = color.r, g = color.g, b = color.b, a = color.a,
+				c1 = H.panel_alpha(color, soft and 0.10 or 0.20),
+				c2 = H.panel_alpha(color, soft and 0.18 or 0.42),
+				c3 = soft and H.panel_alpha(color, 0.56) or color,
+				c4 = fx == 6 and Color(255, 255, 255, math.floor(color.a * 0.65)) or nil,
+			}
+			rec.strokes = st
+		end
+		H.ring_stroke(n, full, st.c1, th + (soft and 13 or 5))
+		H.ring_stroke(n, full, st.c2, th + (soft and 7 or 2))
+		H.ring_stroke(n, full, st.c3, soft and th + 2 or th)
+		if fx == 6 then H.ring_stroke(n, full, st.c4, 1) end
 	elseif fx == 3 then
+		local st = rec.strokes
+		if not st or st.fx ~= fx or st.r ~= color.r or st.g ~= color.g or st.b ~= color.b or st.a ~= color.a then
+			st = { fx = fx, r = color.r, g = color.g, b = color.b, a = color.a, c1 = H.panel_alpha(color, 0.65) }
+			rec.strokes = st
+		end
 		H.ring_stroke(n, full, color, th)
 		local inner = H.ring_project(rec, unit, radius * 0.94, n)
-		if inner ~= nil then H.ring_stroke(n, inner, H.panel_alpha(color, 0.65), th) end
+		if inner ~= nil then H.ring_stroke(n, inner, st.c1, th) end
 	else
-		if fx == 4 or fx == 10 then
-			H.ring_stroke(n, full, H.panel_alpha(color, 0.46), 1)
-		elseif fx == 12 then
-			H.ring_stroke(n, full, Color(0, 0, 0, math.floor(color.a * 0.72)), th + 2)
-			H.ring_stroke(n, full, color, th)
+		if fx == 4 or fx == 10 or fx == 12 then
+			local st = rec.strokes
+			if not st or st.fx ~= fx or st.r ~= color.r or st.g ~= color.g or st.b ~= color.b or st.a ~= color.a then
+				st = {
+					fx = fx, r = color.r, g = color.g, b = color.b, a = color.a,
+					c1 = (fx == 12) and Color(0, 0, 0, math.floor(color.a * 0.72)) or H.panel_alpha(color, 0.46),
+				}
+				rec.strokes = st
+			end
+			if fx == 12 then
+				H.ring_stroke(n, full, st.c1, th + 2)
+				H.ring_stroke(n, full, color, th)
+			else
+				H.ring_stroke(n, full, st.c1, 1)
+			end
 		end
 		H.ring_marks(n, full, color, th, fx, radius, rec, unit)
 	end
@@ -18301,9 +18641,15 @@ function H.draw_world_visuals(me, clone, now, hide_hud)
 	local fid = R.fx_frame
 	local theme = H.panel_theme()
 	local ac = theme.primary
+	local cam = (Humanizer and type(Humanizer.GetClientCameraPos) == "function") and Humanizer.GetClientCameraPos() or nil
+	if cam and type(cam.x) == "number" and type(cam.y) == "number" and (math.abs(cam.x) > 1 or math.abs(cam.y) > 1) then
+		R.cam_pos = cam
+	else
+		R.cam_pos = nil
+	end
 	local timer_sample, spark_sample
 
-	if ui.vis_field and ui.vis_field:Get() then
+	if ui.vis_field and ui.vis_field:Get() and (state.fields == nil or next(state.fields) ~= nil) then
 		local f_fx = H.resolve_ring_fx(ui.vis_field_fx)
 		local show_fr = ui.vis_field_radius:Get()
 		local show_ft = (ui.vis_field_timer == nil) or ui.vis_field_timer:Get()
@@ -18313,7 +18659,11 @@ function H.draw_world_visuals(me, clone, now, hide_hud)
 			if not H.field_already_shown(fields, i) then
 				local f = fields[i]
 				local rem = math.max(0, (f.die_time or now) - now)
-				local pkey = "f_" .. tostring(f.ent and Entity.GetIndex(f.ent) or i)
+				local pkey = f.pkey
+				if not pkey then
+					pkey = "f_" .. tostring(f.ent and Entity.GetIndex(f.ent) or i)
+					f.pkey = pkey
+				end
 				if show_fr then H.draw_world_ring(f.x, f.y, f.z or 128, f.r or 300, field_color, 1.5, f_fx, pkey, fid) end
 				if show_ft then
 					local sc, vis = Render.WorldToScreen(Vector(f.x, f.y, f.z or 128))
@@ -18367,7 +18717,14 @@ function H.draw_world_visuals(me, clone, now, hide_hud)
 					armed = armed or H.panel_alpha(ac, 0.68)
 					col = armed
 				end
-				if show_sr then H.draw_world_ring(spk.x, spk.y, spk.z or 128, spk.r or 375, custom_ring or col, 1.35, s_fx, "sp_" .. tostring(sidx), fid) end
+				if show_sr then
+					local spkey = spk.pkey
+					if not spkey then
+						spkey = "sp_" .. tostring(sidx)
+						spk.pkey = spkey
+					end
+					H.draw_world_ring(spk.x, spk.y, spk.z or 128, spk.r or 375, custom_ring or col, 1.35, s_fx, spkey, fid)
+				end
 				if show_st then
 					local sc, vis = Render.WorldToScreen(Vector(spk.x, spk.y, spk.z or 128))
 					if vis and sc then
@@ -18413,7 +18770,11 @@ function H.draw_world_visuals(me, clone, now, hide_hud)
 							r_col = H.panel_alpha(ac, 0.78)
 						end
 						if show_rings then
-							local r_pk = pt.idx and ("rn_live_" .. pt.idx) or "rn_" .. tostring(math.floor(pt.x)) .. "_" .. tostring(math.floor(pt.y))
+							local r_pk = pt.pkey
+							if not r_pk then
+								r_pk = pt.idx and ("rn_live_" .. pt.idx) or "rn_" .. tostring(math.floor(pt.x)) .. "_" .. tostring(math.floor(pt.y))
+								pt.pkey = r_pk
+							end
 							H.draw_world_ring(pt.x, pt.y, (pt.z or 128) + 8, pull_r, rune_tint and H.panel_alpha(rune_tint, pt.live and 0.80 or 0.43) or r_col, 1.35, r_fx, r_pk, fid)
 						end
 						if pt.live and (show_line or show_icon) and d_mr > 140 and d_mr <= pull_r + cr - 65 then
@@ -18517,6 +18878,7 @@ function H.draw_world_visuals(me, clone, now, hide_hud)
 
 	if not hide_hud and clone and ui.vis_clone_head:Get() and ui.clone_above:Get() then H.clone_badge(me, clone) end
 
+	R.cam_pos = nil
 	H.prune_ring_cache(fid)
 end
 
@@ -18601,10 +18963,11 @@ function H.draw_rune_cursor()
 	elseif my + dy + height < sh - 22 then a.flip_y = false end
 	local x = math.floor(H.clamp(a.flip_x and mx - dx - width or mx + dx, 4, sw - width - 4))
 	local y = math.floor(H.clamp(a.flip_y and my - dy - height or my + dy, 4, sh - height - 5))
-	if R.panel_blur_strength > 0.02 and skin.bg.a < 255 and width >= 6 then
-		Render.Blur(Vec2(x,y), Vec2(x+width,y+height), R.panel_blur_strength, fade, 5, Enum.DrawFlags.RoundCornersAll)
+	local pill_bg = skin.bg
+	if (R.panel_blur_strength or 0) > 0.02 and (pill_bg.a or 255) < 224 then
+		pill_bg = Color(pill_bg.r, pill_bg.g, pill_bg.b, 224)
 	end
-	H.panel_fill(x, y, width, height, H.panel_alpha(skin.bg, fade), 5)
+	H.panel_fill(x, y, width, height, H.panel_alpha(pill_bg, fade), 5)
 	x = x + pad
 	if left > 0 then
 		a.name, a.glyph, a.ink, a.icon, a.label_w, a.white = text, glyph, color, art, left, white
@@ -18723,8 +19086,15 @@ function H.selected_hud_unit(me, clone)
 	if type(sel) ~= "table" or #sel == 0 then return nil end
 	local u = sel[1]
 	if u ~= me and (not clone or u ~= clone) then return nil end
-	if R.lower_hud_panel and R.lower_hud_panel:IsValid() and not R.lower_hud_panel:IsVisible() then
-		return nil
+	if R.lower_hud_panel then
+		local clk = os.clock()
+		if R.lower_hud_vis == nil or not R.lower_hud_vis_at or clk < R.lower_hud_vis_at or (clk - R.lower_hud_vis_at) >= 0.10 then
+			R.lower_hud_vis_at = clk
+			R.lower_hud_vis = (not R.lower_hud_panel:IsValid()) or R.lower_hud_panel:IsVisible()
+		end
+		if not R.lower_hud_vis then
+			return nil
+		end
 	end
 	return u
 end
@@ -18738,6 +19108,7 @@ function H.refresh_inv_rects(scr, now)
 	R.inv_rects_h = scr.y
 	R.inv_rects = {}
 	R.inv_panels = {}
+	R.inv_badge_cache_at = -999
 	if not Panorama or type(Panorama.GetPanelByPath) ~= "function" then return end
 	local hud = Panorama.GetPanelByPath({ "DotaHud", "Hud", "HUDElements", "lower_hud" })
 	R.lower_hud_panel = hud
@@ -18755,7 +19126,13 @@ function H.refresh_inv_rects(scr, now)
 end
 
 function H.draw_inventory_badges(me, clone, scr, now, passive)
-	R.inv_hits = {}
+	local hits = R.inv_hits
+	if not hits then
+		hits = {}
+		R.inv_hits = hits
+	else
+		for i = #hits, 1, -1 do hits[i] = nil end
+	end
 	if not (ui.inv_badges and ui.inv_badges:Get()) then return end
 	local hud_u = H.selected_hud_unit(me, clone)
 	if not hud_u then return end
@@ -18786,7 +19163,9 @@ function H.draw_inventory_badges(me, clone, scr, now, passive)
 					else
 						is_on = ((rules[info.w] or ui[info.w]):Get() == true)
 					end
-					nc[slot] = { info = info, on = is_on, item_nm = inm }
+					local sp = R.inv_panels and R.inv_panels[slot]
+					local sp_vis = (sp ~= nil) and sp:IsValid() and sp:IsVisible()
+					nc[slot] = { info = info, on = is_on, item_nm = inm, vis = sp_vis }
 				end
 			end
 		end
@@ -18796,9 +19175,25 @@ function H.draw_inventory_badges(me, clone, scr, now, passive)
 	local th = H.panel_theme()
 	local accent = th.primary
 	local fsz = math.max(9, math.floor(scr.y / 102))
-	local on_lbl = L("arc_badge_on")
-	local off_lbl = L("arc_badge_off")
-	local bw_fixed = math.max(30, math.floor(math.max(H.text_size(R.font_b, fsz, on_lbl).x, H.text_size(R.font_b, fsz, off_lbl).x) + 10))
+	local cur_lang = (localization and type(localization.GetLanguage) == "function") and localization.GetLanguage() or "en"
+	local lc = R.inv_lbl_cache
+	if not lc or lc.fsz ~= fsz or lc.lang ~= cur_lang then
+		local on_l = L("arc_badge_on")
+		local off_l = L("arc_badge_off")
+		local on_t = H.text_size(R.font_b, fsz, on_l)
+		local off_t = H.text_size(R.font_b, fsz, off_l)
+		lc = {
+			fsz = fsz,
+			lang = cur_lang,
+			on_lbl = on_l,
+			off_lbl = off_l,
+			on_tsz = on_t,
+			off_tsz = off_t,
+			bw_fixed = math.max(30, math.floor(math.max(on_t.x, off_t.x) + 10)),
+		}
+		R.inv_lbl_cache = lc
+	end
+	local on_lbl, off_lbl, bw_fixed = lc.on_lbl, lc.off_lbl, lc.bw_fixed
 	local ctrl_req = ui.inv_ctrl and ui.inv_ctrl:Get()
 	local ctrl_down = ctrl_req and H.ctrl_held()
 	local alt_down = (not ctrl_req) and (Input.IsKeyDown(Enum.ButtonCode.KEY_LALT, true) or Input.IsKeyDown(Enum.ButtonCode.KEY_RALT, true))
@@ -18809,14 +19204,12 @@ function H.draw_inventory_badges(me, clone, scr, now, passive)
 	for slot = 0, 5 do
 		local b = R.inv_rects[slot]
 		local entry = R.inv_badge_cache[slot]
-		local sp = R.inv_panels and R.inv_panels[slot]
-		local sp_vis = (sp ~= nil) and sp:IsValid() and sp:IsVisible()
-		if b and entry and sp_vis then
+		if b and entry and entry.vis ~= false then
 			local info = entry.info
 			local is_on = entry.on
 			local lbl = is_on and on_lbl or off_lbl
 			local bw = bw_fixed
-			local tsz = H.text_size(R.font_b, fsz, lbl)
+			local tsz = is_on and lc.on_tsz or lc.off_tsz
 			local bh = math.max(16, math.floor(tsz.y + 5))
 			local bx = math.floor(b.x + b.w - bw - 1)
 			local by = math.floor(b.y + 1)
@@ -18838,7 +19231,7 @@ function H.draw_inventory_badges(me, clone, scr, now, passive)
 			Render.Rect(Vec2(bx, by), Vec2(bx + bw, by + bh), hov and accent or (is_on and H.panel_alpha(accent, 0.58) or th.outline), 3, Enum.DrawFlags.RoundCornersAll, 1.0)
 			Render.Text(R.font_b, fsz, lbl, Vec2(bx + math.floor((bw - tsz.x) * 0.5), by + math.floor((bh - tsz.y) * 0.5)), is_on and accent or th.primary_widgets_text)
 			if not passive and (not ctrl_req or ctrl_down) then
-				R.inv_hits[#R.inv_hits + 1] = { x = hx, y = hy, w = hw, h = hh, slot = slot, info = info, unit = hud_u, rules = rules, item_nm = entry.item_nm }
+				hits[#hits + 1] = { x = hx, y = hy, w = hw, h = hh, slot = slot, info = info, unit = hud_u, rules = rules, item_nm = entry.item_nm }
 			end
 		end
 	end
@@ -19184,16 +19577,22 @@ function H.draw_clone_route(a, time, x, y, w, sc, height, reveal, interactive, m
 	local bg = H.panel_lerp_col(skin.route,skin.hot,lit)
 	Render.FilledRect(Vec2(x,y), Vec2(x+w,y+route_h), bg, 6 * sc * (1 - reveal), Enum.DrawFlags.RoundCornersBottom or Enum.DrawFlags.RoundCornersAll)
 	local auto, top, mid, bot, jungle = ui.farm_tp_auto:Get(), ui.farm_tp_top:Get(), ui.farm_tp_mid:Get(), ui.farm_tp_bot:Get(), ui.farm_jungle:Get()
-	local parts = {}
-	if auto then parts[1] = L("arc_hud_fd_auto")
-	elseif top and mid and bot then parts[1] = L("arc_hud_fd_lanes")
-	else
-		if top then parts[#parts+1] = L("arc_hud_fd_top") end
-		if mid then parts[#parts+1] = L("arc_hud_fd_mid") end
-		if bot then parts[#parts+1] = L("arc_hud_fd_bot") end
+	local rlang = (localization and type(localization.GetLanguage) == "function") and localization.GetLanguage() or "en"
+	local rkey = (auto and 1 or 0) + (top and 2 or 0) + (mid and 4 or 0) + (bot and 8 or 0) + (jungle and 16 or 0)
+	local summary = a.summary_text
+	if (not summary) or a.summary_mask ~= rkey or a.summary_lang ~= rlang then
+		local parts = {}
+		if auto then parts[1] = L("arc_hud_fd_auto")
+		elseif top and mid and bot then parts[1] = L("arc_hud_fd_lanes")
+		else
+			if top then parts[#parts+1] = L("arc_hud_fd_top") end
+			if mid then parts[#parts+1] = L("arc_hud_fd_mid") end
+			if bot then parts[#parts+1] = L("arc_hud_fd_bot") end
+		end
+		if jungle then parts[#parts+1] = L("arc_hud_fd_jgl") end
+		summary = #parts > 0 and table.concat(parts, #parts > 2 and "/" or " + ") or L("arc_hud_fd_off")
+		a.summary_text, a.summary_mask, a.summary_lang = summary, rkey, rlang
 	end
-	if jungle then parts[#parts+1] = L("arc_hud_fd_jgl") end
-	local summary = #parts > 0 and table.concat(parts, #parts > 2 and "/" or " + ") or L("arc_hud_fd_off")
 	local accent, muted = skin.link, skin.summary
 	local title = L("arc_hud_fd_route")
 	local title_w = math.min(60 * sc, math.ceil(H.text_size(R.clone_hud_font, math.floor(11 * sc + 0.5), title).x) + sc)
@@ -19371,7 +19770,15 @@ function H.draw_clone_panel(me, clone, scr, now)
 			local tone = hp and (pct <= 0.23 and theme.healthbar_enemy or theme.healthbar_ally) or theme.manabar
 			H.panel_fill(bx,by,cell,bh,theme.slider_background,bh*0.5)
 			if fill * cell >= 0.5 then H.panel_fill(bx,by,cell*fill,bh,tone,math.min(bh,cell*fill)*0.5) end
-			local number = tostring(math.floor(value))
+			local int_v = math.floor(value)
+			local ik = hp and "hp_int" or "mp_int"
+			local sk = hp and "hp_str" or "mp_str"
+			local number = a[sk]
+			if a[ik] ~= int_v or not number then
+				a[ik] = int_v
+				number = tostring(int_v)
+				a[sk] = number
+			end
 			H.clone_hud_text(number,11*sc,bx,by+1,cell,bh,Color(0,0,0,185),"center")
 			H.clone_hud_text(number,11*sc,bx,by,cell,bh,white,"center")
 		end
@@ -19455,7 +19862,7 @@ function H.format_bind_keys(w)
 end
 
 function H.probe_umbrella_binds(now)
-	local ttl = (Menu and Menu.Opened and Menu.Opened()) and 0.65 or 3.0
+	local ttl = (Menu and Menu.Opened and Menu.Opened()) and 0.65 or 6.0
 	if R.kb_umb_cache and (now - (R.kb_umb_probed_at or -999)) < ttl and now >= (R.kb_umb_probed_at or 0) then
 		return R.kb_umb_cache
 	end
@@ -19716,7 +20123,12 @@ function H.draw_keybinds_panel(scr, now)
 	local px = math.floor(H.clamp(state.hud.kb_x, 6, scr.x - w - 6))
 	local py = math.floor(H.clamp(state.hud.kb_y, 6, scr.y - h - 6))
 	if enabled and presence == 1 then
-		state.hud.kb_rect = { x = px, y = py, w = w, h = h }
+		local kr = state.hud.kb_rect
+		if not kr then
+			kr = {}
+			state.hud.kb_rect = kr
+		end
+		kr.x, kr.y, kr.w, kr.h = px, py, w, h
 		R.kb_drawn = visible_n
 	end
 
@@ -19749,6 +20161,20 @@ function H.draw_keybinds_panel(scr, now)
 		if presence < 1 then Render.PopClip() end
 		return
 	end
+	local kbc = R.kb_colors
+	if not kbc or kbc.theme ~= theme then
+		kbc = {
+			theme = theme,
+			bg_off = H.panel_alpha(theme.input_text_bg, 0.62),
+			ind_off = H.panel_alpha(theme.outline, 0.75),
+			kbdr_off = H.panel_alpha(theme.outline, 0.88),
+			bg_hold = H.panel_alpha(theme.primary, 0.22),
+			bg_tog = H.panel_alpha(theme.indication_active, 0.22),
+			key_hold = H.panel_alpha(theme.primary, 0.34),
+			key_tog = H.panel_alpha(theme.indication_active, 0.34),
+		}
+		R.kb_colors = kbc
+	end
 	local prev_s = nil
 	for i = 1, visible_n do
 		local r = rows[i]
@@ -19763,22 +20189,37 @@ function H.draw_keybinds_panel(scr, now)
 		end
 		local rx, rw = px + pad, w - pad * 2
 		r.y, r.h = cy, row_h
+		local an = r.anim
 		local ac_col = r.is_hold and theme.primary or theme.indication_active
-		local bg = H.panel_lerp_col(H.panel_alpha(theme.input_text_bg, 0.62), H.panel_alpha(ac_col, 0.22), r.anim, 1)
+		local bg, ind_col, kbg, kbdr, txt_col
+		if an <= 0.001 then
+			bg, ind_col, kbg, kbdr, txt_col = kbc.bg_off, kbc.ind_off, theme.button_background, kbc.kbdr_off, theme.primary_widgets_text
+		elseif an >= 0.999 then
+			bg = r.is_hold and kbc.bg_hold or kbc.bg_tog
+			ind_col = ac_col
+			kbg = r.is_hold and kbc.key_hold or kbc.key_tog
+			kbdr = ac_col
+			txt_col = theme.active_widgets_text
+		else
+			bg = H.panel_lerp_col(kbc.bg_off, r.is_hold and kbc.bg_hold or kbc.bg_tog, an, 1)
+			ind_col = H.panel_lerp_col(kbc.ind_off, ac_col, an, 1)
+			kbg = H.panel_lerp_col(theme.button_background, r.is_hold and kbc.key_hold or kbc.key_tog, an, 1)
+			kbdr = H.panel_lerp_col(kbc.kbdr_off, ac_col, an, 1)
+			txt_col = H.panel_lerp_col(theme.primary_widgets_text, theme.active_widgets_text, an, 1)
+		end
 		H.panel_fill(rx, cy, rw, row_h, bg, 4)
-		local ind_col = H.panel_lerp_col(H.panel_alpha(theme.outline, 0.75), ac_col, r.anim, 1)
 		H.panel_fill(rx + 2, cy + 3, 3, row_h - 6, ind_col, 1)
 		local kx = rx + rw - r.kw - 2
 		local ky = cy + 2
 		local kh = row_h - 4
-		H.panel_fill(kx, ky, r.kw, kh, H.panel_lerp_col(theme.button_background, H.panel_alpha(ac_col, 0.34), r.anim, 1), 4)
-		Render.Rect(Vec2(kx, ky), Vec2(kx + r.kw, ky + kh), H.panel_lerp_col(H.panel_alpha(theme.outline, 0.88), ac_col, r.anim, 1), 4, Enum.DrawFlags.RoundCornersAll, 1)
+		H.panel_fill(kx, ky, r.kw, kh, kbg, 4)
+		Render.Rect(Vec2(kx, ky), Vec2(kx + r.kw, ky + kh), kbdr, 4, Enum.DrawFlags.RoundCornersAll, 1)
 		local key, kts = r.key_text, r.key_size
-		Render.Text(R.font_b, f_sm, key, Vec2(centered(kx,r.kw,kts.x), centered(ky,kh,kts.y)), H.panel_lerp_col(theme.primary_widgets_text, theme.active_widgets_text, r.anim, 1))
+		Render.Text(R.font_b, f_sm, key, Vec2(centered(kx,r.kw,kts.x), centered(ky,kh,kts.y)), txt_col)
 		local lx = rx + 9
 		if r.sec ~= "umb" and gutter > 0 then
 			if r.icon then
-				H.hud_image(r.icon, Vec2(lx, centered(cy,row_h,icon_size)), Vec2(icon_size, icon_size), Color(255, 255, 255, math.floor(195 + 60 * r.anim)), 3)
+				H.hud_image(r.icon, Vec2(lx, centered(cy,row_h,icon_size)), Vec2(icon_size, icon_size), Color(255, 255, 255, math.floor(195 + 60 * an)), 3)
 			end
 			lx = lx + gutter
 		end
@@ -19793,7 +20234,7 @@ function H.draw_keybinds_panel(scr, now)
 			r.size = H.text_size(R.font_n, f_row, r.shown)
 		end
 		local label, lts = r.shown, r.size
-		Render.Text(R.font_n, f_row, label, Vec2(lx, centered(cy,row_h,lts.y)), H.panel_lerp_col(theme.primary_widgets_text, theme.active_widgets_text, r.anim, 1))
+		Render.Text(R.font_n, f_row, label, Vec2(lx, centered(cy,row_h,lts.y)), txt_col)
 		cy = cy + row_h
 	end
 	if hidden_cnt > 0 then
@@ -19959,18 +20400,27 @@ end
 function script.OnUpdate()
 	local me = Heroes.GetLocal()
 	if not me then
+		state.local_hero_ref = nil
+		state.local_hero_is_arc = false
 		if state.is_hero_active then H.reset_match_state() end
-		H.sync_hero_binds(nil)
+		H.sync_hero_binds(nil, false)
 		return
 	end
-	local is_arc = (NPC.GetUnitName(me) == K.HERO_NAME)
+	local is_arc
+	if me == state.local_hero_ref then
+		is_arc = state.local_hero_is_arc == true
+	else
+		is_arc = (NPC.GetUnitName(me) == K.HERO_NAME)
+		state.local_hero_ref = me
+		state.local_hero_is_arc = is_arc
+	end
 	if not is_arc then
 		if state.is_hero_active then H.reset_match_state() end
-		H.sync_hero_binds(me)
+		H.sync_hero_binds(me, false)
 		return
 	end
 	state.is_hero_active = true
-	H.sync_hero_binds(me)
+	H.sync_hero_binds(me, true)
 	if not ui.enable:Get() then
 		if state.was_enabled then
 			H.reset_match_state()
@@ -19987,7 +20437,9 @@ function script.OnUpdate()
 		H.reset_match_state()
 		state.is_hero_active = true
 		state.was_enabled = true
-		H.sync_hero_binds(me)
+		state.local_hero_ref = me
+		state.local_hero_is_arc = true
+		H.sync_hero_binds(me, true)
 	end
 	state.last_game_time = now
 
@@ -19995,47 +20447,67 @@ function script.OnUpdate()
 	local captured = Input.IsInputCaptured()
 	local switching = ui.clone_key_mode and ui.clone_key_mode:Get() == 2
 	state.clone_switch_press = nil
-	local ks = {
-		combo = (ui.combo_key and ui.combo_key:IsDown()) == true,
-		clone = (switching and ui.clone_combo_key:IsDown() == true) or (not switching and H.is_clone_combo_active(false)),
-		dfield = (ui.dfield_key and ui.dfield_key:IsDown()) == true,
-		epush = (ui.escape_push_key and ui.escape_push_key:IsDown()) == true,
-		save = (ui.save_me_key and ui.save_me_key:IsDown()) == true,
-	}
-	local any_held_raw = ks.combo or (ui.clone_combo_key and ui.clone_combo_key:IsDown() == true) or ks.dfield or ks.epush or ks.save
+	local k_combo = (ui.combo_key and ui.combo_key:IsDown()) == true
+	local k_clone_raw = (ui.clone_combo_key and ui.clone_combo_key:IsDown()) == true
+	local k_clone = (switching and k_clone_raw) or (not switching and H.is_clone_combo_active(false))
+	local k_dfield = (ui.dfield_key and ui.dfield_key:IsDown()) == true
+	local k_epush = (ui.escape_push_key and ui.escape_push_key:IsDown()) == true
+	local k_save = (ui.save_me_key and ui.save_me_key:IsDown()) == true
+	local any_held_raw = k_combo or k_clone_raw or k_dfield or k_epush or k_save
+	local prev = state.was_key_states
+	if not prev then
+		prev = {}
+		state.was_key_states = prev
+	end
 	if captured then
 		state.capture_wait_up = true
 		state.td_window = nil
-		state.was_key_states = ks
+		prev.combo, prev.clone, prev.dfield, prev.epush, prev.save = k_combo, k_clone, k_dfield, k_epush, k_save
 	elseif state.capture_wait_up then
 		if not any_held_raw then
 			state.capture_wait_up = false
 		end
-		state.was_key_states = ks
+		prev.combo, prev.clone, prev.dfield, prev.epush, prev.save = k_combo, k_clone, k_dfield, k_epush, k_save
 	end
 	local cap_mode = (ui.combo_key_mode and ui.combo_key_mode:Get() == 1) == true
 	local just_pressed = false
 	local clear_locks = false
 	local any_key_now = false
 	if (not captured) and (not state.capture_wait_up) then
-		local prev = state.was_key_states or {}
-		for k, v in pairs(ks) do
-			if v then any_key_now = true end
-			if v and not prev[k] then
+		if k_combo then
+			any_key_now = true
+			if not prev.combo then
 				just_pressed = true
-				if k == "clone" then
-					if switching then state.clone_switch_press = true else H.open_td_window(me, now) end
-				end
-				if k == "combo" then
-					state.combo_press_edge = true
-					if not cap_mode then clear_locks = true end
-				elseif k ~= "clone" or not switching then
+				state.combo_press_edge = true
+				if not cap_mode then clear_locks = true end
+			end
+		end
+		if k_clone then
+			any_key_now = true
+			if not prev.clone then
+				just_pressed = true
+				if switching then
+					state.clone_switch_press = true
+				else
+					H.open_td_window(me, now)
 					clear_locks = true
 				end
 			end
 		end
-		if not switching and not ks.clone then state.td_window = nil end
-		state.was_key_states = ks
+		if k_dfield then
+			any_key_now = true
+			if not prev.dfield then just_pressed = true clear_locks = true end
+		end
+		if k_epush then
+			any_key_now = true
+			if not prev.epush then just_pressed = true clear_locks = true end
+		end
+		if k_save then
+			any_key_now = true
+			if not prev.save then just_pressed = true clear_locks = true end
+		end
+		if not switching and not k_clone then state.td_window = nil end
+		prev.combo, prev.clone, prev.dfield, prev.epush, prev.save = k_combo, k_clone, k_dfield, k_epush, k_save
 	end
 	state.was_any_key_down = any_key_now
 	if clear_locks then
@@ -20108,8 +20580,8 @@ function script.OnUpdate()
 	local in_combo = H.tick_combo(me, clone, now)
 	if clone then
 		local input = not captured and not state.capture_wait_up
-		H.farm_combat_priority(me, clone, now, tick, in_combo, input and not cap_mode and ks.combo,
-			input and not switching and ks.clone and ui.clone_combo_key:IsDown())
+		H.farm_combat_priority(me, clone, now, tick, in_combo, input and not cap_mode and k_combo,
+			input and not switching and k_clone and k_clone_raw)
 	end
 	H.tick_background(me, clone, in_combo, now)
 end
@@ -20237,7 +20709,9 @@ function script.OnDraw()
 		hud.cpanel_fd_btns = nil
 		hud.route_shield, R.clone_motion = nil, nil
 		R.kb_motion, R.hint_motion, R.clone_layout = nil, nil, nil
-		if R.inv_hits and #R.inv_hits > 0 then R.inv_hits = {} end
+		if R.inv_hits then
+			for i = #R.inv_hits, 1, -1 do R.inv_hits[i] = nil end
+		end
 		return
 	end
 	H.draw_clone_panel(me, cl, scr, now)
