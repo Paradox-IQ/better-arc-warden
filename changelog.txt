@@ -1,3 +1,14 @@
+[v1.2.7]
+ru:
+- Клавиша автофарма теперь полноценно включает и выключает сплитпуш в режиме Поведение без цели: Автофарм, синхронизируясь с паузой и сразу останавливая текущий фарм или свой авто-ТП клона.
+- На верхней панели клона до призыва теперь сразу видно состояние автофарма (Фарм вкл / Фарм выкл / Нет клона) с плавным переключением при нажатии клавиши или клике.
+- В шестеренку клавиши фарма добавлена опция Сбрасывать после смерти клона (выключена по умолчанию), чтобы следующий клон не уходил фармить автоматически.
+- Добавлена компактная плашка Режим и таймер над клоном (в шестеренке Статус клона, включена по умолчанию): показывает текущий режим и оставшееся время жизни во всех состояниях с красным выделением последних 3 секунд, без Render.Blur.
+en:
+- The auto-farm hotkey now properly toggles split-push on and off while Idle Behavior is set to Auto-farm, syncing pause state and immediately stopping active farming or the clone's own farm TP.
+- The Clone panel now shows pre-spawn auto-farm status (Farm on / Farm off / No clone) with smooth transitions when toggling via hotkey or panel click.
+- Added an optional Reset on Clone Death toggle inside the Activation Key gear (off by default) so the next clone does not automatically run off to farm.
+- Added a compact Show Mode and Timer overhead badge above the clone (inside Clone status gear, on by default) showing current mode and remaining lifetime in every state, highlighting the final 3 seconds without Render.Blur.
 [v1.2.6]
 ru:
 - Оптимизация FPS и устранение статтеров: убран лишний полноэкранный блюр с маленькой плашки у курсора (с сохранением читаемого фона на прозрачных темах), добавлен двухуровневый кэш замеров текста без массовых сбросов и переиспользование цветов панели клавиш.

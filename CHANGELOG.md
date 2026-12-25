@@ -1,5 +1,21 @@
 # Changelog / История обновлений
 
+## v1.2.7
+
+### Русский
+- **Клавиша автофарма в режиме `Автофарм`:** клавиша включения теперь полноценно включает и выключает сплитпуш при `Поведение без цели = Автофарм`, синхронизируется с состоянием паузы, сразу останавливает активный фарм/авто-ТП клона при выключении и корректно переживает смену `Поведение без цели` в меню или профиле.
+- **Индикатор автофарма до призыва клона:** на верхней панели клона до появления копии теперь видно состояние (`Фарм вкл` / `Фарм выкл` / `Нет клона` / `ВРУЧНУЮ`) с плавной сменой при нажатии клавиши или клике по панели.
+- **Сброс после смерти клона:** в шестерёнку клавиши фарма добавлена опция **Сбрасывать после смерти клона** (по умолчанию выключена), чтобы следующий клон не уходил фармить автоматически.
+- **Компактная плашка над клоном:** в шестерёнку **Статус клона** добавлена опция **Режим и таймер над клоном** (включена по умолчанию). Отображает текущий режим и оставшееся время жизни во всех состояниях (красное выделение при `<= 3с`, без `Render.Blur`) и размещает портрет цели или значок фарма над плашкой.
+- **Примечание о проверке:** офлайн-проверка пройдена (`4668` проверок Lua 5.4, `0` предупреждений статической проверки и `--against v1.2.6`, `702` RU/EN ключа, `64` top-level locals); изменения проверены пользователем в демо-режиме Dota 2.
+
+### English
+- **Auto-farm hotkey in `Auto-farm` idle mode:** the activation hotkey now properly toggles split-push on and off when `Idle Behavior` is set to `Auto-farm`, syncing pause state, immediately stopping active farming or the clone's own farm TP when turned off, and avoiding false toggles when `Idle Behavior` changes in menu or profiles.
+- **Pre-spawn auto-farm indicator:** the Clone panel now displays auto-farm state before the clone spawns (`Farm on` / `Farm off` / `No clone` / `MANUAL`) with smooth transitions on hotkey press or panel click.
+- **Reset on clone death:** added an optional **Reset on Clone Death** toggle inside the Activation Key gear (off by default) so the next clone does not automatically run off to farm.
+- **Compact overhead badge above the clone:** added **Show Mode and Timer** inside the **Clone status** gear (on by default). Shows current mode and remaining lifetime across every state (highlighted red at `<= 3s`, no `Render.Blur`) with the target portrait or farm icon stacked cleanly above it.
+- **Verification note:** offline checks passed (`4668` Lua 5.4 checks, `0` static warnings including `--against v1.2.6`, `702` RU/EN keys, `64` top-level locals); behavior checked in Dota 2 Demo Hero.
+
 ## v1.2.6
 
 ### Русский

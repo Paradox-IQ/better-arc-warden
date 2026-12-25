@@ -946,6 +946,13 @@ local localization = qLocalization.new({
 		arc_hud_panel_push = "Push",
 		arc_hud_panel_split = "Split push",
 		arc_hud_panel_absent = "No clone",
+		arc_hud_farm_on = "Farm on",
+		arc_hud_farm_off = "Farm off",
+		arc_gear_farm_key = "Activation Key Settings",
+		arc_farm_reset_on_death = "Reset on Clone Death",
+		arc_farm_reset_on_death_tip = "Automatically turns off auto-farm when the clone\ndies or expires, so the next clone stays ready.",
+		arc_clone_above_timer = "Show Mode and Timer",
+		arc_clone_above_timer_tip = "Show a compact status and remaining lifetime\nbadge above the clone in every mode.",
 		arc_hud_fd_auto = "Auto",
 		arc_hud_fd_top = "Top",
 		arc_hud_fd_mid = "Mid",
@@ -1692,6 +1699,13 @@ local localization = qLocalization.new({
 		arc_hud_panel_push = "Пуш",
 		arc_hud_panel_split = "Сплитпуш",
 		arc_hud_panel_absent = "Нет клона",
+		arc_hud_farm_on = "Фарм вкл",
+		arc_hud_farm_off = "Фарм выкл",
+		arc_gear_farm_key = "Настройки клавиши фарма",
+		arc_farm_reset_on_death = "Сбрасывать после смерти клона",
+		arc_farm_reset_on_death_tip = "Автоматически выключает автофарм после смерти\nили исчезновения клона, чтобы следующий не убегал.",
+		arc_clone_above_timer = "Режим и таймер над клоном",
+		arc_clone_above_timer_tip = "Показывает компактную плашку со статусом и\nтаймером жизни над клоном в любом режиме.",
 		arc_hud_fd_auto = "Авто",
 		arc_hud_fd_top = "Верх",
 		arc_hud_fd_mid = "Центр",
@@ -1813,23 +1827,38 @@ local K = {
 	SCRIPT_TITLE = "Better Arc Warden",
 	DB_KEY = "arc_pro",
 	FINGERPRINT_KEY = "arc_group_main",
-	VERSION = "v1.2.6",
+	VERSION = "v1.2.7",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Оптимизация FPS и устранение статтеров: убран лишний полноэкранный блюр с маленькой плашки у курсора (с сохранением читаемого фона на прозрачных темах), добавлен двухуровневый кэш замеров текста без массовых сбросов и переиспользование цветов панели клавиш.",
-			"Ускорена отрисовка мировых колец и HUD: добавлено отсечение колец за экраном по позиции камеры и ранний выход при невидимом контуре, кэш цветов обводок, а также 10 Гц кэширование проверок Panorama для бейджей инвентаря и кэш подписей панели клона.",
-			"Снижена нагрузка в OnUpdate: кэширование имени героя и плоская проверка клавиш без аллокаций на каждый кадр, кэш состава матча и своих иллюзий в update_enemies, троттлинг сканов предметов врагов и саммонов, ускорение макро-выбора фарма и find_double.",
-			"Офлайн-проверка пройдена (4653 проверки Lua 5.4, 0 предупреждений статической проверки); замер прироста FPS в реальных матчах Dota 2 еще требуется.",
+			"Клавиша автофарма теперь полноценно включает и выключает сплитпуш в режиме Поведение без цели: Автофарм, синхронизируясь с паузой и сразу останавливая текущий фарм или свой авто-ТП клона.",
+			"На верхней панели клона до призыва теперь сразу видно состояние автофарма (Фарм вкл / Фарм выкл / Нет клона) с плавным переключением при нажатии клавиши или клике.",
+			"В шестеренку клавиши фарма добавлена опция Сбрасывать после смерти клона (выключена по умолчанию), чтобы следующий клон не уходил фармить автоматически.",
+			"Добавлена компактная плашка Режим и таймер над клоном (в шестеренке Статус клона, включена по умолчанию): показывает текущий режим и оставшееся время жизни во всех состояниях с красным выделением последних 3 секунд, без Render.Blur.",
 		},
 		en = {
-			"FPS and stutter optimization: removed full-screen blur from the small cursor pill (keeping readable alpha on translucent themes), split text measurement caching into static and dynamic tiers to prevent cache-wipe hitches, and cached steady-state keybinds panel colors.",
-			"Faster world rings and HUD rendering: added camera-distance frustum culling and Pass-1 early exit for off-screen rings, cached stroke colors and compact visible segment lists, cached Panorama visibility checks at 10 Hz for inventory badges, and cached clone panel route/HP strings.",
-			"Lower OnUpdate CPU load: cached hero identity and zero-allocation key polling before the 30 Hz gate, added match roster and friendly illusion caching in update_enemies, throttled enemy item/summon scans, and optimized autofarm macro scoring and find_double.",
-			"Offline checks passed (4653 Lua 5.4 checks, 0 static warnings); live-match FPS verification in Dota 2 is still pending.",
+			"The auto-farm hotkey now properly toggles split-push on and off while Idle Behavior is set to Auto-farm, syncing pause state and immediately stopping active farming or the clone's own farm TP.",
+			"The Clone panel now shows pre-spawn auto-farm status (Farm on / Farm off / No clone) with smooth transitions when toggling via hotkey or panel click.",
+			"Added an optional Reset on Clone Death toggle inside the Activation Key gear (off by default) so the next clone does not automatically run off to farm.",
+			"Added a compact Show Mode and Timer overhead badge above the clone (inside Clone status gear, on by default) showing current mode and remaining lifetime in every state, highlighting the final 3 seconds without Render.Blur.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.7",
+			ru = {
+				"Клавиша автофарма теперь полноценно включает и выключает сплитпуш в режиме Поведение без цели: Автофарм, синхронизируясь с паузой и сразу останавливая текущий фарм или свой авто-ТП клона.",
+				"На верхней панели клона до призыва теперь сразу видно состояние автофарма (Фарм вкл / Фарм выкл / Нет клона) с плавным переключением при нажатии клавиши или клике.",
+				"В шестеренку клавиши фарма добавлена опция Сбрасывать после смерти клона (выключена по умолчанию), чтобы следующий клон не уходил фармить автоматически.",
+				"Добавлена компактная плашка Режим и таймер над клоном (в шестеренке Статус клона, включена по умолчанию): показывает текущий режим и оставшееся время жизни во всех состояниях с красным выделением последних 3 секунд, без Render.Blur.",
+			},
+			en = {
+				"The auto-farm hotkey now properly toggles split-push on and off while Idle Behavior is set to Auto-farm, syncing pause state and immediately stopping active farming or the clone's own farm TP.",
+				"The Clone panel now shows pre-spawn auto-farm status (Farm on / Farm off / No clone) with smooth transitions when toggling via hotkey or panel click.",
+				"Added an optional Reset on Clone Death toggle inside the Activation Key gear (off by default) so the next clone does not automatically run off to farm.",
+				"Added a compact Show Mode and Timer overhead badge above the clone (inside Clone status gear, on by default) showing current mode and remaining lifetime in every state, highlighting the final 3 seconds without Render.Blur.",
+			},
+		},
 		{
 			ver = "v1.2.6",
 			ru = {
@@ -3324,6 +3353,11 @@ do
 	local function build_routines(g_farm, g_owner, g_util, g_tasks, panel, legacy)
 		panel.farm_key = g_farm:Bind("arc_farm_key", Enum.ButtonCode.KEY_NONE, "\u{e1c1}")
 		panel.farm_key:ToolTip("arc_farm_key_tip")
+		if not legacy then
+			local g_fk = panel.farm_key:Gear("arc_gear_farm_key")
+			panel.farm_reset_on_death = g_fk:Switch("arc_farm_reset_on_death", false, "\u{f2f9}")
+			panel.farm_reset_on_death:ToolTip("arc_farm_reset_on_death_tip")
+		end
 		panel.idle_mode = g_owner:Combo("arc_idle_mode", { "arc_im_manual", "arc_im_escort", "arc_im_farm" }, 1)
 		panel.idle_mode:Icon("\u{f013}")
 		panel.idle_mode:ToolTip("arc_idle_mode_tip")
@@ -3631,6 +3665,8 @@ do
 	ui.clone_lift = g_vcl:Slider("arc_clone_lift", 0, 100, 12, "%d px")
 	ui.clone_lift:Icon("\u{f338}")
 	ui.clone_lift:ToolTip("arc_clone_lift_tip")
+	ui.clone_above_timer = g_vcl:Switch("arc_clone_above_timer", true, "\u{f017}")
+	ui.clone_above_timer:ToolTip("arc_clone_above_timer_tip")
 	ui.clone_cursor = g_vcl:Switch("arc_clone_cursor", false, "\u{f245}")
 	ui.clone_cursor:ToolTip("arc_clone_cursor_tip")
 	ui.clone_mini = g_vcl:Switch("arc_clone_mini", false, "\u{f2f2}")
@@ -4173,6 +4209,7 @@ local function refresh_disabled()
 	ui.escape_use_ult:Disabled(not can_spawn)
 	ui.escape_to_fountain:Disabled(not on)
 	ui.farm_key:Disabled(not on)
+	if ui.farm_reset_on_death then ui.farm_reset_on_death:Disabled(not on) end
 	ui.idle_mode:Disabled(not on)
 	ui.idle_delay:Disabled(not (on and (ui.idle_mode:Get() == 2 or (ui.idle_mode:Get() == 1 and ui.escort_camp:Get()))))
 	local esc_on = on and ui.idle_mode:Get() == 1
@@ -4328,6 +4365,10 @@ local function refresh_disabled()
 	ui.clone_cursor:Disabled(not vc)
 	ui.clone_lift:Visible(ui.clone_above:Get())
 	ui.clone_lift:Disabled(not (vc and ui.clone_above:Get()))
+	if ui.clone_above_timer then
+		ui.clone_above_timer:Visible(ui.clone_above:Get())
+		ui.clone_above_timer:Disabled(not (vc and ui.clone_above:Get()))
+	end
 	ui.clone_mini:Disabled(not (vc and ui.clone_cursor:Get()))
 	ui.vis_rune_remind:Disabled(not on)
 	state.binds_hero_sig = nil
@@ -4762,6 +4803,55 @@ function H.is_clone_farm_active()
 	return false
 end
 
+function H.apply_farm_toggle_state(me, now, want_on)
+	local tnow = now or 0
+	local cl = state.clone_ref
+	if cl and not (Entity.IsNPC(cl) and Entity.IsAlive(cl)) then cl = nil end
+	local fm = state.farm
+	if want_on then
+		state.clone_manual_until = 0
+		if fm then
+			fm.idle_since = tnow - 99
+			fm.fight_until = 0
+			fm.macro_lock_until = 0
+			fm.macro_at = -999
+			fm.tp_eval_at = -999
+		end
+		return
+	end
+	local own_tp = fm and fm.own_tp and fm.own_tp.unit == cl and cl and NPC.HasModifier(cl, "modifier_teleporting")
+	local mode = state.clone_mode_str
+	local in_farm_act = own_tp or mode == "AUTO FARM" or mode == "SPLIT" or mode == "PUSH" or mode == "RUNE"
+	if H.farm_reset_ephemeral then H.farm_reset_ephemeral(true) end
+	if cl and in_farm_act and (not state.clone_in_main_combo) and (not state.visual_clone_key) and tnow >= (state.clone_manual_until or 0) then
+		local pl = Players.GetLocal()
+		if pl then
+			Player.PrepareUnitOrders(pl, Enum.UnitOrder.DOTA_UNIT_ORDER_STOP, nil, Vector(0, 0, 0), nil,
+				Enum.PlayerOrderIssuer.DOTA_ORDER_ISSUER_PASSED_UNIT_ONLY, cl, false, false, false,
+				ui.fast_orders and ui.fast_orders:Get() == true, "arc_pro", false)
+		end
+		state.clone_mode_str = "IDLE"
+		if fm then fm.idle_since = tnow end
+	end
+end
+
+function H.on_farm_key_toggled(me, now, new_tog)
+	local idle_m = ui.idle_mode and ui.idle_mode:Get() or 1
+	local want_on
+	if idle_m == 2 then
+		local was_active = (state.was_farm_toggled == true) or (not (state.hud and state.hud.farm_paused_auto))
+		want_on = not was_active
+		if state.hud then state.hud.farm_paused_auto = not want_on end
+		if ui.farm_key and type(ui.farm_key.SetToggled) == "function" then ui.farm_key:SetToggled(want_on) end
+		state.was_farm_toggled = want_on
+	else
+		want_on = new_tog == true
+		state.was_farm_toggled = want_on
+	end
+	H.apply_farm_toggle_state(me, now, want_on)
+	return want_on
+end
+
 function H.is_clone_combo_active(captured)
 	if captured or not ui.clone_combo_key then return false end
 	if ui.clone_key_mode and ui.clone_key_mode:Get() == 2 then return state.clone_switch ~= nil end
@@ -5073,6 +5163,8 @@ function H.reset_match_state()
 	state.combo_press_edge = false
 	state.was_in_combo = false
 	state.was_in_clone_combo = false
+	state.was_farm_toggled = nil
+	state.was_idle_mode = nil
 	state.clone_switch, state.clone_switch_press = nil, nil
 	state.clone_toggle_target = nil
 	state.td_window, state.td_last, state.td_pending_until = nil, nil, nil
@@ -6549,6 +6641,7 @@ function H.cfg_schema()
 		{ k = "eu", w = "escape_use_ult", t = "b", def = true },
 		{ k = "ef", w = "escape_to_fountain", t = "b", def = true },
 		{ k = "im", w = "idle_mode", t = "i", def = 1 },
+		{ k = "frd", w = "farm_reset_on_death", t = "b", def = false },
 		{ k = "id", w = "idle_delay", t = "i", def = 3, min = 1, max = 15 },
 		{ k = "flm", w = "farm_lane_mode", t = "i", def = 0 },
 		{ k = "fj", w = "farm_jungle", t = "b", def = true },
@@ -6625,6 +6718,7 @@ function H.cfg_schema()
 		{ k = "vfr", w = "vis_field_radius", t = "b", def = true },
 		{ k = "vsr", w = "vis_spark_radius", t = "b", def = true },
 		{ k = "vco", w = "clone_above", t = "b", def = true },
+		{ k = "vcat", w = "clone_above_timer", t = "b", def = true },
 		{ k = "vcc", w = "clone_cursor", t = "b", def = false },
 		{ k = "vcm", w = "clone_mini", t = "b", def = false },
 		{ k = "vcl", w = "clone_lift", t = "i", def = 12, min = 0, max = 100 },
@@ -13318,6 +13412,8 @@ function H.tick_combo(me, clone, now)
 
 	if (not captured) and state.was_in_clone_combo then
 		state.was_in_clone_combo = false
+	state.was_farm_toggled = nil
+	state.was_idle_mode = nil
 		state.clone_toggle_target = nil
 	end
 
@@ -18530,8 +18626,18 @@ end
 
 function H.clone_hud_mode(me, clone, now, theme, skin)
 	if not clone then
-		local label = ui.td_policy:Get() == 2 and L("arc_hud_r_manual") or L("arc_hud_panel_absent")
-		return label, "\u{f2f9}", skin and skin.accent or Color(170, 181, 199, 255)
+		local farm_on = H.is_clone_farm_active and H.is_clone_farm_active()
+		local key_on = ui.farm_key and ui.farm_key:IsToggled()
+		if ui.td_policy:Get() == 2 and not key_on then
+			return L("arc_hud_r_manual"), "\u{f2f9}", skin and skin.accent or Color(170, 181, 199, 255)
+		end
+		if farm_on then
+			return L("arc_hud_farm_on"), "\u{f724}", skin and skin.farm or Color(140, 227, 190, 255)
+		end
+		if ui.idle_mode and ui.idle_mode:Get() == 2 and state.hud and state.hud.farm_paused_auto then
+			return L("arc_hud_farm_off"), "\u{f2f9}", skin and skin.warn or Color(255, 206, 131, 255)
+		end
+		return L("arc_hud_panel_absent"), "\u{f2f9}", skin and skin.accent or Color(170, 181, 199, 255)
 	end
 	local mode = state.clone_mode_str
 	if mode == "COMBO" then
@@ -18576,7 +18682,7 @@ function H.hud_art(a, key, art, x, y, w, h, alpha, time, radius)
 	H.hud_image(art, pos, size, Color(255, 255, 255, math.floor(255 * alpha * p)), radius or 0)
 end
 
-function H.clone_badge(me, clone)
+function H.clone_badge(me, clone, now)
 	local mode = state.clone_mode_str
 	local image
 	if mode == "COMBO" or mode == "LAST STAND" then
@@ -18585,17 +18691,48 @@ function H.clone_badge(me, clone)
 	elseif mode == "AUTO FARM" or mode == "SPLIT" or mode == "PUSH" then
 		image = H.img("panorama/images/econ/tools/mlg_columbus_battle_bonus_png.vtex_c")
 	end
-	if not image then return end
+	local show_pill = ui.clone_above_timer and ui.clone_above_timer:Get()
+	if not image and not show_pill then return end
 	local cp = H.get_pos(clone)
 	if not cp then return end
 	local height = (NPC.GetHealthBarOffset and NPC.GetHealthBarOffset(clone, true)) or 0
 	local pos, visible = Render.WorldToScreen(Vector(cp.x, cp.y, cp.z + (height > 0 and height or 185)))
 	if not visible then return end
 	local scale = R.scr_h / 1080
-	local w, h = math.floor(45 * scale + 0.5), math.floor(25 * scale + 0.5)
-	local x = math.floor(pos.x - w * 0.5 + 0.5)
-	local y = math.floor(pos.y - 18 * scale - ui.clone_lift:Get() - h + 0.5)
-	H.hud_image(image, Vec2(x,y), Vec2(w,h), Color(255,255,255,255), 5 * scale, Enum.DrawFlags.RoundCornersTop)
+	local base_y = pos.y - 18 * scale - ui.clone_lift:Get()
+	if show_pill then
+		H.ensure_clone_hud()
+		local tnow = now or (GameRules and GameRules.GetGameTime and GameRules.GetGameTime()) or 0
+		local theme = H.panel_theme()
+		local skin = H.clone_palette(theme)
+		local label, glyph, ink, art = H.clone_hud_mode(me, clone, tnow, theme, skin)
+		local rem = H.double_remaining(clone, tnow)
+		local txt = label .. " · " .. string.format(L("arc_hud_sec_fmt"), rem)
+		local fs = math.max(10, math.floor(12 * scale + 0.5))
+		local ph = math.max(16, math.floor(20 * scale + 0.5))
+		local pad = math.max(4, math.floor(6 * scale + 0.5))
+		local icon_s = math.max(11, math.floor(14 * scale + 0.5))
+		local gap = math.max(3, math.floor(4 * scale + 0.5))
+		local tw = math.ceil(H.text_size(R.clone_hud_font, fs, txt).x)
+		local pw = pad * 2 + icon_s + gap + tw
+		local px = math.floor(pos.x - pw * 0.5 + 0.5)
+		local py = math.floor(base_y - ph + 0.5)
+		local pill_bg = skin.bg
+		if (R.panel_blur_strength or 0) > 0.02 and (pill_bg.a or 255) < 224 then
+			pill_bg = Color(pill_bg.r, pill_bg.g, pill_bg.b, 224)
+		end
+		H.panel_fill(px, py, pw, ph, pill_bg, 4 * scale)
+		Render.Rect(Vec2(px, py), Vec2(px + pw, py + ph), H.panel_alpha(ink, 0.45), 4 * scale, Enum.DrawFlags.RoundCornersAll, 1)
+		H.clone_hud_mark(glyph, art, px + pad, py + (ph - icon_s) * 0.5, icon_s, ink, 1, true)
+		H.clone_hud_text(txt, fs, px + pad + icon_s + gap, py, tw + 2, ph, rem <= 3 and skin.danger or skin.text)
+		base_y = py - 2 * scale
+	end
+	if image then
+		local w, h = math.floor(45 * scale + 0.5), math.floor(25 * scale + 0.5)
+		local x = math.floor(pos.x - w * 0.5 + 0.5)
+		local y = math.floor(base_y - h + 0.5)
+		H.hud_image(image, Vec2(x, y), Vec2(w, h), Color(255, 255, 255, 255), 5 * scale, Enum.DrawFlags.RoundCornersTop)
+	end
 end
 
 function H.target_reticle(point, mark, ink)
@@ -18876,7 +19013,7 @@ function H.draw_world_visuals(me, clone, now, hide_hud)
 		end
 	end
 
-	if not hide_hud and clone and ui.vis_clone_head:Get() and ui.clone_above:Get() then H.clone_badge(me, clone) end
+	if not hide_hud and clone and ui.vis_clone_head:Get() and ui.clone_above:Get() then H.clone_badge(me, clone, now) end
 
 	R.cam_pos = nil
 	H.prune_ring_cache(fid)
@@ -19745,7 +19882,10 @@ function H.draw_clone_panel(me, clone, scr, now)
 	hud.cpanel_farm_rect = button
 	local hover = interactive and not H.hud_editing() and H.hud_contains(button,mx,my)
 	local hot = H.hud_tween(a,"hover",hover and 1 or 0,time,0.12)
-	local change = H.hud_swap(a.mode, art or (clone and state.clone_mode_str or "absent"),time,0.16)
+	local absent_k = (ui.td_policy:Get() == 2 and not (ui.farm_key and ui.farm_key:IsToggled())) and "absent_man"
+		or (H.is_clone_farm_active() and "absent_farm"
+			or (ui.idle_mode and ui.idle_mode:Get() == 2 and state.hud and state.hud.farm_paused_auto and "absent_off" or "absent"))
+	local change = H.hud_swap(a.mode, art or (clone and state.clone_mode_str or absent_k),time,0.16)
 	local icon = math.floor(15 * sc + 0.5)
 	local start = button.x + icon + math.floor(4 * sc)
 	if hot > 0 then H.panel_fill(button.x-2,top,button.w+2,row,H.panel_alpha(skin.route,hot),3*sc) end
@@ -20361,19 +20501,28 @@ function H.clone_panel_on_key(data, in_menu)
 		local fr = state.hud.cpanel_farm_rect
 		if fr and mx >= fr.x and mx <= fr.x + fr.w and my >= fr.y and my <= fr.y + fr.h then
 			local idle_m = ui.idle_mode and ui.idle_mode:Get() or 1
-			if H.is_clone_farm_active() then
+			local want_on = not H.is_clone_farm_active()
+			if want_on then
+				if idle_m == 2 then
+					state.hud.farm_paused_auto = false
+				end
+				if idle_m ~= 2 and ui.farm_key and type(ui.farm_key.SetToggled) == "function" then
+					ui.farm_key:SetToggled(true)
+					state.was_farm_toggled = true
+				else
+					state.was_farm_toggled = (ui.farm_key and ui.farm_key:IsToggled()) == true
+				end
+			else
 				if ui.farm_key and ui.farm_key:IsToggled() and type(ui.farm_key.SetToggled) == "function" then
 					ui.farm_key:SetToggled(false)
 				end
+				state.was_farm_toggled = false
 				if idle_m == 2 then
 					state.hud.farm_paused_auto = true
 				end
-			else
-				if idle_m == 2 then
-					state.hud.farm_paused_auto = false
-				elseif ui.farm_key and type(ui.farm_key.SetToggled) == "function" then
-					ui.farm_key:SetToggled(true)
-				end
+			end
+			if H.apply_farm_toggle_state then
+				H.apply_farm_toggle_state(Heroes.GetLocal(), GameRules and GameRules.GetGameTime and GameRules.GetGameTime() or 0, want_on)
 			end
 			state.hud.cpanel_click_at = clk
 			return false
@@ -20453,6 +20602,7 @@ function script.OnUpdate()
 	local k_dfield = (ui.dfield_key and ui.dfield_key:IsDown()) == true
 	local k_epush = (ui.escape_push_key and ui.escape_push_key:IsDown()) == true
 	local k_save = (ui.save_me_key and ui.save_me_key:IsDown()) == true
+	local k_farm_tog = (ui.farm_key and ui.farm_key:IsToggled()) == true
 	local any_held_raw = k_combo or k_clone_raw or k_dfield or k_epush or k_save
 	local prev = state.was_key_states
 	if not prev then
@@ -20473,6 +20623,26 @@ function script.OnUpdate()
 	local just_pressed = false
 	local clear_locks = false
 	local any_key_now = false
+	local cur_idle_m = ui.idle_mode and ui.idle_mode:Get() or 1
+	if state.was_idle_mode ~= nil and cur_idle_m ~= state.was_idle_mode then
+		state.was_idle_mode = cur_idle_m
+		state.was_farm_toggled = k_farm_tog
+		if cur_idle_m == 2 and state.hud then
+			state.hud.farm_paused_auto = false
+		end
+	else
+		state.was_idle_mode = cur_idle_m
+		if state.was_farm_toggled == nil then
+			state.was_farm_toggled = k_farm_tog
+		elseif k_farm_tog ~= state.was_farm_toggled then
+			if (not captured) and (not state.capture_wait_up) then
+				H.on_farm_key_toggled(me, now, k_farm_tog)
+				just_pressed = true
+			else
+				state.was_farm_toggled = k_farm_tog
+			end
+		end
+	end
 	if (not captured) and (not state.capture_wait_up) then
 		if k_combo then
 			any_key_now = true
@@ -20559,6 +20729,15 @@ function script.OnUpdate()
 			state.orders[state.clone_prev_idx] = nil
 			state.atk[state.clone_prev_idx] = nil
 			state.clone_prev_idx = 0
+			if ui.farm_reset_on_death and ui.farm_reset_on_death:Get() then
+				if ui.farm_key and ui.farm_key:IsToggled() and type(ui.farm_key.SetToggled) == "function" then
+					ui.farm_key:SetToggled(false)
+				end
+				state.was_farm_toggled = false
+				if ui.idle_mode and ui.idle_mode:Get() == 2 and state.hud then
+					state.hud.farm_paused_auto = true
+				end
+			end
 		end
 		state.clone_born_idx = 0
 		state.clone_born_ref = nil

@@ -4,7 +4,7 @@ Better Arc Warden (Patch 7.42) for Umbrella Dota 2: 4-tab menu with fully indepe
 
 Better Arc Warden (Патч 7.42) для Umbrella (Dota 2): меню на 4 вкладки с полностью раздельными настройками Героя и Клона, гибридный Автофарм и Сплитпуш по TTL, Телохранитель, Авто-притяжка рун, анимированная панель клона с темой Umbrella и встроенное автообновление.
 
-Latest Version: **v1.2.6** (`928825` bytes, SHA-256 `E2BADE9F4869F95737DBC772B96CAED7E289B7827809816D9A808143478FF079`)
+Latest Version: **v1.2.7** (`938317` bytes, SHA-256 `5C0BEF810DB7BE1D2D7761C0E95063F881E5BF7FA704F8482EC2C61435B4B7F2`)
 
 ---
 
@@ -12,7 +12,7 @@ Latest Version: **v1.2.6** (`928825` bytes, SHA-256 `E2BADE9F4869F95737DBC772B96
 
 | Resource | Link |
 | --- | --- |
-| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.6](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
+| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.7](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
 | **Raw Mirror / Зеркало (Raw)** | [GitHub Raw](https://raw.githubusercontent.com/Paradox-IQ/better-arc-warden/main/arc_pro.lua) |
 | **Feature Guide / Описание функций** | [Русский](FEATURES.md) \| [English](FEATURES_EN.md) |
 | **Changelog / История обновлений** | [CHANGELOG.md](CHANGELOG.md) |
@@ -31,7 +31,7 @@ Latest Version: **v1.2.6** (`928825` bytes, SHA-256 `E2BADE9F4869F95737DBC772B96
 > - **RU:** Новые коды `AWP2` в `v1.2.0` включают все 8 списков (в том числе 3 отдельных списка клона). Релиз `v1.1.1` их не прочитает - **сохраните старые коды профилей на случай отката**.
 > - **EN:** New `AWP2` codes in `v1.2.0` include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - **save your old profile codes before upgrading if you may need to roll back**.
 
-> **Beta / Публичный тест (v1.2.6):**
+> **Beta / Публичный тест (v1.2.7):**
 > - **RU:** Скрипт всё ещё активно развивается - баги и странное поведение могут встречаться. Пожалуйста, сообщайте о любых проблемах в тему с клипом и логом (`debug.log` после выхода из Dota 2 или лог подробного режима из меню).
 > - **EN:** The script is still in active development - bugs and quirks may appear. Please report any issues with a clip and your `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 
@@ -48,31 +48,29 @@ Latest Version: **v1.2.6** (`928825` bytes, SHA-256 `E2BADE9F4869F95737DBC772B96
 
 ---
 
-## What's New in v1.2.6 / Что нового в v1.2.6
+## What's New in v1.2.7 / Что нового в v1.2.7
 
 ### Русский
-- **Оптимизация FPS и устранение статтеров:** убран лишний полноэкранный блюр с маленькой плашки у курсора (с сохранением читаемого фона на прозрачных темах), добавлен двухуровневый кэш замеров текста без массовых сбросов и переиспользование цветов панели клавиш.
-- **Ускорена отрисовка мировых колец и HUD:** отсечение колец за экраном по камере, ранний выход при невидимом контуре, кэш цветов обводок, `10 Гц` кэш проверок Panorama для бейджей инвентаря и кэш строк панели клона.
-- **Снижена нагрузка в `OnUpdate`:** кэш имени героя и плоский опрос клавиш без аллокаций, кэш состава матча и своих иллюзий в `update_enemies`, троттлинг сканов предметов врагов и саммонов, ускорение автофарма и `find_double`.
-- Офлайн-проверка пройдена (`4653` проверки Lua 5.4, `0` предупреждений статической проверки); замер прироста FPS в реальных матчах Dota 2 ещё требуется.
+- **Клавиша автофарма в режиме `Автофарм`:** полноценно включает и выключает сплитпуш при `Поведение без цели = Автофарм`, синхронизируется с паузой и сразу останавливает текущий фарм/авто-ТП клона.
+- **Индикатор автофарма до призыва:** на верхней панели клона видно состояние `Фарм вкл` / `Фарм выкл` / `Нет клона` / `ВРУЧНУЮ` при нажатии клавиши или клике.
+- **Сброс после смерти клона:** новая опция в шестерёнке клавиши фарма (выключена по умолчанию), чтобы следующий клон не уходил фармить сам.
+- **Плашка над клоном:** компактный индикатор **Режим и таймер над клоном** (включён по умолчанию, без `Render.Blur`) во всех состояниях с красным выделением последних `3с` и портретом/значком сверху.
 
 ### English
-- **FPS & Stutter Optimization:** removed full-screen blur from the small cursor pill (keeping readable alpha on translucent themes), split text measurement caching into static and dynamic tiers to prevent cache-wipe hitches, and cached steady-state keybinds panel colors.
-- **Faster World Rings & HUD Rendering:** camera-distance frustum culling, Pass-1 early exit for off-screen rings, cached stroke colors, `10 Hz` Panorama visibility caching for inventory badges, and cached clone panel strings.
-- **Lower `OnUpdate` CPU Load:** cached hero identity and zero-allocation key polling, match roster and friendly illusion caching in `update_enemies`, throttled enemy item/summon scans, and optimized autofarm and `find_double`.
-- Offline checks passed (`4653` Lua 5.4 checks, `0` static warnings); live-match FPS verification in Dota 2 is still pending.
+- **Auto-farm hotkey in `Auto-farm` idle mode:** properly toggles split-push on and off when `Idle Behavior` is `Auto-farm`, syncing pause state and immediately stopping active farming or the clone's own farm TP.
+- **Pre-spawn auto-farm indicator:** the Clone panel shows `Farm on` / `Farm off` / `No clone` / `MANUAL` before spawning on hotkey press or click.
+- **Reset on Clone Death:** optional toggle in the Activation Key gear (off by default) so the next clone does not automatically run off to farm.
+- **Overhead badge above the clone:** compact **Show Mode and Timer** pill (on by default, no `Render.Blur`) across every state, highlighting the final `3s`, with the portrait or farm icon stacked above it.
 
 ---
 
-## Previous: v1.2.5
+## Previous: v1.2.6
 
 ### Русский
-- **Карточка обновлений:** включён блюр темы Umbrella (как у Tinker и Invoker) во всех стилях HUD, включая **Минимализм**, когда в настройках Umbrella активен `Menu Blur`.
-- Если блюр в Umbrella отключён, карточка сохраняет непрозрачный фон цвета темы (с тёмным откатом на светлой теме) и тень в стиле **Минимализм**.
+- **Оптимизация FPS и устранение статтеров:** убран лишний полноэкранный блюр с маленькой плашки у курсора, добавлен двухуровневый кэш замеров текста, отсечение мировых колец по камере, `10 Гц` кэш проверок Panorama и оптимизации `OnUpdate` (`4653` проверки Lua 5.4, `0` предупреждений).
 
 ### English
-- **Update card:** enabled Umbrella theme blur (matching Tinker and Invoker) across all HUD styles, including **Minimal**, whenever Umbrella `Menu Blur` is active.
-- When `Menu Blur` is disabled in Umbrella, the card falls back to an opaque theme-colored background (dark fallback on light themes) with a **Minimal**-style drop shadow.
+- **FPS & Stutter Optimization:** removed full-screen blur from the small cursor pill, split text measurement caching into two tiers, added camera frustum culling for world rings, `10 Hz` Panorama visibility caching, and `OnUpdate` optimizations (`4653` Lua 5.4 checks, `0` warnings).
 
 ---
 
