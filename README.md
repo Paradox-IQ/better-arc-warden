@@ -4,7 +4,7 @@ Better Arc Warden (Patch 7.42) for Umbrella Dota 2: 4-tab menu with fully indepe
 
 Better Arc Warden (Патч 7.42) для Umbrella (Dota 2): меню на 4 вкладки с полностью раздельными настройками Героя и Клона, гибридный Автофарм и Сплитпуш по TTL, Телохранитель, Авто-притяжка рун, анимированная панель клона с темой Umbrella и встроенное автообновление.
 
-Latest Version: **v1.2.7** (`938317` bytes, SHA-256 `5C0BEF810DB7BE1D2D7761C0E95063F881E5BF7FA704F8482EC2C61435B4B7F2`)
+Latest Version: **v1.2.8** (`948990` bytes, SHA-256 `410F905E8A9F30F5E29EEEE9821FCEC7E77944632B6CD440985046FF12AF53CE`)
 
 ---
 
@@ -12,7 +12,7 @@ Latest Version: **v1.2.7** (`938317` bytes, SHA-256 `5C0BEF810DB7BE1D2D7761C0E95
 
 | Resource | Link |
 | --- | --- |
-| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.7](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
+| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.8](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
 | **Raw Mirror / Зеркало (Raw)** | [GitHub Raw](https://raw.githubusercontent.com/Paradox-IQ/better-arc-warden/main/arc_pro.lua) |
 | **Feature Guide / Описание функций** | [Русский](FEATURES.md) \| [English](FEATURES_EN.md) |
 | **Changelog / История обновлений** | [CHANGELOG.md](CHANGELOG.md) |
@@ -31,7 +31,7 @@ Latest Version: **v1.2.7** (`938317` bytes, SHA-256 `5C0BEF810DB7BE1D2D7761C0E95
 > - **RU:** Новые коды `AWP2` в `v1.2.0` включают все 8 списков (в том числе 3 отдельных списка клона). Релиз `v1.1.1` их не прочитает - **сохраните старые коды профилей на случай отката**.
 > - **EN:** New `AWP2` codes in `v1.2.0` include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - **save your old profile codes before upgrading if you may need to roll back**.
 
-> **Beta / Публичный тест (v1.2.7):**
+> **Beta / Публичный тест (v1.2.8):**
 > - **RU:** Скрипт всё ещё активно развивается - баги и странное поведение могут встречаться. Пожалуйста, сообщайте о любых проблемах в тему с клипом и логом (`debug.log` после выхода из Dota 2 или лог подробного режима из меню).
 > - **EN:** The script is still in active development - bugs and quirks may appear. Please report any issues with a clip and your `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 
@@ -48,7 +48,23 @@ Latest Version: **v1.2.7** (`938317` bytes, SHA-256 `5C0BEF810DB7BE1D2D7761C0E95
 
 ---
 
-## What's New in v1.2.7 / Что нового в v1.2.7
+## What's New in v1.2.8 / Что нового в v1.2.8
+
+### Русский
+- **Устранение микрофризов в рендере и UI:** кэш всех 6 валидных Panorama-панелей инвентаря с обновлением границ без повторного обхода дерева, кэш виджетов `Menu.Find` в панели биндов с живым откликом и удаление `World.GetGroundZ` из отрисовки и памяти рун.
+- **Снижена нагрузка в колбэках и автофарме:** ранние выходы до FFI в `OnParticleCreate`, `OnModifierCreate`, `OnUnitAnimation` и `OnProjectile`, а также локальный `NPCs.InRadius` вместо полного обхода крипов в `farm_pick_macro_goal`.
+- **Переработан предикт Spark Wraith под радиус `375`:** убрано принудительное переупреждение, добавлены оптимальный задний запас (до `750-800` MS), якорный трекинг прямой, сжатие зигзага, изолированное смещение на коротких паузах каста (до `0.55с`, без утечки в туман и с мгновенным сбросом при Blink) и более широкий разнос пары герой/клон.
+- **Профилировщик пиков:** добавлен опциональный `[Arc Pro][PERF]` (порог `30` мс при включённом логе решений); офлайн-проверка пройдена (`4689` проверок Lua 5.4, `0` предупреждений), живая проверка в матчах ещё требуется.
+
+### English
+- **Micro-freeze reduction in rendering and UI:** cached all 6 valid Panorama inventory panels with bounds refresh and no tree traversal, cached `Menu.Find` widgets in the keybinds panel with live toggle support, and removed `World.GetGroundZ` from draw loops and rune memory.
+- **Lower overhead in callbacks and autofarm:** early exits before FFI calls in `OnParticleCreate`, `OnModifierCreate`, `OnUnitAnimation`, and `OnProjectile`, plus local `NPCs.InRadius` instead of full-map creep scans in `farm_pick_macro_goal`.
+- **Reworked Spark Wraith prediction for its `375` radius:** removed forced over-leading, added optimal back-margin geometry (up to `750-800` MS), anchor-direction tracking, zigzag compression, isolated brief cast-pause bias (up to `0.55s`, zero fog leak, instant clear on Blink), and wider hero/clone stagger.
+- **Spike profiler:** added an opt-in `[Arc Pro][PERF]` logger (`30` ms threshold when Combat Decisions logging is enabled); offline checks passed (`4689` Lua 5.4 checks, `0` warnings), live-match testing is still pending.
+
+---
+
+## Previous: v1.2.7
 
 ### Русский
 - **Клавиша автофарма в режиме `Автофарм`:** полноценно включает и выключает сплитпуш при `Поведение без цели = Автофарм`, синхронизируется с паузой и сразу останавливает текущий фарм/авто-ТП клона.

@@ -1827,23 +1827,38 @@ local K = {
 	SCRIPT_TITLE = "Better Arc Warden",
 	DB_KEY = "arc_pro",
 	FINGERPRINT_KEY = "arc_group_main",
-	VERSION = "v1.2.7",
+	VERSION = "v1.2.8",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Клавиша автофарма теперь полноценно включает и выключает сплитпуш в режиме Поведение без цели: Автофарм, синхронизируясь с паузой и сразу останавливая текущий фарм или свой авто-ТП клона.",
-			"На верхней панели клона до призыва теперь сразу видно состояние автофарма (Фарм вкл / Фарм выкл / Нет клона) с плавным переключением при нажатии клавиши или клике.",
-			"В шестеренку клавиши фарма добавлена опция Сбрасывать после смерти клона (выключена по умолчанию), чтобы следующий клон не уходил фармить автоматически.",
-			"Добавлена компактная плашка Режим и таймер над клоном (в шестеренке Статус клона, включена по умолчанию): показывает текущий режим и оставшееся время жизни во всех состояниях с красным выделением последних 3 секунд, без Render.Blur.",
+			"Устранение микрофризов в рендере и UI: кэширование валидных Panorama-панелей инвентаря без повторных обходов дерева, кэш виджетов Menu.Find в панели биндов с живым откликом на переключения и удаление World.GetGroundZ из циклов отрисовки и памяти рун.",
+			"Снижена нагрузка в частых колбэках и автофарме: добавлены ранние выходы до FFI-вызовов в OnParticleCreate, OnModifierCreate, OnUnitAnimation и OnProjectile, а макро-поиск нейтральных лагерей переведен на локальный NPCs.InRadius вместо полного обхода крипов карты.",
+			"Переработан предикт Spark Wraith под радиус 375: убрано принудительное переупреждение, добавлены оптимальный задний запас (покрывает бег до 750-800 MS и прощает торможение/разворот), якорный трекинг прямой с защитой от дрожания модели, сжатие зигзага, смещение на коротких паузах каста (до 0.55с) и более широкий разнос пары герой/клон.",
+			"Добавлен опциональный профилировщик пиков OnUpdate/OnDraw ([Arc Pro][PERF], порог 30 мс при включенном логе решений); офлайн-проверка пройдена, живая проверка в матчах еще требуется.",
 		},
 		en = {
-			"The auto-farm hotkey now properly toggles split-push on and off while Idle Behavior is set to Auto-farm, syncing pause state and immediately stopping active farming or the clone's own farm TP.",
-			"The Clone panel now shows pre-spawn auto-farm status (Farm on / Farm off / No clone) with smooth transitions when toggling via hotkey or panel click.",
-			"Added an optional Reset on Clone Death toggle inside the Activation Key gear (off by default) so the next clone does not automatically run off to farm.",
-			"Added a compact Show Mode and Timer overhead badge above the clone (inside Clone status gear, on by default) showing current mode and remaining lifetime in every state, highlighting the final 3 seconds without Render.Blur.",
+			"Micro-freeze reduction in rendering and UI: cached valid Panorama inventory panels to skip repeated tree traversals, cached resolved Menu.Find widgets in the keybinds panel while honoring live toggles, and removed World.GetGroundZ from draw loops and rune memory updates.",
+			"Lower overhead in high-frequency callbacks and autofarm: added early exits before FFI calls in OnParticleCreate, OnModifierCreate, OnUnitAnimation, and OnProjectile, and switched jungle camp macro scanning to local NPCs.InRadius instead of full-map creep scans.",
+			"Reworked Spark Wraith prediction for its 375 radius: removed forced over-leading, added optimal back-margin geometry (covering high-MS runs up to 750-800 MS while forgiving stops/turns), anchor-direction straight tracking tolerant of facing jitter, zigzag compression, brief cast-pause bias (up to 0.55s), and wider hero/clone stagger.",
+			"Added an opt-in OnUpdate/OnDraw spike profiler ([Arc Pro][PERF], 30 ms threshold when Combat Decisions logging is enabled); offline checks passed, live-match verification is still pending.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.8",
+			ru = {
+				"Устранение микрофризов в рендере и UI: кэширование валидных Panorama-панелей инвентаря без повторных обходов дерева, кэш виджетов Menu.Find в панели биндов с живым откликом на переключения и удаление World.GetGroundZ из циклов отрисовки и памяти рун.",
+				"Снижена нагрузка в частых колбэках и автофарме: добавлены ранние выходы до FFI-вызовов в OnParticleCreate, OnModifierCreate, OnUnitAnimation и OnProjectile, а макро-поиск нейтральных лагерей переведен на локальный NPCs.InRadius вместо полного обхода крипов карты.",
+				"Переработан предикт Spark Wraith под радиус 375: убрано принудительное переупреждение, добавлены оптимальный задний запас (покрывает бег до 750-800 MS и прощает торможение/разворот), якорный трекинг прямой с защитой от дрожания модели, сжатие зигзага, смещение на коротких паузах каста (до 0.55с) и более широкий разнос пары герой/клон.",
+				"Добавлен опциональный профилировщик пиков OnUpdate/OnDraw ([Arc Pro][PERF], порог 30 мс при включенном логе решений); офлайн-проверка пройдена, живая проверка в матчах еще требуется.",
+			},
+			en = {
+				"Micro-freeze reduction in rendering and UI: cached valid Panorama inventory panels to skip repeated tree traversals, cached resolved Menu.Find widgets in the keybinds panel while honoring live toggles, and removed World.GetGroundZ from draw loops and rune memory updates.",
+				"Lower overhead in high-frequency callbacks and autofarm: added early exits before FFI calls in OnParticleCreate, OnModifierCreate, OnUnitAnimation, and OnProjectile, and switched jungle camp macro scanning to local NPCs.InRadius instead of full-map creep scans.",
+				"Reworked Spark Wraith prediction for its 375 radius: removed forced over-leading, added optimal back-margin geometry (covering high-MS runs up to 750-800 MS while forgiving stops/turns), anchor-direction straight tracking tolerant of facing jitter, zigzag compression, brief cast-pause bias (up to 0.55s), and wider hero/clone stagger.",
+				"Added an opt-in OnUpdate/OnDraw spike profiler ([Arc Pro][PERF], 30 ms threshold when Combat Decisions logging is enabled); offline checks passed, live-match verification is still pending.",
+			},
+		},
 		{
 			ver = "v1.2.7",
 			ru = {
@@ -5266,9 +5281,16 @@ function H.reset_match_state()
 	end
 	R.inv_rects = {}
 	R.inv_panels = {}
+	R.lower_hud_panel = nil
+	R.lower_hud_vis = nil
+	R.lower_hud_vis_at = -999
 	R.inv_rects_at = -999
+	R.inv_rects_w = 0
 	R.inv_rects_h = 0
 	R.inv_badge_cache = nil
+	R.kb_umb_refs = nil
+	R.kb_umb_cache = nil
+	R.kb_umb_probed_at = -999
 	R.clone_items, R.timer_boxes, R.spark_ids = nil, nil, nil
 	R.ring_world, R.kb_visible = nil, nil
 	R.spell_keys, R.kb_entries, R.kb_spell_hero = nil, nil, nil
@@ -7525,15 +7547,30 @@ function H.update_enemies(me, now)
 				end
 				e.vx, e.vy, e.spd = 0, 0, 0
 				e.last_move_vx, e.last_move_vy = 0, 0
+				e.straight_dir_x, e.straight_dir_y = nil, nil
 				e.straight_since = now
+				if rspd > 1350 then
+					e.idle_since = nil
+					e.pause_vx, e.pause_vy, e.pause_spd, e.pause_at = 0, 0, 0, nil
+				else
+					e.idle_since = e.idle_since or now
+					if (now - e.idle_since) >= 0.55 then
+						e.pause_vx, e.pause_vy, e.pause_spd, e.pause_at = 0, 0, 0, nil
+					end
+				end
 			elseif rspd < 18 then
 				e.vx, e.vy = (e.vx or 0) * 0.15, (e.vy or 0) * 0.15
 				e.spd = math.sqrt(e.vx * e.vx + e.vy * e.vy)
 				if e.spd < 15 then
 					e.vx, e.vy, e.spd = 0, 0, 0
 					e.last_move_vx, e.last_move_vy = 0, 0
+					e.idle_since = e.idle_since or now
+					if (now - e.idle_since) >= 0.55 then
+						e.pause_vx, e.pause_vy, e.pause_spd, e.pause_at = 0, 0, 0, nil
+					end
 				end
 			else
+				e.idle_since = nil
 				local old_spd = e.spd or 0
 				local alignment = (rvx * (e.vx or 0) + rvy * (e.vy or 0)) / math.max(1, rspd * old_spd)
 				local sharp_turn = old_spd > 45 and alignment < 0.60
@@ -7549,22 +7586,55 @@ function H.update_enemies(me, now)
 					e.vy = (e.vy or 0) + (rvy - (e.vy or 0)) * alpha
 				end
 				e.spd = math.sqrt(e.vx * e.vx + e.vy * e.vy)
+				if e.spd >= 55 then
+					local vnx, vny = e.vx / e.spd, e.vy / e.spd
+					if not e.straight_dir_x then
+						e.straight_dir_x, e.straight_dir_y = vnx, vny
+						e.last_dir_x, e.last_dir_y = vnx, vny
+					else
+						local dot_s = vnx * (e.last_dir_x or vnx) + vny * (e.last_dir_y or vny)
+						local dot_a = vnx * e.straight_dir_x + vny * e.straight_dir_y
+						if dot_s < 0.90 or dot_a < 0.93 then
+							e.straight_since = now
+							e.straight_dir_x, e.straight_dir_y = vnx, vny
+							if dot_s < 0.50 then
+								e.zigzag_until = math.max(e.zigzag_until or 0, now + 1.15)
+							end
+						end
+						local lx = (e.last_dir_x or vnx) * 0.4 + vnx * 0.6
+						local ly = (e.last_dir_y or vny) * 0.4 + vny * 0.6
+						local ll = math.sqrt(lx * lx + ly * ly)
+						if ll > 0.001 then
+							e.last_dir_x, e.last_dir_y = lx / ll, ly / ll
+						end
+					end
+				end
 				if e.spd > 45 then
 					e.last_move_vx = e.vx
 					e.last_move_vy = e.vy
+					e.pause_vx = e.vx
+					e.pause_vy = e.vy
+					e.pause_spd = e.spd
+					e.pause_at = now
 				end
 			end
-			local dyaw = math.abs(H.angle_diff_rad(yaw, e.yaw or yaw)) / dt
+			local yaw_step = math.abs(H.angle_diff_rad(yaw, e.yaw or yaw))
+			local dyaw = yaw_step / dt
 			local ss = math.min(4.0, dyaw * 0.45)
 			e.strafe_score = (e.strafe_score or 0) * 0.58 + ss * 0.42
-			if dyaw > 2.2 then
-				e.zigzag_until = now + 0.55
+			local yaw_diverges = not e.straight_dir_x
+				or (math.cos(yaw) * e.straight_dir_x + math.sin(yaw) * e.straight_dir_y) < 0.72
+			if dyaw > 2.2 and (yaw_step > 0.55 or yaw_diverges) then
+				e.zigzag_until = math.max(e.zigzag_until or 0, now + 0.95)
 				e.straight_since = now
+				e.straight_dir_x, e.straight_dir_y = nil, nil
 			end
 		elseif dt > 0.45 or e.dormant or not is_vis or e.visible == false then
 			e.vx, e.vy, e.spd, e.strafe_score = 0, 0, 0, 0
 			e.spark_static, e.zigzag_until, e.spark_turn_at = nil, nil, nil
 			e.spark_run_at, e.spark_weave_until, e.spark_pause_at = nil, nil, nil
+			e.straight_dir_x, e.straight_dir_y, e.last_dir_x, e.last_dir_y = nil, nil, nil, nil
+			e.idle_since, e.pause_vx, e.pause_vy, e.pause_spd, e.pause_at = nil, 0, 0, 0, nil
 			e.straight_since = now
 		end
 		e.ent = h
@@ -8771,6 +8841,24 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 			end
 			move_t = 0
 		end
+		if move_t == 0 and lead > 0 and (not e.running or e.attacking) and (not e.channeling) and hold < 0.45
+			and e.pause_at and (now - e.pause_at) <= 0.55 and (e.pause_spd or 0) >= 100
+		then
+			local lm_spd = e.pause_spd
+			local b_nx, b_ny = (e.pause_vx or 0) / lm_spd, (e.pause_vy or 0) / lm_spd
+			local b_dist = math.min(lm_spd * 0.42 * lead, radius * 0.36)
+			local bx, by = e.x, e.y
+			for step = 1, 4 do
+				local frac = step / 4
+				local tx, ty = e.x + b_nx * b_dist * frac, e.y + b_ny * b_dist * frac
+				if H.is_walkable(tx, ty) then
+					bx, by = tx, ty
+				else
+					break
+				end
+			end
+			px, py = bx, by
+		end
 		if move_t > 0 then
 			local vx, vy = e.vx or 0, e.vy or 0
 			local spd = e.spd or 0
@@ -8783,33 +8871,35 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 			if spd >= 35 then
 				nx, ny = vx / spd, vy / spd
 			end
-			local erratic, weaving = false, false
+			local straight_age = now - (e.straight_since or now)
+			local zigzag, erratic, weaving = false, false, false
 			local requested_lead = lead
 			if anti then
 				local dot_f = nx * fx + ny * fy
-				local is_zig = now < (e.zigzag_until or 0) and now - (e.straight_since or now) < 0.10
+				zigzag = now < (e.zigzag_until or 0) and straight_age < 0.18
 				weaving = now < (e.spark_weave_until or 0) and not steady
 				if not weaving and lead > 0 and move_t * math.max(spd, e.ms or 0) > radius then
-					if now - (e.spark_turn_at or -1) < 0.10 then
+					if now - (e.spark_turn_at or -1) < 0.08 then
 						H.trace_decision(u, "spark", e.ent, "SKIP", "sample_turn", now)
 						return nil
 					end
-					if (run_age and run_age < 0.07 and now - (e.straight_since or now) < 0.10)
+					if (run_age and run_age < 0.06 and straight_age < 0.10)
 						or (e.last_t and not run_age and (e.spd or 0) < 35) then
 						H.trace_decision(u, "spark", e.ent, "SKIP", "sample_run", now)
 						return nil
 					end
 				end
-				erratic = not steady and (weaving or e.turning or dot_f < 0.72 or is_zig)
+				erratic = not steady and (weaving or e.turning or dot_f < 0.72 or zigzag)
 				if erratic then
 					lead = lead * 0.85
 				elseif not steady then
 					lead = lead / (1 + math.min(0.15, (e.strafe_score or 0) * 0.12))
 				end
 			end
-			local use_spd = math.min(math.max(spd, (e.running and (e.ms or 300) * 0.85 or spd)), (e.ms or 320) * 1.05)
-			if (not erratic) and (now - (e.straight_since or now)) >= 0.22 and e.running and (e.ms or 0) >= 280 then
-				use_spd = math.max(use_spd, e.ms * 0.98)
+			local steady_run = (not erratic) and (not zigzag) and (not weaving) and straight_age >= 0.35
+			local use_spd = math.min(spd, (e.ms or 320) * 1.05)
+			if steady_run and e.running and (e.ms or 0) >= 260 and spd >= (e.ms or 0) * 0.82 then
+				use_spd = math.max(use_spd, e.ms * 0.96)
 			end
 			if e.has_flux and move_t > 0.2 then
 				local fx_mod = NPC.GetModifier(e.ent, "modifier_arc_warden_flux")
@@ -8818,21 +8908,29 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 					use_spd = use_spd * ((fx_rem + (move_t - fx_rem) * 1.18) / move_t)
 				end
 			end
+			local function calc_disp(raw_d)
+				local lead_d = raw_d * lead
+				if lead <= 0 then return 0 end
+				if (e.spd or 0) < 35 then return math.min(lead_d, radius * 0.55) end
+				if weaving then return math.min(lead_d, raw_d * 0.35, radius * 0.38) end
+				if zigzag or erratic then return math.min(lead_d, raw_d * 0.48, radius * 0.72) end
+				if not steady_run then
+					local opt = math.max(raw_d * 0.45, raw_d - radius * 0.72)
+					return math.min(lead_d, opt, 1250, radius * 3.15)
+				end
+				local opt = math.max(raw_d * 0.50, raw_d - radius * 0.65)
+				return math.min(lead_d, opt, 1250, radius * 3.35)
+			end
 			if lead > 0 and (e.spd or 0) >= 35 then
-				local d = math.min(cast_r, use_spd * move_t * lead)
+				local d = math.min(cast_r, calc_disp(use_spd * move_t))
 				local aim = H.ground_pos(e.x + nx * d, e.y + ny * d)
 				local face = math.max(0, NPC.GetTimeToFacePosition(u, aim) or 0)
 				move_t = math.max(0, total_delay + face - hold)
 			end
 			local raw_d = use_spd * move_t
-			local disp = math.min(raw_d * lead, 1150, radius * 3.05)
-			if (e.spd or 0) < 35 then
-				disp = math.min(disp, radius * 0.65)
-			elseif weaving then
-				disp = math.min(disp, radius * 0.35)
-			elseif requested_lead >= 0.65 then
-				disp = math.min(math.max(disp, raw_d - radius * 0.36), 1150, radius * 3.05)
-				if raw_d - disp > radius * 0.75 then
+			local disp = calc_disp(raw_d)
+			if steady_run and (e.spd or 0) >= 35 and (not weaving) and requested_lead >= 0.65 then
+				if raw_d - disp > radius * 0.85 then
 					H.trace_decision(u, "spark", e.ent, "SKIP", "beyond_prediction", now)
 					return nil
 				end
@@ -8854,7 +8952,7 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 			end
 			px, py = last_x, last_y
 			if arrival_x and (last_x ~= e.x + dx or last_y ~= e.y + dy)
-				and H.dist2d_xy(px, py, arrival_x, arrival_y) > radius * 0.60 then
+				and H.dist2d_xy(px, py, arrival_x, arrival_y) > radius * 0.90 then
 				H.trace_decision(u, "spark", e.ent, "SKIP", "path_cut_short", now)
 				return nil
 			end
@@ -8870,7 +8968,7 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 	local pred_x, pred_y = px, py
 	local anchor_x, anchor_y = arrival_x or px, arrival_y or py
 	local error_d = H.dist2d_xy(px, py, anchor_x, anchor_y)
-	local budget = math.max(error_d, radius * (arrival_x and 0.50 or 0.72))
+	local budget = math.max(error_d, radius * (arrival_x and 0.88 or 0.72))
 	local cb = state.combat
 	if smart and (not is_trap) and is_moving_pred and move_t > 0.25 and e.running and (e.spd or 0) >= 120
 		and (e.cc_rem or 0) < 0.5 and ui.spark_stagger and ui.spark_stagger:Get()
@@ -8879,7 +8977,7 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 		local dprev = H.dist2d_xy(px, py, cb.last_spark_pos.x, cb.last_spark_pos.y)
 		if dprev < radius * 0.40 and arrival_x then
 			local cur_lead_d = H.dist2d_xy(e.x, e.y, pred_x, pred_y)
-			local back_step = math.min(cur_lead_d, radius * 0.32, math.max(0, budget - error_d))
+			local back_step = math.min(cur_lead_d, radius * 0.32, math.max(0, radius * 0.90 - error_d))
 			local bx = pred_x - move_dir_x * back_step
 			local by = pred_y - move_dir_y * back_step
 			if H.dist2d_xy(bx, by, cb.last_spark_pos.x, cb.last_spark_pos.y) <= dprev then
@@ -8991,7 +9089,7 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 		end
 	end
 
-	if arrival_x and H.dist2d_xy(px, py, arrival_x, arrival_y) > radius * 0.90 then
+	if arrival_x and H.dist2d_xy(px, py, arrival_x, arrival_y) > radius * 0.96 then
 		H.trace_decision(u, "spark", e.ent, "SKIP", "outside_prediction", now)
 		return nil
 	end
@@ -14885,7 +14983,7 @@ function H.farm_pick_macro_goal(me, clone, rem, now, skip_tower)
 			end
 			return false
 		end
-		local neuts = NPCs.GetAll(Enum.UnitTypeFlags.TYPE_CREEP)
+		local neuts = NPCs.InRadius(cpos, 2450, my_team, Enum.TeamType.TEAM_ENEMY)
 		for i = 1, #neuts do
 			local c = neuts[i]
 			if c and Entity.IsAlive(c) and not Entity.IsDormant(c) and NPC.IsNeutral(c) and ((not NPC.IsAncient(c)) or allow_anc) then
@@ -18090,9 +18188,18 @@ function H.update_rune_memory(me, now)
 			else
 				expired = (cur_p_cyc ~= nil and rec.cycle ~= nil and rec.cycle ~= cur_p_cyc)
 			end
-			if (not expired) and has_fow and FogOfWar.IsPointVisible(H.ground_pos(rec.x, rec.y)) == true then
-				rec.empty_since = rec.empty_since or now
-				expired = rec.rtype == rt_bounty or now - rec.empty_since >= 0.35
+			if (not expired) and has_fow then
+				local pv = rec.pos_vec
+				if not pv then
+					pv = Vector(rec.x, rec.y, rec.z or 128)
+					rec.pos_vec = pv
+				end
+				if FogOfWar.IsPointVisible(pv) == true then
+					rec.empty_since = rec.empty_since or now
+					expired = rec.rtype == rt_bounty or now - rec.empty_since >= 0.35
+				else
+					rec.empty_since = nil
+				end
 			else
 				rec.empty_since = nil
 			end
@@ -18104,7 +18211,13 @@ function H.update_rune_memory(me, now)
 	if cur_b_cyc ~= nil and cur_b_cyc >= 0 and (dt - (b_init + cur_b_cyc * b_int)) >= 2.0 and has_fow then
 		for j = 1, #ut.bounty_spawners do
 			local sp = ut.bounty_spawners[j]
-			if sp.taken_cycle ~= cur_b_cyc and FogOfWar.IsPointVisible(H.ground_pos(sp.x, sp.y)) == true then
+			if sp.taken_cycle ~= cur_b_cyc then
+				local spv = sp.pos_vec
+				if not spv then
+					spv = Vector(sp.x, sp.y, sp.z or 128)
+					sp.pos_vec = spv
+				end
+				if FogOfWar.IsPointVisible(spv) == true then
 				local has_live_here = false
 				for li = 1, #live_pts do
 					if H.dist2d_xy(sp.x, sp.y, live_pts[li].x, live_pts[li].y) <= 260 then
@@ -18114,6 +18227,7 @@ function H.update_rune_memory(me, now)
 				end
 				if not has_live_here then
 					sp.taken_cycle = cur_b_cyc
+				end
 				end
 			end
 		end
@@ -18816,7 +18930,7 @@ function H.draw_world_visuals(me, clone, now, hide_hud)
 		if show_fr and mpos and #fields >= 2 then
 			local lens = H.find_double_lens(fields, mpos.x, mpos.y)
 			if lens then
-				local lz = (World and World.GetGroundZ) and World.GetGroundZ(lens.mx, lens.my) or mpos.z
+				local lz = (fields[1] and fields[1].z) or mpos.z or 128
 				local sp, vis = Render.WorldToScreen(Vector(lens.mx, lens.my, lz + 15))
 				if vis and sp then
 					local ok_c = theme.indication_active
@@ -18918,7 +19032,8 @@ function H.draw_world_visuals(me, clone, now, hide_hud)
 							local dx, dy = pt.x - mp.x, pt.y - mp.y
 							local dl = math.max(1, d_mr)
 							local cast_step = math.max(0, math.min(cr - 30, d_mr - (pull_r - 65)))
-							local cast_pos = H.ground_pos(mp.x + (dx / dl) * cast_step, mp.y + (dy / dl) * cast_step)
+							local cast_z = pt.z or mp.z or 128
+							local cast_pos = Vector(mp.x + (dx / dl) * cast_step, mp.y + (dy / dl) * cast_step, cast_z)
 							local origin, on_screen = Render.WorldToScreen(cast_pos)
 							if show_line and origin and on_screen then
 								local sr, vr = Render.WorldToScreen(Vector(pt.x, pt.y, (pt.z or 128) + 12))
@@ -18928,7 +19043,7 @@ function H.draw_world_visuals(me, clone, now, hide_hud)
 								local sp, vis = origin, on_screen
 								if cast_step < 75 then
 									local step = math.min(d_mr * 0.45, 115)
-									sp, vis = Render.WorldToScreen(H.ground_pos(mp.x + (dx / dl) * step, mp.y + (dy / dl) * step))
+									sp, vis = Render.WorldToScreen(Vector(mp.x + (dx / dl) * step, mp.y + (dy / dl) * step, cast_z))
 								end
 								if vis and sp then
 									if allow_click == nil then
@@ -19171,7 +19286,8 @@ function H.rune_markers_on_key(data)
 			local w_ab = me and NPC.GetAbility(me, "arc_warden_magnetic_field") or nil
 			local now_rk = GameRules.GetGameTime()
 			if me and Entity.IsAlive(me) and H.rune_click_valid(h, me, w_ab, now_rk) and H.is_ability_ready(me, w_ab, now_rk) then
-				if H.cast_pos(me, w_ab, h.pos, now_rk, "rune_click", nil) and h.pos then
+				local cpos = h.pos and H.ground_pos(h.pos.x, h.pos.y) or nil
+				if cpos and H.cast_pos(me, w_ab, cpos, now_rk, "rune_click", nil) then
 					H.record_rune_pull(h.pos.x, h.pos.y, now_rk, false)
 					state.util.rune_spot_captured = true
 					return false
@@ -19237,21 +19353,70 @@ function H.selected_hud_unit(me, clone)
 end
 
 function H.refresh_inv_rects(scr, now)
-	local has_inv = next(R.inv_rects) ~= nil
-	local ttl = has_inv and 2.5 or 0.65
-	if (now >= (R.inv_rects_at or 0)) and (now - (R.inv_rects_at or 0) < ttl) and R.inv_rects_w == scr.x and R.inv_rects_h == scr.y then return end
+	local hom = _G and _G["HudOverlayManager"]
+	local has_hom_val = type(hom) == "table" and type(hom.is_inventory_slot_panel_valid) == "function"
+	local cached_n = 0
+	if R.inv_panels then
+		for slot = 0, 5 do
+			if R.inv_panels[slot] then cached_n = cached_n + 1 end
+		end
+	end
+	local full_cache = cached_n == 6
+	local same_res = (R.inv_rects_w == scr.x and R.inv_rects_h == scr.y)
+	if same_res then
+		local ttl = full_cache and 2.5 or 1.5
+		if (now >= (R.inv_rects_at or 0)) and (now - (R.inv_rects_at or 0) < ttl) then return end
+		if full_cache then
+			local all_ok = (not R.lower_hud_panel) or R.lower_hud_panel:IsValid()
+			if all_ok then
+				for slot = 0, 5 do
+					local cp = R.inv_panels[slot]
+					if not cp or not cp:IsValid() or (has_hom_val and not hom:is_inventory_slot_panel_valid(slot)) then
+						all_ok = false
+						break
+					end
+					if cp:IsVisible() then
+						local b = cp:GetBounds()
+						if b and b.w and b.w > 12 and b.h > 12 and b.x >= 0 and b.x < scr.x and b.y >= 0 and b.y < scr.y then
+							local rec = R.inv_rects[slot]
+							if rec then
+								rec.x, rec.y, rec.w, rec.h = b.x, b.y, b.w, b.h
+							else
+								R.inv_rects[slot] = { x = b.x, y = b.y, w = b.w, h = b.h }
+							end
+						else
+							all_ok = false
+							break
+						end
+					else
+						all_ok = false
+						break
+					end
+				end
+			end
+			if all_ok then
+				R.inv_rects_at = now
+				return
+			end
+		end
+	end
 	R.inv_rects_at = now
 	R.inv_rects_w = scr.x
 	R.inv_rects_h = scr.y
 	R.inv_rects = {}
 	R.inv_panels = {}
 	R.inv_badge_cache_at = -999
-	if not Panorama or type(Panorama.GetPanelByPath) ~= "function" then return end
-	local hud = Panorama.GetPanelByPath({ "DotaHud", "Hud", "HUDElements", "lower_hud" })
+	local has_hom = type(hom) == "table" and type(hom.GetInventorySlotPanel) == "function"
+	local hud = (has_hom and type(hom.lower_hud_panel) == "function" and hom:lower_hud_panel())
+		or ((Panorama and type(Panorama.GetPanelByPath) == "function")
+			and Panorama.GetPanelByPath({ "DotaHud", "Hud", "HUDElements", "lower_hud" }) or nil)
 	R.lower_hud_panel = hud
 	for slot = 0, 5 do
 		local name = "inventory_slot_" .. slot
-		local p = hud and hud:FindChildTraverse(name) or (Panorama.GetPanelByName and Panorama.GetPanelByName(name, false))
+		local p = (has_hom and hom:GetInventorySlotPanel(slot)) or nil
+		if not (p and p:IsValid()) then
+			p = (hud and hud:FindChildTraverse(name)) or (Panorama and Panorama.GetPanelByName and Panorama.GetPanelByName(name, false)) or nil
+		end
 		if p and p:IsValid() and p:IsVisible() then
 			local b = p:GetBounds()
 			if b and b.w and b.w > 12 and b.h > 12 and b.x >= 0 and b.x < scr.x and b.y >= 0 and b.y < scr.y then
@@ -20002,7 +20167,8 @@ function H.format_bind_keys(w)
 end
 
 function H.probe_umbrella_binds(now)
-	local ttl = (Menu and Menu.Opened and Menu.Opened()) and 0.65 or 6.0
+	local m_open = (Menu and Menu.Opened and Menu.Opened()) == true
+	local ttl = m_open and 0.65 or 6.0
 	if R.kb_umb_cache and (now - (R.kb_umb_probed_at or -999)) < ttl and now >= (R.kb_umb_probed_at or 0) then
 		return R.kb_umb_cache
 	end
@@ -20010,6 +20176,12 @@ function H.probe_umbrella_binds(now)
 	if not Menu or type(Menu.Find) ~= "function" then
 		R.kb_umb_cache = {}
 		return R.kb_umb_cache
+	end
+	if R.kb_umb_find_fn ~= Menu.Find then
+		R.kb_umb_find_fn = Menu.Find
+		R.kb_umb_refs = {}
+	elseif not R.kb_umb_refs then
+		R.kb_umb_refs = {}
 	end
 	if not R.kb_umb_defs then
 		R.kb_umb_defs = {
@@ -20032,10 +20204,9 @@ function H.probe_umbrella_binds(now)
 		local w = Menu.Find(p[1], p[2], p[3], p[4], p[5], p[6])
 		return (w and type(w.Buttons) == "function") and w or nil
 	end
-	local function mod_on(p)
-		if not p then return true end
-		local sw = Menu.Find(p[1], p[2], p[3], p[4], p[5], p[6])
-		return not (sw and type(sw.Get) == "function" and sw:Get() == false)
+	local function f_sw(p)
+		if not p then return nil end
+		return Menu.Find(p[1], p[2], p[3], p[4], p[5], p[6])
 	end
 	local out = {}
 	for i = 1, #R.kb_umb_defs do
@@ -20047,10 +20218,22 @@ function H.probe_umbrella_binds(now)
 				w, m, lh = c.w, H.last_hit_toggle(c) and "toggle" or "hold", c
 			end
 		else
-			w = mod_on(sp.en) and f_bind(sp.p) or nil
-			if sp.fb and (not w or not H.format_bind_keys(w)) then
-				local w2 = mod_on(sp.en) and f_bind(sp.fb) or nil
-				if w2 and (not w or H.format_bind_keys(w2)) then w = w2 end
+			local ref = R.kb_umb_refs[i]
+			if m_open or (not ref) or ((not ref.w and not ref.fb) and ((now - (ref.at or -999)) >= 30.0 or now < (ref.at or 0))) then
+				ref = {
+					en = f_sw(sp.en),
+					w = f_bind(sp.p),
+					fb = sp.fb and f_bind(sp.fb) or nil,
+					at = now,
+				}
+				R.kb_umb_refs[i] = ref
+			end
+			local enabled = not (ref.en and type(ref.en.Get) == "function" and ref.en:Get() == false)
+			if enabled then
+				w = ref.w
+				if ref.fb and (not w or not H.format_bind_keys(w)) then
+					if not w or H.format_bind_keys(ref.fb) then w = ref.fb end
+				end
 			end
 		end
 		if w then out[#out + 1] = { id = "u_" .. i, label_key = sp.lk, w = w, mode = m, lh = lh } end
@@ -20546,6 +20729,22 @@ function H.clone_panel_on_key(data, in_menu)
 	return true
 end
 
+function H.perf_spike(tag, t0, now)
+	if not t0 then return end
+	local ms = (os.clock() - t0) * 1000
+	if ms < 30.0 then return end
+	local last = state.perf_last_at or -99
+	if now >= last and (now - last) < 0.50 then return end
+	state.perf_last_at = now
+	local msg = string.format("[Arc Pro][PERF] t=%.2f cb=%s ms=%.1f", now, tag, ms)
+	if H.dbg_push then H.dbg_push(msg) end
+	if Log and type(Log.Write) == "function" then
+		Log.Write(msg)
+	elseif print then
+		print(msg)
+	end
+end
+
 function script.OnUpdate()
 	local me = Heroes.GetLocal()
 	if not me then
@@ -20687,6 +20886,7 @@ function script.OnUpdate()
 	if (not just_pressed) and tick and state.last_sim_tick == tick then
 		return
 	end
+	local prof_t0 = (ui.trace and ui.trace:Get() and os and type(os.clock) == "function") and os.clock() or nil
 	state.last_sim_tick = tick
 	state.last_sim_now = now
 	if tick == nil then state.clone_handled_tick = nil end
@@ -20763,6 +20963,7 @@ function script.OnUpdate()
 			input and not switching and k_clone and k_clone_raw)
 	end
 	H.tick_background(me, clone, in_combo, now)
+	if prof_t0 then H.perf_spike("OnUpdate", prof_t0, now) end
 end
 
 function H.draw_hud_hint(scr, clk, clone)
@@ -20852,6 +21053,7 @@ function script.OnDraw()
 	end
 	local me = Heroes.GetLocal()
 	if not me then return end
+	local prof_t0 = (ui.trace and ui.trace:Get() and os and type(os.clock) == "function") and os.clock() or nil
 	local scr = Render.ScreenSize()
 	R.scr_w = scr.x
 	R.scr_h = scr.y
@@ -20898,6 +21100,7 @@ function script.OnDraw()
 	local passive = menu_open and (H.hud_editing() or not H.hud_menu_area(Input.GetCursorPos()))
 	H.draw_inventory_badges(me, cl, scr, now, passive)
 	H.draw_hud_hint(scr, now_clk, cl)
+	if prof_t0 then H.perf_spike("OnDraw", prof_t0, now) end
 end
 
 function script.OnFrame()
@@ -20961,15 +21164,18 @@ function script.OnKeyEvent(data)
 end
 
 function script.OnModifierCreate(entity, mod)
-	if not state.is_hero_active or not ui.enable:Get() or not entity or not mod then return end
-	local me = Heroes.GetLocal()
-	if not me then return end
+	if not state.is_hero_active or not entity or not mod then return end
 	local nm = Modifier.GetName(mod)
 	if not nm then return end
+	local is_field = K.FIELD_THINKER_MODS[nm]
+	if not is_field and nm ~= "modifier_arc_warden_spark_wraith_thinker" and nm ~= "modifier_item_hurricane_pike_range" and nm ~= "modifier_juggernaut_omnislash" and nm ~= "modifier_juggernaut_swift_slash" then return end
+	if not ui.enable:Get() then return end
+	local me = state.local_hero_ref or Heroes.GetLocal()
+	if not me or not Entity.IsEntity(me) then return end
 	local now = GameRules.GetGameTime()
 	local my_team = Entity.GetTeamNum(me)
 
-	if K.FIELD_THINKER_MODS[nm] then
+	if is_field then
 		local caster = Modifier.GetCaster(mod)
 		if (caster and Entity.GetTeamNum(caster) == my_team) or Entity.GetTeamNum(entity) == my_team then
 			local x, y, z = Entity.GetAbsOriginXYZ(entity)
@@ -21068,10 +21274,11 @@ function script.OnModifierDestroy(entity, mod)
 end
 
 function script.OnUnitAnimation(data)
-	if not state.is_hero_active or not ui.enable:Get() or not data or not data.unit then return end
+	if not state.is_hero_active or not data or not data.unit then return end
 	local u = data.unit
-	local me = Heroes.GetLocal()
+	local me = state.local_hero_ref or Heroes.GetLocal()
 	if u ~= me and u ~= state.clone_ref then return end
+	if not ui.enable:Get() then return end
 	local sname = tostring(data.sequenceName or ""):lower()
 	local is_atk = sname:find("attack", 1, true) ~= nil
 		or data.activity == Enum.GameActivity.ACT_DOTA_ATTACK
@@ -21091,10 +21298,11 @@ function script.OnUnitAnimation(data)
 end
 
 function script.OnUnitAnimationEnd(data)
-	if not state.is_hero_active or not ui.enable:Get() or not data or not data.unit then return end
+	if not state.is_hero_active or not data or not data.unit then return end
 	local u = data.unit
-	local me = Heroes.GetLocal()
+	local me = state.local_hero_ref or Heroes.GetLocal()
 	if u ~= me and u ~= state.clone_ref then return end
+	if not ui.enable:Get() then return end
 	local idx = Entity.GetIndex(u)
 	local a = state.atk[idx]
 	if a and not a.released then
@@ -21103,19 +21311,23 @@ function script.OnUnitAnimationEnd(data)
 end
 
 function script.OnProjectile(data)
-	if not state.is_hero_active or not ui.enable:Get() or not data or not data.isAttack or not data.source then return end
+	if not state.is_hero_active or not data or not data.isAttack or not data.source then return end
 	local u = data.source
-	local me = Heroes.GetLocal()
+	local me = state.local_hero_ref or Heroes.GetLocal()
 	if not me then return end
-	if u == me or u == state.clone_ref then
+	local cl = state.clone_ref
+	if u ~= me and u ~= cl then
+		if not cl or not H.is_clone_farm_active() then return end
+	end
+	if not ui.enable:Get() then return end
+	if u == me or u == cl then
 		local a = state.atk[Entity.GetIndex(u)]
 		if a then a.released = true end
 	end
-	local cl = state.clone_ref
 	if not (cl and Entity.IsNPC(cl) and Entity.IsAlive(cl)) then return end
 	if not H.is_clone_farm_active() then return end
 	local tgt = data.target
-	if tgt and Entity.IsAlive(tgt) and NPC.IsLaneCreep(tgt)
+	if tgt and Entity.IsAlive(tgt) and NPC.IsLaneCreep(tgt) and Entity.IsEntity(me)
 		and Entity.GetTeamNum(u) == Entity.GetTeamNum(me)
 		and Entity.GetTeamNum(tgt) ~= Entity.GetTeamNum(me)
 	then
@@ -21171,21 +21383,21 @@ function script.OnLinearProjectileDestroy(data)
 end
 
 function script.OnParticleCreate(data)
-	if not state.is_hero_active or not data or data.index == nil or not ui.enable:Get() then return end
-	if not (ui.farm_tp_spark and ui.farm_tp_spark:Get()) then return end
-	local nm = tostring(data.name or data.fullName or ""):lower()
-	if nm:find("teleport_end", 1, true) then
-		local me = Heroes.GetLocal()
-		local ent = data.entity or data.entityForModifiers
-		if me and ent and Entity.IsEntity(ent) and Entity.GetTeamNum(ent) ~= Entity.GetTeamNum(me) then
-			local now = GameRules.GetGameTime()
-			state.enemy_tps[data.index] = {
-				pos = H.get_pos(ent),
-				born = now,
-				expire = now + 3.1,
-				sparked = false,
-			}
-		end
+	if not state.is_hero_active or not data or data.index == nil then return end
+	local raw = (type(data.name) == "string" and data.name ~= "") and data.name or data.fullName
+	if type(raw) ~= "string" then return end
+	if not raw:find("teleport_end", 1, true) and not raw:find("Teleport_End", 1, true) then return end
+	if not ui.enable:Get() or not (ui.farm_tp_spark and ui.farm_tp_spark:Get()) then return end
+	local me = state.local_hero_ref or Heroes.GetLocal()
+	local ent = data.entity or data.entityForModifiers
+	if me and Entity.IsEntity(me) and ent and Entity.IsEntity(ent) and Entity.GetTeamNum(ent) ~= Entity.GetTeamNum(me) then
+		local now = GameRules.GetGameTime()
+		state.enemy_tps[data.index] = {
+			pos = H.get_pos(ent),
+			born = now,
+			expire = now + 3.1,
+			sparked = false,
+		}
 	end
 end
 

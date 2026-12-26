@@ -1,5 +1,19 @@
 # Changelog / История обновлений
 
+## v1.2.8
+
+### Русский
+- **Устранение микрофризов в рендере и UI:** кэширование валидных Panorama-панелей инвентаря (требуются все 6 слотов с обновлением границ `GetBounds()` без повторного обхода дерева и полным сбросом при смене матча), кэш виджетов `Menu.Find` в панели биндов с живым откликом на переключения и удаление `World.GetGroundZ` из циклов отрисовки и памяти рун.
+- **Снижена нагрузка в частых колбэках и автофарме:** добавлены ранние выходы до FFI-вызовов в `OnParticleCreate`, `OnModifierCreate`, `OnUnitAnimation` и `OnProjectile`, а макро-поиск нейтральных лагерей переведён на локальный `NPCs.InRadius` вместо полного обхода крипов карты.
+- **Переработан предикт Spark Wraith под радиус `375`:** убрано принудительное переупреждение, добавлены оптимальный задний запас (покрывает бег до `750-800` MS и прощает торможение/разворот), якорный трекинг прямой с защитой от дрожания модели, сжатие зигзага, изолированное смещение на коротких паузах каста (до `0.55с`, без утечки в `fog_vx/vy` и с мгновенным сбросом при Blink) и более широкий разнос пары герой/клон.
+- **Профилировщик пиков и проверки:** добавлен опциональный `[Arc Pro][PERF]` в `OnUpdate`/`OnDraw` (порог `30` мс при включённом логе решений, вывод через `H.dbg_push` и `Log.Write`). Офлайн-проверка пройдена (`4689` проверок Lua 5.4, `0` предупреждений статической проверки и `--against v1.2.7`, `702` RU/EN ключа, `64` top-level locals); живая проверка в матчах ещё требуется.
+
+### English
+- **Micro-freeze reduction in rendering and UI:** cached valid Panorama inventory panels (requiring all 6 slots with `GetBounds()` refresh without tree traversal and full reset between matches), cached resolved `Menu.Find` widgets in the keybinds panel while honoring live toggles, and removed `World.GetGroundZ` from draw loops and rune memory updates.
+- **Lower overhead in high-frequency callbacks and autofarm:** added early exits before FFI calls in `OnParticleCreate`, `OnModifierCreate`, `OnUnitAnimation`, and `OnProjectile`, and switched jungle camp macro scanning to local `NPCs.InRadius` instead of full-map creep scans.
+- **Reworked Spark Wraith prediction for its `375` radius:** removed forced over-leading, added optimal back-margin geometry (covering high-MS runs up to `750-800` MS while forgiving stops/turns), anchor-direction straight tracking tolerant of facing jitter, zigzag compression, isolated brief cast-pause bias (up to `0.55s`, zero `fog_vx/vy` leak, instant clear on Blink), and wider hero/clone stagger.
+- **Spike profiler and verification:** added an opt-in `[Arc Pro][PERF]` profiler for `OnUpdate`/`OnDraw` (`30` ms threshold when Combat Decisions logging is enabled, routed via `H.dbg_push` and `Log.Write`). Offline checks passed (`4689` Lua 5.4 checks, `0` static warnings including `--against v1.2.7`, `702` RU/EN keys, `64` top-level locals); live-match verification is still pending.
+
 ## v1.2.7
 
 ### Русский
