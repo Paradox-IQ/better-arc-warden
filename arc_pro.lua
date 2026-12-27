@@ -428,6 +428,8 @@ local localization = qLocalization.new({
 		arc_td_gear = "Summon permissions",
 		arc_td_field = "Double Field key",
 		arc_td_field_tip = "Allow the double field key to summon a clone.\nIf disabled and no clone is alive, the hero\ncan still place one field.",
+		arc_td_omni = "Summon for Omnislash",
+		arc_td_omni_tip = "If the hero's field is on cooldown or out of\nrange, let a new clone cover the hero.\nRequires Custom mode and Omnislash defense.\nAn available clone can help without a summon.",
 		arc_td_save = "Save key",
 		arc_td_save_tip = "Allow the Save hero key to summon a clone.\nAutomatic saves at low HP still need a clone\nthat is already alive.",
 		arc_td_repeat = "Summon When Ready",
@@ -537,7 +539,7 @@ local localization = qLocalization.new({
 		arc_dfield_overlap = "Overlap Radius",
 		arc_dfield_overlap_tip = "Higher values give your hero more room\nto stand inside both fields at once.\nAt 3, the shared strip is 6 units wide.",
 		arc_dfield_omnislash = "Defend Against Duel and Omnislash",
-		arc_dfield_omnislash_tip = "Responds to Duel or Omnislash with two fields\nif possible. Otherwise, a single field puts\nthe hero just inside the edge.\nWorks even with auto double field off.",
+		arc_dfield_omnislash_tip = "Tries both fields even with auto placement off.\nOne field goes sideways against Omnislash.\nEnable Stay in field to follow the edge.",
 		arc_dfield_stay = "Stay in field",
 		arc_dfield_stay_tip = "The hero tries to stay where both fields\noverlap. A nearby clone can fight freely.\nWith one field, both try to stay inside.",
 		arc_field_mode = "Single Field Placement",
@@ -1181,6 +1183,8 @@ local localization = qLocalization.new({
 		arc_td_gear = "Разрешения на призыв",
 		arc_td_field = "Клавиша двух куполов",
 		arc_td_field_tip = "Клавиша двух куполов может призвать клона.\nЕсли призыв выключен и клона нет, герой\nможет поставить один купол.",
+		arc_td_omni = "Призыв против Omnislash",
+		arc_td_omni_tip = "Если купол героя на перезарядке или не достаёт,\nпризвать клона для защиты. Нужен режим По правилам\nи защита от Omnislash. Живой клон поможет\nи без этой настройки.",
 		arc_td_save = "Клавиша спасения",
 		arc_td_save_tip = "Клавиша спасения героя может призвать клона.\nДля автоматического спасения при низком HP\nпо-прежнему нужен живой клон.",
 		arc_td_repeat = "Призывать по готовности",
@@ -1290,7 +1294,7 @@ local localization = qLocalization.new({
 		arc_dfield_overlap = "Радиус общей зоны",
 		arc_dfield_overlap_tip = "Чем больше значение, тем проще герою\nоставаться в обоих куполах сразу.\nПри значении 3 ширина общей зоны равна 6.",
 		arc_dfield_omnislash = "Защита от Duel и Omnislash",
-		arc_dfield_omnislash_tip = "При Duel или Omnislash герой и клон пробуют\nпоставить два купола. Если не вышло, герой\nставит один и остаётся у края. Работает,\nдаже если автоустановка двух куполов отключена.",
+		arc_dfield_omnislash_tip = "Приоритет у двух куполов даже без автоустановки.\nПротив Omnislash один купол ставится сбоку.\nЧтобы держаться у края, включите настройку\nОставаться в куполе.",
 		arc_dfield_stay = "Оставаться в куполе",
 		arc_dfield_stay_tip = "Герой старается держаться там, где купола\nпересекаются. Клон рядом может бить отдельно.\nЕсли купол один, оба стараются быть внутри.",
 		arc_field_mode = "Установка одного купола",
@@ -1827,27 +1831,38 @@ local K = {
 	SCRIPT_TITLE = "Better Arc Warden",
 	DB_KEY = "arc_pro",
 	FINGERPRINT_KEY = "arc_group_main",
-	VERSION = "v1.2.9",
+	VERSION = "v1.2.10",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Исправлены задержки клона после призыва и потеря цели при отпускании клавиши комбо: клон наследует цель активного комбо (по таймеру продолжения комбо) и сразу вступает в бой после появления.",
-			"Устранены конфликты комбо и автофарма: клон не улетает на ТП во время локальной драки, помогает спарком на дистанции при активном фарме, быстрее присоединяется к ближнему бою и не сбрасывает состояние переключателя фарма после комбо клона.",
-			"Улучшена обработка появления и кратковременного пропадания клона (защита от ложных сбросов ручного управления, переключения целей и повторных призывов), а поиск клона оптимизирован с учетом кэша и корректной проверки времени последнего применения ульты.",
-			"Улучшен предикт Spark Wraith при смене направления движения противника и расстановка двух Spark: второй спарк выносится вперед на точку прихода вместо наложения на первый с проверкой проходимости и защитой от дубликатов.",
-			"Унифицировано переключение автофарма с панели клона и по клавише, уточнены подсказки упреждения Spark Wraith на русском и английском языках.",
-			"Расширена диагностика появления клона и первого каста (spawn / spawn_cast в логе решений); пройдено 4876 офлайн-проверок (0 предупреждений), проверка в реальном матче еще требуется.",
+			"Переработана защита от Omnislash и Swift Slash: при недоступности двойного купола Арк ставит одиночный Magnetic Field перпендикулярно прыжкам Juggernaut и автоматически удерживается на его границе (при включенной опции Оставаться в куполе), временно блокируя лишние перемещения, Blink, Pike, Fallen Sky и Flicker.",
+			"Приоритет двойного купола сохранен: при наличии живого клона и готовности обоих куполов сначала ставится пара, а ручное управление мейном сохраняет приоритет.",
+			"Добавлена страховка куполом клона и новая опция Призыв против Omnislash в настройках призыва (по умолчанию выключена, работает в режиме По правилам): если свой купол героя на перезарядке или не достает, живой клон прикроет героя, либо скрипт опционально призовет клона для спасения.",
+			"Уточнено определение цели Omnislash/Swift Slash (по сетевым координатам и m_hTarget), обновлены RU/EN подсказки и добавлено логирование omni_field; пройдено 5139 офлайн-проверок (0 предупреждений), проверка в реальной игре еще требуется.",
 		},
 		en = {
-			"Fixed post-summon clone delays and target loss when releasing the hero combo key: the clone inherits the combo target (for the continue-combo duration) and engages immediately upon spawning.",
-			"Resolved combo vs. auto-farm conflicts: the clone skips farm TP during local fights, can assist with Spark at range while farming, joins nearby engagements more reliably, and no longer resets farm toggle state after exiting clone combo.",
-			"Improved clone spawn and brief disappearance handling (preventing false resets of manual pause, target switch, and duplicate summon attempts) and optimized clone lookup using cached refs and valid cooldown checks.",
-			"Improved Spark Wraith prediction after target direction changes and two-Spark placement: the second Spark spreads forward toward the arrival point instead of stacking on the first, with walkability and duplicate-prediction guards.",
-			"Unified auto-farm toggling between the hotkey and clone panel click, and refined Spark Wraith lead tooltips in English and Russian.",
-			"Expanded clone spawn and first-cast diagnostics (spawn / spawn_cast in Combat Decisions logging); 4876 offline checks passed (0 warnings), live-match verification is still pending.",
+			"Reworked Omnislash and Swift Slash defense: when double Field is unavailable, Arc places a single Magnetic Field perpendicular to Juggernaut's jumps and automatically holds the safe edge (when Stay in field is enabled), temporarily blocking extra movement, Blink, Pike, Fallen Sky, and Flicker.",
+			"Double Magnetic Field priority is preserved: when a clone is alive and both fields are ready, the pair still takes precedence, while manual main hero orders keep priority.",
+			"Added clone Magnetic Field backup and a new Summon for Omnislash switch in Summon permissions (off by default, requires Custom mode): when the hero's field is on cooldown or out of range, a living clone can cover the hero, or a new clone can optionally be summoned to save them.",
+			"Refined Omnislash/Swift Slash target detection (via net origin and m_hTarget), updated English/Russian tooltips, and added omni_field decision logging; 5139 offline checks passed (0 warnings), live-match verification is still pending.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.10",
+			ru = {
+				"Переработана защита от Omnislash и Swift Slash: при недоступности двойного купола Арк ставит одиночный Magnetic Field перпендикулярно прыжкам Juggernaut и автоматически удерживается на его границе (при включенной опции Оставаться в куполе), временно блокируя лишние перемещения, Blink, Pike, Fallen Sky и Flicker.",
+				"Приоритет двойного купола сохранен: при наличии живого клона и готовности обоих куполов сначала ставится пара, а ручное управление мейном сохраняет приоритет.",
+				"Добавлена страховка куполом клона и новая опция Призыв против Omnislash в настройках призыва (по умолчанию выключена, работает в режиме По правилам): если свой купол героя на перезарядке или не достает, живой клон прикроет героя, либо скрипт опционально призовет клона для спасения.",
+				"Уточнено определение цели Omnislash/Swift Slash (по сетевым координатам и m_hTarget), обновлены RU/EN подсказки и добавлено логирование omni_field; пройдено 5139 офлайн-проверок (0 предупреждений), проверка в реальной игре еще требуется.",
+			},
+			en = {
+				"Reworked Omnislash and Swift Slash defense: when double Field is unavailable, Arc places a single Magnetic Field perpendicular to Juggernaut's jumps and automatically holds the safe edge (when Stay in field is enabled), temporarily blocking extra movement, Blink, Pike, Fallen Sky, and Flicker.",
+				"Double Magnetic Field priority is preserved: when a clone is alive and both fields are ready, the pair still takes precedence, while manual main hero orders keep priority.",
+				"Added clone Magnetic Field backup and a new Summon for Omnislash switch in Summon permissions (off by default, requires Custom mode): when the hero's field is on cooldown or out of range, a living clone can cover the hero, or a new clone can optionally be summoned to save them.",
+				"Refined Omnislash/Swift Slash target detection (via net origin and m_hTarget), updated English/Russian tooltips, and added omni_field decision logging; 5139 offline checks passed (0 warnings), live-match verification is still pending.",
+			},
+		},
 		{
 			ver = "v1.2.9",
 			ru = {
@@ -3018,6 +3033,8 @@ do
 	ui.td_field = g_td:Switch("arc_td_field", true)
 	ui.td_field:ToolTip("arc_td_field_tip")
 	if type(ui.td_field.Image) == "function" then ui.td_field:Image("panorama/images/spellicons/arc_warden_magnetic_field_png.vtex_c") end
+	ui.td_omni = g_td:Switch("arc_td_omni", false)
+	ui.td_omni:ToolTip("arc_td_omni_tip")
 	ui.td_save = g_td:Switch("arc_td_save", true, "\u{f0fa}")
 	ui.td_save:ToolTip("arc_td_save_tip")
 	local restore_layout = (type(db) == "table" or type(db) == "userdata")
@@ -4121,6 +4138,7 @@ local function refresh_disabled()
 	local toggle = ui.clone_key_mode:Get() == 1
 	ui.td_policy:Disabled(not on)
 	ui.td_field:Disabled(not can_spawn)
+	ui.td_omni:Disabled(not (on and ui.td_policy:Get() == 0 and ui.dfield_omnislash:Get()))
 	ui.td_save:Disabled(not can_spawn)
 	ui.clone_spawn_for_combo:Disabled(not can_spawn)
 	ui.td_repeat:Visible(toggle and ui.clone_spawn_for_combo:Get())
@@ -5250,6 +5268,7 @@ function H.reset_match_state()
 	state.rune_alert_cache = nil
 	state.push = nil
 	state.omni = {}
+	state.slash_present, state.slash_lock = false, nil
 	state.enemy_tps = {}
 	state.last_user_input_at = -99
 	state.ks_cast_until, state.ks_cast_owner = 0, nil
@@ -6629,6 +6648,7 @@ function H.cfg_schema()
 		{ k = "csc", w = "clone_spawn_for_combo", t = "b", def = true },
 		{ k = "tdp", w = "td_policy", t = "i", def = 0, min = 0, max = 2 },
 		{ k = "tdf", w = "td_field", t = "b", def = true },
+		{ k = "tdom", w = "td_omni", t = "b", def = false },
 		{ k = "tds", w = "td_save", t = "b", def = true },
 		{ k = "tdr", w = "td_repeat", t = "b", def = false },
 		{ k = "tdv", w = "td_verified", t = "b", def = false },
@@ -7483,6 +7503,7 @@ function H.update_enemies(me, now)
 	local heroes = Heroes.GetAll()
 	local elist = state.enemy_list
 	local n_out = 0
+	state.slash_present = false
 	local seen = state.enemy_seen
 	if not seen then
 		seen = {}
@@ -7833,6 +7854,7 @@ function H.update_enemies(me, now)
 			and (NPC.HasModifier(h, "modifier_juggernaut_omnislash")
 				or NPC.HasModifier(h, "modifier_juggernaut_omnislash_invulnerability")
 				or NPC.HasModifier(h, "modifier_juggernaut_swift_slash"))
+		if e.is_omnislash then state.slash_present = true end
 		e.is_duel = roster.has_lc and NPC.HasModifier(h, "modifier_legion_commander_duel") or false
 		e.has_flux = NPC.HasModifier(h, "modifier_arc_warden_flux")
 		e.has_eblade = NPC.HasModifier(h, "modifier_item_ethereal_blade_ethereal")
@@ -8544,6 +8566,7 @@ function H.td_allowed(tag, now)
 			or (state.td_window ~= nil and now <= state.td_window))
 	end
 	if tag == "ult_df" then return ui.td_field:Get() end
+	if tag == "ult_omni" then return mode == 0 and ui.td_omni and ui.td_omni:Get() and ui.dfield_omnislash:Get() end
 	if tag == "ult_save" then return ui.td_save:Get() end
 	if tag == "ult_push" then return ui.escape_use_ult:Get() end
 	if tag == "blk_ult" or tag == "blk_roll" then return mode == 0 and ui.ai_use_ult:Get() end
@@ -8596,6 +8619,7 @@ end
 
 function H.move_unit(u, pos, now, force, min_int, use_minimap, min_dist)
 	if not u or not pos then return false end
+	if state.slash_lock and state.slash_lock[u] then return false end
 	local upos = H.get_pos(u)
 	if upos and (not force) and H.dist2d_xy(upos.x, upos.y, pos.x, pos.y) < (min_dist or 28) then
 		return false
@@ -8648,6 +8672,7 @@ function H.attack_unit(u, target, now, force)
 	local tpos = H.get_pos(target)
 	local dist = (upos and tpos) and H.dist2d(upos, tpos) or 0
 	local atk_r = H.attack_range(u)
+	if state.slash_lock and state.slash_lock[u] and (not tpos or dist > atk_r) then return false end
 	local same_t = (s.last_atk_idx == tidx)
 	local resumed = (s.last_cast_at or 0) > (s.atk_cast_at or 0)
 	if (not force) and same_t and not resumed then
@@ -9530,6 +9555,7 @@ function H.bubble_stay_pos(u, target_pos, atk_r, now, is_clone, force_stay, e)
 	local r = best_f.r or 300
 	local safe_r = math.max(30, r - (ui.field_edge_margin and ui.field_edge_margin:Get() or 22))
 
+	if omni and omni.is_omnislash then return nil, true, false end
 	if omni then
 		local dx, dy = best_f.x - omni.x, best_f.y - omni.y
 		local dl = math.max(1, math.sqrt(dx * dx + dy * dy))
@@ -9603,19 +9629,38 @@ function H.count_enemies_near(x, y, rad, include_summons, skip_dummy)
 	return n
 end
 
+function H.slash_origin(unit)
+	return (Entity.GetNetOrigin and Entity.GetNetOrigin(unit)) or H.get_pos(unit)
+end
+
+function H.slash_source(u, enemy, now)
+	if not enemy or not Entity.IsNPC(enemy) or not Entity.IsAlive(enemy) or Entity.IsDormant(enemy) then return nil end
+	local p, j = H.slash_origin(u), H.slash_origin(enemy)
+	if not p or not j or H.dist2d(p, j) > 150 then return nil end
+	local mod = NPC.GetModifier(enemy, "modifier_juggernaut_omnislash")
+		or NPC.GetModifier(enemy, "modifier_juggernaut_swift_slash")
+	local handle = mod and type(Modifier.GetField) == "function" and Modifier.GetField(mod, "m_hTarget")
+	if not mod then mod = NPC.GetModifier(enemy, "modifier_juggernaut_omnislash_invulnerability") end
+	if not mod then return nil end
+	if type(handle) == "userdata" and handle ~= u then return nil end
+	if type(handle) == "number" and handle > 0 and handle % 1 == 0 then
+		local id = handle & 0x3FFF
+		if id ~= 0 and id ~= 0x3FFF and id ~= Entity.GetIndex(u) then return nil end
+	end
+	local expiry = Modifier.GetDieTime(mod)
+	if expiry and expiry > 0 and expiry <= now then return nil end
+	return { ent = enemy, x = j.x, y = j.y, is_omnislash = true, expire = expiry }
+end
+
 function H.has_omnislash_or_duel(u)
 	if not u then return nil end
 	local upos = H.get_pos(u)
 	if not upos then return nil end
 	local now = GameRules.GetGameTime()
 	for k, rec in pairs(state.omni) do
-		if rec and now < (rec.expire or 0) and rec.jugg and Entity.IsNPC(rec.jugg) and Entity.IsAlive(rec.jugg) then
-			if rec.target == u then
-				local jp = H.get_pos(rec.jugg)
-				if jp then
-					return { ent = rec.jugg, x = jp.x, y = jp.y, z = jp.z }
-				end
-			end
+		if now < rec.expire and rec.jugg and Entity.IsNPC(rec.jugg) and Entity.IsAlive(rec.jugg) then
+			local threat = H.slash_source(u, rec.jugg, now)
+			if threat then return threat end
 		else
 			state.omni[k] = nil
 		end
@@ -9623,13 +9668,151 @@ function H.has_omnislash_or_duel(u)
 	local elist = state.enemy_list
 	for i = 1, #elist do
 		local e = elist[i]
-		if (e.is_omnislash and H.dist2d_xy(upos.x, upos.y, e.x, e.y) <= 460)
-			or (e.is_duel and H.dist2d_xy(upos.x, upos.y, e.x, e.y) <= 320 and NPC.HasModifier(u, "modifier_legion_commander_duel"))
-		then
+		if e.is_omnislash and not state.omni[e.idx] then
+			local threat = H.slash_source(u, e.ent, now)
+			if threat then return threat end
+		end
+		if e.is_duel and H.dist2d_xy(upos.x, upos.y, e.x, e.y) <= 320 and NPC.HasModifier(u, "modifier_legion_commander_duel") then
 			return e
 		end
 	end
 	return nil
+end
+
+function H.slash_center(caster, pos, enemy, offset, reach, walking)
+	local dx, dy = enemy.x - pos.x, enemy.y - pos.y
+	local len = math.sqrt(dx * dx + dy * dy)
+	local from = H.slash_origin(caster)
+	if not from or len < 1 or offset <= 0 then return nil end
+	local best, cost
+	for side = -1, 1, 2 do
+		local step = side * offset / len
+		local x, y = pos.x - dy * step, pos.y + dx * step
+		local dist = H.dist2d_xy(from.x, from.y, x, y)
+		if dist <= reach and (not walking or H.is_walkable(x, y)) then
+			local center = H.ground_pos(x, y)
+			local turn = NPC.GetTimeToFacePosition(caster, center) or 0
+			local score = turn + dist * 0.00005
+			if not cost or score < cost then best, cost = center, score end
+		end
+	end
+	return best
+end
+
+function H.slash_edge(pos, enemy, fields)
+	local best, travel
+	for i = 1, #fields do
+		local f = fields[i]
+		local radius = f.r or 300
+		local near = H.dist2d(pos, f)
+		if near <= radius + 100 and radius > 2 then
+			local outer = H.dist2d(enemy, f)
+			local mirror = H.dist2d_xy(2 * pos.x - enemy.x, 2 * pos.y - enemy.y, f.x, f.y)
+			if near < radius and outer > radius and mirror > radius then return nil, true end
+			local rim = radius - 1
+			local function consider(angle)
+				local x, y = f.x + rim * math.cos(angle), f.y + rim * math.sin(angle)
+				local d = H.dist2d_xy(pos.x, pos.y, x, y)
+				if d <= radius + 2 and (not travel or d < travel) and H.is_walkable(x, y) then
+					best, travel = H.ground_pos(x, y), d
+				end
+			end
+			if outer > radius then
+				local axis = math.atan(enemy.y - f.y, enemy.x - f.x)
+				local angle = math.acos(rim / outer)
+				consider(axis + angle)
+				consider(axis - angle)
+			end
+			if not travel and near > 1 then
+				consider(math.atan(pos.y - f.y, pos.x - f.x))
+			elseif not travel then
+				local axis = math.atan(enemy.y - f.y, enemy.x - f.x)
+				consider(axis + math.pi * 0.5)
+				consider(axis - math.pi * 0.5)
+			end
+		end
+	end
+	if not travel then return nil, false end
+	if travel <= 0.75 then return nil, true end
+	return best, true
+end
+
+function H.cover_slash(u, clone, pos, enemy, now)
+	local w = "arc_warden_magnetic_field"
+	local function place(caster)
+		local ab = NPC.GetAbility(caster, w)
+		if not ab or not H.combat_ui(caster).abilities_main:Get(w) then return false, false end
+		local reach = H.ability_range(caster, ab, 900)
+		local offset = H.ability_sv(ab, "radius", 300) + H.unit_aoe_bonus(caster) - 1
+		if not H.is_ability_ready(caster, ab, now) then
+			return false, (Ability.GetCooldown(ab) or 0) > 0
+		end
+		local center = H.slash_center(caster, pos, enemy, offset, reach, false)
+		if not center then return false, reach < offset end
+		if H.cast_pos(caster, ab, center, now, "field_def", nil) then
+			state.combat.dfield.first_sent_at = now
+			H.order_slot(u).slash_wait = now + H.impact_time(caster, ab, w, center) + 0.18
+			if caster == state.clone_ref then state.clone_handled_tick = state.last_sim_tick or -1 end
+			H.trace_decision(caster, "omni_field", enemy.ent, "ORDER", string.format("center=%.0f,%.0f", center.x, center.y), now)
+			return true
+		end
+		return false, false
+	end
+	local sent, backup = place(u)
+	if sent or not backup or u == state.clone_ref then return sent end
+	if clone then
+		if now < (state.clone_manual_until or 0) then return false end
+		return place(clone)
+	end
+	if not H.td_allowed("ult_omni", now) or not H.combat_ui(nil, true).abilities_main:Get(w) then return false end
+	local ult = NPC.GetAbility(u, "arc_warden_tempest_double")
+	if not H.is_ability_ready(u, ult, now) then return false end
+	local range = H.ability_range(u, ult, 0)
+	local point = H.slash_center(u, pos, enemy, math.min(380, range - 12), range, true)
+	if not point then return false end
+	local eta = H.impact_time(u, ult, "arc_warden_tempest_double", point) + 0.45
+	if enemy.expire and enemy.expire > 0 and enemy.expire - now <= eta then return false end
+	local own_field = NPC.GetAbility(u, w)
+	local cd = own_field and Ability.GetCooldown(own_field) or 0
+	if cd > 0 and cd <= eta then return false end
+	return H.send_td(u, ult, point, now, "ult_omni", enemy.ent, "field_backup")
+end
+
+function H.defend_slash(u, clone, enemy, now)
+	local is_clone = u == state.clone_ref
+	if is_clone and now < (state.clone_manual_until or 0) then return end
+	local pos = H.slash_origin(u)
+	if not pos or H.dist2d(pos, enemy) < 1 then return end
+	local fields = H.active_fields_list(now, 0.04)
+	local lens = H.find_double_lens(fields, pos.x, pos.y)
+	local paired = lens and H.dist2d_xy(pos.x, pos.y, lens.mx, lens.my) <= 340
+	local slot = H.order_slot(u)
+	local waiting = now < (slot.slash_wait or 0) or (not is_clone and now - (state.combat.dfield.pair_sent_at or -999) < 0.65)
+	local goal, covered
+	if paired then
+		goal, covered = H.bubble_stay_pos(u, nil, H.attack_range(u), now, is_clone, true)
+	else
+		goal, covered = H.slash_edge(pos, enemy, fields)
+	end
+	if covered then
+		slot.slash_wait = nil
+	elseif not waiting and not paired then
+		waiting = H.cover_slash(u, clone, pos, enemy, now)
+	end
+	if not (covered or waiting) or not ui.dfield_stay:Get() then return end
+	if not is_clone and now - (state.last_user_main_at or -99) < 0.25 then return end
+	if covered and not NPC.HasState(u, Enum.ModifierState.MODIFIER_STATE_ROOTED) then
+		if goal then
+			if H.move_unit(u, goal, now, false, 0.085, nil, 0.25) then slot.slash_moving = now end
+		elseif (NPC.IsRunning(u) or now - (slot.slash_moving or -99) < 0.2) and now >= (slot.slash_hold or 0) then
+			if H.hold_unit(u, now) then
+				slot.slash_moving, slot.slash_hold = nil, now + 0.12
+			end
+		end
+	end
+	state.slash_lock = state.slash_lock or {}
+	state.slash_lock[u] = true
+	if is_clone then state.clone_handled_tick = state.last_sim_tick or -1 end
 end
 
 function H.field_offsets(r1, r2)
@@ -9788,7 +9971,7 @@ function H.needs_auto_double_field(me, clone, fields, now, target)
 	return close_danger >= min_e, detail
 end
 
-function H.tick_double_field(me, clone, in_combo, now, target)
+function H.tick_double_field(me, clone, in_combo, now, target, main_slash)
 	local df = state.combat.dfield
 	local trace = ui.trace and ui.trace:Get()
 	local function report(result, reason)
@@ -9865,6 +10048,7 @@ function H.tick_double_field(me, clone, in_combo, now, target)
 				local sp = wx and H.ground_pos(wx, wy) or mpos
 				if H.send_td(me, ult, sp, now, "ult_df", nil) then return true end
 			end
+			if main_slash then return true end
 			local w_me = NPC.GetAbility(me, "arc_warden_magnetic_field")
 			if H.is_ability_ready(me, w_me) and H.can_order(me, now, false) then
 				local r = H.ability_sv(w_me, "radius", 300) + H.unit_aoe_bonus(me)
@@ -10066,6 +10250,7 @@ function H.try_single_field(u, partner, e, now)
 	local atk_r = H.attack_range(u)
 
 	local omni = (ui.dfield_omnislash and ui.dfield_omnislash:Get()) and H.has_omnislash_or_duel(u) or nil
+	if omni and omni.is_omnislash then return false end
 	if omni then
 		local dx, dy = upos.x - omni.x, upos.y - omni.y
 		local dl = math.max(1, math.sqrt(dx * dx + dy * dy))
@@ -10640,6 +10825,7 @@ function H.has_close_phys_threat(upos, melee_rad, ranged_rad)
 end
 
 function H.try_fallen_sky_combat(u, e, now, dist, is_clone)
+	if state.slash_lock and state.slash_lock[u] then return false end
 	local rules = H.combat_ui(u, is_clone)
 	if not (rules.use_neutrals and rules.use_neutrals:Get()) or not e or not e.ent then return false end
 	local upos = H.get_pos(u)
@@ -10715,7 +10901,8 @@ function H.try_neutral_save(u, e, now, hp_pct, debuffed)
 			end
 		end
 	end
-	if (not rooted) and (omni or (near >= 1 and (not H.unit_has_field_buff(u)) and (silenced or disarmed or hp_pct <= 0.35))) then
+	if not (state.slash_lock and state.slash_lock[u]) and not rooted
+		and (omni or (near >= 1 and (not H.unit_has_field_buff(u)) and (silenced or disarmed or hp_pct <= 0.35))) then
 		it = NPC.GetItem(u, "item_flicker", true)
 		if H.is_item_ready(u, it, now) and H.cast_no_target(u, it, now, "n_save", nil) then
 			return true
@@ -11241,6 +11428,7 @@ function H.try_linken_break(u, e, now)
 end
 
 function H.try_blink_gapclose(u, e, now, is_clone, partner)
+	if state.slash_lock and state.slash_lock[u] then return false end
 	local rules = H.combat_ui(u, is_clone)
 	if not rules.use_items:Get("item_blink") then return false end
 	local bmode = rules.blink_mode and rules.blink_mode:Get() or 0
@@ -11355,6 +11543,7 @@ function H.is_landing_safe(u, x, y, ignore_ent)
 end
 
 function H.try_pike_combat(u, e, now)
+	if state.slash_lock and state.slash_lock[u] then return false end
 	local rules = H.combat_ui(u)
 	if not rules.use_items:Get("item_hurricane_pike") then return false end
 	if now < (state.combat.dfield.protect_until or 0) then return false end
@@ -13285,6 +13474,7 @@ function H.switch_clone_target(me, clone, pos, now, pressed)
 end
 
 function H.tick_combo(me, clone, now)
+	state.slash_lock = nil
 	state.clone_in_main_combo = false
 	state.manta_free = false
 	state.visual_target, state.visual_main, state.visual_clone, state.visual_clone_key = nil, false, false, false
@@ -13325,7 +13515,24 @@ function H.tick_combo(me, clone, now)
 	local picked = main_down and main_alive and ref_pos and clone and ui.dfield_auto and ui.dfield_auto:Get()
 		and ui.dfield_trigger and ui.dfield_trigger:Get() == 1
 	if picked then chosen = H.pick_target(me, ref_pos, state.combat.target, now, false) end
-	if H.tick_double_field(me, clone, main_down or cap_active, now, chosen) then
+	local main_slash, clone_slash
+	if not captured and ui.dfield_omnislash and ui.dfield_omnislash:Get()
+		and (state.slash_present or (state.omni and next(state.omni))) then
+		local main_threat = main_alive and H.has_omnislash_or_duel(me)
+		if main_threat and main_threat.is_omnislash then main_slash = main_threat end
+		local clone_threat = clone and H.has_omnislash_or_duel(clone)
+		if clone_threat and clone_threat.is_omnislash then clone_slash = clone_threat end
+		if main_slash and clone_slash and main_slash.ent == clone_slash.ent then
+			if H.dist2d(cpos_now, clone_slash) < H.dist2d(mpos, main_slash) then main_slash = nil else clone_slash = nil end
+		end
+	end
+	local use_pair = main_down or cap_active or (main_slash ~= nil and clone ~= nil)
+	local manual_field = H.tick_double_field(me, clone, use_pair, now, chosen, main_slash)
+	if main_slash and not (manual_field and state.td_pending_until and now < state.td_pending_until) then
+		H.defend_slash(me, clone, main_slash, now)
+	end
+	if clone_slash then H.defend_slash(clone, nil, clone_slash, now) end
+	if manual_field then
 		state.bg_mode = false
 		return true
 	end
@@ -17658,7 +17865,8 @@ function H.tick_background(me, clone, in_combo, now)
 	end
 	if ui.dfield_omnislash and ui.dfield_omnislash:Get() then
 		state.bg_mode = false
-		if Entity.IsAlive(me) and H.has_omnislash_or_duel(me) then
+		local main_threat = Entity.IsAlive(me) and H.has_omnislash_or_duel(me)
+		if main_threat and not main_threat.is_omnislash then
 			if clone then
 				H.tick_double_field(me, clone, true, now)
 			end
@@ -17679,7 +17887,8 @@ function H.tick_background(me, clone, in_combo, now)
 				H.try_single_field(me, clone, nil, now)
 			end
 		end
-		if clone and now >= (state.clone_manual_until or 0) and state.clone_handled_tick ~= tick and H.has_omnislash_or_duel(clone) then
+		local clone_threat = clone and now >= (state.clone_manual_until or 0) and state.clone_handled_tick ~= tick and H.has_omnislash_or_duel(clone)
+		if clone_threat and not clone_threat.is_omnislash then
 			H.try_single_field(clone, me, nil, now)
 		end
 	end
@@ -21335,27 +21544,11 @@ function script.OnModifierCreate(entity, mod)
 		end
 	elseif nm == "modifier_juggernaut_omnislash" or nm == "modifier_juggernaut_swift_slash" then
 		if Entity.GetTeamNum(entity) ~= my_team then
-			local tgt = nil
-			if Modifier and type(Modifier.GetField) == "function" then
-				local fh = Modifier.GetField(mod, "m_hTarget")
-				if fh and type(fh) == "userdata" then
-					tgt = fh
-				elseif type(fh) == "number" and fh > 0 then
-					local want_idx = fh & 0x3FFF
-					local all_h = Heroes.GetAll()
-					for hi = 1, #all_h do
-						local hh = all_h[hi]
-						if hh and Entity.GetIndex(hh) == want_idx then
-							tgt = hh
-							break
-						end
-					end
-				end
-			end
+			local expiry = Modifier.GetDieTime(mod)
+			state.slash_present = true
 			state.omni[Entity.GetIndex(entity)] = {
 				jugg = entity,
-				target = tgt,
-				expire = Modifier.GetDieTime(mod) or (now + 4.5),
+				expire = (expiry and expiry > now) and expiry or (now + 4.5),
 			}
 		end
 	end

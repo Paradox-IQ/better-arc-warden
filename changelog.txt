@@ -1,3 +1,14 @@
+[v1.2.10]
+ru:
+- Переработана защита от Omnislash и Swift Slash: при недоступности двойного купола Арк ставит одиночный Magnetic Field перпендикулярно прыжкам Juggernaut и автоматически удерживается на его границе (при включенной опции Оставаться в куполе), временно блокируя лишние перемещения, Blink, Pike, Fallen Sky и Flicker.
+- Приоритет двойного купола сохранен: при наличии живого клона и готовности обоих куполов сначала ставится пара, а ручное управление мейном сохраняет приоритет.
+- Добавлена страховка куполом клона и новая опция Призыв против Omnislash в настройках призыва (по умолчанию выключена, работает в режиме По правилам): если свой купол героя на перезарядке или не достает, живой клон прикроет героя, либо скрипт опционально призовет клона для спасения.
+- Уточнено определение цели Omnislash/Swift Slash (по сетевым координатам и m_hTarget), обновлены RU/EN подсказки и добавлено логирование omni_field; пройдено 5139 офлайн-проверок (0 предупреждений), проверка в реальной игре еще требуется.
+en:
+- Reworked Omnislash and Swift Slash defense: when double Field is unavailable, Arc places a single Magnetic Field perpendicular to Juggernaut's jumps and automatically holds the safe edge (when Stay in field is enabled), temporarily blocking extra movement, Blink, Pike, Fallen Sky, and Flicker.
+- Double Magnetic Field priority is preserved: when a clone is alive and both fields are ready, the pair still takes precedence, while manual main hero orders keep priority.
+- Added clone Magnetic Field backup and a new Summon for Omnislash switch in Summon permissions (off by default, requires Custom mode): when the hero's field is on cooldown or out of range, a living clone can cover the hero, or a new clone can optionally be summoned to save them.
+- Refined Omnislash/Swift Slash target detection (via net origin and m_hTarget), updated English/Russian tooltips, and added omni_field decision logging; 5139 offline checks passed (0 warnings), live-match verification is still pending.
 [v1.2.9]
 ru:
 - Исправлены задержки клона после призыва и потеря цели при отпускании клавиши комбо: клон наследует цель активного комбо (по таймеру продолжения комбо) и сразу вступает в бой после появления.

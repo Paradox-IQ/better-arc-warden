@@ -4,12 +4,12 @@
 
 ---
 
-> **v1.2.9 Status:** this script is in active development and may contain bugs. Offline checks passed (`4876` Lua 5.4 checks, `0` warnings); live-match verification of the latest changes is still pending. If you hit weird behavior, please share a clip along with `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
+> **v1.2.10 Status:** this script is in active development and may contain bugs. Offline checks passed (`5139` Lua 5.4 checks, `0` warnings); live-match verification of the latest changes is still pending. If you hit weird behavior, please share a clip along with `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 > **Config Rollback Warning:** new `AWP2` codes include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - keep your old profile codes saved if you may need to roll back.
 
 ## Quick Start
 
-1. Download [Better Arc Warden v1.2.9](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) and place it into Umbrella's `scripts` folder.
+1. Download [Better Arc Warden v1.2.10](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) and place it into Umbrella's `scripts` folder.
 2. **Disable Umbrella's built-in Arc Warden script** so order issuers do not conflict.
 3. Open menu: `Heroes -> Arc Pro`.
 4. Bind your hotkeys on the **Hero** and **Clone** tabs (Main+Clone combo, standalone Clone combo, Auto-Farm, Double Field, Escape Push, Save).
@@ -38,7 +38,7 @@
 - **Double Magnetic Field (Hero tab):** **In hero combo** and **When to cast** offer two modes:
   - **Immediate** - tries to drop two Fields on a visible enemy hero within 1100 when both bodies have Magnetic Field enabled and ready, a valid point, and order availability.
   - **On threat** - evaluates enemy roster, distance and damage; `v1.2.3` improves threat evaluation for multiple simultaneous melee attackers (including Meepo clones) by factoring combined physical damage while keeping minimum enemy count settings.
-  - The manual Double Field hotkey and Duel / Omnislash defense keep separate rules.
+  - The manual Double Field hotkey keeps separate rules. Omnislash and Swift Slash defense (v1.2.10) preserves double Field priority, and when a pair is unavailable it places a single Field perpendicular to Juggernaut's jumps and holds the safe edge (when **Stay in field** is enabled, temporarily blocking extra movement, Blink, Pike, Fallen Sky, and Flicker); if the hero's field is on cooldown or out of range, a living clone can back up with its field, or **Summon for Omnislash** can optionally summon a clone (off by default, requires **Custom** mode). Duel defense remains separate.
 - **Speed profiles & built-in presets:** `Standard` and `Rage` use **Immediate** double Field (`Rage` also sets clone target priorities), while `Legit` uses **On threat** and disables clone auto-fight. Changing the tempo selector alone does not load a preset.
 - **Keybind editing:** all six Arc Pro hotkeys remain editable after switching heroes or returning to the main menu (Binds Island still displays them only on Arc Warden).
 - **Smart Spark Wraith & physical attack priority (v1.2.9):** interception tuned for the `375` radius without forced over-leading, using optimal back-margin geometry (covering runs up to `750-800` MS while forgiving stops/turns), anchor-direction straight tracking tolerant of facing jitter, zigzag compression, isolated brief cast-pause bias (up to `0.55s`, zero `fog_vx/vy` leak, instant clear on Blink), improved prediction after direction changes and two-Spark placement (second Spark spreads forward toward the arrival point with walkability and `duplicate_prediction` guards), wider hero/clone stagger, fog-stale/uncertain guards, remaining root and caster turn-time factors, capped creep-avoidance offset (other enemy heroes are no longer treated as creeps), edge-of-cast-range firing, anti-strafe, slow-extend casts, refined English/Russian lead tooltips, and `spark_check` hit/miss logging. Close-range logic factors attack speed, physical damage, armor, evasion, and Spark activation delay; both units prefer right-click finishing when faster and avoid interrupting an attack windup for Spark. At zero level/minute thresholds, close-range physical DPS is evaluated additionally; spell casting stays enabled vs Ethereal/Ghost and while disarmed. Inside Viper's Nethertoxin, with safe HP margin, hero and clone can finish an in-range lethal target or hold combo instead of walking out immediately.

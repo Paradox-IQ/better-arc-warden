@@ -4,7 +4,7 @@ Better Arc Warden (Patch 7.42) for Umbrella Dota 2: 4-tab menu with fully indepe
 
 Better Arc Warden (Патч 7.42) для Umbrella (Dota 2): меню на 4 вкладки с полностью раздельными настройками Героя и Клона, гибридный Автофарм и Сплитпуш по TTL, Телохранитель, Авто-притяжка рун, анимированная панель клона с темой Umbrella и встроенное автообновление.
 
-Latest Version: **v1.2.9** (`958518` bytes, SHA-256 `EE0ED05F082655752DF129F364DD0EBD7D7B887E35CE1001D9455699DA7335DB`)
+Latest Version: **v1.2.10** (`969829` bytes, SHA-256 `A7BCF2970085C43D3CC20409FA06A84C34CAF4557611CA774E7BFDC146164FA3`)
 
 ---
 
@@ -12,7 +12,7 @@ Latest Version: **v1.2.9** (`958518` bytes, SHA-256 `EE0ED05F082655752DF129F364D
 
 | Resource | Link |
 | --- | --- |
-| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.9](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
+| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.10](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
 | **Raw Mirror / Зеркало (Raw)** | [GitHub Raw](https://raw.githubusercontent.com/Paradox-IQ/better-arc-warden/main/arc_pro.lua) |
 | **Feature Guide / Описание функций** | [Русский](FEATURES.md) \| [English](FEATURES_EN.md) |
 | **Changelog / История обновлений** | [CHANGELOG.md](CHANGELOG.md) |
@@ -31,7 +31,7 @@ Latest Version: **v1.2.9** (`958518` bytes, SHA-256 `EE0ED05F082655752DF129F364D
 > - **RU:** Новые коды `AWP2` в `v1.2.0` включают все 8 списков (в том числе 3 отдельных списка клона). Релиз `v1.1.1` их не прочитает - **сохраните старые коды профилей на случай отката**.
 > - **EN:** New `AWP2` codes in `v1.2.0` include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - **save your old profile codes before upgrading if you may need to roll back**.
 
-> **Beta / Публичный тест (v1.2.9):**
+> **Beta / Публичный тест (v1.2.10):**
 > - **RU:** Скрипт всё ещё активно развивается - баги и странное поведение могут встречаться. Пожалуйста, сообщайте о любых проблемах в тему с клипом и логом (`debug.log` после выхода из Dota 2 или лог подробного режима из меню).
 > - **EN:** The script is still in active development - bugs and quirks may appear. Please report any issues with a clip and your `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 
@@ -48,7 +48,23 @@ Latest Version: **v1.2.9** (`958518` bytes, SHA-256 `EE0ED05F082655752DF129F364D
 
 ---
 
-## What's New in v1.2.9 / Что нового в v1.2.9
+## What's New in v1.2.10 / Что нового в v1.2.10
+
+### Русский
+- **Защита от Omnislash и Swift Slash:** при недоступности двойного купола Арк ставит одиночный Magnetic Field перпендикулярно прыжкам Juggernaut и автоматически удерживается на его границе (при включённой опции **Оставаться в куполе**), временно блокируя лишние перемещения, Blink, Pike, Fallen Sky и Flicker.
+- **Приоритет двойного купола:** при живом клоне и готовности обоих куполов пара по-прежнему ставится первой; ручные команды мейну важнее.
+- **Страховка клоном и опциональный призыв:** добавлена помощь куполом клона и новая опция **Призыв против Omnislash** (выключена по умолчанию, режим **По правилам**).
+- **Точность и диагностика:** определение цели по `GetNetOrigin` и `m_hTarget`, обновлённые RU/EN подсказки и лог `omni_field` (`5139` проверок, `0` предупреждений, `704` ключа; в реальной игре пока не проверено).
+
+### English
+- **Omnislash & Swift Slash Defense:** when double Field is unavailable, Arc places a single Magnetic Field perpendicular to Juggernaut's jumps and automatically holds the safe edge (with **Stay in field** enabled), temporarily blocking extra movement, Blink, Pike, Fallen Sky, and Flicker.
+- **Double Field Priority:** with a living clone and both fields ready, the pair still takes precedence; manual main hero orders keep priority.
+- **Clone Backup & Optional Summon:** added clone field backup and a new **Summon for Omnislash** toggle (off by default, requires **Custom** mode).
+- **Detection & Diagnostics:** target detection via `GetNetOrigin` and `m_hTarget`, updated English/Russian tooltips, and `omni_field` logging (`5139` checks, `0` warnings, `704` keys; live-match testing is still pending).
+
+---
+
+## Previous: v1.2.9
 
 ### Русский
 - **Призыв клона и сохранение цели:** исправлены задержки клона после призыва в автокомбо и потеря цели при отпускании клавиши комбо - клон наследует цель активного комбо (по таймеру продолжения комбо) и сразу вступает в бой.

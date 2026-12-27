@@ -1,5 +1,19 @@
 # Changelog / История обновлений
 
+## v1.2.10
+
+### Русский
+- **Защита от Omnislash и Swift Slash:** при недоступности двойного купола Арк ставит одиночный Magnetic Field перпендикулярно прыжкам Juggernaut и автоматически удерживается на его границе (при включённой опции **Оставаться в куполе**), временно блокируя лишние перемещения, Blink, Pike, Fallen Sky и Flicker.
+- **Приоритет двойного купола:** при наличии живого клона и готовности обоих куполов пара по-прежнему ставится первой, а ручное управление мейном сохраняет приоритет.
+- **Страховка клоном и опциональный призыв:** если собственный купол героя на перезарядке или не достаёт, живой клон прикроет героя; добавлена настройка **Призыв против Omnislash** в разрешениях призыва (по умолчанию выключена, работает в режиме **По правилам**).
+- **Точность, подсказки и диагностика:** уточнено определение цели Omnislash/Swift Slash (по сетевым координатам `GetNetOrigin` и `m_hTarget`), обновлены RU/EN подсказки и добавлено логирование `omni_field`. Офлайн-проверка пройдена (`5139` проверок Lua 5.4, `0` предупреждений статической проверки и `--against v1.2.9`, `704` RU/EN ключа, `64` top-level locals); проверка в реальной игре ещё требуется.
+
+### English
+- **Omnislash & Swift Slash Defense:** when double Field is unavailable, Arc places a single Magnetic Field perpendicular to Juggernaut's jumps and automatically holds the safe edge (when **Stay in field** is enabled), temporarily blocking extra movement, Blink, Pike, Fallen Sky, and Flicker.
+- **Double Field Priority:** when a clone is alive and both fields are ready, the pair still takes precedence, while manual main hero orders keep priority.
+- **Clone Backup & Optional Summon:** when the hero's field is on cooldown or out of range, a living clone covers the hero; added a **Summon for Omnislash** switch inside Summon permissions (off by default, requires **Custom** mode).
+- **Detection, Tooltips & Diagnostics:** refined Omnislash/Swift Slash target detection (via `GetNetOrigin` and `m_hTarget`), updated English/Russian tooltips, and added `omni_field` decision logging. Offline checks passed (`5139` Lua 5.4 checks, `0` static warnings including `--against v1.2.9`, `704` RU/EN keys, `64` top-level locals); live-match verification is still pending.
+
 ## v1.2.9
 
 ### Русский
