@@ -4,7 +4,7 @@ Better Arc Warden (Patch 7.42) for Umbrella Dota 2: 4-tab menu with fully indepe
 
 Better Arc Warden (Патч 7.42) для Umbrella (Dota 2): меню на 4 вкладки с полностью раздельными настройками Героя и Клона, гибридный Автофарм и Сплитпуш по TTL, Телохранитель, Авто-притяжка рун, анимированная панель клона с темой Umbrella и встроенное автообновление.
 
-Latest Version: **v1.2.8** (`948990` bytes, SHA-256 `410F905E8A9F30F5E29EEEE9821FCEC7E77944632B6CD440985046FF12AF53CE`)
+Latest Version: **v1.2.9** (`958518` bytes, SHA-256 `EE0ED05F082655752DF129F364DD0EBD7D7B887E35CE1001D9455699DA7335DB`)
 
 ---
 
@@ -12,7 +12,7 @@ Latest Version: **v1.2.8** (`948990` bytes, SHA-256 `410F905E8A9F30F5E29EEEE9821
 
 | Resource | Link |
 | --- | --- |
-| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.8](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
+| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.9](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
 | **Raw Mirror / Зеркало (Raw)** | [GitHub Raw](https://raw.githubusercontent.com/Paradox-IQ/better-arc-warden/main/arc_pro.lua) |
 | **Feature Guide / Описание функций** | [Русский](FEATURES.md) \| [English](FEATURES_EN.md) |
 | **Changelog / История обновлений** | [CHANGELOG.md](CHANGELOG.md) |
@@ -31,7 +31,7 @@ Latest Version: **v1.2.8** (`948990` bytes, SHA-256 `410F905E8A9F30F5E29EEEE9821
 > - **RU:** Новые коды `AWP2` в `v1.2.0` включают все 8 списков (в том числе 3 отдельных списка клона). Релиз `v1.1.1` их не прочитает - **сохраните старые коды профилей на случай отката**.
 > - **EN:** New `AWP2` codes in `v1.2.0` include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - **save your old profile codes before upgrading if you may need to roll back**.
 
-> **Beta / Публичный тест (v1.2.8):**
+> **Beta / Публичный тест (v1.2.9):**
 > - **RU:** Скрипт всё ещё активно развивается - баги и странное поведение могут встречаться. Пожалуйста, сообщайте о любых проблемах в тему с клипом и логом (`debug.log` после выхода из Dota 2 или лог подробного режима из меню).
 > - **EN:** The script is still in active development - bugs and quirks may appear. Please report any issues with a clip and your `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 
@@ -48,7 +48,25 @@ Latest Version: **v1.2.8** (`948990` bytes, SHA-256 `410F905E8A9F30F5E29EEEE9821
 
 ---
 
-## What's New in v1.2.8 / Что нового в v1.2.8
+## What's New in v1.2.9 / Что нового в v1.2.9
+
+### Русский
+- **Призыв клона и сохранение цели:** исправлены задержки клона после призыва в автокомбо и потеря цели при отпускании клавиши комбо - клон наследует цель активного комбо (по таймеру продолжения комбо) и сразу вступает в бой.
+- **Устранены конфликты комбо и автофарма:** клон не улетает на ТП в локальной драке, помогает спарком на дистанции во время фарма, быстрее подключается к ближнему бою и не сбрасывает переключатель фарма после комбо клона.
+- **Жизненный цикл и поиск клона:** защита от ложных сбросов при кратковременном пропадании клона и оптимизация поиска через кэш и корректную проверку кулдауна ульты.
+- **Spark Wraith и два спарка:** улучшены предикт при смене направления и расстановка двух Spark (второй выносится вперед с проверкой проходимости и защитой от дубликатов).
+- **Переключатель, подсказки и диагностика:** унифицировано переключение фарма с панели и по клавише, уточнены RU/EN подсказки упреждения Spark и добавлены метки `spawn` / `spawn_cast` в лог решений (`4876` проверок, `0` предупреждений; в реальном матче ещё не проверялось).
+
+### English
+- **Clone Summon & Target Retention:** fixed post-summon clone delays in auto-combo and target loss when releasing the hero combo key - the clone inherits the combo target (for the continue-combo duration) and engages immediately.
+- **Combo vs. Auto-Farm Conflicts:** skips farm TP during local fights, supports ranged Spark assist while farming, joins nearby engagements more reliably, and avoids resetting farm toggle state after exiting clone combo.
+- **Clone Lifecycle & Lookup:** added transient disappearance guards preventing false resets, and optimized clone lookup using cached refs and valid cooldown checks.
+- **Spark Wraith & Dual Placement:** improved prediction after target direction changes and two-Spark placement (second Spark spreads forward with walkability and duplicate-prediction guards).
+- **Toggle, Tooltips & Diagnostics:** unified farm toggling between panel click and hotkey, refined English/Russian Spark lead tooltips, and added `spawn` / `spawn_cast` logging (`4876` checks, `0` warnings; live-match testing is still pending).
+
+---
+
+## Previous: v1.2.8
 
 ### Русский
 - **Устранение микрофризов в рендере и UI:** кэш всех 6 валидных Panorama-панелей инвентаря с обновлением границ без повторного обхода дерева, кэш виджетов `Menu.Find` в панели биндов с живым откликом и удаление `World.GetGroundZ` из отрисовки и памяти рун.

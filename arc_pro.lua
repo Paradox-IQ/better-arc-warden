@@ -558,7 +558,7 @@ local localization = qLocalization.new({
 		arc_spark_strict_creeps = "Skip Spark Near Creeps",
 		arc_spark_strict_creeps_tip = "Skips Spark if creeps block every spot.\nStill tries to finish the target if its HP\nis at most 110% of Spark damage.",
 		arc_spark_lead = "Lead distance",
-		arc_spark_lead_tip = "At 100%, Spark aims where the enemy should be\nwhen it activates. At 95%, it aims a bit closer.\nAt 0%, it aims at the current position.",
+		arc_spark_lead_tip = "Sets the requested lead for Spark.\nMovement and trigger radius limit the offset.\nAt 0%, movement lead is disabled.",
 		arc_spark_anti_strafe = "Adjust for Target Turns",
 		arc_spark_anti_strafe_tip = "Aims Spark closer to the enemy on sharp turns\nor zigzags so it is less likely to overshoot.",
 		arc_spark_traps = "Spark on Disabled or Teleporting Targets",
@@ -1311,7 +1311,7 @@ local localization = qLocalization.new({
 		arc_spark_strict_creeps = "Не ставить рядом с крипами",
 		arc_spark_strict_creeps_tip = "Пропускает Spark, если везде мешают крипы.\nВсё же пробует добить цель, если её HP\nне превышает 110% от урона Spark.",
 		arc_spark_lead = "Упреждение",
-		arc_spark_lead_tip = "При 100% Spark ждёт врага там, где он должен\nоказаться к моменту срабатывания.\nПри 95% точка чуть ближе, при 0% Spark\nставится прямо под целью.",
+		arc_spark_lead_tip = "Задаёт желаемое упреждение Spark.\nСмещение ограничено радиусом и движением цели.\nПри 0% упреждение отключено.",
 		arc_spark_anti_strafe = "Учитывать повороты цели",
 		arc_spark_anti_strafe_tip = "Ставит Spark чуть ближе к цели, если она\nрезко меняет направление или бежит зигзагом.",
 		arc_spark_traps = "Spark по контролю и телепорту",
@@ -1827,23 +1827,46 @@ local K = {
 	SCRIPT_TITLE = "Better Arc Warden",
 	DB_KEY = "arc_pro",
 	FINGERPRINT_KEY = "arc_group_main",
-	VERSION = "v1.2.8",
+	VERSION = "v1.2.9",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Устранение микрофризов в рендере и UI: кэширование валидных Panorama-панелей инвентаря без повторных обходов дерева, кэш виджетов Menu.Find в панели биндов с живым откликом на переключения и удаление World.GetGroundZ из циклов отрисовки и памяти рун.",
-			"Снижена нагрузка в частых колбэках и автофарме: добавлены ранние выходы до FFI-вызовов в OnParticleCreate, OnModifierCreate, OnUnitAnimation и OnProjectile, а макро-поиск нейтральных лагерей переведен на локальный NPCs.InRadius вместо полного обхода крипов карты.",
-			"Переработан предикт Spark Wraith под радиус 375: убрано принудительное переупреждение, добавлены оптимальный задний запас (покрывает бег до 750-800 MS и прощает торможение/разворот), якорный трекинг прямой с защитой от дрожания модели, сжатие зигзага, смещение на коротких паузах каста (до 0.55с) и более широкий разнос пары герой/клон.",
-			"Добавлен опциональный профилировщик пиков OnUpdate/OnDraw ([Arc Pro][PERF], порог 30 мс при включенном логе решений); офлайн-проверка пройдена, живая проверка в матчах еще требуется.",
+			"Исправлены задержки клона после призыва и потеря цели при отпускании клавиши комбо: клон наследует цель активного комбо (по таймеру продолжения комбо) и сразу вступает в бой после появления.",
+			"Устранены конфликты комбо и автофарма: клон не улетает на ТП во время локальной драки, помогает спарком на дистанции при активном фарме, быстрее присоединяется к ближнему бою и не сбрасывает состояние переключателя фарма после комбо клона.",
+			"Улучшена обработка появления и кратковременного пропадания клона (защита от ложных сбросов ручного управления, переключения целей и повторных призывов), а поиск клона оптимизирован с учетом кэша и корректной проверки времени последнего применения ульты.",
+			"Улучшен предикт Spark Wraith при смене направления движения противника и расстановка двух Spark: второй спарк выносится вперед на точку прихода вместо наложения на первый с проверкой проходимости и защитой от дубликатов.",
+			"Унифицировано переключение автофарма с панели клона и по клавише, уточнены подсказки упреждения Spark Wraith на русском и английском языках.",
+			"Расширена диагностика появления клона и первого каста (spawn / spawn_cast в логе решений); пройдено 4876 офлайн-проверок (0 предупреждений), проверка в реальном матче еще требуется.",
 		},
 		en = {
-			"Micro-freeze reduction in rendering and UI: cached valid Panorama inventory panels to skip repeated tree traversals, cached resolved Menu.Find widgets in the keybinds panel while honoring live toggles, and removed World.GetGroundZ from draw loops and rune memory updates.",
-			"Lower overhead in high-frequency callbacks and autofarm: added early exits before FFI calls in OnParticleCreate, OnModifierCreate, OnUnitAnimation, and OnProjectile, and switched jungle camp macro scanning to local NPCs.InRadius instead of full-map creep scans.",
-			"Reworked Spark Wraith prediction for its 375 radius: removed forced over-leading, added optimal back-margin geometry (covering high-MS runs up to 750-800 MS while forgiving stops/turns), anchor-direction straight tracking tolerant of facing jitter, zigzag compression, brief cast-pause bias (up to 0.55s), and wider hero/clone stagger.",
-			"Added an opt-in OnUpdate/OnDraw spike profiler ([Arc Pro][PERF], 30 ms threshold when Combat Decisions logging is enabled); offline checks passed, live-match verification is still pending.",
+			"Fixed post-summon clone delays and target loss when releasing the hero combo key: the clone inherits the combo target (for the continue-combo duration) and engages immediately upon spawning.",
+			"Resolved combo vs. auto-farm conflicts: the clone skips farm TP during local fights, can assist with Spark at range while farming, joins nearby engagements more reliably, and no longer resets farm toggle state after exiting clone combo.",
+			"Improved clone spawn and brief disappearance handling (preventing false resets of manual pause, target switch, and duplicate summon attempts) and optimized clone lookup using cached refs and valid cooldown checks.",
+			"Improved Spark Wraith prediction after target direction changes and two-Spark placement: the second Spark spreads forward toward the arrival point instead of stacking on the first, with walkability and duplicate-prediction guards.",
+			"Unified auto-farm toggling between the hotkey and clone panel click, and refined Spark Wraith lead tooltips in English and Russian.",
+			"Expanded clone spawn and first-cast diagnostics (spawn / spawn_cast in Combat Decisions logging); 4876 offline checks passed (0 warnings), live-match verification is still pending.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.9",
+			ru = {
+				"Исправлены задержки клона после призыва и потеря цели при отпускании клавиши комбо: клон наследует цель активного комбо (по таймеру продолжения комбо) и сразу вступает в бой после появления.",
+				"Устранены конфликты комбо и автофарма: клон не улетает на ТП во время локальной драки, помогает спарком на дистанции при активном фарме, быстрее присоединяется к ближнему бою и не сбрасывает состояние переключателя фарма после комбо клона.",
+				"Улучшена обработка появления и кратковременного пропадания клона (защита от ложных сбросов ручного управления, переключения целей и повторных призывов), а поиск клона оптимизирован с учетом кэша и корректной проверки времени последнего применения ульты.",
+				"Улучшен предикт Spark Wraith при смене направления движения противника и расстановка двух Spark: второй спарк выносится вперед на точку прихода вместо наложения на первый с проверкой проходимости и защитой от дубликатов.",
+				"Унифицировано переключение автофарма с панели клона и по клавише, уточнены подсказки упреждения Spark Wraith на русском и английском языках.",
+				"Расширена диагностика появления клона и первого каста (spawn / spawn_cast в логе решений); пройдено 4876 офлайн-проверок (0 предупреждений), проверка в реальном матче еще требуется.",
+			},
+			en = {
+				"Fixed post-summon clone delays and target loss when releasing the hero combo key: the clone inherits the combo target (for the continue-combo duration) and engages immediately upon spawning.",
+				"Resolved combo vs. auto-farm conflicts: the clone skips farm TP during local fights, can assist with Spark at range while farming, joins nearby engagements more reliably, and no longer resets farm toggle state after exiting clone combo.",
+				"Improved clone spawn and brief disappearance handling (preventing false resets of manual pause, target switch, and duplicate summon attempts) and optimized clone lookup using cached refs and valid cooldown checks.",
+				"Improved Spark Wraith prediction after target direction changes and two-Spark placement: the second Spark spreads forward toward the arrival point instead of stacking on the first, with walkability and duplicate-prediction guards.",
+				"Unified auto-farm toggling between the hotkey and clone panel click, and refined Spark Wraith lead tooltips in English and Russian.",
+				"Expanded clone spawn and first-cast diagnostics (spawn / spawn_cast in Combat Decisions logging); 4876 offline checks passed (0 warnings), live-match verification is still pending.",
+			},
+		},
 		{
 			ver = "v1.2.8",
 			ru = {
@@ -4820,6 +4843,13 @@ end
 
 function H.apply_farm_toggle_state(me, now, want_on)
 	local tnow = now or 0
+	if ui.idle_mode and ui.idle_mode:Get() == 2 and state.hud then
+		state.hud.farm_paused_auto = not want_on
+	end
+	if ui.farm_key and type(ui.farm_key.SetToggled) == "function" and ui.farm_key:IsToggled() ~= want_on then
+		ui.farm_key:SetToggled(want_on)
+	end
+	state.was_farm_toggled = ui.farm_key and ui.farm_key:IsToggled() == true or false
 	local cl = state.clone_ref
 	if cl and not (Entity.IsNPC(cl) and Entity.IsAlive(cl)) then cl = nil end
 	local fm = state.farm
@@ -4856,12 +4886,8 @@ function H.on_farm_key_toggled(me, now, new_tog)
 	if idle_m == 2 then
 		local was_active = (state.was_farm_toggled == true) or (not (state.hud and state.hud.farm_paused_auto))
 		want_on = not was_active
-		if state.hud then state.hud.farm_paused_auto = not want_on end
-		if ui.farm_key and type(ui.farm_key.SetToggled) == "function" then ui.farm_key:SetToggled(want_on) end
-		state.was_farm_toggled = want_on
 	else
 		want_on = new_tog == true
-		state.was_farm_toggled = want_on
 	end
 	H.apply_farm_toggle_state(me, now, want_on)
 	return want_on
@@ -4971,12 +4997,16 @@ function H.find_double(me)
 		if td and Entity.IsNPC(td) and Entity.IsAlive(td) and not Entity.IsDormant(td) then
 			return td
 		end
-		if state.clone_ref and Entity.IsNPC(state.clone_ref) and Entity.IsAlive(state.clone_ref) and not Entity.IsDormant(state.clone_ref) then
-			return state.clone_ref
+		local cached = state.clone_ref or (state.clone_missing_at and state.clone_born_ref)
+		if cached and Entity.IsNPC(cached) and Entity.IsAlive(cached) and not Entity.IsDormant(cached) then
+			return cached
 		end
 		local now = (GameRules and type(GameRules.GetGameTime) == "function") and GameRules.GetGameTime() or 0
-		local ult_recent = Ability.SecondsSinceLastUse and ((Ability.SecondsSinceLastUse(ult) or 99) < 1.5) or false
-		if (not ult_recent) and (not (state.td_last and not state.td_last.seen)) and now >= (state.double_scan_at or 0) and (now - (state.double_scan_at or -99)) < 0.35 then
+		local since = Ability.SecondsSinceLastUse and Ability.SecondsSinceLastUse(ult)
+		local ult_recent = since and since >= 0 and since < 1.5
+		local last = state.td_last
+		local awaiting = last and not last.seen and last.at and now >= last.at and now - last.at <= 1.5
+		if not ult_recent and not awaiting and now >= (state.double_scan_at or 0) and (now - (state.double_scan_at or -99)) < 0.35 then
 			return nil
 		end
 		state.double_scan_at = now
@@ -5183,6 +5213,7 @@ function H.reset_match_state()
 	state.clone_switch, state.clone_switch_press = nil, nil
 	state.clone_toggle_target = nil
 	state.td_window, state.td_last, state.td_pending_until = nil, nil, nil
+	state.clone_missing_at, state.clone_missing_steps = nil, nil
 	state.visual_target, state.visual_main, state.visual_clone = nil, false, false
 	state.clone_manual_until = 0
 	state.clone_ref = nil
@@ -8095,6 +8126,11 @@ function H.check_order_ack(u, now)
 	if not p then return false end
 	if phase then p.saw_phase = true end
 	if valid and not timed_out and not accepted then return true end
+	local birth = u == state.clone_ref and state.td_last
+	if birth and birth.first_cast and birth.first_cast == p.seq and ui.trace and ui.trace:Get() then
+		H.trace_decision(u, "spawn_cast", p.target, accepted and "ACK" or (timed_out and "TIMEOUT" or "INVALID"),
+			string.format("%s r=%.3f wait=%.3f", p.key or "?", birth.at, now - p.sent_at), now)
+	end
 	if accepted then
 		cb.widen = math.max(0, (cb.widen or 0) - 0.008)
 		if p.key and s.backoff then s.backoff[p.key] = 0 end
@@ -8286,6 +8322,12 @@ function H.mark_cast_order(u, ab, now, is_imm, tag, target, cast_pos, is_zero_cp
 	state.combat.seq = (state.combat.seq or 0) + 1
 	local seq = state.combat.seq
 	local key = (pre and pre.key) or (ab and Ability.GetName(ab)) or tostring(tag or "")
+	local birth = u == state.clone_ref and state.td_last
+	if birth and birth.seen and birth.seen == state.clone_born_at and not birth.first_cast
+		and now - birth.seen <= 3 and ui.trace and ui.trace:Get() then
+		birth.first_cast = seq
+		H.trace_decision(u, "spawn_cast", target, "ORDER", string.format("%s r=%.3f seen_to_cast=%.3f", key, birth.at, now - birth.seen), now)
+	end
 	local is_item = pre and pre.is_item or (key:sub(1, 5) == "item_")
 	local cd_before = pre and pre.cd_before or (ab and (Ability.GetCooldown(ab) or 0) or 0)
 	local ch_before = pre and pre.ch_before or H.get_charges_typed(ab, is_item)
@@ -8494,7 +8536,7 @@ end
 
 function H.td_allowed(tag, now)
 	local mode = ui.td_policy:Get()
-	if mode == 2 or (state.td_pending_until and now < state.td_pending_until) then return false end
+	if mode == 2 or state.clone_missing_at or (state.td_pending_until and now < state.td_pending_until) then return false end
 	if state.clone_ref and Entity.IsNPC(state.clone_ref) and Entity.IsAlive(state.clone_ref) then return false end
 	if tag == "ult" then return ui.abilities_main:Get("arc_warden_tempest_double") == true end
 	if tag == "ult_cl" then
@@ -8820,6 +8862,7 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 	end
 
 	local arrival_x, arrival_y
+	local spread_forward = false
 	local move_dir_x, move_dir_y = 0, 0
 	local is_moving_pred = false
 	local move_t = 0
@@ -8929,6 +8972,23 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 			end
 			local raw_d = use_spd * move_t
 			local disp = calc_disp(raw_d)
+			local cb = state.combat
+			if not steady_run and not weaving and not e.turning and e.running and (e.spd or 0) >= 120
+				and straight_age >= 0.08 and (not run_age or run_age >= 0.08) and now >= (e.spark_weave_until or 0)
+				and nx * fx + ny * fy >= 0.72 and (e.cc_rem or 0) < 0.5 and move_t > 0.25
+				and requested_lead >= 0.65 and raw_d > radius and ui.spark_stagger and ui.spark_stagger:Get()
+				and cb.last_spark_target == e.ent and cb.last_spark_pos and cb.last_spark_at
+				and now >= cb.last_spark_at and now - cb.last_spark_at < 1.15
+			then
+				local prev = cb.last_spark_pos
+				local tx, ty = e.x + nx * raw_d, e.y + ny * raw_d
+				local next_d = math.min(raw_d * requested_lead, raw_d - radius * 0.45, radius * 3.35, 1250)
+				if next_d - disp > radius * 0.12 and raw_d - next_d <= radius * 0.85
+					and H.dist2d_xy(prev.x, prev.y, e.x + nx * disp, e.y + ny * disp) < radius * 0.40
+					and H.dist2d_xy(prev.x, prev.y, tx, ty) > radius * 0.72 then
+					disp, arrival_x, arrival_y, spread_forward = next_d, tx, ty, true
+				end
+			end
 			if steady_run and (e.spd or 0) >= 35 and (not weaving) and requested_lead >= 0.65 then
 				if raw_d - disp > radius * 0.85 then
 					H.trace_decision(u, "spark", e.ent, "SKIP", "beyond_prediction", now)
@@ -8970,7 +9030,7 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 	local error_d = H.dist2d_xy(px, py, anchor_x, anchor_y)
 	local budget = math.max(error_d, radius * (arrival_x and 0.88 or 0.72))
 	local cb = state.combat
-	if smart and (not is_trap) and is_moving_pred and move_t > 0.25 and e.running and (e.spd or 0) >= 120
+	if smart and not spread_forward and (not is_trap) and is_moving_pred and move_t > 0.25 and e.running and (e.spd or 0) >= 120
 		and (e.cc_rem or 0) < 0.5 and ui.spark_stagger and ui.spark_stagger:Get()
 		and cb.last_spark_target == e.ent and cb.last_spark_pos and (now - (cb.last_spark_at or 0)) < 1.15
 	then
@@ -9089,6 +9149,11 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 		end
 	end
 
+	if spread_forward and (not H.is_walkable(px, py)
+		or H.dist2d_xy(px, py, cb.last_spark_pos.x, cb.last_spark_pos.y) < radius * 0.12) then
+		H.trace_decision(u, "spark", e.ent, "SKIP", "duplicate_prediction", now)
+		return nil
+	end
 	if arrival_x and H.dist2d_xy(px, py, arrival_x, arrival_y) > radius * 0.96 then
 		H.trace_decision(u, "spark", e.ent, "SKIP", "outside_prediction", now)
 		return nil
@@ -13165,6 +13230,7 @@ function H.switch_clone_target(me, clone, pos, now, pressed)
 	end
 	if not pos or (not lock and not pressed) then return nil end
 	if not clone then
+		if state.clone_missing_at then return nil end
 		if pressed then
 			if not Entity.IsAlive(me) or not ui.clone_spawn_for_combo:Get() or ui.td_policy:Get() == 2 then return nil end
 			if not H.is_ability_ready(me, NPC.GetAbility(me, "arc_warden_tempest_double"), now) then return nil end
@@ -13267,6 +13333,7 @@ function H.tick_combo(me, clone, now)
 	if not ref_pos then return false end
 
 	local tick = (GlobalVars and GlobalVars.GetServerTick) and GlobalVars.GetServerTick() or -1
+	local spark_assist = false
 	local function clone_can_join(tgt_e)
 		if not clone or now < (state.clone_manual_until or 0) then return false end
 		if not cpos_now then return true end
@@ -13277,20 +13344,29 @@ function H.tick_combo(me, clone, now)
 		local cl_sp = NPC.GetAbility(clone, "arc_warden_spark_wraith")
 		local cl_sp_rdy = rules.abilities_main:Get("arc_warden_spark_wraith") and H.is_ability_ready(clone, cl_sp, now)
 		local sticky = (state.combat.after_target == tgt_e.ent and now < (state.combat.after_until or 0)) or (state.combat.last_target_idx_clone == tgt_e.idx)
-		local max_join
+		local separation = mpos and H.dist2d_xy(mpos.x, mpos.y, cpos_now.x, cpos_now.y) or math.huge
+		local remote_farm = farm_on and separation > 2200
+		local approach = separation <= 900 and H.dist2d_xy(mpos.x, mpos.y, tgt_e.x, tgt_e.y) <= 1850
+		local max_join = cl_blink and 2350 or ((cl_sp_rdy or approach) and 2100 or 1850)
 		if sticky then
-			max_join = farm_on and (cl_blink and 2250 or 2050) or (cl_blink and 2650 or 2350)
-		elseif not farm_on then
-			max_join = cl_blink and 2350 or (cl_sp_rdy and 2100 or 1850)
-		else
-			local local_fight = mpos and H.dist2d_xy(mpos.x, mpos.y, cpos_now.x, cpos_now.y) <= 2200
-			max_join = local_fight and (cl_blink and 2350 or (cl_sp_rdy and 2100 or 1850)) or (cl_blink and 1650 or 1250)
+			max_join = math.max(max_join, farm_on and (cl_blink and 2350 or 2100) or (cl_blink and 2650 or 2350))
+		elseif remote_farm then
+			max_join = cl_blink and 1650 or 1250
 		end
-		return d_cl_e <= max_join
+		if d_cl_e <= max_join then return true end
+		spark_assist = farm_on and cl_sp_rdy and tgt_e.visible and not tgt_e.dormant and not tgt_e.invuln
+			and not tgt_e.is_summon and d_cl_e <= H.ability_range(clone, cl_sp, 2000)
+			and not H.has_invis_or_fade(clone, now)
+		return false
 	end
 	local function tick_pair(e, joined)
 		if not joined then
 			H.tick_combat_unit(me, nil, e, now, false)
+			if spark_assist and H.try_spark_wraith(clone, e, now, true) then
+				state.clone_handled_tick = tick
+				state.clone_in_main_combo, state.visual_clone = true, true
+				state.clone_mode_str, state.clone_hud_target = "COMBO", e.ent
+			end
 			return
 		end
 		local clone_first = false
@@ -13510,8 +13586,6 @@ function H.tick_combo(me, clone, now)
 
 	if (not captured) and state.was_in_clone_combo then
 		state.was_in_clone_combo = false
-	state.was_farm_toggled = nil
-	state.was_idle_mode = nil
 		state.clone_toggle_target = nil
 	end
 
@@ -13651,6 +13725,7 @@ function H.farm_reset_ephemeral(keep_empty)
 	if not fm then return end
 	fm.idle_since = 0
 	fm.own_tp, fm.tp_unsafe_until, fm.fight_until, fm.camp_approach, fm.combo_path = nil, nil, nil, nil, nil
+	fm.local_combat = nil
 	fm.dest_pos = nil
 	fm.dest_kind = nil
 	fm.locked_creep = nil
@@ -14338,6 +14413,7 @@ end
 
 function H.farm_try_tp(me, clone, rem, wave_pos, now)
 	if not (ui.farm_tp and ui.farm_tp:Get()) then return false, "disabled" end
+	if state.farm.local_combat then return false, "local_combat" end
 	if (now - (state.farm.last_tp_at or 0)) < 2.2 then return false, "recent" end
 	local min_ttl = ui.farm_tp_min_ttl and ui.farm_tp_min_ttl:Get() or 6
 	if rem < min_ttl then return false, "lifetime" end
@@ -15625,6 +15701,7 @@ end
 function H.farm_combat_priority(me, clone, now, tick, combo, main_key, clone_key)
 	local fm = state.farm
 	local tp = fm.own_tp
+	fm.local_combat = nil
 	if tp and (tp.unit ~= clone or now > tp.expires or now < tp.at or now < (state.clone_manual_until or 0)) then
 		fm.own_tp, tp = nil, nil
 	end
@@ -15644,13 +15721,16 @@ function H.farm_combat_priority(me, clone, now, tick, combo, main_key, clone_key
 	local close = cp and mp and H.dist2d_xy(cp.x, cp.y, mp.x, mp.y) <= 2200
 	local dist = cp and e and e.ent == target and e.visible and not e.dormant and not e.invuln
 		and not e.is_summon and H.dist2d_xy(cp.x, cp.y, e.x, e.y)
-	local reachable = dist and (channel or (not close and not used and dist > 1850)) and H.farm_recall_range(clone, dist, e)
-	local recall = channel and reachable
-	if used or reachable or (engaged and (close or clone_key or (dist and dist <= 1850))) then
+	local recall = channel and dist and H.farm_recall_range(clone, dist, e)
+	local seeking = engaged and not target and (close or clone_key)
+	fm.local_combat = engaged and close or nil
+	if used or recall or seeking then
 		fm.idle_since = now
 		fm.fight_until = now + 1.25
 		fm.camp_approach = nil
-		if combo and not used then state.clone_mode_str = "COMBO" end
+	end
+	if engaged and not used and state.clone_mode_str == "COMBO" then
+		state.clone_mode_str = "IDLE"
 	end
 	if ui.trace and ui.trace:Get() then
 		local mode = not engaged and "none" or (state.visual_clone_key or clone_key) and "clone" or state.capture and "capture" or "main"
@@ -20683,30 +20763,8 @@ function H.clone_panel_on_key(data, in_menu)
 		if debounced then return false end
 		local fr = state.hud.cpanel_farm_rect
 		if fr and mx >= fr.x and mx <= fr.x + fr.w and my >= fr.y and my <= fr.y + fr.h then
-			local idle_m = ui.idle_mode and ui.idle_mode:Get() or 1
 			local want_on = not H.is_clone_farm_active()
-			if want_on then
-				if idle_m == 2 then
-					state.hud.farm_paused_auto = false
-				end
-				if idle_m ~= 2 and ui.farm_key and type(ui.farm_key.SetToggled) == "function" then
-					ui.farm_key:SetToggled(true)
-					state.was_farm_toggled = true
-				else
-					state.was_farm_toggled = (ui.farm_key and ui.farm_key:IsToggled()) == true
-				end
-			else
-				if ui.farm_key and ui.farm_key:IsToggled() and type(ui.farm_key.SetToggled) == "function" then
-					ui.farm_key:SetToggled(false)
-				end
-				state.was_farm_toggled = false
-				if idle_m == 2 then
-					state.hud.farm_paused_auto = true
-				end
-			end
-			if H.apply_farm_toggle_state then
-				H.apply_farm_toggle_state(Heroes.GetLocal(), GameRules and GameRules.GetGameTime and GameRules.GetGameTime() or 0, want_on)
-			end
+			H.apply_farm_toggle_state(Heroes.GetLocal(), GameRules and GameRules.GetGameTime and GameRules.GetGameTime() or 0, want_on)
 			state.hud.cpanel_click_at = clk
 			return false
 		end
@@ -20893,8 +20951,32 @@ function script.OnUpdate()
 	H.update_rune_alert(now)
 	H.update_rune_memory(me, now)
 
+	local last_r, inherit_target = state.td_last, false
+	if last_r and not last_r.seen and last_r.tag == "ult" and last_r.detail == "hold"
+		and last_r.target and not last_r.cancelled and last_r.at and now >= last_r.at and now - last_r.at <= 1.5
+	then
+		if captured or state.capture_wait_up or cap_mode or k_clone or k_dfield or k_save or k_epush
+			or (state.last_user_main_at or -99) >= last_r.at or not Entity.IsAlive(me)
+			or (state.combat.target and state.combat.target ~= last_r.target)
+			or (k_combo and last_r.released_at) then
+			last_r.cancelled = true
+		elseif not k_combo and not last_r.released_at then
+			last_r.released_at = now
+		end
+	end
 	local clone = H.find_double(me)
-	if not clone then state.clone_manual_until = 0 end
+	local prev_clone = state.clone_born_ref
+	if not clone and prev_clone and Entity.IsNPC(prev_clone) and Entity.IsAlive(prev_clone)
+		and (not state.clone_expires_at or now < state.clone_expires_at) then
+		state.clone_missing_at = state.clone_missing_at or now
+		state.clone_missing_steps = (state.clone_missing_steps or 0) + 1
+		if state.clone_missing_steps > 2 or now < state.clone_missing_at or now - state.clone_missing_at >= 0.12 then
+			state.clone_missing_at, state.clone_missing_steps = nil, nil
+		end
+	else
+		state.clone_missing_at, state.clone_missing_steps = nil, nil
+	end
+	if not clone and not state.clone_missing_at then state.clone_manual_until = 0 end
 	state.clone_ref, state.clone_hud_target = clone, nil
 	if clone then
 		state.last_double_ref = clone
@@ -20902,14 +20984,18 @@ function script.OnUpdate()
 		if state.clone_born_idx ~= cidx or state.clone_born_ref ~= clone then
 			state.clone_manual_until = 0
 			state.td_window, state.td_pending_until = nil, nil
-			if state.td_last and not state.td_last.seen and now - state.td_last.at <= 1.5 then
-				state.td_last.seen = now
-				H.log_dbg("Clone observed after R " .. state.td_last.tag)
+			H.clear_clone_target()
+			if last_r and not last_r.seen and last_r.at and now >= last_r.at and now - last_r.at <= 1.5 then
+				last_r.seen = now
+				H.log_dbg("Clone observed after R " .. last_r.tag)
+				inherit_target = last_r.tag == "ult" and last_r.detail == "hold" and last_r.released_at and not last_r.cancelled
+				if ui.trace and ui.trace:Get() then
+					H.trace_decision(clone, "spawn", last_r.target, "SEEN", string.format("%s r=%.3f delay=%.3f", last_r.tag, last_r.at, now-last_r.at), now)
+				end
 				if state.td_last.tag == "blk_ult" and (ui.trace and ui.trace:Get()) then
 					H.trace_decision(me, "block_clone", me, "SEEN", string.format("%s delay=%.3f order=%.2f", state.td_last.detail or "", now - state.td_last.at, state.td_last.at), now)
 				end
 			end
-			H.clear_clone_target()
 			state.clone_born_idx = cidx
 			state.clone_born_ref = clone
 			state.clone_prev_idx = cidx
@@ -20922,7 +21008,7 @@ function script.OnUpdate()
 			local ult = NPC.GetAbility(me, "arc_warden_tempest_double")
 			state.clone_dur = H.ability_sv(ult, "duration", 18)
 		end
-	else
+	elseif not state.clone_missing_at then
 		if state.clone_prev_idx and state.clone_prev_idx ~= 0 then
 			state.clone_switch = nil
 			H.clear_clone_target()
@@ -20944,10 +21030,22 @@ function script.OnUpdate()
 		state.clone_expires_at = nil
 	end
 	H.update_enemies(me, now)
+	if inherit_target then
+		local keep = ui.clone_after_combo and ui.clone_after_combo:Get() or 0
+		local until_at = last_r.released_at + keep
+		local target = last_r.target
+		local e = target and Entity.IsNPC(target) and Entity.IsAlive(target) and not Entity.IsDormant(target)
+			and state.enemies[Entity.GetIndex(target)]
+		local cp = H.get_pos(clone)
+		if now < until_at and e and e.ent == target and e.visible and not e.dormant and not e.invuln
+			and cp and H.dist2d_xy(cp.x, cp.y, e.x, e.y) <= 2200 then
+			state.combat.after_target, state.combat.after_until = target, until_at
+		end
+	end
 	H.prune_thinkers(now)
 	if not Entity.IsAlive(me) and not clone then
 		state.visual_target, state.combat.target, state.capture = nil, nil, nil
-		state.clone_switch = nil
+		if not state.clone_missing_at then state.clone_switch = nil end
 		state.was_in_combo, state.td_window = false, nil
 		state.clone_mode_str = "DEAD"
 		state.bg_mode = true
@@ -20963,6 +21061,18 @@ function script.OnUpdate()
 			input and not switching and k_clone and k_clone_raw)
 	end
 	H.tick_background(me, clone, in_combo, now)
+	if clone and last_r and last_r.seen and last_r.seen == state.clone_born_at and not last_r.first_cast
+		and not last_r.reported_wait and now - last_r.seen >= 0.25 and now - last_r.seen <= 3
+		and ui.trace and ui.trace:Get() then
+		last_r.reported_wait = true
+		local slot = state.orders[state.clone_born_idx]
+		local pending = slot and slot.pending
+		local action = pending and "pending" or slot and (slot.last_atk_at or -1) >= last_r.seen and "attack"
+			or slot and (slot.last_move_at or -1) >= last_r.seen and "move" or "none"
+		H.trace_decision(clone, "spawn", state.clone_hud_target, "WAIT",
+			string.format("r=%.3f elapsed=%.3f mode=%s action=%s queue=%d", last_r.at, now - last_r.seen,
+				state.clone_mode_str or "?", action, H.queue_len()), now)
+	end
 	if prof_t0 then H.perf_spike("OnUpdate", prof_t0, now) end
 end
 

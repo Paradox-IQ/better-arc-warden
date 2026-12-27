@@ -1,5 +1,23 @@
 # Changelog / История обновлений
 
+## v1.2.9
+
+### Русский
+- **Призыв клона и сохранение цели:** исправлены задержки клона после призыва в автокомбо и потеря цели при отпускании клавиши комбо героя - клон наследует цель активного комбо (по таймеру продолжения комбо) и сразу вступает в бой после появления.
+- **Устранены конфликты комбо и автофарма:** клон не улетает на ТП во время локальной драки (`local_combat`), помогает спарком на дистанции при активном фарме, быстрее присоединяется к ближнему бою и не сбрасывает состояние переключателя фарма после выхода из комбо клона.
+- **Появление, пропадание и поиск клона:** добавлена защита от ложных сбросов ручного управления, переключения целей и повторных призывов при кратковременном пропадании клона; поиск клона оптимизирован через кэшированную ссылку (`clone_born_ref`) и корректную проверку времени последнего применения ульты.
+- **Предикт Spark Wraith и два спарка:** улучшено поведение при смене направления движения противника и расстановка двух Spark - второй спарк выносится вперед на точку прихода вместо наложения на первый с проверкой проходимости и защитой от дубликатов (`duplicate_prediction`).
+- **Переключатель автофарма и подсказки:** унифицировано переключение автофарма с панели клона и по клавише через `H.apply_farm_toggle_state`; уточнены подсказки упреждения Spark Wraith на русском и английском языках.
+- **Диагностика и проверки:** расширено логирование появления клона и первого каста (`spawn` / `spawn_cast` в логе решений). Офлайн-проверка пройдена (`4876` проверок Lua 5.4, `0` предупреждений статической проверки и `--against v1.2.8`, `702` RU/EN ключа, `64` top-level locals); проверка в реальном матче ещё требуется.
+
+### English
+- **Clone Summon & Target Retention:** fixed post-summon clone delays in auto-combo and target loss when releasing the hero combo key - the clone inherits the combo target (for the continue-combo duration) and engages immediately upon spawning.
+- **Combo vs. Auto-Farm Conflict Fixes:** the clone skips farm TP during local fights (`local_combat`), can assist with Spark at range while farming, joins nearby engagements more reliably, and no longer resets farm toggle state after exiting clone combo.
+- **Clone Lifecycle & Lookup:** added transient disappearance guards preventing false resets of manual pause, target switch, and duplicate summon attempts; optimized clone lookup via cached refs (`clone_born_ref`) and valid `SecondsSinceLastUse` checks.
+- **Spark Wraith Prediction & Dual Placement:** improved prediction after target direction changes and two-Spark placement - the second Spark spreads forward toward the arrival point instead of stacking on the first, with walkability and `duplicate_prediction` guards.
+- **Farm Toggle & Tooltips:** unified auto-farm toggling between the clone panel click and hotkey through `H.apply_farm_toggle_state`, and refined Spark Wraith lead tooltips in English and Russian.
+- **Diagnostics & Verification:** expanded clone spawn and first-cast logging (`spawn` / `spawn_cast` in Combat Decisions). Offline checks passed (`4876` Lua 5.4 checks, `0` static warnings including `--against v1.2.8`, `702` RU/EN keys, `64` top-level locals); live-match verification is still pending.
+
 ## v1.2.8
 
 ### Русский

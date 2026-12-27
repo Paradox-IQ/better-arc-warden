@@ -1,3 +1,18 @@
+[v1.2.9]
+ru:
+- Исправлены задержки клона после призыва и потеря цели при отпускании клавиши комбо: клон наследует цель активного комбо (по таймеру продолжения комбо) и сразу вступает в бой после появления.
+- Устранены конфликты комбо и автофарма: клон не улетает на ТП во время локальной драки, помогает спарком на дистанции при активном фарме, быстрее присоединяется к ближнему бою и не сбрасывает состояние переключателя фарма после комбо клона.
+- Улучшена обработка появления и кратковременного пропадания клона (защита от ложных сбросов ручного управления, переключения целей и повторных призывов), а поиск клона оптимизирован с учетом кэша и корректной проверки времени последнего применения ульты.
+- Улучшен предикт Spark Wraith при смене направления движения противника и расстановка двух Spark: второй спарк выносится вперед на точку прихода вместо наложения на первый с проверкой проходимости и защитой от дубликатов.
+- Унифицировано переключение автофарма с панели клона и по клавише, уточнены подсказки упреждения Spark Wraith на русском и английском языках.
+- Расширена диагностика появления клона и первого каста (spawn / spawn_cast в логе решений); пройдено 4876 офлайн-проверок (0 предупреждений), проверка в реальном матче еще требуется.
+en:
+- Fixed post-summon clone delays and target loss when releasing the hero combo key: the clone inherits the combo target (for the continue-combo duration) and engages immediately upon spawning.
+- Resolved combo vs. auto-farm conflicts: the clone skips farm TP during local fights, can assist with Spark at range while farming, joins nearby engagements more reliably, and no longer resets farm toggle state after exiting clone combo.
+- Improved clone spawn and brief disappearance handling (preventing false resets of manual pause, target switch, and duplicate summon attempts) and optimized clone lookup using cached refs and valid cooldown checks.
+- Improved Spark Wraith prediction after target direction changes and two-Spark placement: the second Spark spreads forward toward the arrival point instead of stacking on the first, with walkability and duplicate-prediction guards.
+- Unified auto-farm toggling between the hotkey and clone panel click, and refined Spark Wraith lead tooltips in English and Russian.
+- Expanded clone spawn and first-cast diagnostics (spawn / spawn_cast in Combat Decisions logging); 4876 offline checks passed (0 warnings), live-match verification is still pending.
 [v1.2.8]
 ru:
 - Устранение микрофризов в рендере и UI: кэширование валидных Panorama-панелей инвентаря без повторных обходов дерева, кэш виджетов Menu.Find в панели биндов с живым откликом на переключения и удаление World.GetGroundZ из циклов отрисовки и памяти рун.
