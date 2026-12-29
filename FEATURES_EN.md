@@ -4,12 +4,12 @@
 
 ---
 
-> **v1.3.0 Status:** this script is in active development and may contain bugs. Offline checks passed (`5225` Lua 5.4 checks, `0` warnings) and core flows were checked in Demo Hero (`0` Lua errors in `debug.log`); full live-match verification is still pending. If you hit weird behavior, please share a clip along with `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
+> **v1.3.1 Status:** this script is in active development and may contain bugs. Offline checks passed (`5265` Lua 5.4 checks, `0` warnings, audit `PASS`) and core flows were checked in Demo Hero (`0` Lua errors in `debug.log`); full live verification in online matches is still pending. If you hit weird behavior, please share a clip along with `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 > **Config Rollback Warning:** new `AWP2` codes include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - keep your old profile codes saved if you may need to roll back.
 
 ## Quick Start
 
-1. Download [Better Arc Warden v1.3.0](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) and place it into Umbrella's `scripts` folder.
+1. Download [Better Arc Warden v1.3.1](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) and place it into Umbrella's `scripts` folder.
 2. **Disable Umbrella's built-in Arc Warden script** so order issuers do not conflict.
 3. Open menu: `Heroes -> Arc Pro`.
 4. Bind your hotkeys on the **Hero** and **Clone** tabs (Main+Clone combo, standalone Clone combo, Auto-Farm, Double Field, Escape Push, Save).
@@ -32,7 +32,7 @@
 
 - **Fully independent settings:** Hero and Clone have separate combat items, abilities, usage conditions, Linken breaker priority, Bloodthorn options, target priorities (for standalone clone combo and auto-fight), and kiting.
 - **Copy Hero Settings:** inside the Combo Key gear on the **Clone** tab, copy the hero's spells, items, Linken order, target and kiting settings in one click (excluding Tempest Double). Farm settings and assigned keys stay intact.
-- **Shared combo synergy & Blink -> Hex:** during the main Hero combo, both units attack the same target. Hero combo summoning is now controlled by the **Tempest Double** icon in the abilities list (the duplicate Summon Clone toggle was removed). Fixed premature Spark Wraith before Blink -> Hex for both hero and clone: when Blink and Hex are ready and allowed, both units approach, Blink, and open with Hex. Fixed Hex and Orchid ordering on a shared target with chain control enabled; Bloodthorn accounts for the item owner's mode and the partner's Hex availability.
+- **Shared combo synergy & Blink -> Hex:** during the main Hero combo, both units attack the same target. Hero combo summoning is now controlled by the **Tempest Double** icon in the abilities list (the duplicate Summon Clone toggle was removed). Fixed premature Spark Wraith before Blink -> Hex for both hero and clone: when Blink and Hex are ready and allowed, both units approach, Blink, and open with Hex. As of `v1.3.1`, disable chaining accounts for full round-trip latency (incoming and outgoing), adds an **Early Overlap** slider (`0..250 ms`, default `60 ms`) inside the **Chain disables** gear, pre-casts Bloodthorn and Orchid before Hex expires (with real partner-Hex usability checks and extended reserves), and holds long spell cast points right before disables end to eliminate BKB gaps.
 - **Clone combo mode `Switch Target`:** initial lock near the cursor, automatically switches to the nearest visible enemy within 1600 after the target dies, and cancels on a second press. Old binds and Hold/Toggle modes are preserved.
 - **Combo priority over Auto-Farm & clone lifecycle (v1.2.9):** main combo and clone combo take priority over autofarm. The clone stays in fights instead of leaving to farm, skips farm TP during local fights (`local_combat`), can cancel its own automatic farm TP for a visible combo target, supports ranged Spark assist while farming, and no longer resets farm toggle state after exiting clone combo (panel and hotkey toggling are unified). Fixed post-summon clone delays and target loss on hero combo key release (target inheritance for the continue-combo duration), added transient disappearance guards, optimized clone lookup, and added `spawn` / `spawn_cast` diagnostics. Manual orders and distant independent split-push remain preserved.
 - **Double Magnetic Field (Hero tab):** **In hero combo** and **When to cast** offer two modes:

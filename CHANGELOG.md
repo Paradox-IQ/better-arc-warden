@@ -1,5 +1,19 @@
 # Changelog / История обновлений
 
+## v1.3.1
+
+### Русский
+- **Полный сетевой пинг и регулируемый запас наложения:** добавлен учёт входящего пинга (`FLOW_INCOMING` с откатом на исходящий) и единый расчёт порога `cc_chain_thresh = min(0.85, imp + pin + 0.06 + cc_overlap)`. В шестерёнку **Цепочка контроля** добавлен ползунок **Запас на пинг (наложение)** (`0..250 ms`, по умолчанию `60 ms`), сохраняемый в профилях `AWP2` (`cco`).
+- **Упреждение Bloodthorn и Orchid без двойного слива:** Bloodthorn в режиме **Цепочка** (и fallback в режимах **Добивание** / **Уклонение** / **Адаптивный**) больше не ждёт `hex_left == 0`; добавлена общая проверка реальной готовности Hex партнёра (`stun`/`hex`/`mute`/`channeling`/`dodger_busy`/`cast_busy`/`clone_manual_until`/`humanizer_safe`/`linken`), применяемая в `Bloodthorn`, `Orchid` и удержании кастов. Расширены резервы `cc_reserve_until` и `sil_reserve_until` с учётом `pin`, сохранён `bt_teamfight == 2` (`tf_save`) и отключённое поведение при `ui.cc_chain == false`.
+- **Удержание долгих скиллов перед концом контроля:** перед спадением Hex/контроля скрипт не начинает `Tempest Double` (`0.15с`), `Flux`, `Magnetic Field`, `Spark Wraith` и `Fallen Sky` (`0.30с`), если готов следующий контроль или молчание (с проверками `MUTED`, `humanizer_safe`, `bt_skip_dying`, `turn` и `max(pin, pout)`). Атаки с руки продолжаются, защитный `Magnetic Field` от Omnislash/Duel не блокируется.
+- **Примечание о проверке:** офлайн-проверка пройдена (`5265` проверок Lua 5.4, `0` предупреждений статической проверки и `--against v1.3.0`, `710` RU/EN ключей, `65` top-level locals), независимый аудит закрыл 3 `[HIGH]`, 3 `[MEDIUM]` и 3 `[LOW]` с финальным `VERDICT: PASS`. Живая проверка в онлайн-матчах Dota 2 под реальным пингом ещё требуется.
+
+### English
+- **Full Round-Trip Latency & Adjustable Overlap Slider:** added incoming latency (`FLOW_INCOMING` falling back to outgoing) and unified `cc_chain_thresh = min(0.85, imp + pin + 0.06 + cc_overlap)`. Added an **Early Overlap** slider (`0..250 ms`, default `60 ms`) inside the **Chain disables** gear, persisted in `AWP2` share codes (`cco`).
+- **Bloodthorn & Orchid Pre-Cast Without Double-Spending:** Bloodthorn in **Chain** mode (and **Lethal** / **Evasion** / **Adaptive** fallbacks) no longer waits for `hex_left == 0`; added shared partner-Hex usability checks (`stun`/`hex`/`mute`/`channeling`/`dodger_busy`/`cast_busy`/`clone_manual_until`/`humanizer_safe`/`linken`) used across `Bloodthorn`, `Orchid`, and cast holding. Extended `cc_reserve_until` and `sil_reserve_until` with `pin`, preserving `bt_teamfight == 2` (`tf_save`) and clean disabled behavior when `ui.cc_chain == false`.
+- **Spell Cast-Point Hold Before Disable Expiry:** holds `Tempest Double` (`0.15s`), `Flux`, `Magnetic Field`, `Spark Wraith`, and `Fallen Sky` (`0.30s`) right before control expires when the unit has a ready follow-up disable or silence (honoring `MUTED`, `humanizer_safe`, `bt_skip_dying`, `turn`, and `max(pin, pout)`). Right-click attacks continue, and defensive Omnislash/Duel fields are unaffected.
+- **Verification note:** offline checks passed (`5265` Lua 5.4 checks, `0` static warnings including `--against v1.3.0`, `710` RU/EN keys, `65` top-level locals), and independent audit resolved 3 `[HIGH]`, 3 `[MEDIUM]`, and 3 `[LOW]` findings with final `VERDICT: PASS`. Live verification in online Dota 2 matches under real ping is still pending.
+
 ## v1.3.0
 
 ### Русский

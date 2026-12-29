@@ -1,3 +1,10 @@
+[v1.3.1]
+ru:
+- Устранено окно после Hex и других контролей в онлайн-матчах: цепочка контроля теперь учитывает полный сетевой пинг (входящий и исходящий) и не начинает долгий каст Flux, Magnetic Field или Spark Wraith прямо перед окончанием контроля, если у юнита готов следующий Hex, Bloodthorn, Orchid, Abyssal, Atos или Gleipnir.
+- Исправлено упреждение Bloodthorn после Hex (включая режим Цепочка и fallback в режимах Добивание/Уклонение/Адаптивный) и работа Orchid при большом наложении. В шестеренку Цепочки контроля добавлен ползунок Запас на пинг (0-250 мс, по умолчанию 60 мс).
+en:
+- Eliminated the post-Hex and disable-chain gap in online matches: chain timing now accounts for full round-trip latency (incoming and outgoing) and holds 0.15-0.30 s spell cast points (Flux, Magnetic Field, Spark Wraith, Tempest Double) right before a disable ends when the unit has a ready Hex, Bloodthorn, Orchid, Abyssal, Atos, or Gleipnir to chain.
+- Fixed Bloodthorn pre-cast timing after Hex (in Chain mode and Lethal/Evasion/Adaptive fallbacks) and Orchid chaining at higher overlap margins. Added an adjustable Early Overlap slider (0-250 ms, default 60 ms) inside the Chain disables gear.
 [v1.3.0]
 ru:
 - Расширено сравнение урона с руки и Spark Wraith на всю дистанцию атаки: учитываются окно попаданий по убегающей и хексованной цели, время полета снаряда и физические/универсальные барьеры (без двойного учета времени разворота), с сохранением добиваний, замедления убегающего врага, Ethereal, разоружения и Blade Mail.

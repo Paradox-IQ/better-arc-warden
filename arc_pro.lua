@@ -490,7 +490,10 @@ local localization = qLocalization.new({
 		arc_hold_first = "Control first",
 		arc_hold_first_tip = "Try to pin down or silence the enemy before\ndealing damage. Ready items like Hex, Atos\nand Orchid move up in the combo.",
 		arc_cc_chain = "Chain disables",
-		arc_cc_chain_tip = "The hero and clone take turns disabling\nand silencing the target. Interrupting\na channel takes priority over Atos or Gleipnir.",
+		arc_cc_chain_tip = "The hero and clone take turns disabling\nand silencing the target. Open the gear\nto adjust early overlap for online ping.",
+		arc_gear_cc = "Chain Disable Settings",
+		arc_cc_overlap = "Early Overlap",
+		arc_cc_overlap_tip = "Cast the next Hex, root or silence earlier\nbefore the current disable ends to cover\nping and server ticks. Raise if enemies\nmanage to press BKB between disables.",
 		arc_respect_bkb = "Debuff immunity",
 		arc_respect_bkb_tip = "Save spells and items that can't pierce BKB,\nRage or similar protection. Spark can be\nplaced early to hit as the protection ends.",
 		arc_respect_lotus = "Targeted spell protection",
@@ -1248,7 +1251,10 @@ local localization = qLocalization.new({
 		arc_hold_first = "Сначала контроль",
 		arc_hold_first_tip = "В начале комбо герой и клон стараются\nзадержать врага или наложить молчание.\nВ приоритете Hex, Atos, Orchid и другие\nпредметы для контроля.",
 		arc_cc_chain = "Цепочка контроля",
-		arc_cc_chain_tip = "Герой и клон по очереди применяют контроль\nи молчание. Если враг читает заклинание,\nважнее прервать его, чем дать Atos или Gleipnir.",
+		arc_cc_chain_tip = "Герой и клон по очереди применяют контроль\nи молчание. В шестерёнке можно настроить\nзапас на пинг, чтобы не было окна.",
+		arc_gear_cc = "Настройки цепочки контроля",
+		arc_cc_overlap = "Запас на пинг (наложение)",
+		arc_cc_overlap_tip = "Кидает следующий Hex, рут или молчание\nзаранее до конца текущего контроля с учётом\nпинга и тиков сервера. Увеличьте, если\nвраги успевают нажать BKB между хексами.",
 		arc_respect_bkb = "Защита от эффектов",
 		arc_respect_bkb_tip = "Бережёт способности и предметы, которые\nне пробивают BKB, Rage и похожую защиту.\nSpark можно поставить заранее, чтобы попасть\nпо врагу в момент окончания защиты.",
 		arc_respect_lotus = "Защита от отражения",
@@ -1837,19 +1843,30 @@ local K = {
 	SCRIPT_TITLE = "Better Arc Warden",
 	DB_KEY = "arc_pro",
 	FINGERPRINT_KEY = "arc_group_main",
-	VERSION = "v1.3.0",
+	VERSION = "v1.3.1",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Расширено сравнение урона с руки и Spark Wraith на всю дистанцию атаки: учитываются окно попаданий по убегающей и хексованной цели, время полета снаряда и физические/универсальные барьеры (без двойного учета времени разворота), с сохранением добиваний, замедления убегающего врага, Ethereal, разоружения и Blade Mail.",
-			"На бейдже Blink в инвентаре героя при режиме Только клон теперь отображается подпись КЛОН (DBL на английском) с поясняющей подсказкой при наведении. Слот клона и порядок списков в конфигах не изменены.",
+			"Устранено окно после Hex и других контролей в онлайн-матчах: цепочка контроля теперь учитывает полный сетевой пинг (входящий и исходящий) и не начинает долгий каст Flux, Magnetic Field или Spark Wraith прямо перед окончанием контроля, если у юнита готов следующий Hex, Bloodthorn, Orchid, Abyssal, Atos или Gleipnir.",
+			"Исправлено упреждение Bloodthorn после Hex (включая режим Цепочка и fallback в режимах Добивание/Уклонение/Адаптивный) и работа Orchid при большом наложении. В шестеренку Цепочки контроля добавлен ползунок Запас на пинг (0-250 мс, по умолчанию 60 мс).",
 		},
 		en = {
-			"Expanded Spark Wraith vs right-click DPS evaluation across the full attack range: accounts for the attack window on escaping and hexed targets, projectile flight time, and physical/universal barriers (without double-counting turn time) while preserving lethal finishes, chase slow, Ethereal, disarm, and Blade Mail handling.",
-			"The hero's Blink inventory badge now shows DBL (КЛОН in Russian) with a hover hint when set to Clone Only mode. The clone's slot and saved config list order stay unchanged.",
+			"Eliminated the post-Hex and disable-chain gap in online matches: chain timing now accounts for full round-trip latency (incoming and outgoing) and holds 0.15-0.30 s spell cast points (Flux, Magnetic Field, Spark Wraith, Tempest Double) right before a disable ends when the unit has a ready Hex, Bloodthorn, Orchid, Abyssal, Atos, or Gleipnir to chain.",
+			"Fixed Bloodthorn pre-cast timing after Hex (in Chain mode and Lethal/Evasion/Adaptive fallbacks) and Orchid chaining at higher overlap margins. Added an adjustable Early Overlap slider (0-250 ms, default 60 ms) inside the Chain disables gear.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.3.1",
+			ru = {
+				"Устранено окно после Hex и других контролей в онлайн-матчах: цепочка контроля теперь учитывает полный сетевой пинг (входящий и исходящий) и не начинает долгий каст Flux, Magnetic Field или Spark Wraith прямо перед окончанием контроля, если у юнита готов следующий Hex, Bloodthorn, Orchid, Abyssal, Atos или Gleipnir.",
+				"Исправлено упреждение Bloodthorn после Hex (включая режим Цепочка и fallback в режимах Добивание/Уклонение/Адаптивный) и работа Orchid при большом наложении. В шестеренку Цепочки контроля добавлен ползунок Запас на пинг (0-250 мс, по умолчанию 60 мс).",
+			},
+			en = {
+				"Eliminated the post-Hex and disable-chain gap in online matches: chain timing now accounts for full round-trip latency (incoming and outgoing) and holds 0.15-0.30 s spell cast points (Flux, Magnetic Field, Spark Wraith, Tempest Double) right before a disable ends when the unit has a ready Hex, Bloodthorn, Orchid, Abyssal, Atos, or Gleipnir to chain.",
+				"Fixed Bloodthorn pre-cast timing after Hex (in Chain mode and Lethal/Evasion/Adaptive fallbacks) and Orchid chaining at higher overlap margins. Added an adjustable Early Overlap slider (0-250 ms, default 60 ms) inside the Chain disables gear.",
+			},
+		},
 		{
 			ver = "v1.3.0",
 			ru = {
@@ -3190,6 +3207,10 @@ do
 	ui.hold_first:ToolTip("arc_hold_first_tip")
 	ui.cc_chain = g_tim:Switch("arc_cc_chain", true, "\u{f0c1}")
 	ui.cc_chain:ToolTip("arc_cc_chain_tip")
+	local g_cc = ui.cc_chain:Gear("arc_gear_cc")
+	ui.cc_overlap = g_cc:Slider("arc_cc_overlap", 0, 250, 60, "%d ms")
+	ui.cc_overlap:Icon("\u{f017}")
+	ui.cc_overlap:ToolTip("arc_cc_overlap_tip")
 	ui.respect_bkb = g_tim:Switch("arc_respect_bkb", true, "\u{f132}")
 	ui.respect_bkb:ToolTip("arc_respect_bkb_tip")
 	ui.respect_lotus = g_tim:Switch("arc_respect_lotus", true, "\u{f2f1}")
@@ -4185,6 +4206,7 @@ local function refresh_disabled()
 	ui.humanizer_safe:Disabled(not on)
 	ui.hold_first:Disabled(not on)
 	ui.cc_chain:Disabled(not on)
+	if ui.cc_overlap then ui.cc_overlap:Disabled(not (on and ui.cc_chain:Get())) end
 	ui.respect_bkb:Disabled(not on)
 	ui.respect_lotus:Disabled(not on)
 	ui.respect_bm:Disabled(not on)
@@ -4471,6 +4493,7 @@ ui.dfield_auto:SetCallback(refresh_disabled)
 ui.dfield_trigger:SetCallback(refresh_disabled)
 ui.dfield_omnislash:SetCallback(refresh_disabled)
 ui.respect_bm:SetCallback(refresh_disabled)
+ui.cc_chain:SetCallback(refresh_disabled)
 ui.menu_details:SetCallback(function()
 	if H.sync_combat_layout then H.sync_combat_layout() end
 	refresh_disabled()
@@ -4602,6 +4625,14 @@ K.FARM_RECALL_ITEMS = {
 	{ "item_disperser", 600, false, true, false },
 	{ "item_harpoon", 700, false, true, false },
 }
+K.CC_CHAIN_ITEMS = {
+	{ nm = "item_sheepstick", range = 800, kind = "cc", pierce_bkb = false, check_lotus = true },
+	{ nm = "item_abyssal_blade", range = 175, kind = "cc", pierce_bkb = true, check_lotus = true },
+	{ nm = "item_rod_of_atos", range = 1100, kind = "cc", pierce_bkb = false, check_lotus = true },
+	{ nm = "item_gungir", range = 1100, kind = "cc", pierce_bkb = false, check_lotus = false },
+	{ nm = "item_bloodthorn", range = 900, kind = "sil", pierce_bkb = false, check_lotus = true },
+	{ nm = "item_orchid", range = 900, kind = "sil", pierce_bkb = false, check_lotus = true },
+}
 K.ALLIED_BIG_CC_SET = {}
 for i = 1, #K.ALLIED_BIG_CC do
 	K.ALLIED_BIG_CC_SET[K.ALLIED_BIG_CC[i]] = true
@@ -4672,6 +4703,18 @@ function H.ping_out()
 		end
 	end
 	return 0.04
+end
+
+function H.ping_in()
+	if NetChannel and type(NetChannel.GetAvgLatency) == "function"
+		and Enum and Enum.Flow and Enum.Flow.FLOW_INCOMING ~= nil
+	then
+		local p = NetChannel.GetAvgLatency(Enum.Flow.FLOW_INCOMING)
+		if type(p) == "number" and p >= 0 and p < 1.0 then
+			return p
+		end
+	end
+	return H.ping_out()
 end
 
 function H.get_pos(u)
@@ -6750,6 +6793,7 @@ function H.cfg_schema()
 		{ k = "hs", w = "humanizer_safe", t = "b", def = false },
 		{ k = "hf", w = "hold_first", t = "b", def = true },
 		{ k = "cc", w = "cc_chain", t = "b", def = true },
+		{ k = "cco", w = "cc_overlap", t = "i", def = 60, min = 0, max = 250 },
 		{ k = "rb", w = "respect_bkb", t = "b", def = true },
 		{ k = "rl", w = "respect_lotus", t = "b", def = true },
 		{ k = "rm", w = "respect_bm", t = "b", def = true },
@@ -11687,6 +11731,59 @@ function H.impact_time(u, ab, name, e)
 	return dly
 end
 
+function H.cc_chain_thresh(u, it, name, e, imp_t)
+	local imp = imp_t or H.impact_time(u, it, name, e)
+	local extra = (ui.cc_overlap and ui.cc_overlap:Get() or 60) * 0.001
+	local pin = H.ping_in and H.ping_in() or H.ping_out()
+	return math.min(0.85, imp + pin + 0.06 + extra)
+end
+
+function H.actor_hex_ready(actor, e, now, check_busy)
+	if not actor or not Entity.IsAlive(actor) or not e or not e.ent or e.linken then return nil end
+	if actor == state.clone_ref and now < (state.clone_manual_until or 0) then return nil end
+	if H.is_unit_channelling and H.is_unit_channelling(actor) then return nil end
+	if H.is_umbrella_dodger_busy and H.is_umbrella_dodger_busy(actor, now) then return nil end
+	if NPC.IsStunned and NPC.IsStunned(actor) then return nil end
+	local ms = Enum and Enum.ModifierState
+	if NPC.HasState and ms then
+		if (ms.MODIFIER_STATE_STUNNED and NPC.HasState(actor, ms.MODIFIER_STATE_STUNNED))
+			or (ms.MODIFIER_STATE_HEXED and NPC.HasState(actor, ms.MODIFIER_STATE_HEXED))
+			or (ms.MODIFIER_STATE_MUTED and NPC.HasState(actor, ms.MODIFIER_STATE_MUTED))
+			or (ms.MODIFIER_STATE_COMMAND_RESTRICTED and NPC.HasState(actor, ms.MODIFIER_STATE_COMMAND_RESTRICTED))
+			or (ms.MODIFIER_STATE_INVULNERABLE and NPC.HasState(actor, ms.MODIFIER_STATE_INVULNERABLE))
+			or (ms.MODIFIER_STATE_NIGHTMARED and NPC.HasState(actor, ms.MODIFIER_STATE_NIGHTMARED))
+			or (ms.MODIFIER_STATE_FEARED and NPC.HasState(actor, ms.MODIFIER_STATE_FEARED))
+			or (ms.MODIFIER_STATE_TAUNTED and NPC.HasState(actor, ms.MODIFIER_STATE_TAUNTED))
+			or (ms.MODIFIER_STATE_FROZEN and NPC.HasState(actor, ms.MODIFIER_STATE_FROZEN))
+			or (ms.MODIFIER_STATE_OUT_OF_GAME and NPC.HasState(actor, ms.MODIFIER_STATE_OUT_OF_GAME))
+		then
+			return nil
+		end
+	end
+	if check_busy and ((H.check_order_ack and H.check_order_ack(actor, now))
+		or (H.is_unit_in_cast_phase and H.is_unit_in_cast_phase(actor)))
+	then
+		return nil
+	end
+	if H.is_humanizer_ok and not H.is_humanizer_ok(e.ent) then return nil end
+	local a_rules = H.combat_ui(actor)
+	if not (a_rules and a_rules.use_items and a_rules.use_items:Get("item_sheepstick")) then return nil end
+	local hex = H.find_item and H.find_item(actor, "item_sheepstick") or nil
+	if not hex or not (H.is_item_ready and H.is_item_ready(actor, hex, now)) then return nil end
+	local pos = H.get_pos and H.get_pos(actor) or nil
+	if not pos or H.dist2d_xy(pos.x, pos.y, e.x, e.y) > (H.ability_range and H.ability_range(actor, hex, 800) or 800) then return nil end
+	if H.ability_in_backoff and H.ability_in_backoff(actor, hex, now) then return nil end
+	if H.can_target_spell and not H.can_target_spell(e, false, true, false, actor, nil, now, nil, "item_sheepstick") then return nil end
+	return hex
+end
+
+function H.hex_waiting_to_chain(actor, e, now, check_busy)
+	local hex = H.actor_hex_ready(actor, e, now, check_busy)
+	if not hex then return false end
+	local h_thr = H.cc_chain_thresh and H.cc_chain_thresh(actor, hex, "item_sheepstick", e) or 0.18
+	return (e.cc_rem or 0) > h_thr
+end
+
 function H.is_landing_safe(u, x, y, ignore_ent)
 	if not H.is_walkable(x, y) then return false end
 	local my_team = Entity.GetTeamNum(u)
@@ -11889,13 +11986,17 @@ function H.should_cast_bloodthorn(u, partner, e, now, is_clone, scheduling)
 		end
 	end
 	local cb = state.combat
+	local bt_it = H.find_item and H.find_item(u, "item_bloodthorn") or nil
+	local chain_on = (ui.cc_chain and ui.cc_chain:Get()) == true
+	local bt_thresh = chain_on and ((H.cc_chain_thresh and H.cc_chain_thresh(u, bt_it, "item_bloodthorn", e)) or 0.18) or 0
+	local hex_reserved = cb.cc_reserve_hex and cb.cc_reserve_target == e.ent and now < (cb.cc_reserve_until or 0)
 	local hex_left = e.hex_rem or e.cc_rem or 0
-	local hex_active = hex_left > 0 or (cb.cc_reserve_hex and cb.cc_reserve_target == e.ent and now < (cb.cc_reserve_until or 0))
+	local hex_active = hex_reserved or (hex_left > bt_thresh)
 	local is_tf = H.count_enemies_near(e.x, e.y, 1100, false, true) >= 2
 	local eff_mode = bt_mode
 	if is_tf then
 		local tf = rules.bt_teamfight and rules.bt_teamfight:Get() or 0
-		if tf == 2 and hex_active then
+		if tf == 2 and (hex_reserved or hex_left > 0) then
 			H.trace_decision(u, "bt", e.ent, "SKIP", "tf_save", now)
 			return false
 		end
@@ -11911,7 +12012,13 @@ function H.should_cast_bloodthorn(u, partner, e, now, is_clone, scheduling)
 			H.trace_decision(u, "bt", e.ent, "SKIP", "hex_chain", now)
 			return false
 		end
-		local held = ui.cc_chain and ui.cc_chain:Get() and not e.channeling and ((e.cc_rem or 0) > 0.18
+		if chain_on and hex_left > 0 and H.hex_waiting_to_chain
+			and (H.hex_waiting_to_chain(u, e, now, false) or H.hex_waiting_to_chain(partner, e, now, true))
+		then
+			H.trace_decision(u, "bt", e.ent, "SKIP", "wait_hex_chain", now)
+			return false
+		end
+		local held = chain_on and not e.channeling and ((e.cc_rem or 0) > bt_thresh
 			or (cb.cc_reserve_target == e.ent and now < (cb.cc_reserve_until or 0)))
 		if (held or not scheduling) and rules.bt_check_dispel and rules.bt_check_dispel:Get()
 			and H.enemy_has_ready_dispel(e)
@@ -11936,7 +12043,13 @@ function H.should_cast_bloodthorn(u, partner, e, now, is_clone, scheduling)
 		return true, true
 	end
 	if not hex_active then
-		return true
+		if chain_on and hex_left > 0 and H.hex_waiting_to_chain
+			and (H.hex_waiting_to_chain(u, e, now, false) or H.hex_waiting_to_chain(partner, e, now, true))
+		then
+			H.trace_decision(u, "bt", e.ent, "SKIP", "wait_hex_chain", now)
+			return false
+		end
+		return true, chain_on
 	end
 	local win = math.min(3.0, math.max(0, hex_left))
 	if win == 0 or e.ethereal or e.invuln then return false end
@@ -12098,7 +12211,8 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner, run_p
 	if not H.is_item_ready(u, it, now) then return false end
 
 	local imp_t = is_hold and H.impact_time(u, it, name, e) or 0.15
-	local cc_thresh = math.max(0.18, imp_t + 0.04)
+	local pin = H.ping_in and H.ping_in() or H.ping_out()
+	local cc_thresh = H.cc_chain_thresh and H.cc_chain_thresh(u, it, name, e, imp_t) or math.max(0.18, imp_t + 0.04)
 	local ch_override = e.channeling and (name == "item_sheepstick" or name == "item_abyssal_blade" or name == "item_bloodthorn" or name == "item_orchid")
 	local cc_res = (cb.cc_reserve_target == e.ent and now < (cb.cc_reserve_until or 0))
 	local sil_res = (cb.sil_reserve_target == e.ent and now < (cb.sil_reserve_until or 0))
@@ -12115,7 +12229,7 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner, run_p
 				cb.cc_reserve_target = e.ent
 				cb.cc_reserve_hex = true
 				cb.cc_reserve_root = false
-				cb.cc_reserve_until = now + math.max(0.38, imp_t + 0.16)
+				cb.cc_reserve_until = now + math.max(0.38, imp_t + pin + 0.16)
 				cb.cc_reserve_seq = H.order_slot(u).last_seq or 0
 				return true
 			end
@@ -12128,7 +12242,7 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner, run_p
 				cb.cc_reserve_target = e.ent
 				cb.cc_reserve_hex = false
 				cb.cc_reserve_root = false
-				cb.cc_reserve_until = now + math.max(0.38, imp_t + 0.16)
+				cb.cc_reserve_until = now + math.max(0.38, imp_t + pin + 0.16)
 				cb.cc_reserve_seq = H.order_slot(u).last_seq or 0
 				return true
 			end
@@ -12141,7 +12255,7 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner, run_p
 				cb.cc_reserve_target = e.ent
 				cb.cc_reserve_hex = false
 				cb.cc_reserve_root = true
-				cb.cc_reserve_until = now + math.max(0.42, imp_t + 0.18)
+				cb.cc_reserve_until = now + math.max(0.42, imp_t + pin + 0.18)
 				cb.cc_reserve_seq = H.order_slot(u).last_seq or 0
 				return true
 			end
@@ -12156,7 +12270,7 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner, run_p
 				cb.cc_reserve_target = e.ent
 				cb.cc_reserve_hex = false
 				cb.cc_reserve_root = true
-				cb.cc_reserve_until = now + math.max(0.45, imp_t + 0.18)
+				cb.cc_reserve_until = now + math.max(0.45, imp_t + pin + 0.18)
 				cb.cc_reserve_seq = H.order_slot(u).last_seq or 0
 				return true
 			end
@@ -12171,10 +12285,11 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner, run_p
 		if not extend and ((e.item_sil_rem or 0) > 0 or now < (e.bt_pause_until or 0)
 			or (cb.bt_relay_target == e.ent and now < (cb.bt_relay_until or 0))) then return false end
 		local sil_left = e.sil_rem or 0
-		if name == "item_bloodthorn" and (e.hex_rem or 0) > 0 then
+		if (e.hex_rem or 0) > 0 then
 			sil_left = e.separate_sil_rem or 0
 		end
-		if ui.cc_chain:Get() and not ch_override and (sil_left > 0.30 or (e.item_sil_rem or 0) > imp_t) then return false end
+		local sil_thresh = math.max(0.30, cc_thresh)
+		if ui.cc_chain:Get() and not ch_override and (sil_left > sil_thresh or (e.item_sil_rem or 0) > cc_thresh) then return false end
 		if dist <= H.ability_range(u, it, 900) then
 			local chain = ui.cc_chain:Get()
 			if name == "item_bloodthorn" then
@@ -12182,6 +12297,10 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner, run_p
 				allowed, chain = H.should_cast_bloodthorn(u, partner, e, now, is_clone, run_partner ~= nil)
 				if not allowed then return false end
 			elseif chain and ((cc_res and cb.cc_reserve_hex) or ((e.hex_rem or 0) > cc_thresh and not ch_override)) then
+				return false
+			elseif chain and (e.hex_rem or 0) > 0 and not ch_override and H.hex_waiting_to_chain
+				and (H.hex_waiting_to_chain(u, e, now, false) or H.hex_waiting_to_chain(partner, e, now, true))
+			then
 				return false
 			end
 			if chain and run_partner ~= nil then
@@ -12192,7 +12311,7 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner, run_p
 					local pos = hex and H.get_pos(partner)
 					if pos and H.dist2d_xy(pos.x, pos.y, e.x, e.y) <= H.ability_range(partner, hex, 800)
 						and H.is_item_ready(partner, hex, now) and not H.ability_in_backoff(partner, hex, now)
-						and (not cc_busy or (not cc_res and (e.cc_rem or 0) <= math.max(0.18, H.impact_time(partner, hex, "item_sheepstick", e) + 0.04)))
+						and (not cc_busy or (not cc_res and (e.cc_rem or 0) <= (H.cc_chain_thresh and H.cc_chain_thresh(partner, hex, "item_sheepstick", e) or math.max(0.18, H.impact_time(partner, hex, "item_sheepstick", e) + 0.04))))
 						and H.can_target_spell(e, false, true, false, partner, nil, now, nil, "item_sheepstick")
 					then
 						run_partner()
@@ -12205,7 +12324,7 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner, run_p
 			if H.cast_target(u, it, e.ent, now, "sil") then
 				cb.sil_reserve_target = e.ent
 				cb.sil_reserve_orchid = name == "item_orchid"
-				cb.sil_reserve_until = now + 0.40
+				cb.sil_reserve_until = now + math.max(0.40, imp_t + pin + 0.16)
 				cb.sil_reserve_seq = H.order_slot(u).last_seq or 0
 				if cb.bt_relay_target == e.ent then cb.bt_relay_until = 0 end
 				return true
@@ -12420,6 +12539,99 @@ function H.try_side_hex(u, partner, e, upos, now)
 	return false
 end
 
+function H.holding_for_cc_chain(u, partner, e, now, is_clone, spell_cp)
+	if not (ui.cc_chain and ui.cc_chain:Get()) then return false end
+	if not u or not e or not e.ent or e.channeling or e.invuln then return false end
+	local cc_rem = e.cc_rem or 0
+	local hex_rem = e.hex_rem or 0
+	if cc_rem <= 0 and hex_rem <= 0 then return false end
+	local cb = state.combat
+	if cb.cc_reserve_target == e.ent and now < (cb.cc_reserve_until or 0) then return false end
+	local ms = Enum and Enum.ModifierState
+	if NPC.HasState and ms and ms.MODIFIER_STATE_MUTED and NPC.HasState(u, ms.MODIFIER_STATE_MUTED) then return false end
+	local rules = H.combat_ui(u, is_clone)
+	if not (rules and rules.use_items) then return false end
+	local upos = H.get_pos(u)
+	if not upos then return false end
+	local dist = H.dist2d_xy(upos.x, upos.y, e.x, e.y)
+	local cp = math.max(0.05, spell_cp or 0.30)
+	local pin = H.ping_in and H.ping_in() or H.ping_out()
+	local pout = H.ping_out()
+	local turn = math.min(0.25, math.max(0, NPC.GetTimeToFacePosition and NPC.GetTimeToFacePosition(u, H.ground_pos(e.x, e.y)) or 0))
+	local lock_pad = cp + math.max(pin, pout) + turn + 0.08
+	local partner_has_hex = nil
+	local hum_ok = nil
+	local dying_skip = nil
+	local dbg_on = (ui.trace and ui.trace:Get()) or (ui.debug and ui.debug:Get())
+	local list = K.CC_CHAIN_ITEMS
+	if not list then return false end
+	for i = 1, #list do
+		local spec = list[i]
+		local nm = spec.nm
+		if rules.use_items:Get(nm) then
+			local target_ok = true
+			if nm ~= "item_gungir" then
+				if hum_ok == nil then hum_ok = (not H.is_humanizer_ok) or H.is_humanizer_ok(e.ent) end
+				target_ok = hum_ok
+			end
+			local it = target_ok and H.find_item(u, nm) or nil
+			if it and H.is_item_ready(u, it, now) and not H.ability_in_backoff(u, it, now)
+				and dist <= H.ability_range(u, it, spec.range)
+			then
+				if spec.kind == "cc" then
+					if cc_rem > 0 and (nm == "item_gungir" or not e.linken)
+						and H.can_target_spell(e, spec.pierce_bkb, spec.check_lotus, false, u, nil, now, nil, nm)
+					then
+						local thr = H.cc_chain_thresh(u, it, nm, e)
+						if cc_rem > thr and cc_rem <= thr + lock_pad then
+							if dbg_on then
+								H.trace_decision(u, "cc_hold", e.ent, "HOLD", string.format("%s rem=%.2f thr=%.2f", nm, cc_rem, thr), now)
+							end
+							return true, nm
+						end
+					end
+				elseif hex_rem > 0 and not e.linken
+					and not (cb.sil_reserve_target == e.ent and now < (cb.sil_reserve_until or 0))
+				then
+					local bt_m = nm == "item_bloodthorn" and (rules.bt_hex_mode and rules.bt_hex_mode:Get() or 0) or 0
+					local extend = rules.bt_extend_sil == nil or rules.bt_extend_sil:Get()
+					local skip_bt = false
+					if nm == "item_bloodthorn" and (bt_m == 4 or bt_m == 5) then
+						skip_bt = true
+					elseif nm == "item_bloodthorn" and rules.bt_skip_dying and rules.bt_skip_dying:Get() then
+						if dying_skip == nil then
+							local confirmed = H.get_incoming_dmg and H.get_incoming_dmg(e.ent, 0.75, now, true) or 0
+							dying_skip = confirmed >= (e.hp or 9999) * 1.08
+						end
+						skip_bt = dying_skip
+					end
+					if (not skip_bt)
+						and (extend or ((e.item_sil_rem or 0) <= 0 and now >= (e.bt_pause_until or 0)
+							and not (cb.bt_relay_target == e.ent and now < (cb.bt_relay_until or 0))))
+						and H.can_target_spell(e, false, true, false, u, nil, now, nil, nm)
+					then
+						if partner_has_hex == nil then
+							partner_has_hex = (H.actor_hex_ready and H.actor_hex_ready(partner, e, now, true) ~= nil) or false
+						end
+						if not partner_has_hex then
+							local thr = H.cc_chain_thresh(u, it, nm, e)
+							if (e.separate_sil_rem or 0) <= math.max(0.30, thr) and (e.item_sil_rem or 0) <= thr
+								and hex_rem > thr and hex_rem <= thr + lock_pad
+							then
+								if dbg_on then
+									H.trace_decision(u, "cc_hold", e.ent, "HOLD", string.format("%s rem=%.2f thr=%.2f", nm, hex_rem, thr), now)
+								end
+								return true, nm
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+	return false
+end
+
 function H.tick_combat_unit(u, partner, e, now, is_clone, run_partner, paired)
 	if not u or not Entity.IsAlive(u) or not e or not e.ent then return end
 	if is_clone then state.clone_hud_target = e.ent end
@@ -12534,11 +12746,13 @@ function H.tick_combat_unit(u, partner, e, now, is_clone, run_partner, paired)
 		end
 	end
 
+	local hold_qwe = H.holding_for_cc_chain and H.holding_for_cc_chain(u, acting_partner, e, now, is_clone, 0.30) or false
+	local hold_ult = hold_qwe and (H.holding_for_cc_chain(u, acting_partner, e, now, is_clone, 0.15) == true) or false
 	local waiting_field = false
 	for i = 1, #ab_enabled do
 		local ab_nm = ab_enabled[i]
 		if ab_nm == "arc_warden_tempest_double" or ((not ult_has_entry) and i == 1 and H.td_allowed("ult", now)) then
-			if (not is_clone) and H.td_allowed("ult", now) and not (partner and Entity.IsAlive(partner)) then
+			if (not hold_ult) and (not is_clone) and H.td_allowed("ult", now) and not (partner and Entity.IsAlive(partner)) then
 				local ult = NPC.GetAbility(u, "arc_warden_tempest_double")
 				local blink_ok = ui.blink_td_relay and ui.blink_td_relay:Get()
 					and ui.use_items:Get("item_blink") and ui.blink_mode:Get() < 2
@@ -12551,7 +12765,7 @@ function H.tick_combat_unit(u, partner, e, now, is_clone, run_partner, paired)
 					end
 				end
 			end
-			if waiting_field and H.try_single_field(u, partner, e, now) then return end
+			if (not hold_qwe) and waiting_field and H.try_single_field(u, partner, e, now) then return end
 			ult_has_entry = false
 		end
 		if ab_nm == "arc_warden_magnetic_field" then
@@ -12560,43 +12774,47 @@ function H.tick_combat_unit(u, partner, e, now, is_clone, run_partner, paired)
 				and not e.is_summon and not e.invuln and e.visible
 				and H.combat_ui(nil, true).abilities_main:Get(ab_nm)
 				and H.is_ability_ready(u, NPC.GetAbility(u, "arc_warden_tempest_double"), now)
-			if not waiting_field and H.try_single_field(u, partner, e, now) then
+			if (not hold_qwe) and (not waiting_field) and H.try_single_field(u, partner, e, now) then
 				return
 			end
 		elseif ab_nm == "arc_warden_flux" then
-			local q = NPC.GetAbility(u, "arc_warden_flux")
-			if H.is_ability_ready(u, q, now) and dist <= H.flux_range(u, q) and (not e.linken) then
-				local ok, why = H.flux_target_ok(u, q, e, now, false)
-				if not ok then
-					if why == "muted" or why == "scep_sil_chain" then
-						H.trace_decision(u, "flux", e.ent, "SKIP", why, now)
-					end
-				else
-					local scep = NPC.HasScepter(u)
-					if H.cast_target(u, q, e.ent, now, scep and "sil" or "flux") then
-						if scep then
-							state.combat.sil_reserve_target = e.ent
-							state.combat.sil_reserve_orchid = false
-							state.combat.sil_reserve_until = now + 0.62
-							state.combat.sil_reserve_seq = H.order_slot(u).last_seq or 0
+			if not hold_qwe then
+				local q = NPC.GetAbility(u, "arc_warden_flux")
+				if H.is_ability_ready(u, q, now) and dist <= H.flux_range(u, q) and (not e.linken) then
+					local ok, why = H.flux_target_ok(u, q, e, now, false)
+					if not ok then
+						if why == "muted" or why == "scep_sil_chain" then
+							H.trace_decision(u, "flux", e.ent, "SKIP", why, now)
 						end
-						H.trace_decision(u, "flux", e.ent, "CAST", why, now)
-						return
+					else
+						local scep = NPC.HasScepter(u)
+						if H.cast_target(u, q, e.ent, now, scep and "sil" or "flux") then
+							if scep then
+								state.combat.sil_reserve_target = e.ent
+								state.combat.sil_reserve_orchid = false
+								state.combat.sil_reserve_until = now + 0.62
+								state.combat.sil_reserve_seq = H.order_slot(u).last_seq or 0
+							end
+							H.trace_decision(u, "flux", e.ent, "CAST", why, now)
+							return
+						end
 					end
 				end
 			end
 		elseif ab_nm == "arc_warden_spark_wraith" then
-			if blink_reach then
-				if ui.trace and ui.trace:Get() then
-					H.trace_decision(u, "spark", e.ent, "SKIP", string.format("blink_hex_approach reach=%.0f", blink_reach), now)
+			if not hold_qwe then
+				if blink_reach then
+					if ui.trace and ui.trace:Get() then
+						H.trace_decision(u, "spark", e.ent, "SKIP", string.format("blink_hex_approach reach=%.0f", blink_reach), now)
+					end
+				elseif H.try_spark_wraith(u, e, now, is_clone, true) then
+					return
 				end
-			elseif H.try_spark_wraith(u, e, now, is_clone, true) then
-				return
 			end
 		end
 	end
 
-	if defer_fs and H.try_fallen_sky_combat(u, e, now, dist, is_clone) then
+	if (not hold_qwe) and defer_fs and H.try_fallen_sky_combat(u, e, now, dist, is_clone) then
 		return
 	end
 
