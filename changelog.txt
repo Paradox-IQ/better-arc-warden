@@ -1,3 +1,10 @@
+[v1.3.2]
+ru:
+- Исправлен пинг предметов союзникам через Alt + ЛКМ (и Ctrl + Alt + ЛКМ): удержание Alt больше не расширяет зону клика индикатора на весь слот и не перехватывает нажатие даже поверх самой метки, поэтому предметы вроде Mjollnir или Manta спокойно пингуются без переключения статуса.
+- Улучшена достройка второго Magnetic Field при нажатии бинда двойного купола после ручной установки первого: второй купол теперь ставится краем прямо под героя (герой сразу оказывается внутри обоих полей без лишней ходьбы), с обходом врагов в радиусе 1100, защитой от наложения купола поверх первого и сохранением узкой линзы у края поля.
+en:
+- Fixed pinging inventory items to allies with Alt + LMB (and Ctrl + Alt + LMB): holding Alt no longer expands the badge hitbox to the whole slot and always passes clicks through to Dota 2 even directly over the badge, so items like Mjollnir or Manta can be pinged without toggling.
+- Improved completing the second Magnetic Field when pressing the double-field bind after placing the first field manually: the second field is now placed with its edge directly under your hero (immediate double-field cover without walking), scanning safe angles to keep enemies outside the overlap, preventing stacked fields, and keeping the thin tangent lens when standing near the rim.
 [v1.3.1]
 ru:
 - Устранено окно после Hex и других контролей в онлайн-матчах: цепочка контроля теперь учитывает полный сетевой пинг (входящий и исходящий) и не начинает долгий каст Flux, Magnetic Field или Spark Wraith прямо перед окончанием контроля, если у юнита готов следующий Hex, Bloodthorn, Orchid, Abyssal, Atos или Gleipnir.

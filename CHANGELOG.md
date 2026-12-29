@@ -1,5 +1,17 @@
 # Changelog / История обновлений
 
+## v1.3.2
+
+### Русский
+- **Пинг предметов через `Alt + ЛКМ` (и `Ctrl + Alt + ЛКМ`):** удержание `Alt` больше не расширяет зону клика бейджа на весь слот, а нажатия с `Alt` всегда пропускаются напрямую в Dota 2 даже поверх самой метки, поэтому Mjollnir, Manta и другие предметы спокойно пингуются союзникам без переключения статуса. При удержании `Alt` подсветка рамки и всплывающая подсказка Blink `КЛОН`/`DBL` скрываются.
+- **Достройка второго Magnetic Field под героя:** при нажатии бинда двойного купола после ручной установки первого (`H.solve_second_field`) второй купол теперь ставится краем прямо под героя (без лишней ходьбы, а у края поля сохраняется узкая касательная линза), с перебором 24 безопасных углов, обходом врагов в радиусе 1100 (включая неуязвимого Juggernaut во время Omnislash), защитой от наложения поверх первого поля и выбором самого свежего купола. Добавлено распознавание широкого пересечения в `H.find_double_lens(..., true)` / `H.double_lens_active` с аккуратным возвратом за границу поля и приоритетом `H.defend_slash` против Omnislash (по умолчанию `H.find_double_lens` остаётся строго для узких линз).
+- **Примечание о проверке:** офлайн-проверка пройдена (`5295` проверок Lua 5.4, `0` предупреждений статической проверки и `--against v1.3.1`, `710` RU/EN ключей, `65` top-level locals), независимый аудит закрыл 2 `[MEDIUM]` замечания с финальным `VERDICT: PASS`. Живая проверка в Dota 2 / Demo Hero ещё требуется.
+
+### English
+- **Item Pinging via `Alt + LMB` (and `Ctrl + Alt + LMB`):** holding `Alt` no longer expands the badge hitbox to the entire slot, and `Alt`-modified clicks always pass straight through to Dota 2 even directly over the badge so items like Mjollnir or Manta can be pinged to allies without toggling. Holding `Alt` also suppresses badge hover highlight and the Blink `DBL`/`КЛОН` hover hint.
+- **Second Magnetic Field Completion Under Hero:** when pressing the double-field bind after placing the first field manually (`H.solve_second_field`), the second field now anchors with its rim directly under your hero (immediate double-field cover without walking, while preserving the thin tangent lens near the rim), scanning 24 safe angles to keep enemies within `1100` (including invulnerable Omnislashing Juggernaut) outside the overlap, preventing stacked fields, and picking the longest-lived covering field. Added opt-in wide-overlap handling in `H.find_double_lens(..., true)` / `H.double_lens_active` with short rim recovery and yielding to `H.defend_slash` during Omnislash (default `H.find_double_lens` stays tight-only).
+- **Verification note:** offline checks passed (`5295` Lua 5.4 checks, `0` static warnings including `--against v1.3.1`, `710` RU/EN keys, `65` top-level locals), and independent audit resolved 2 `[MEDIUM]` findings with final `VERDICT: PASS`. Live verification in Dota 2 / Demo Hero is still pending.
+
 ## v1.3.1
 
 ### Русский

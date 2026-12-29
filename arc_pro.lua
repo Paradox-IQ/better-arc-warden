@@ -845,7 +845,7 @@ local localization = qLocalization.new({
 		arc_kb_scale = "Scale",
 		arc_kb_scale_tip = "Resize the hotkey panel and its contents.\nThe clone panel keeps its own size.",
 		arc_inv_badges = "Item Indicators",
-		arc_inv_badges_tip = "Click to change the selected unit's item list.\nShared support actions stay global.\nClicking a badge never casts the item.",
+		arc_inv_badges_tip = "Click to change the selected unit's item list.\nShared support actions stay global.\nClicking a badge never casts the item.\nAlt + left click always pings the item.",
 		arc_gear_inv = "Inventory marks",
 		arc_inv_ctrl = "Require Ctrl to Toggle Items",
 		arc_inv_ctrl_tip = "Require Ctrl + left click on an item badge\nto change automatic use.\nA plain click leaves the setting alone.",
@@ -1606,7 +1606,7 @@ local localization = qLocalization.new({
 		arc_kb_scale = "Масштаб",
 		arc_kb_scale_tip = "Меняет размер панели клавиш и её содержимого.\nРазмер панели клона остаётся прежним.",
 		arc_inv_badges = "Индикаторы предметов",
-		arc_inv_badges_tip = "Клик меняет выбор предмета у выделенного\nперсонажа. Поддержка остаётся общей.\nПри клике предмет не применяется.",
+		arc_inv_badges_tip = "Клик меняет выбор предмета у выделенного\nперсонажа. Поддержка остаётся общей.\nПри клике предмет не применяется.\nAlt + ЛКМ всегда пингует предмет союзникам.",
 		arc_gear_inv = "Метки в инвентаре",
 		arc_inv_ctrl = "Переключать предметы с Ctrl",
 		arc_inv_ctrl_tip = "Для смены режима предмета нажмите Ctrl + ЛКМ\nпо метке. Обычный клик настройку не изменит.",
@@ -1843,19 +1843,30 @@ local K = {
 	SCRIPT_TITLE = "Better Arc Warden",
 	DB_KEY = "arc_pro",
 	FINGERPRINT_KEY = "arc_group_main",
-	VERSION = "v1.3.1",
+	VERSION = "v1.3.2",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Устранено окно после Hex и других контролей в онлайн-матчах: цепочка контроля теперь учитывает полный сетевой пинг (входящий и исходящий) и не начинает долгий каст Flux, Magnetic Field или Spark Wraith прямо перед окончанием контроля, если у юнита готов следующий Hex, Bloodthorn, Orchid, Abyssal, Atos или Gleipnir.",
-			"Исправлено упреждение Bloodthorn после Hex (включая режим Цепочка и fallback в режимах Добивание/Уклонение/Адаптивный) и работа Orchid при большом наложении. В шестеренку Цепочки контроля добавлен ползунок Запас на пинг (0-250 мс, по умолчанию 60 мс).",
+			"Исправлен пинг предметов союзникам через Alt + ЛКМ (и Ctrl + Alt + ЛКМ): удержание Alt больше не расширяет зону клика индикатора на весь слот и не перехватывает нажатие даже поверх самой метки, поэтому предметы вроде Mjollnir или Manta спокойно пингуются без переключения статуса.",
+			"Улучшена достройка второго Magnetic Field при нажатии бинда двойного купола после ручной установки первого: второй купол теперь ставится краем прямо под героя (герой сразу оказывается внутри обоих полей без лишней ходьбы), с обходом врагов в радиусе 1100, защитой от наложения купола поверх первого и сохранением узкой линзы у края поля.",
 		},
 		en = {
-			"Eliminated the post-Hex and disable-chain gap in online matches: chain timing now accounts for full round-trip latency (incoming and outgoing) and holds 0.15-0.30 s spell cast points (Flux, Magnetic Field, Spark Wraith, Tempest Double) right before a disable ends when the unit has a ready Hex, Bloodthorn, Orchid, Abyssal, Atos, or Gleipnir to chain.",
-			"Fixed Bloodthorn pre-cast timing after Hex (in Chain mode and Lethal/Evasion/Adaptive fallbacks) and Orchid chaining at higher overlap margins. Added an adjustable Early Overlap slider (0-250 ms, default 60 ms) inside the Chain disables gear.",
+			"Fixed pinging inventory items to allies with Alt + LMB (and Ctrl + Alt + LMB): holding Alt no longer expands the badge hitbox to the whole slot and always passes clicks through to Dota 2 even directly over the badge, so items like Mjollnir or Manta can be pinged without toggling.",
+			"Improved completing the second Magnetic Field when pressing the double-field bind after placing the first field manually: the second field is now placed with its edge directly under your hero (immediate double-field cover without walking), scanning safe angles to keep enemies outside the overlap, preventing stacked fields, and keeping the thin tangent lens when standing near the rim.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.3.2",
+			ru = {
+				"Исправлен пинг предметов союзникам через Alt + ЛКМ (и Ctrl + Alt + ЛКМ): удержание Alt больше не расширяет зону клика индикатора на весь слот и не перехватывает нажатие даже поверх самой метки, поэтому предметы вроде Mjollnir или Manta спокойно пингуются без переключения статуса.",
+				"Улучшена достройка второго Magnetic Field при нажатии бинда двойного купола после ручной установки первого: второй купол теперь ставится краем прямо под героя (герой сразу оказывается внутри обоих полей без лишней ходьбы), с обходом врагов в радиусе 1100, защитой от наложения купола поверх первого и сохранением узкой линзы у края поля.",
+			},
+			en = {
+				"Fixed pinging inventory items to allies with Alt + LMB (and Ctrl + Alt + LMB): holding Alt no longer expands the badge hitbox to the whole slot and always passes clicks through to Dota 2 even directly over the badge, so items like Mjollnir or Manta can be pinged without toggling.",
+				"Improved completing the second Magnetic Field when pressing the double-field bind after placing the first field manually: the second field is now placed with its edge directly under your hero (immediate double-field cover without walking), scanning safe angles to keep enemies outside the overlap, preventing stacked fields, and keeping the thin tangent lens when standing near the rim.",
+			},
+		},
 		{
 			ver = "v1.3.1",
 			ru = {
@@ -9519,8 +9530,9 @@ function H.active_fields_list(now, margin)
 	return out
 end
 
-function H.find_double_lens(fields, ref_x, ref_y)
+function H.find_double_lens(fields, ref_x, ref_y, allow_wide)
 	local best = nil
+	local best_pri = -1
 	local best_d = 1e9
 	for i = 1, #fields do
 		local f1 = fields[i]
@@ -9531,7 +9543,9 @@ function H.find_double_lens(fields, ref_x, ref_y)
 			local D = math.sqrt(dx * dx + dy * dy)
 			local min_r = math.min(r1, r2)
 			local half_w = (r1 + r2 - D) * 0.5
-			if D >= min_r * 1.45 and D < (r1 + r2 - 1.0) and half_w <= 48 then
+			local tight = D >= min_r * 1.45 and D < (r1 + r2 - 1.0) and half_w <= 48
+			local wide_ok = allow_wide and not tight and D >= min_r * 0.85 and D < (r1 + r2 - 1.0)
+			if tight or wide_ok then
 				local a = H.field_lens_axis(r1, r2, D)
 				local h2 = r1 * r1 - a * a
 				if h2 > 16 then
@@ -9540,7 +9554,16 @@ function H.find_double_lens(fields, ref_x, ref_y)
 					local my = f1.y + uy * a
 					local half_ch = math.sqrt(h2)
 					local dd = H.dist2d_xy(mx, my, ref_x, ref_y)
-					if dd < best_d then
+					local pri
+					if tight then
+						pri = (dd <= 340) and 3 or 1
+					else
+						local ref_in = H.dist2d_xy(ref_x, ref_y, f1.x, f1.y) <= r1 + 24
+							and H.dist2d_xy(ref_x, ref_y, f2.x, f2.y) <= r2 + 24
+						pri = ref_in and 2 or 0
+					end
+					if pri > best_pri or (pri == best_pri and dd < best_d) then
+						best_pri = pri
 						best_d = dd
 						best = {
 							f1 = f1, f2 = f2,
@@ -9549,6 +9572,7 @@ function H.find_double_lens(fields, ref_x, ref_y)
 							px = -uy, py = ux,
 							half_ch = half_ch,
 							half_w = math.max(0.5, half_w),
+							tight = tight,
 							die_time = math.min(f1.die_time, f2.die_time),
 						}
 					end
@@ -9557,6 +9581,14 @@ function H.find_double_lens(fields, ref_x, ref_y)
 		end
 	end
 	return best
+end
+
+function H.double_lens_active(lens, x, y)
+	if not lens then return false end
+	if lens.tight then return H.dist2d_xy(x, y, lens.mx, lens.my) <= 340 end
+	local r1, r2 = lens.f1.r or 300, lens.f2.r or 300
+	return H.dist2d_xy(x, y, lens.f1.x, lens.f1.y) <= r1 + 24
+		and H.dist2d_xy(x, y, lens.f2.x, lens.f2.y) <= r2 + 24
 end
 
 function H.lens_attack_point(upos, tpos, atk_r, lens)
@@ -9669,11 +9701,12 @@ function H.bubble_stay_pos(u, target_pos, atk_r, now, is_clone, force_stay, e)
 		and (H.dist2d(upos, H.get_pos(me)) <= 1400)
 	local omni = H.has_omnislash_or_duel(u)
 
-	local lens = H.find_double_lens(fields, upos.x, upos.y)
-	if lens and H.dist2d_xy(upos.x, upos.y, lens.mx, lens.my) <= 340 then
+	local lens = H.find_double_lens(fields, upos.x, upos.y, true)
+	if H.double_lens_active(lens, upos.x, upos.y) then
 		if is_clone and main_alive_near then
 			return nil, false, false
 		end
+		if not lens.tight and omni and omni.is_omnislash then return nil, true, false end
 		local r1 = lens.f1.r or 300
 		local r2 = lens.f2.r or 300
 		local in_f1 = H.dist2d_xy(upos.x, upos.y, lens.f1.x, lens.f1.y) <= r1 - 0.8
@@ -9693,6 +9726,27 @@ function H.bubble_stay_pos(u, target_pos, atk_r, now, is_clone, force_stay, e)
 		end
 		if in_f1 and in_f2 then
 			return nil, true, false
+		end
+		if not lens.tight then
+			local rf, rr
+			if not in_f2 then
+				rf, rr = lens.f2, r2 - 4
+			elseif not in_f1 then
+				rf, rr = lens.f1, r1 - 4
+			end
+			if rf then
+				local dx, dy = upos.x - rf.x, upos.y - rf.y
+				local d = math.sqrt(dx * dx + dy * dy)
+				if d > 1 then
+					local rx = rf.x + (dx / d) * rr
+					local ry = rf.y + (dy / d) * rr
+					if H.dist2d_xy(rx, ry, lens.f1.x, lens.f1.y) <= r1 - 0.8
+						and H.dist2d_xy(rx, ry, lens.f2.x, lens.f2.y) <= r2 - 0.8
+						and H.is_walkable(rx, ry) then
+						return H.ground_pos(rx, ry), true, true, 0.25
+					end
+				end
+			end
 		end
 		if H.is_walkable(lens.mx, lens.my) then
 			return H.ground_pos(lens.mx, lens.my), true, true, 0.25
@@ -10107,6 +10161,101 @@ function H.solve_double_field(me, clone, now)
 	return { c1 = best_c1, c2 = best_c2, anchor = H.ground_pos(ax, ay), r = r1, w_me = w_me, w_cl = w_cl }
 end
 
+function H.solve_second_field(me, partner, pab, f1, now)
+	if not me or not partner or not pab or not f1 then return nil end
+	local mpos = H.get_pos(me)
+	local ppos = H.get_pos(partner)
+	if not mpos or not ppos then return nil end
+	local r1 = f1.r or 300
+	local dx, dy = mpos.x - f1.x, mpos.y - f1.y
+	local d1 = math.sqrt(dx * dx + dy * dy)
+	if d1 > r1 + 15 then return nil end
+	local r2 = H.ability_sv(pab, "radius", 300) + H.unit_aoe_bonus(partner)
+	local cr = H.ability_range(partner, pab, 900)
+	local off1, off2 = H.field_offsets(r1, r2)
+	local ax, ay = mpos.x, mpos.y
+	local walk_dist = 0
+	if d1 > off1 then
+		ax = f1.x + (dx / d1) * off1
+		ay = f1.y + (dy / d1) * off1
+		if not H.is_walkable(ax, ay) then return nil end
+		walk_dist = d1 - off1
+	end
+	local threats = {}
+	local nt = 0
+	local away_x, away_y, near_d = 0, 0, 1e9
+	local elist = state.enemy_list
+	for i = 1, #elist do
+		local e = elist[i]
+		if e and e.visible ~= false and not e.dormant and (not e.invuln or e.is_omnislash) and not e.is_summon then
+			local d = H.dist2d_xy(ax, ay, e.x, e.y)
+			if d <= 1100 then
+				nt = nt + 1
+				threats[nt] = {
+					x = e.x, y = e.y,
+					w = e.is_melee and 2.5 or 1.0,
+					in1 = H.dist2d_xy(e.x, e.y, f1.x, f1.y) <= r1 + 12,
+				}
+				if d < near_d then
+					near_d = d
+					away_x, away_y = ax - e.x, ay - e.y
+				end
+			end
+		end
+	end
+	local a_len = math.sqrt(away_x * away_x + away_y * away_y)
+	if a_len > 1 then
+		away_x, away_y = away_x / a_len, away_y / a_len
+	end
+	local min_sep = off2 * 0.95
+	local max_sep = r1 + r2 - 1.0
+	local inv_sum = 1 / math.max(1, r1 + r2)
+	local best_x, best_y = nil, nil
+	local best_score = -1e12
+	local function eval_dir(ux, uy)
+		local c2x, c2y = ax + ux * off2, ay + uy * off2
+		if H.dist2d_xy(ppos.x, ppos.y, c2x, c2y) > cr - 8 then return end
+		local sep = H.dist2d_xy(f1.x, f1.y, c2x, c2y)
+		if sep < min_sep or sep >= max_sep then return end
+		local sc = sep * inv_sum * 240
+		for j = 1, nt do
+			local th = threats[j]
+			if H.dist2d_xy(th.x, th.y, c2x, c2y) <= r2 + 12 then
+				if th.in1 then
+					sc = sc - 8000 * th.w
+				else
+					sc = sc - 450 * th.w
+				end
+			end
+		end
+		if a_len > 1 then
+			sc = sc + (ux * away_x + uy * away_y) * 40
+		end
+		if sc > best_score then
+			best_score = sc
+			best_x, best_y = c2x, c2y
+		end
+	end
+	if d1 > 5 then eval_dir(dx / d1, dy / d1) end
+	if a_len > 1 then eval_dir(away_x, away_y) end
+	for k = 0, 23 do
+		local ang = k * (math.pi / 12)
+		eval_dir(math.cos(ang), math.sin(ang))
+	end
+	if not best_x then return nil end
+	local me_ms = math.max(1, NPC.GetMoveSpeed(me) or 310)
+	local walk_eta = walk_dist / me_ms
+	local f1_rem = (f1.die_time or now) - now
+	local cast_eta = H.impact_time(partner, pab, "arc_warden_magnetic_field", { x = best_x, y = best_y })
+	local ready_eta = cast_eta + walk_eta
+	if walk_eta > 0 and partner ~= me and NPC.IsRunning(me) then
+		local turn = NPC.GetTimeToFacePosition(me, H.ground_pos(ax, ay))
+		if turn and turn <= 0.001 then ready_eta = math.max(walk_eta, cast_eta) end
+	end
+	if ready_eta + 0.15 >= f1_rem then return nil end
+	return { c2 = H.ground_pos(best_x, best_y), anchor = H.ground_pos(ax, ay), walk_dist = walk_dist }
+end
+
 function H.needs_auto_double_field(me, clone, fields, now, target, main_slash)
 	if not me or not Entity.IsAlive(me) then return false end
 	local mpos = H.get_pos(me)
@@ -10214,8 +10363,8 @@ function H.tick_double_field(me, clone, in_combo, now, target, main_slash)
 		return false
 	end
 
-	local cur_lens = H.find_double_lens(fields, mpos.x, mpos.y)
-	if cur_lens and H.dist2d_xy(mpos.x, mpos.y, cur_lens.mx, cur_lens.my) <= 340 then
+	local cur_lens = H.find_double_lens(fields, mpos.x, mpos.y, true)
+	if H.double_lens_active(cur_lens, mpos.x, mpos.y) then
 		df.wait_since = nil
 		df.active = true
 		if key_down then
@@ -10299,82 +10448,49 @@ function H.tick_double_field(me, clone, in_combo, now, target, main_slash)
 			df.wait_since = nil
 		end
 		if #fields >= 1 then
-			local f1, f1_d = nil, 1e9
+			local f1, f1_die, f1_d = nil, -1e9, 1e9
 			for fi = 1, #fields do
 				local fc = fields[fi]
 				local dd = H.dist2d_xy(mpos.x, mpos.y, fc.x, fc.y)
-				if dd < f1_d then
+				local dt = fc.die_time or 0
+				if dd <= (fc.r or 300) + 15 and (dt > f1_die or (dt == f1_die and dd < f1_d)) then
+					f1_die = dt
 					f1_d = dd
 					f1 = fc
 				end
 			end
-			local r1 = f1 and (f1.r or 300) or 300
-			if f1 and f1_d <= r1 + 15 then
+			if f1 then
 				local w_me = NPC.GetAbility(me, "arc_warden_magnetic_field")
 				local w_cl = NPC.GetAbility(clone, "arc_warden_magnetic_field")
-				local partner, pab = nil, nil
-				if clone_w and H.is_ability_ready(clone, w_cl) and H.can_order(clone, now, false) then
-					partner, pab = clone, w_cl
-				elseif hero_w and H.is_ability_ready(me, w_me) and H.can_order(me, now, false) then
-					partner, pab = me, w_me
+				local partner, pab, sol2
+				if clone_w and H.is_ability_ready(clone, w_cl, now) and H.can_order(clone, now, false)
+					and not (H.ability_in_backoff and H.ability_in_backoff(clone, w_cl, now)) then
+					sol2 = H.solve_second_field(me, clone, w_cl, f1, now)
+					if sol2 then partner, pab = clone, w_cl end
 				end
-				if partner and pab then
-					local ppos = H.get_pos(partner)
-					local cr = H.ability_range(partner, pab, 900)
-					local r2 = H.ability_sv(pab, "radius", 300) + H.unit_aoe_bonus(partner)
-					local off1, off2 = H.field_offsets(r1, r2)
-					local dx, dy = mpos.x - f1.x, mpos.y - f1.y
-					local d1 = math.sqrt(dx * dx + dy * dy)
-					if d1 <= r1 + 15 then
-						local ux, uy = 1, 0
-						if d1 > 5 then
-							ux, uy = dx / d1, dy / d1
-						elseif #state.enemy_list > 0 then
-							local ne, nd = nil, 1e9
-							for ei = 1, #state.enemy_list do
-								local en = state.enemy_list[ei]
-								if en and not en.is_summon then
-									local dd = H.dist2d_xy(mpos.x, mpos.y, en.x, en.y)
-									if dd < nd then
-										nd = dd
-										ne = en
-									end
-								end
-							end
-							if ne and nd > 1 then
-								ux, uy = (mpos.x - ne.x) / nd, (mpos.y - ne.y) / nd
-							end
+				if not sol2 and hero_w and H.is_ability_ready(me, w_me, now) and H.can_order(me, now, false)
+					and not (H.ability_in_backoff and H.ability_in_backoff(me, w_me, now)) then
+					sol2 = H.solve_second_field(me, me, w_me, f1, now)
+					if sol2 then partner, pab = me, w_me end
+				end
+				if partner and pab and sol2 then
+					if H.cast_pos(partner, pab, sol2.c2, now, "dfield2", nil) then
+						report("ORDER", "complete_second")
+						df.active = true
+						df.anchor = sol2.anchor
+						df.pair_sent_at = now
+						df.protect_until = now + 1.2
+						if partner == clone then
+							state.clone_handled_tick = (GlobalVars and GlobalVars.GetServerTick) and GlobalVars.GetServerTick() or -1
 						end
-						local sep = off1 + off2
-						local c2x = f1.x + ux * sep
-						local c2y = f1.y + uy * sep
-						local axis = H.field_lens_axis(r1, r2, sep)
-						local lens_x = f1.x + ux * axis
-						local lens_y = f1.y + uy * axis
-						local me_ms = math.max(1, NPC.GetMoveSpeed(me) or 310)
-						local walk_eta = H.dist2d_xy(mpos.x, mpos.y, lens_x, lens_y) / me_ms
-						local f1_rem = (f1.die_time or now) - now
-						local cast_eta = H.impact_time(partner, pab, "arc_warden_magnetic_field", { x = c2x, y = c2y })
-						local ready_eta = cast_eta + walk_eta
-						if partner ~= me and NPC.IsRunning(me) then
-							local turn = NPC.GetTimeToFacePosition(me, H.ground_pos(lens_x, lens_y))
-							if turn and turn <= 0.001 then ready_eta = math.max(walk_eta, cast_eta) end
+						if sol2.walk_dist > 1 and partner ~= me
+							and (key_down or (ui.dfield_stay and ui.dfield_stay:Get()))
+							and (now - (state.last_user_main_at or 0)) >= 0.25 then
+							H.move_unit(me, sol2.anchor, now, false, 0.14, nil, 0.25)
 						end
-						if ppos and H.dist2d_xy(ppos.x, ppos.y, c2x, c2y) <= cr - 8
-							and H.is_walkable(lens_x, lens_y) and ready_eta + 0.15 < f1_rem then
-							if H.cast_pos(partner, pab, H.ground_pos(c2x, c2y), now, "dfield2", nil) then
-							report("ORDER", "complete_second")
-								df.active = true
-								df.pair_sent_at = now
-								df.protect_until = now + 1.2
-								if partner == clone then
-									state.clone_handled_tick = (GlobalVars and GlobalVars.GetServerTick) and GlobalVars.GetServerTick() or -1
-								end
-								H.log_dbg("Double Field completed Bubble 2")
-							end
-							return key_down
-						end
+						H.log_dbg("Double Field completed Bubble 2")
 					end
+					return key_down
 				end
 			end
 		end
@@ -18446,8 +18562,8 @@ function H.tick_background(me, clone, in_combo, now)
 			local df = state.combat.dfield
 			local fields = H.active_fields_list(now)
 			local mpos = H.get_pos(me)
-			local cur_lens = mpos and H.find_double_lens(fields, mpos.x, mpos.y) or nil
-			if cur_lens and H.dist2d_xy(mpos.x, mpos.y, cur_lens.mx, cur_lens.my) > 340 then
+			local cur_lens = mpos and H.find_double_lens(fields, mpos.x, mpos.y, true) or nil
+			if cur_lens and not H.double_lens_active(cur_lens, mpos.x, mpos.y) then
 				cur_lens = nil
 			end
 			local df_ok = (cur_lens ~= nil) or ((now - (df.pair_sent_at or -999)) < 0.65)
@@ -20371,7 +20487,8 @@ function H.draw_inventory_badges(me, clone, scr, now, passive)
 	local on_lbl, off_lbl, bw_fixed = lc.on_lbl, lc.off_lbl, lc.bw_fixed
 	local ctrl_req = ui.inv_ctrl and ui.inv_ctrl:Get()
 	local ctrl_down = ctrl_req and H.ctrl_held()
-	local alt_down = (not ctrl_req) and (Input.IsKeyDown(Enum.ButtonCode.KEY_LALT, true) or Input.IsKeyDown(Enum.ButtonCode.KEY_RALT, true))
+	local lalt, ralt = Enum.ButtonCode.KEY_LALT, Enum.ButtonCode.KEY_RALT
+	local alt_down = Input.IsKeyDown and ((lalt and Input.IsKeyDown(lalt, true)) or (ralt and Input.IsKeyDown(ralt, true))) or false
 	local mx, my = Input.GetCursorPos()
 	if R.inv_swallow_up and (os.clock() - math.max(R.inv_last_at or 0, R.inv_press and R.inv_press.at or 0)) > 1.0 and not Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true) then
 		R.inv_swallow_up = false
@@ -20399,14 +20516,14 @@ function H.draw_inventory_badges(me, clone, scr, now, passive)
 			local by_hit = math.max(b.y, by - 2)
 			local bw_hit = math.min(b.x + b.w - bx_hit, bw + 4)
 			local bh_hit = math.min(b.y + b.h - by_hit, bh + 4)
-			local full_slot = ctrl_req or alt_down
+			local full_slot = ctrl_req
 			local hx, hy, hw, hh
 			if full_slot then
 				hx, hy, hw, hh = b.x, b.y, b.w, b.h
 			else
 				hx, hy, hw, hh = bx_hit, by_hit, bw_hit, bh_hit
 			end
-			local hov = not passive and (not ctrl_req or ctrl_down) and (mx >= hx and mx <= hx + hw and my >= hy and my <= hy + hh)
+			local hov = not passive and not alt_down and (not ctrl_req or ctrl_down) and (mx >= hx and mx <= hx + hw and my >= hy and my <= hy + hh)
 			H.panel_fill(bx, by, bw, bh, H.panel_alpha(th.main_background, 0.92), 3)
 			if cl_only then
 				H.panel_fill(bx, by, bw, bh, H.panel_alpha(accent, 0.08), 3)
@@ -20417,7 +20534,7 @@ function H.draw_inventory_badges(me, clone, scr, now, passive)
 			local txt_col = cl_only and H.panel_lerp_col(accent, th.primary_widgets_text, 0.45) or (is_on and accent or th.primary_widgets_text)
 			Render.Text(R.font_b, fsz, draw_lbl, Vec2(bx + math.floor((bw - draw_tsz.x) * 0.5), by + math.floor((bh - draw_tsz.y) * 0.5)), txt_col)
 			if not passive and (not ctrl_req or ctrl_down) then
-				hits[#hits + 1] = { x = hx, y = hy, w = hw, h = hh, bx = bx_hit, by = by_hit, bw = bw_hit, bh = bh_hit, alt_full = (not ctrl_req) and alt_down, slot = slot, info = info, unit = hud_u, rules = rules, item_nm = entry.item_nm, clone_only = cl_only }
+				hits[#hits + 1] = { x = hx, y = hy, w = hw, h = hh, slot = slot, info = info, unit = hud_u, rules = rules, item_nm = entry.item_nm, clone_only = cl_only }
 			end
 		end
 	end
@@ -20460,12 +20577,6 @@ function H.inv_badges_on_key(data, in_menu)
 	if data.key ~= Enum.ButtonCode.KEY_MOUSE1 then return true end
 	local lalt, ralt = Enum.ButtonCode.KEY_LALT, Enum.ButtonCode.KEY_RALT
 	local alt_now = Input.IsKeyDown and ((lalt and Input.IsKeyDown(lalt, true)) or (ralt and Input.IsKeyDown(ralt, true))) or false
-	local function hit_rect(h)
-		if h.alt_full and not alt_now and h.bx then
-			return h.bx, h.by, h.bw, h.bh
-		end
-		return h.x, h.y, h.w, h.h
-	end
 	local popup = Input.IsPopupOpen and Input.IsPopupOpen()
 	if data.event == Enum.EKeyEvent.EKeyEvent_KEY_DOWN then
 		if R.inv_press then
@@ -20475,7 +20586,7 @@ function H.inv_badges_on_key(data, in_menu)
 			R.inv_press = nil
 			R.inv_swallow_up = false
 		end
-		if Input.IsInputCaptured() or popup then return true end
+		if alt_now or Input.IsInputCaptured() or popup then return true end
 		if not in_menu and Menu and type(Menu.Opened) == "function" and Menu.Opened() then return true end
 		if ui.inv_ctrl and ui.inv_ctrl:Get() and not H.ctrl_held() then return true end
 		local hits = R.inv_hits or {}
@@ -20483,7 +20594,7 @@ function H.inv_badges_on_key(data, in_menu)
 		local mx, my = Input.GetCursorPos()
 		for i = 1, #hits do
 			local h = hits[i]
-			local hx, hy, hw, hh = hit_rect(h)
+			local hx, hy, hw, hh = h.x, h.y, h.w, h.h
 			if mx >= hx and mx <= hx + hw and my >= hy and my <= hy + hh then
 				local me = Heroes.GetLocal()
 				local cl = (state.clone_ref and Entity.IsNPC(state.clone_ref) and Entity.IsAlive(state.clone_ref)) and state.clone_ref or nil
@@ -20514,14 +20625,14 @@ function H.inv_badges_on_key(data, in_menu)
 	R.inv_press = nil
 	R.inv_swallow_up = false
 	if not press then return false end
-	if Input.IsInputCaptured() or popup then return false end
+	if alt_now or Input.IsInputCaptured() or popup then return false end
 	if not in_menu and Menu and type(Menu.Opened) == "function" and Menu.Opened() then return false end
 	if ui.inv_ctrl and ui.inv_ctrl:Get() and not H.ctrl_held() then return false end
 	local hits = R.inv_hits or {}
 	local mx, my = Input.GetCursorPos()
 	for i = 1, #hits do
 		local h = hits[i]
-		local hx, hy, hw, hh = hit_rect(h)
+		local hx, hy, hw, hh = h.x, h.y, h.w, h.h
 		if h.slot == press.slot and h.unit == press.unit and h.item_nm == press.item_nm and h.rules == press.rules
 			and mx >= hx and mx <= hx + hw and my >= hy and my <= hy + hh then
 			local me = Heroes.GetLocal()
@@ -21985,14 +22096,10 @@ function H.draw_hud_hint(scr, clk, clone)
 	elseif R.inv_hits and #R.inv_hits > 0 then
 		local lalt, ralt = Enum.ButtonCode.KEY_LALT, Enum.ButtonCode.KEY_RALT
 		local alt_now = Input.IsKeyDown and ((lalt and Input.IsKeyDown(lalt, true)) or (ralt and Input.IsKeyDown(ralt, true))) or false
-		for i = 1, #R.inv_hits do
-			local h = R.inv_hits[i]
-			if h.clone_only then
-				local hx, hy, hw, hh = h.x, h.y, h.w, h.h
-				if h.alt_full and not alt_now and h.bx then
-					hx, hy, hw, hh = h.bx, h.by, h.bw, h.bh
-				end
-				if mx >= hx and mx <= hx + hw and my >= hy and my <= hy + hh then
+		if not alt_now then
+			for i = 1, #R.inv_hits do
+				local h = R.inv_hits[i]
+				if h.clone_only and mx >= h.x and mx <= h.x + h.w and my >= h.y and my <= h.y + h.h then
 					id, line, note = "arc_hint_blink_clone", L("arc_hint_blink_clone"), L("arc_hint_blink_clone_note")
 					break
 				end

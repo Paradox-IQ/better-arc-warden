@@ -4,7 +4,7 @@ Better Arc Warden (Patch 7.42) for Umbrella Dota 2: 4-tab menu with fully indepe
 
 Better Arc Warden (Патч 7.42) для Umbrella (Dota 2): меню на 4 вкладки с полностью раздельными настройками Героя и Клона, гибридный Автофарм и Сплитпуш по TTL, Телохранитель, Авто-притяжка рун, анимированная панель клона с темой Umbrella и встроенное автообновление.
 
-Latest Version: **v1.3.1** (`1006015` bytes, SHA-256 `6A9927C536D5DDFA28BCEA0B89379CDCAB882A53B3CD52C9A10A3C0B7E1486A4`)
+Latest Version: **v1.3.2** (`1011385` bytes, SHA-256 `D0E73CD107C2E6AD2073753E9B8865D3BCC0250F1B7D48A306726D6E333F2011`)
 
 ---
 
@@ -12,7 +12,7 @@ Latest Version: **v1.3.1** (`1006015` bytes, SHA-256 `6A9927C536D5DDFA28BCEA0B89
 
 | Resource | Link |
 | --- | --- |
-| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.3.1](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
+| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.3.2](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
 | **Raw Mirror / Зеркало (Raw)** | [GitHub Raw](https://raw.githubusercontent.com/Paradox-IQ/better-arc-warden/main/arc_pro.lua) |
 | **Feature Guide / Описание функций** | [Русский](FEATURES.md) \| [English](FEATURES_EN.md) |
 | **Changelog / История обновлений** | [CHANGELOG.md](CHANGELOG.md) |
@@ -31,7 +31,7 @@ Latest Version: **v1.3.1** (`1006015` bytes, SHA-256 `6A9927C536D5DDFA28BCEA0B89
 > - **RU:** Новые коды `AWP2` в `v1.2.0` включают все 8 списков (в том числе 3 отдельных списка клона). Релиз `v1.1.1` их не прочитает - **сохраните старые коды профилей на случай отката**.
 > - **EN:** New `AWP2` codes in `v1.2.0` include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - **save your old profile codes before upgrading if you may need to roll back**.
 
-> **Beta / Публичный тест (v1.3.1):**
+> **Beta / Публичный тест (v1.3.2):**
 > - **RU:** Скрипт всё ещё активно развивается - баги и странное поведение могут встречаться. Пожалуйста, сообщайте о любых проблемах в тему с клипом и логом (`debug.log` после выхода из Dota 2 или лог подробного режима из меню).
 > - **EN:** The script is still in active development - bugs and quirks may appear. Please report any issues with a clip and your `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 
@@ -48,7 +48,19 @@ Latest Version: **v1.3.1** (`1006015` bytes, SHA-256 `6A9927C536D5DDFA28BCEA0B89
 
 ---
 
-## What's New in v1.3.1 / Что нового в v1.3.1
+## What's New in v1.3.2 / Что нового в v1.3.2
+
+### Русский
+- **Пинг предметов союзникам (`Alt + ЛКМ` / `Ctrl + Alt + ЛКМ`):** удержание `Alt` больше не расширяет хитбокс индикатора на весь слот и всегда пропускает клик в Dota 2 даже поверх самой метки (Mjollnir, Manta и остальные предметы пингуются без переключения статуса), при этом подсветка и подсказка Blink `КЛОН`/`DBL` при `Alt` скрываются.
+- **Достройка второго Magnetic Field под героя:** после ручной установки первого купола бинд двойного купола ставит второй краем прямо под героя, обходя врагов в радиусе `1100` (включая неуязвимого Juggernaut в Omnislash) и сохраняя узкую линзу у края поля. Широкое пересечение корректно удерживает позицию, не вызывает повторный каст и уступает `defend_slash` против Omnislash (`5295` проверок, `0` предупреждений, аудит `PASS`; живая проверка в Dota 2 / Demo Hero ещё требуется).
+
+### English
+- **Item Pinging (`Alt + LMB` / `Ctrl + Alt + LMB`):** holding `Alt` no longer expands the badge hitbox to the entire slot and always passes clicks through to Dota 2 even directly over the badge (items like Mjollnir or Manta ping without toggling), suppressing badge hover highlight and the Blink `DBL`/`КЛОН` tooltip while `Alt` is held.
+- **Second Magnetic Field Under Hero:** after manually placing Field 1, the double-field bind now places Field 2 with its rim directly under your hero, scanning safe angles away from enemies within `1100` (including invulnerable Omnislashing Juggernaut) while preserving the thin tangent lens near the rim. Wide overlaps hold cleanly without recasting and yield to `defend_slash` during Omnislash (`5295` checks, `0` warnings, audit `PASS`; live Dota 2 / Demo Hero testing is still pending).
+
+---
+
+## Previous: v1.3.1
 
 ### Русский
 - **Цепочка контроля без окна на пинге:** учитывается полный сетевой пинг (входящий и исходящий) и добавлен ползунок **Запас на пинг (наложение)** (`0..250 ms`, по умолчанию `60 ms`) в шестерёнке **Цепочка контроля**. Перед концом контроля скрипт не начинает долгий каст `Tempest Double`, `Flux`, `Magnetic Field`, `Spark Wraith` или `Fallen Sky`, если у юнита готов следующий `Hex`, `Abyssal`, `Atos`, `Gleipnir`, `Bloodthorn` или `Orchid` (атаки с руки продолжаются, защитный купол от Omnislash/Duel не блокируется).
