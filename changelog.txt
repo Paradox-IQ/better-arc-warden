@@ -1,3 +1,8 @@
+[v1.3.3]
+ru:
+- В шестеренку настроек Bloodthorn (для героя и клона отдельно) добавлена опция Давать взорваться в контроле (включена по умолчанию): если враг удерживается в Hex или стане дольше остатка текущего Bloodthorn или Orchid, скрипт не перенакладывает предмет поверх первого, дает ему взорваться и сразу продолжает цепочку без паузы. Вне жесткого контроля (включая обычные корни) безмолвие продлевается без окна.
+en:
+- Added a Let Burn Pop in Control option inside the Bloodthorn gear (independently for Hero and Clone, enabled by default): when an enemy is held in Hex or Stun longer than an active Bloodthorn or Orchid debuff, the script avoids refreshing it early so the end damage detonates first, then resumes the chain without pause. Outside hard disable (including roots), silence still chains seamlessly.
 [v1.3.2]
 ru:
 - Исправлен пинг предметов союзникам через Alt + ЛКМ (и Ctrl + Alt + ЛКМ): удержание Alt больше не расширяет зону клика индикатора на весь слот и не перехватывает нажатие даже поверх самой метки, поэтому предметы вроде Mjollnir или Manta спокойно пингуются без переключения статуса.

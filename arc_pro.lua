@@ -669,6 +669,8 @@ local localization = qLocalization.new({
 		arc_bt_check_dispel_tip = "In After Hex mode, if the enemy can dispel\nthe silence, Bloodthorn waits for the hero\nor clone to use an available Hex.",
 		arc_bt_extend_sil = "Reapply Silence",
 		arc_bt_extend_sil_tip = "Lets Orchid or Bloodthorn silence the target\nagain as soon as the first silence ends.\nTurn off to wait 1.5 s on that target.\nHex and team fight rules still apply.",
+		arc_bt_pop_in_cc = "Let Burn Pop in Control",
+		arc_bt_pop_in_cc_tip = "Wait for an active Bloodthorn or Orchid\nto expire and deal end damage while the\ntarget is held in Hex or Stun.\nSilence still chains normally outside control.",
 		arc_bt_skip_dying = "Skip Dying Targets",
 		arc_bt_skip_dying_tip = "Save Bloodthorn if damage due in the next\n0.75 s is at least 108% of the target's\nremaining HP.",
 		arc_bt_min_gain = "Min Expected Damage Gain",
@@ -1430,6 +1432,8 @@ local localization = qLocalization.new({
 		arc_bt_check_dispel_tip = "Если враг может снять безмолвие, в режиме\nПосле Hex герой или клон сначала применит\nготовый Hex, а потом Bloodthorn.",
 		arc_bt_extend_sil = "Обновлять безмолвие",
 		arc_bt_extend_sil_tip = "Разрешает повторить безмолвие от Orchid\nили Bloodthorn сразу после первого. Если\nвыключить, для этой цели будет пауза 1,5 с.\nПравила Hex и командного боя сохраняются.",
+		arc_bt_pop_in_cc = "Давать взорваться в контроле",
+		arc_bt_pop_in_cc_tip = "Даёт активному Bloodthorn или Orchid\nдотикать и нанести урон, пока цель\nв Hex или стане. Вне контроля\nбезмолвие продлевается как обычно.",
 		arc_bt_skip_dying = "Пропускать погибающую цель",
 		arc_bt_skip_dying_tip = "Бережёт Bloodthorn, если за ближайшие 0,75 с\nцель и так получит урон не меньше 108%\nот оставшихся HP.",
 		arc_bt_min_gain = "Мин. прибавка урона",
@@ -1843,19 +1847,26 @@ local K = {
 	SCRIPT_TITLE = "Better Arc Warden",
 	DB_KEY = "arc_pro",
 	FINGERPRINT_KEY = "arc_group_main",
-	VERSION = "v1.3.2",
+	VERSION = "v1.3.3",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Исправлен пинг предметов союзникам через Alt + ЛКМ (и Ctrl + Alt + ЛКМ): удержание Alt больше не расширяет зону клика индикатора на весь слот и не перехватывает нажатие даже поверх самой метки, поэтому предметы вроде Mjollnir или Manta спокойно пингуются без переключения статуса.",
-			"Улучшена достройка второго Magnetic Field при нажатии бинда двойного купола после ручной установки первого: второй купол теперь ставится краем прямо под героя (герой сразу оказывается внутри обоих полей без лишней ходьбы), с обходом врагов в радиусе 1100, защитой от наложения купола поверх первого и сохранением узкой линзы у края поля.",
+			"В шестеренку настроек Bloodthorn (для героя и клона отдельно) добавлена опция Давать взорваться в контроле (включена по умолчанию): если враг удерживается в Hex или стане дольше остатка текущего Bloodthorn или Orchid, скрипт не перенакладывает предмет поверх первого, дает ему взорваться и сразу продолжает цепочку без паузы. Вне жесткого контроля (включая обычные корни) безмолвие продлевается без окна.",
 		},
 		en = {
-			"Fixed pinging inventory items to allies with Alt + LMB (and Ctrl + Alt + LMB): holding Alt no longer expands the badge hitbox to the whole slot and always passes clicks through to Dota 2 even directly over the badge, so items like Mjollnir or Manta can be pinged without toggling.",
-			"Improved completing the second Magnetic Field when pressing the double-field bind after placing the first field manually: the second field is now placed with its edge directly under your hero (immediate double-field cover without walking), scanning safe angles to keep enemies outside the overlap, preventing stacked fields, and keeping the thin tangent lens when standing near the rim.",
+			"Added a Let Burn Pop in Control option inside the Bloodthorn gear (independently for Hero and Clone, enabled by default): when an enemy is held in Hex or Stun longer than an active Bloodthorn or Orchid debuff, the script avoids refreshing it early so the end damage detonates first, then resumes the chain without pause. Outside hard disable (including roots), silence still chains seamlessly.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.3.3",
+			ru = {
+				"В шестеренку настроек Bloodthorn (для героя и клона отдельно) добавлена опция Давать взорваться в контроле (включена по умолчанию): если враг удерживается в Hex или стане дольше остатка текущего Bloodthorn или Orchid, скрипт не перенакладывает предмет поверх первого, дает ему взорваться и сразу продолжает цепочку без паузы. Вне жесткого контроля (включая обычные корни) безмолвие продлевается без окна.",
+			},
+			en = {
+				"Added a Let Burn Pop in Control option inside the Bloodthorn gear (independently for Hero and Clone, enabled by default): when an enemy is held in Hex or Stun longer than an active Bloodthorn or Orchid debuff, the script avoids refreshing it early so the end damage detonates first, then resumes the chain without pause. Outside hard disable (including roots), silence still chains seamlessly.",
+			},
+		},
 		{
 			ver = "v1.3.2",
 			ru = {
@@ -3444,6 +3455,8 @@ do
 		panel.bt_extend_sil = g_bt:Switch("arc_bt_extend_sil", true)
 		item_image(panel.bt_extend_sil, "orchid")
 		panel.bt_extend_sil:ToolTip("arc_bt_extend_sil_tip")
+		panel.bt_pop_in_cc = g_bt:Switch("arc_bt_pop_in_cc", true, "\u{f06d}")
+		panel.bt_pop_in_cc:ToolTip("arc_bt_pop_in_cc_tip")
 		panel.bt_skip_dying = g_bt:Switch("arc_bt_skip_dying", true, "\u{f54c}")
 		panel.bt_skip_dying:ToolTip("arc_bt_skip_dying_tip")
 		panel.bt_min_gain = g_bt:Slider("arc_bt_min_gain", 0, 500, 120, "%d")
@@ -4302,6 +4315,7 @@ local function refresh_disabled()
 		panel.bt_reserve_hex:Disabled(not on)
 		panel.bt_check_dispel:Disabled(not bt_on)
 		panel.bt_extend_sil:Disabled(not on)
+		panel.bt_pop_in_cc:Disabled(not (on and panel.bt_extend_sil:Get()))
 		panel.bt_skip_dying:Disabled(not bt_on)
 		panel.bt_min_gain:Disabled(not (bt_on and (btm == 2 or btm == 3)))
 		panel.bt_min_gain:Visible(btm == 2 or btm == 3)
@@ -4513,6 +4527,7 @@ ui.double.orbwalk:SetCallback(refresh_disabled)
 ui.double.blink_mode:SetCallback(refresh_disabled)
 ui.double.manta_mode:SetCallback(refresh_disabled)
 ui.double.bt_hex_mode:SetCallback(refresh_disabled)
+ui.double.bt_extend_sil:SetCallback(refresh_disabled)
 ui.respect_lotus:SetCallback(refresh_disabled)
 ui.item_expanded:SetCallback(function()
 	if H.sync_combat_layout then H.sync_combat_layout() end
@@ -4536,6 +4551,7 @@ ui.ai_roll:SetCallback(refresh_disabled)
 ui.blink_mode:SetCallback(refresh_disabled)
 ui.manta_mode:SetCallback(refresh_disabled)
 ui.bt_hex_mode:SetCallback(refresh_disabled)
+ui.bt_extend_sil:SetCallback(refresh_disabled)
 ui.idle_mode:SetCallback(function()
 	if not (state.cfg and state.cfg.applying) then
 		state.hud.farm_paused_auto = false
@@ -6956,6 +6972,7 @@ function H.cfg_schema()
 		{ k = "btrh", w = "bt_reserve_hex", t = "b", def = true },
 		{ k = "btcd", w = "bt_check_dispel", t = "b", def = true },
 		{ k = "btes", w = "bt_extend_sil", t = "b", def = true },
+		{ k = "btpc", w = "bt_pop_in_cc", t = "b", def = true },
 		{ k = "btsd", w = "bt_skip_dying", t = "b", def = true },
 		{ k = "btmg", w = "bt_min_gain", t = "i", def = 120, min = 0, max = 500 },
 		{ k = "cgp", w = "cluster_gleipnir", t = "b", def = true },
@@ -6998,6 +7015,7 @@ function H.cfg_schema()
 		{ k = "cdbtrh", from = "btrh", w = "cd_bt_reserve_hex", t = "b", def = true },
 		{ k = "cdbtcd", from = "btcd", w = "cd_bt_check_dispel", t = "b", def = true },
 		{ k = "cdbtes", from = "btes", w = "cd_bt_extend_sil", t = "b", def = true },
+		{ k = "cdbtpc", from = "btpc", w = "cd_bt_pop_in_cc", t = "b", def = true },
 		{ k = "cdbtsd", from = "btsd", w = "cd_bt_skip_dying", t = "b", def = true },
 		{ k = "cdbtmg", from = "btmg", w = "cd_bt_min_gain", t = "i", def = 120, min = 0, max = 500 },
 		{ k = "cdcgp", from = "cgp", w = "cd_cluster_gleipnir", t = "b", def = true },
@@ -7891,10 +7909,13 @@ function H.update_enemies(me, now)
 
 		local st_cc = NPC.GetStatesDuration(h, K.CC_STATE_SET, true)
 		local cc_rem = 0
+		local hard_cc_rem = 0
 		local hex_rem = type(st_cc) == "table" and tonumber(st_cc[Enum.ModifierState.MODIFIER_STATE_HEXED]) or 0
 		if type(st_cc) == "table" then
-			for _, v in pairs(st_cc) do
+			local nm_st = Enum.ModifierState.MODIFIER_STATE_NIGHTMARED
+			for st, v in pairs(st_cc) do
 				if type(v) == "number" and v > cc_rem then cc_rem = v end
+				if type(v) == "number" and st ~= nm_st and v > hard_cc_rem then hard_cc_rem = v end
 			end
 		end
 		local st_root = NPC.GetStatesDuration(h, K.ROOT_STATE_SET, true)
@@ -7906,15 +7927,18 @@ function H.update_enemies(me, now)
 		end
 		if cc_rem > 0 or root_rem > 0 or st_cc == nil then
 			for m_i = 1, #K.HARD_CC_MODS do
-				local m = NPC.GetModifier(h, K.HARD_CC_MODS[m_i])
+				local m_nm = K.HARD_CC_MODS[m_i]
+				local m = NPC.GetModifier(h, m_nm)
 				if m then
 					local rem = (Modifier.GetDieTime(m) or 0) - now
-					if K.HEX_MODS[K.HARD_CC_MODS[m_i]] and rem > hex_rem then hex_rem = rem end
+					if K.HEX_MODS[m_nm] and rem > hex_rem then hex_rem = rem end
+					if m_nm ~= "modifier_rod_of_atos_debuff" and m_nm ~= "modifier_gungnir_debuff" and rem > hard_cc_rem then hard_cc_rem = rem end
 					if rem > cc_rem then cc_rem = rem end
 				end
 			end
 		end
 		e.cc_rem = math.max(0, cc_rem)
+		e.hard_cc_rem = math.max(0, hard_cc_rem)
 		e.hex_rem = math.max(0, hex_rem)
 
 		local sil_rem = 0
@@ -7926,23 +7950,29 @@ function H.update_enemies(me, now)
 		end
 		local separate_sil = 0
 		local item_sil = 0
+		local bt_rem = 0
+		local orchid_rem = 0
 		if type(st_sil) == "table" then
 			local raw = tonumber(st_sil[Enum.ModifierState.MODIFIER_STATE_SILENCED]) or 0
 			if raw > e.hex_rem + 0.03 then separate_sil = raw end
 		end
 		if sil_rem > 0 or st_sil == nil then
 			for m_i = 1, #K.SILENCE_MODS do
-				local m = NPC.GetModifier(h, K.SILENCE_MODS[m_i])
+				local m_nm = K.SILENCE_MODS[m_i]
+				local m = NPC.GetModifier(h, m_nm)
 				if m then
 					local rem = (Modifier.GetDieTime(m) or 0) - now
 					if rem > sil_rem then sil_rem = rem end
 					if rem > separate_sil then separate_sil = rem end
-					if K.SILENCE_MODS[m_i] ~= "modifier_silence" and rem > item_sil then item_sil = rem end
+					if m_nm ~= "modifier_silence" and rem > item_sil then item_sil = rem end
+					if m_nm == "modifier_bloodthorn_debuff" and rem > bt_rem then bt_rem = rem end
+					if m_nm == "modifier_orchid_malevolence_debuff" and rem > orchid_rem then orchid_rem = rem end
 				end
 			end
 		end
 		e.sil_rem = math.max(0, sil_rem)
 		e.separate_sil_rem, e.item_sil_rem = separate_sil, item_sil
+		e.bt_rem, e.orchid_rem = math.max(0, bt_rem), math.max(0, orchid_rem)
 
 		e.root_rem = math.max(0, root_rem)
 
@@ -12089,6 +12119,25 @@ function H.bt_window_hits(actor, e, now, win, opens, ping, owner, shots)
 	return hits + count - before, early + before, extra
 end
 
+function H.bt_waiting_pop(u, it, name, e, rules)
+	if not (rules and rules.bt_pop_in_cc and rules.bt_pop_in_cc:Get()) then return false end
+	if name ~= "item_bloodthorn" and name ~= "item_orchid" then return false end
+	local same_sil
+	if name == "item_bloodthorn" then
+		same_sil = (e.bt_rem ~= nil) and e.bt_rem or (e.item_sil_rem or 0)
+	else
+		same_sil = (e.orchid_rem ~= nil) and e.orchid_rem or (e.item_sil_rem or 0)
+	end
+	if same_sil <= 0 then return false end
+	local lock_rem = math.max(e.hex_rem or 0, e.hard_cc_rem or 0)
+	local pin = math.max(0, H.ping_in and H.ping_in() or (H.ping_out and H.ping_out() or 0.04))
+	local imp_t = (it and H.impact_time and H.impact_time(u, it, name, e)) or (H.ping_out and H.ping_out() or 0.04)
+	local release_at = math.max(0, imp_t + pin - 0.06)
+	if same_sil <= release_at then return false end
+	local margin = math.max(0.10, pin + 0.05)
+	return lock_rem > same_sil + margin, same_sil
+end
+
 function H.should_cast_bloodthorn(u, partner, e, now, is_clone, scheduling)
 	local rules = H.combat_ui(u, is_clone)
 	local bt_mode = rules.bt_hex_mode and rules.bt_hex_mode:Get() or 0
@@ -12400,6 +12449,12 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner, run_p
 		local extend = rules.bt_extend_sil == nil or rules.bt_extend_sil:Get()
 		if not extend and ((e.item_sil_rem or 0) > 0 or now < (e.bt_pause_until or 0)
 			or (cb.bt_relay_target == e.ent and now < (cb.bt_relay_until or 0))) then return false end
+		if not ch_override and H.bt_waiting_pop and H.bt_waiting_pop(u, it, name, e, rules) then
+			if ui.trace and ui.trace:Get() then
+				H.trace_decision(u, name == "item_bloodthorn" and "bt" or "orchid", e.ent, "SKIP", "wait_bt_pop", now)
+			end
+			return false
+		end
 		local sil_left = e.sil_rem or 0
 		if (e.hex_rem or 0) > 0 then
 			sil_left = e.separate_sil_rem or 0
@@ -12711,8 +12766,10 @@ function H.holding_for_cc_chain(u, partner, e, now, is_clone, spell_cp)
 				then
 					local bt_m = nm == "item_bloodthorn" and (rules.bt_hex_mode and rules.bt_hex_mode:Get() or 0) or 0
 					local extend = rules.bt_extend_sil == nil or rules.bt_extend_sil:Get()
+					local pop_wait, pop_sil = false, 0
+					if H.bt_waiting_pop then pop_wait, pop_sil = H.bt_waiting_pop(u, it, nm, e, rules) end
 					local skip_bt = false
-					if nm == "item_bloodthorn" and (bt_m == 4 or bt_m == 5) then
+					if nm == "item_bloodthorn" and (bt_m == 5 or (bt_m == 4 and not pop_wait)) then
 						skip_bt = true
 					elseif nm == "item_bloodthorn" and rules.bt_skip_dying and rules.bt_skip_dying:Get() then
 						if dying_skip == nil then
@@ -12731,9 +12788,10 @@ function H.holding_for_cc_chain(u, partner, e, now, is_clone, spell_cp)
 						end
 						if not partner_has_hex then
 							local thr = H.cc_chain_thresh(u, it, nm, e)
-							if (e.separate_sil_rem or 0) <= math.max(0.30, thr) and (e.item_sil_rem or 0) <= thr
-								and hex_rem > thr and hex_rem <= thr + lock_pad
-							then
+							local sil_ok = (e.separate_sil_rem or 0) <= math.max(0.30, thr)
+								or (pop_wait and (e.separate_sil_rem or 0) <= (pop_sil or 0) + 0.02)
+							local item_ok = (e.item_sil_rem or 0) <= thr or (pop_wait and (e.item_sil_rem or 0) <= lock_pad)
+							if sil_ok and item_ok and hex_rem > thr and hex_rem <= thr + lock_pad then
 								if dbg_on then
 									H.trace_decision(u, "cc_hold", e.ent, "HOLD", string.format("%s rem=%.2f thr=%.2f", nm, hex_rem, thr), now)
 								end

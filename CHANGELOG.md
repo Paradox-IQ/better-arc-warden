@@ -1,5 +1,15 @@
 # Changelog / История обновлений
 
+## v1.3.3
+
+### Русский
+- **Опция «Давать взорваться в контроле» для Bloodthorn и Orchid:** в шестерёнку настроек Bloodthorn (отдельно для героя и клона, ключи `AWP2` `btpc`/`cdbtpc`, по умолчанию включена, при выключенном **Обновлять безмолвие** неактивна) добавлена настройка, позволяющая активному Bloodthorn или Orchid дотикать и нанести финальный урон, пока цель удерживается в Hex или стане (обычные корни и Nightmare не считаются жёстким контролем). Перед самым взрывом (с учётом `impact_time` и входящего пинга: `release_at = max(0, imp_t + pin - 0.06)`) скрипт заранее выпускает повторный каст, чтобы урон первого успел сработать, а второй накрыл цель до конца контроля без окна под BKB/диспел. Вне жёсткого контроля безмолвие продлевается как обычно; `holding_for_cc_chain` учитывает ожидание взрыва в режиме **Сразу**.
+- **Примечание о проверке:** офлайн-проверка пройдена (`5319` проверок Lua 5.4, `0` предупреждений статической проверки и `--against v1.3.2`, `712` RU/EN ключей, `65` top-level locals), независимый аудит закрыл 1 `[HIGH]` (учёт `impact_time` и входящего пинга в `bt_waiting_pop`) и 1 `[LOW]` (исключение Nightmare из `hard_cc_rem`) с финальным `VERDICT: PASS`. Живая проверка в Dota 2 / Demo Hero под реальным пингом ещё требуется.
+
+### English
+- **Let Burn Pop in Control for Bloodthorn & Orchid:** added a switch inside the Bloodthorn gear (independent for Hero and Clone, `AWP2` keys `btpc`/`cdbtpc`, enabled by default, disabled when **Reapply Silence** is off) that lets an active Bloodthorn or Orchid finish and detonate its end damage while the target is held in Hex or Stun (roots and Nightmare are excluded). Using server-side lead-time math (`release_at = max(0, imp_t + pin - 0.06)` and uncapped `margin = max(0.10, pin + 0.05)`), the follow-up cast starts just in time for the first burn to pop first and the second to land before control expires, avoiding BKB/dispel gaps. Outside hard disable, silence still chains seamlessly; `holding_for_cc_chain` honors pop waits in **Burst** mode.
+- **Verification note:** offline checks passed (`5319` Lua 5.4 checks, `0` static warnings including `--against v1.3.2`, `712` RU/EN keys, `65` top-level locals), and independent audit resolved 1 `[HIGH]` (lead-time handling in `bt_waiting_pop`) and 1 `[LOW]` (excluding Nightmare from `hard_cc_rem`) with final `VERDICT: PASS`. Live verification in Dota 2 / Demo Hero under real ping is still pending.
+
 ## v1.3.2
 
 ### Русский

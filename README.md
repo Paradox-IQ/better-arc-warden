@@ -4,7 +4,7 @@ Better Arc Warden (Patch 7.42) for Umbrella Dota 2: 4-tab menu with fully indepe
 
 Better Arc Warden (Патч 7.42) для Umbrella (Dota 2): меню на 4 вкладки с полностью раздельными настройками Героя и Клона, гибридный Автофарм и Сплитпуш по TTL, Телохранитель, Авто-притяжка рун, анимированная панель клона с темой Umbrella и встроенное автообновление.
 
-Latest Version: **v1.3.2** (`1011385` bytes, SHA-256 `D0E73CD107C2E6AD2073753E9B8865D3BCC0250F1B7D48A306726D6E333F2011`)
+Latest Version: **v1.3.3** (`1015104` bytes, SHA-256 `686DFC5909AD59FE6CD28405DC23A58C3332114646B3E53FA819C5A0A63E6134`)
 
 ---
 
@@ -12,7 +12,7 @@ Latest Version: **v1.3.2** (`1011385` bytes, SHA-256 `D0E73CD107C2E6AD2073753E9B
 
 | Resource | Link |
 | --- | --- |
-| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.3.2](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
+| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.3.3](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
 | **Raw Mirror / Зеркало (Raw)** | [GitHub Raw](https://raw.githubusercontent.com/Paradox-IQ/better-arc-warden/main/arc_pro.lua) |
 | **Feature Guide / Описание функций** | [Русский](FEATURES.md) \| [English](FEATURES_EN.md) |
 | **Changelog / История обновлений** | [CHANGELOG.md](CHANGELOG.md) |
@@ -31,7 +31,7 @@ Latest Version: **v1.3.2** (`1011385` bytes, SHA-256 `D0E73CD107C2E6AD2073753E9B
 > - **RU:** Новые коды `AWP2` в `v1.2.0` включают все 8 списков (в том числе 3 отдельных списка клона). Релиз `v1.1.1` их не прочитает - **сохраните старые коды профилей на случай отката**.
 > - **EN:** New `AWP2` codes in `v1.2.0` include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - **save your old profile codes before upgrading if you may need to roll back**.
 
-> **Beta / Публичный тест (v1.3.2):**
+> **Beta / Публичный тест (v1.3.3):**
 > - **RU:** Скрипт всё ещё активно развивается - баги и странное поведение могут встречаться. Пожалуйста, сообщайте о любых проблемах в тему с клипом и логом (`debug.log` после выхода из Dota 2 или лог подробного режима из меню).
 > - **EN:** The script is still in active development - bugs and quirks may appear. Please report any issues with a clip and your `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 
@@ -48,7 +48,17 @@ Latest Version: **v1.3.2** (`1011385` bytes, SHA-256 `D0E73CD107C2E6AD2073753E9B
 
 ---
 
-## What's New in v1.3.2 / Что нового в v1.3.2
+## What's New in v1.3.3 / Что нового в v1.3.3
+
+### Русский
+- **Bloodthorn и Orchid взрываются в контроле:** в шестерёнку настроек Bloodthorn (отдельно для героя и клона) добавлена опция **Давать взорваться в контроле** (включена по умолчанию). Пока враг в Hex или стане (без корней и Nightmare), скрипт не обновляет активный Bloodthorn/Orchid заранее, давая первому взорваться, а повторный каст выпускает с учётом `impact_time` и входящего пинга, чтобы накрыть цель до конца контроля без окна под BKB и диспел (`5319` проверок, `0` предупреждений, аудит `PASS`; живая проверка в онлайн-матчах ещё требуется).
+
+### English
+- **Let Bloodthorn & Orchid Pop in Control:** added **Let Burn Pop in Control** inside the Bloodthorn gear (separate for Hero and Clone, enabled by default). While an enemy is held in Hex or Stun (roots and Nightmare excluded), the script avoids refreshing an active Bloodthorn/Orchid too early so its end damage detonates first, then releases the follow-up cast using `impact_time` and incoming ping to land before control expires without leaving a BKB/dispel gap (`5319` checks, `0` warnings, audit `PASS`; live online-match verification is still pending).
+
+---
+
+## Previous: v1.3.2
 
 ### Русский
 - **Пинг предметов союзникам (`Alt + ЛКМ` / `Ctrl + Alt + ЛКМ`):** удержание `Alt` больше не расширяет хитбокс индикатора на весь слот и всегда пропускает клик в Dota 2 даже поверх самой метки (Mjollnir, Manta и остальные предметы пингуются без переключения статуса), при этом подсветка и подсказка Blink `КЛОН`/`DBL` при `Alt` скрываются.
