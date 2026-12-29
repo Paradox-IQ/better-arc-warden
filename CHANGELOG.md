@@ -1,5 +1,17 @@
 # Changelog / История обновлений
 
+## v1.3.0
+
+### Русский
+- **Расширенное сравнение урона с руки и Spark Wraith на всю дистанцию атаки:** проверка боя расширена на полную `atk_r` (для видимых не-саммонов). Учитываются окно попаданий по убегающей и хексованной цели (с исключением `hex_rem` из `hold_t`, как в `solve_spark_pos`), время полёта снаряда, физические и универсальные барьеры до `attack_finish`, а также вычитание `turn` без двойного счёта в `gap`/`lost`. Эвристика давления `e.attacking` оставлена на `dist <= 350`; на `350 < dist <= atk_r` пропуск по DPS (`attack_dps`) срабатывает только при `lost >= spark`. Добивания, замедление убегающей цели, Ethereal, разоружение и Blade Mail сохранены.
+- **Бейдж Blink `КЛОН` / `DBL` на инвентаре героя:** при режиме **Только клон** у героя отображается подпись `КЛОН` (`DBL` на английском) с мягкой подсветкой, кэшированием ширины/шрифта, защитой узких слотов (ленивая обрезка текста только при переполнении) и подсказкой при наведении (с проверкой живого `Alt`). Слот клона в режиме `2` остаётся `ON` без `clone_only`, клик по бейджу не ломает `blink_mode == 2`, порядок списков и конфиги не изменены.
+- **Примечание о проверке:** офлайн-проверка пройдена (`5225` проверок Lua 5.4, `0` предупреждений статической проверки и `--against v1.2.11`, `707` RU/EN ключей, `64` top-level locals), сценарии проверены в Demo Hero (`0` Lua-ошибок в `debug.log`, живые `attack_finish` / `attack_windup` и 0 пиков `OnUpdate >= 30ms`). Полная проверка в реальных матчах ещё требуется.
+
+### English
+- **Expanded Spark Wraith vs Right-Click DPS Evaluation Across Full Attack Range:** extended combat checks across full `atk_r` (for visible non-summons). Accounts for the attack window on escaping and hexed targets (excluding `hex_rem` from `hold_t` matching `solve_spark_pos`), projectile flight time, physical and universal barriers before `attack_finish`, and `turn` subtraction without double-counting in `gap`/`lost`. Close-pressure `e.attacking` stays within `dist <= 350`; at `350 < dist <= atk_r` DPS skipping (`attack_dps`) triggers only when `lost >= spark`. Lethal finishes, chase slow, Ethereal, disarm, and Blade Mail handling remain preserved.
+- **Hero Blink `DBL` / `КЛОН` Inventory Badge:** when set to **Clone Only** mode, the hero's Blink slot shows `DBL` (`КЛОН` in Russian) with soft tinting, cached label/width metrics, narrow-slot clamping (lazy text fitting only on overflow), and a hover hint honoring live `Alt`. The clone's slot stays `ON` without `clone_only`, toggling keeps `blink_mode == 2` intact, and saved config list order stays unchanged.
+- **Verification note:** offline checks passed (`5225` Lua 5.4 checks, `0` static warnings including `--against v1.2.11`, `707` RU/EN keys, `64` top-level locals), and core behavior was checked in Demo Hero (`0` Lua errors in `debug.log`, live `attack_finish` / `attack_windup` traces, zero `OnUpdate >= 30ms` spikes). Full live-match verification is still pending.
+
 ## v1.2.11
 
 ### Русский

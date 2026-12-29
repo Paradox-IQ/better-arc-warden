@@ -1001,6 +1001,9 @@ local localization = qLocalization.new({
 		arc_hud_lens_lbl = "SAFE LENS",
 		arc_badge_on = "ON",
 		arc_badge_off = "OFF",
+		arc_badge_clone = "DBL",
+		arc_hint_blink_clone = "Blink is set to Clone Only",
+		arc_hint_blink_clone_note = "Hero will not blink, click toggles the list",
 		arc_kb_hdr = "HOTKEYS",
 		arc_kb_empty = "No hotkeys set",
 		arc_kb_sec_arc = "ARC PRO",
@@ -1756,6 +1759,9 @@ local localization = qLocalization.new({
 		arc_hud_lens_lbl = "ЗОНА 2X",
 		arc_badge_on = "ВКЛ",
 		arc_badge_off = "ВЫКЛ",
+		arc_badge_clone = "КЛОН",
+		arc_hint_blink_clone = "Blink в режиме Только клон",
+		arc_hint_blink_clone_note = "Герой не прыгает, клик переключает список",
 		arc_kb_hdr = "КЛАВИШИ",
 		arc_kb_empty = "Нет назначенных клавиш",
 		arc_kb_sec_arc = "ARC PRO",
@@ -1831,23 +1837,30 @@ local K = {
 	SCRIPT_TITLE = "Better Arc Warden",
 	DB_KEY = "arc_pro",
 	FINGERPRINT_KEY = "arc_group_main",
-	VERSION = "v1.2.11",
+	VERSION = "v1.3.0",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Улучшена защита от Omnislash и Swift Slash: выбор края купола больше не зависит от порядка куполов, учитывается оставшееся время жизни купола и время подхода, а при руте или выключенном удержании герой больше не пропускает собственный Magnetic Field, если стоит снаружи.",
-			"Исправлена защита клона рядом с двойным куполом живого героя, устранен лишний расход двойного купола при удержании комбо на неизвестной цели (используются сетевые координаты), а живой клон теперь прикрывает героя и при сайленсе, стане или нехватке маны (автопризыв не расширен).",
-			"Отмена фарм-ТП клона синхронизирована с реальным боем: учитываются талант дальности Flux, сбитие Linken, запрет по союзным крипам и готовые боевые предметы клона, с сохранением защиты ручного ТП.",
-			"Исправлены привязка нажатий DOWN -> UP на карточке обновлений, подтверждение кликов и проверка popup/Alt на бейджах инвентаря, учет разворота Spark Wraith по TP и BKB, статус BLOCK в телохранителе, выход из зависшего двойного лагеря, подсказка Blink на фарме, разделитель матчей в отладочном буфере и дополнительные трассировки решений.",
+			"Расширено сравнение урона с руки и Spark Wraith на всю дистанцию атаки: учитываются окно попаданий по убегающей и хексованной цели, время полета снаряда и физические/универсальные барьеры (без двойного учета времени разворота), с сохранением добиваний, замедления убегающего врага, Ethereal, разоружения и Blade Mail.",
+			"На бейдже Blink в инвентаре героя при режиме Только клон теперь отображается подпись КЛОН (DBL на английском) с поясняющей подсказкой при наведении. Слот клона и порядок списков в конфигах не изменены.",
 		},
 		en = {
-			"Improved Omnislash and Swift Slash defense: edge selection no longer depends on field iteration order, expiring fields account for walk time, and rooted units or disabled Stay in field no longer skip casting a fresh Magnetic Field when standing outside.",
-			"Fixed clone defense outside a living hero's double field, prevented spending double Magnetic Field while holding combo when an ambiguous slash targets the clone (consistent net-origin comparison), and allowed a living clone to cover main when main is silenced, stunned, or low on mana without expanding auto-summon.",
-			"Synchronized clone farm-TP cancellation with real combat casting: includes Flux talent range, Linken breaking rules, muted Flux check, and ready clone combat items while preserving manual TP protection.",
-			"Fixed update card DOWN -> UP button binding, inventory badge KEY_UP confirmation with popup/Alt checks, Spark Wraith turn-time for TP and BKB thresholds, Blocker BLOCK status updates, stuck double-camp exit, farm Blink tooltip, debug buffer match separator, and extra decision traces.",
+			"Expanded Spark Wraith vs right-click DPS evaluation across the full attack range: accounts for the attack window on escaping and hexed targets, projectile flight time, and physical/universal barriers (without double-counting turn time) while preserving lethal finishes, chase slow, Ethereal, disarm, and Blade Mail handling.",
+			"The hero's Blink inventory badge now shows DBL (КЛОН in Russian) with a hover hint when set to Clone Only mode. The clone's slot and saved config list order stay unchanged.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.3.0",
+			ru = {
+				"Расширено сравнение урона с руки и Spark Wraith на всю дистанцию атаки: учитываются окно попаданий по убегающей и хексованной цели, время полета снаряда и физические/универсальные барьеры (без двойного учета времени разворота), с сохранением добиваний, замедления убегающего врага, Ethereal, разоружения и Blade Mail.",
+				"На бейдже Blink в инвентаре героя при режиме Только клон теперь отображается подпись КЛОН (DBL на английском) с поясняющей подсказкой при наведении. Слот клона и порядок списков в конфигах не изменены.",
+			},
+			en = {
+				"Expanded Spark Wraith vs right-click DPS evaluation across the full attack range: accounts for the attack window on escaping and hexed targets, projectile flight time, and physical/universal barriers (without double-counting turn time) while preserving lethal finishes, chase slow, Ethereal, disarm, and Blade Mail handling.",
+				"The hero's Blink inventory badge now shows DBL (КЛОН in Russian) with a hover hint when set to Clone Only mode. The clone's slot and saved config list order stay unchanged.",
+			},
+		},
 		{
 			ver = "v1.2.11",
 			ru = {
@@ -8842,25 +8855,46 @@ function H.should_skip_spark_late(u, ab, e, now, combat_attack)
 	local min_hit = min_thr > 0 and (H.dota_time() / 60) >= min_thr
 	local would_skip = (has_blink and has_bt) or lvl_hit or min_hit
 		or (((e.cc_rem or 0) >= 1.2 or (e.sil_rem or 0) >= 1.2) and has_bt and dist <= atk_r)
-	if combat_attack and dist <= math.min(350, atk_r) and e.visible and not e.is_summon then
+	local away_spd = (e.running and (e.spd or 0) >= 80 and dist > 1)
+		and (((e.vx or 0) * (e.x - upos.x) + (e.vy or 0) * (e.y - upos.y)) / dist) or 0
+	local dps_skip = false
+	if combat_attack and dist <= atk_r and e.visible and not e.is_summon and H.bt_window_hits then
+		local is_close = dist <= 350
 		local ping = H.ping_out()
 		local turn = math.max(0, NPC.GetTimeToFacePosition(u, H.ground_pos(e.x, e.y)) or 0)
 		local cast = Ability.GetCastPoint(ab) or 0.3
 		local window = ping + turn + cast + H.ability_sv(ab, "base_activation_delay", 1.5)
-		local hits, early, extra = H.bt_window_hits(u, e, now, window, turn + ping, ping, true)
+		local eff_win = window
+		if away_spd > 40 then
+			local hold_t = math.max(e.cc_rem or 0, e.root_rem or 0)
+			if e.running and (e.spd or 0) >= 35 and (e.hex_rem or 0) >= hold_t then hold_t = e.root_rem or 0 end
+			if hold_t < window then
+				local pspd = NPC.GetAttackProjectileSpeed and NPC.GetAttackProjectileSpeed(u)
+				local flight = dist / (pspd and pspd > 0 and pspd or 900)
+				local reach_win = hold_t + math.max(0, atk_r - dist) / away_spd + flight
+				if reach_win < eff_win then eff_win = reach_win end
+			end
+		end
+		local hits, early, extra = H.bt_window_hits(u, e, now, eff_win, turn + ping, ping, true)
 		local n = hits + early + (extra or 0)
 		local hit = math.max(0, NPC.GetTrueDamage(u) or 0) * math.max(0, NPC.GetArmorDamageMultiplier(e.ent) or 0)
 		if n > 0 and hit > 0 then
 			hit = hit * (1 - H.enemy_evasion(e) / 100)
-			if hit * n >= hp * 1.10 then return true, "attack_finish" end
-			if H.is_winding_up(u, now) and hit > 0 then return true, "attack_windup" end
+			local hp_phys = hp
+			if H.get_barriers then
+				local phys_b, _, all_b = H.get_barriers(e.ent)
+				hp_phys = hp + (phys_b or 0) + (all_b or 0)
+			end
+			if hit * n >= hp_phys * 1.10 then return true, "attack_finish" end
+			if H.is_winding_up and H.is_winding_up(u, now) and hit > 0 then return true, "attack_windup" end
 			if not would_skip and lvl_thr == 0 and min_thr == 0 and not finish then
 				local interval = math.max(0.14, NPC.GetSecondsPerAttack(u, false) or 1)
 				local a = state.atk and state.atk[Entity.GetIndex(u)]
 				local gap = math.max(0, (a and a.next_ready_at or 0) - now - ping - turn)
-				local lost = hit * math.max(0, cast - gap) / interval
-				if lost >= spark or (e.attacking and n >= 3 and n * hit >= spark * 2 and lost > 0) then
+				local lost = math.min(n * hit, hit * math.max(0, cast - gap) / interval)
+				if lost >= spark or (is_close and e.attacking and n >= 3 and n * hit >= spark * 2 and lost > 0) then
 					would_skip = true
+					dps_skip = true
 				end
 			end
 		end
@@ -8871,7 +8905,6 @@ function H.should_skip_spark_late(u, ab, e, now, combat_attack)
 		and dist >= math.max(300, atk_r * 0.52)
 		and (e.cc_rem or 0) < 0.35 and e.running and (e.spd or 0) >= 180
 	then
-		local away_spd = ((e.vx or 0) * (e.x - upos.x) + (e.vy or 0) * (e.y - upos.y)) / math.max(1, dist)
 		if away_spd >= 140 then
 			local recent_sp = (state.combat.last_spark_target == e.ent) and ((now - (state.combat.last_spark_at or 0)) < 1.15)
 			local sp_mod = NPC.GetModifier(e.ent, "modifier_arc_warden_spark_wraith_purge")
@@ -8883,7 +8916,7 @@ function H.should_skip_spark_late(u, ab, e, now, combat_attack)
 			end
 		end
 	end
-	return true, dist <= 350 and "attack_close" or "skip_late"
+	return true, dist <= 350 and "attack_close" or (dps_skip and "attack_dps" or "skip_late")
 end
 
 function H.solve_spark_pos(u, ab, e, now, is_clone)
@@ -20038,6 +20071,19 @@ function H.refresh_inv_rects(scr, now)
 	end
 end
 
+function H.inv_badge_state(info, rules, is_clone)
+	if not info or not rules then return false, false end
+	if info.blink then
+		local m = rules[info.w] and rules[info.w]:Get() or 0
+		local listed = rules.use_items and rules.use_items:Get("item_blink") == true
+		local on = listed and (m ~= 3)
+		return on, on and (not is_clone) and (m == 2)
+	elseif info.item then
+		return ((rules[info.w] or ui[info.w]):Get(info.item) == true), false
+	end
+	return ((rules[info.w] or ui[info.w]):Get() == true), false
+end
+
 function H.draw_inventory_badges(me, clone, scr, now, passive)
 	local hits = R.inv_hits
 	if not hits then
@@ -20050,6 +20096,7 @@ function H.draw_inventory_badges(me, clone, scr, now, passive)
 	local hud_u = H.selected_hud_unit(me, clone)
 	if not hud_u then return end
 	local rules = H.combat_ui(hud_u)
+	local is_clone_hud = (clone ~= nil and hud_u == clone) or (state.clone_ref ~= nil and hud_u == state.clone_ref)
 	H.ensure_render()
 	H.refresh_inv_rects(scr, now)
 	local need_cache = (R.inv_badge_unit ~= hud_u)
@@ -20068,17 +20115,10 @@ function H.draw_inventory_badges(me, clone, scr, now, passive)
 				local inm = Ability.GetName(it) or ""
 				local info = K.HUD_INV_ITEMS[inm]
 				if info and (rules[info.w] or ui[info.w]) then
-					local is_on = false
-					if info.blink then
-						is_on = (rules.use_items:Get("item_blink") == true) and (rules[info.w]:Get() ~= 3)
-					elseif info.item then
-						is_on = ((rules[info.w] or ui[info.w]):Get(info.item) == true)
-					else
-						is_on = ((rules[info.w] or ui[info.w]):Get() == true)
-					end
+					local is_on, clone_only = H.inv_badge_state(info, rules, is_clone_hud)
 					local sp = R.inv_panels and R.inv_panels[slot]
 					local sp_vis = (sp ~= nil) and sp:IsValid() and sp:IsVisible()
-					nc[slot] = { info = info, on = is_on, item_nm = inm, vis = sp_vis }
+					nc[slot] = { info = info, on = is_on, clone_only = clone_only, item_nm = inm, vis = sp_vis }
 				end
 			end
 		end
@@ -20093,15 +20133,19 @@ function H.draw_inventory_badges(me, clone, scr, now, passive)
 	if not lc or lc.fsz ~= fsz or lc.lang ~= cur_lang then
 		local on_l = L("arc_badge_on")
 		local off_l = L("arc_badge_off")
+		local cl_l = L("arc_badge_clone")
 		local on_t = H.text_size(R.font_b, fsz, on_l)
 		local off_t = H.text_size(R.font_b, fsz, off_l)
+		local cl_t = H.text_size(R.font_b, fsz, cl_l)
 		lc = {
 			fsz = fsz,
 			lang = cur_lang,
 			on_lbl = on_l,
 			off_lbl = off_l,
+			cl_lbl = cl_l,
 			on_tsz = on_t,
 			off_tsz = off_t,
+			cl_tsz = cl_t,
 			bw_fixed = math.max(30, math.floor(math.max(on_t.x, off_t.x) + 10)),
 		}
 		R.inv_lbl_cache = lc
@@ -20121,9 +20165,15 @@ function H.draw_inventory_badges(me, clone, scr, now, passive)
 		if b and entry and entry.vis ~= false then
 			local info = entry.info
 			local is_on = entry.on
-			local lbl = is_on and on_lbl or off_lbl
-			local bw = bw_fixed
-			local tsz = is_on and lc.on_tsz or lc.off_tsz
+			local cl_only = entry.clone_only == true
+			local lbl = cl_only and lc.cl_lbl or (is_on and on_lbl or off_lbl)
+			local tsz = cl_only and lc.cl_tsz or (is_on and lc.on_tsz or lc.off_tsz)
+			local bw = cl_only and math.min(math.max(12, math.floor(b.w - 2)), math.max(bw_fixed, math.floor(tsz.x + 8))) or bw_fixed
+			local draw_lbl, draw_tsz = lbl, tsz
+			if cl_only and tsz.x > bw - 2 then
+				draw_lbl = H.fit_text(R.font_b, fsz, lbl, math.max(8, bw - 2))
+				draw_tsz = H.text_size(R.font_b, fsz, draw_lbl)
+			end
 			local bh = math.max(16, math.floor(tsz.y + 5))
 			local bx = math.floor(b.x + b.w - bw - 1)
 			local by = math.floor(b.y + 1)
@@ -20140,13 +20190,16 @@ function H.draw_inventory_badges(me, clone, scr, now, passive)
 			end
 			local hov = not passive and (not ctrl_req or ctrl_down) and (mx >= hx and mx <= hx + hw and my >= hy and my <= hy + hh)
 			H.panel_fill(bx, by, bw, bh, H.panel_alpha(th.main_background, 0.92), 3)
-			if is_on then
+			if cl_only then
+				H.panel_fill(bx, by, bw, bh, H.panel_alpha(accent, 0.08), 3)
+			elseif is_on then
 				H.panel_fill(bx, by, bw, bh, H.panel_alpha(accent, 0.16), 3)
 			end
-			Render.Rect(Vec2(bx, by), Vec2(bx + bw, by + bh), hov and accent or (is_on and H.panel_alpha(accent, 0.58) or th.outline), 3, Enum.DrawFlags.RoundCornersAll, 1.0)
-			Render.Text(R.font_b, fsz, lbl, Vec2(bx + math.floor((bw - tsz.x) * 0.5), by + math.floor((bh - tsz.y) * 0.5)), is_on and accent or th.primary_widgets_text)
+			Render.Rect(Vec2(bx, by), Vec2(bx + bw, by + bh), hov and accent or (cl_only and H.panel_alpha(accent, 0.36) or (is_on and H.panel_alpha(accent, 0.58) or th.outline)), 3, Enum.DrawFlags.RoundCornersAll, 1.0)
+			local txt_col = cl_only and H.panel_lerp_col(accent, th.primary_widgets_text, 0.45) or (is_on and accent or th.primary_widgets_text)
+			Render.Text(R.font_b, fsz, draw_lbl, Vec2(bx + math.floor((bw - draw_tsz.x) * 0.5), by + math.floor((bh - draw_tsz.y) * 0.5)), txt_col)
 			if not passive and (not ctrl_req or ctrl_down) then
-				hits[#hits + 1] = { x = hx, y = hy, w = hw, h = hh, bx = bx_hit, by = by_hit, bw = bw_hit, bh = bh_hit, alt_full = (not ctrl_req) and alt_down, slot = slot, info = info, unit = hud_u, rules = rules, item_nm = entry.item_nm }
+				hits[#hits + 1] = { x = hx, y = hy, w = hw, h = hh, bx = bx_hit, by = by_hit, bw = bw_hit, bh = bh_hit, alt_full = (not ctrl_req) and alt_down, slot = slot, info = info, unit = hud_u, rules = rules, item_nm = entry.item_nm, clone_only = cl_only }
 			end
 		end
 	end
@@ -20300,6 +20353,7 @@ function H.inv_badges_on_key(data, in_menu)
 						refresh_disabled()
 						if R.inv_badge_cache and h.slot ~= nil and R.inv_badge_cache[h.slot] then
 							R.inv_badge_cache[h.slot].on = new_on
+							R.inv_badge_cache[h.slot].clone_only = (h.info.blink and new_on and (cur_u ~= cl) and ((w:Get() or 0) == 2)) == true
 						end
 						R.inv_badge_cache_at = -999
 						R.inv_last_at = clk
@@ -21710,6 +21764,22 @@ function H.draw_hud_hint(scr, clk, clone)
 	elseif H.hud_contains(hud.cpanel_rect, mx, my) then
 		id = ui.hud_ctrl_drag:Get() and "arc_hint_ctrl" or "arc_hint_drag"
 		if clone and ui.hud_ctrl_drag:Get() and not H.ctrl_held() then note = L("arc_hint_focus") end
+	elseif R.inv_hits and #R.inv_hits > 0 then
+		local lalt, ralt = Enum.ButtonCode.KEY_LALT, Enum.ButtonCode.KEY_RALT
+		local alt_now = Input.IsKeyDown and ((lalt and Input.IsKeyDown(lalt, true)) or (ralt and Input.IsKeyDown(ralt, true))) or false
+		for i = 1, #R.inv_hits do
+			local h = R.inv_hits[i]
+			if h.clone_only then
+				local hx, hy, hw, hh = h.x, h.y, h.w, h.h
+				if h.alt_full and not alt_now and h.bx then
+					hx, hy, hw, hh = h.bx, h.by, h.bw, h.bh
+				end
+				if mx >= hx and mx <= hx + hw and my >= hy and my <= hy + hh then
+					id, line, note = "arc_hint_blink_clone", L("arc_hint_blink_clone"), L("arc_hint_blink_clone_note")
+					break
+				end
+			end
+		end
 	end
 	if R.hover_id ~= id or (id and (not R.hover_at or clk < R.hover_at)) then R.hover_id, R.hover_at = id, clk end
 	local visible = id and clk - R.hover_at >= 0.45

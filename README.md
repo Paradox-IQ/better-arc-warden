@@ -4,7 +4,7 @@ Better Arc Warden (Patch 7.42) for Umbrella Dota 2: 4-tab menu with fully indepe
 
 Better Arc Warden (Патч 7.42) для Umbrella (Dota 2): меню на 4 вкладки с полностью раздельными настройками Героя и Клона, гибридный Автофарм и Сплитпуш по TTL, Телохранитель, Авто-притяжка рун, анимированная панель клона с темой Umbrella и встроенное автообновление.
 
-Latest Version: **v1.2.11** (`990358` bytes, SHA-256 `CBCAB34C2B1197342354FBBB80355806B0B77242A61535CE9472963BE395162F`)
+Latest Version: **v1.3.0** (`993574` bytes, SHA-256 `B7DE025043FE07821E08366746A9C6FE7B33071A3ABCD8EC8D862DD6FE454294`)
 
 ---
 
@@ -12,7 +12,7 @@ Latest Version: **v1.2.11** (`990358` bytes, SHA-256 `CBCAB34C2B1197342354FBBB80
 
 | Resource | Link |
 | --- | --- |
-| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.11](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
+| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.3.0](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
 | **Raw Mirror / Зеркало (Raw)** | [GitHub Raw](https://raw.githubusercontent.com/Paradox-IQ/better-arc-warden/main/arc_pro.lua) |
 | **Feature Guide / Описание функций** | [Русский](FEATURES.md) \| [English](FEATURES_EN.md) |
 | **Changelog / История обновлений** | [CHANGELOG.md](CHANGELOG.md) |
@@ -31,7 +31,7 @@ Latest Version: **v1.2.11** (`990358` bytes, SHA-256 `CBCAB34C2B1197342354FBBB80
 > - **RU:** Новые коды `AWP2` в `v1.2.0` включают все 8 списков (в том числе 3 отдельных списка клона). Релиз `v1.1.1` их не прочитает - **сохраните старые коды профилей на случай отката**.
 > - **EN:** New `AWP2` codes in `v1.2.0` include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - **save your old profile codes before upgrading if you may need to roll back**.
 
-> **Beta / Публичный тест (v1.2.11):**
+> **Beta / Публичный тест (v1.3.0):**
 > - **RU:** Скрипт всё ещё активно развивается - баги и странное поведение могут встречаться. Пожалуйста, сообщайте о любых проблемах в тему с клипом и логом (`debug.log` после выхода из Dota 2 или лог подробного режима из меню).
 > - **EN:** The script is still in active development - bugs and quirks may appear. Please report any issues with a clip and your `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 
@@ -48,7 +48,19 @@ Latest Version: **v1.2.11** (`990358` bytes, SHA-256 `CBCAB34C2B1197342354FBBB80
 
 ---
 
-## What's New in v1.2.11 / Что нового в v1.2.11
+## What's New in v1.3.0 / Что нового в v1.3.0
+
+### Русский
+- **Spark Wraith и тычки по всей дальности атаки:** проверка боя расширена с ближней зоны на всю дистанцию атаки. Учитываются окно попаданий по убегающей и хексованной цели (без ложной фиксации `hold_t` по хексу), время полёта снаряда и физические/универсальные барьеры до `attack_finish`, устраняя лишние траты Spark при добивании с руки. Эвристика давления `e.attacking` оставлена вблизи (`<= 350`), добивания, замедление убегающего врага, Ethereal, разоружение и Blade Mail сохранены.
+- **Бейдж Blink `КЛОН` / `DBL` на инвентаре героя:** в режиме **Только клон** у героя отображается подпись `КЛОН` (`DBL` на английском) с мягкой подсветкой, защитой узких слотов и подсказкой при наведении (с проверкой живого `Alt`). Слот клона остаётся `ON`, порядок списков и конфиги не изменены (`5225` проверок, `0` предупреждений; проверено в Demo Hero и по `debug.log` без ошибок от скрипта, полная проверка в реальных матчах ещё требуется).
+
+### English
+- **Full-Range Spark Wraith vs Right-Click DPS:** expanded combat evaluation across the full attack range. Accounts for the attack window on escaping and hexed targets (excluding `hex_rem` from `hold_t`), projectile flight time, and physical/universal barriers before `attack_finish` so lethal targets are finished with right-clicks instead of wasting Spark. Close-pressure `e.attacking` stays within `350`, and lethal finishes, chase slow, Ethereal, disarm, and Blade Mail handling remain preserved.
+- **Hero Blink `DBL` / `КЛОН` Inventory Badge:** when set to **Clone Only**, the hero's Blink slot shows `DBL` (`КЛОН` in Russian) with soft tinting, narrow-slot clamping, and a hover hint honoring live `Alt`. The clone's slot stays `ON`, and saved config lists are unchanged (`5225` checks, `0` warnings; verified in Demo Hero with `0` script errors in `debug.log`, full live-match testing is still pending).
+
+---
+
+## Previous: v1.2.11
 
 ### Русский
 - **Защита от Omnislash и Swift Slash:** разделены текущее прикрытие и точка подхода, убрана зависимость от порядка куполов, добавлена проверка остатка жизни поля и оси прыжка, герой в руте или без **Оставаться в куполе** больше не пропускает собственный Magnetic Field снаружи старого поля.
