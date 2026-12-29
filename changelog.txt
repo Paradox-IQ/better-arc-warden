@@ -1,3 +1,14 @@
+[v1.2.11]
+ru:
+- Улучшена защита от Omnislash и Swift Slash: выбор края купола больше не зависит от порядка куполов, учитывается оставшееся время жизни купола и время подхода, а при руте или выключенном удержании герой больше не пропускает собственный Magnetic Field, если стоит снаружи.
+- Исправлена защита клона рядом с двойным куполом живого героя, устранен лишний расход двойного купола при удержании комбо на неизвестной цели (используются сетевые координаты), а живой клон теперь прикрывает героя и при сайленсе, стане или нехватке маны (автопризыв не расширен).
+- Отмена фарм-ТП клона синхронизирована с реальным боем: учитываются талант дальности Flux, сбитие Linken, запрет по союзным крипам и готовые боевые предметы клона, с сохранением защиты ручного ТП.
+- Исправлены привязка нажатий DOWN -> UP на карточке обновлений, подтверждение кликов и проверка popup/Alt на бейджах инвентаря, учет разворота Spark Wraith по TP и BKB, статус BLOCK в телохранителе, выход из зависшего двойного лагеря, подсказка Blink на фарме, разделитель матчей в отладочном буфере и дополнительные трассировки решений.
+en:
+- Improved Omnislash and Swift Slash defense: edge selection no longer depends on field iteration order, expiring fields account for walk time, and rooted units or disabled Stay in field no longer skip casting a fresh Magnetic Field when standing outside.
+- Fixed clone defense outside a living hero's double field, prevented spending double Magnetic Field while holding combo when an ambiguous slash targets the clone (consistent net-origin comparison), and allowed a living clone to cover main when main is silenced, stunned, or low on mana without expanding auto-summon.
+- Synchronized clone farm-TP cancellation with real combat casting: includes Flux talent range, Linken breaking rules, muted Flux check, and ready clone combat items while preserving manual TP protection.
+- Fixed update card DOWN -> UP button binding, inventory badge KEY_UP confirmation with popup/Alt checks, Spark Wraith turn-time for TP and BKB thresholds, Blocker BLOCK status updates, stuck double-camp exit, farm Blink tooltip, debug buffer match separator, and extra decision traces.
 [v1.2.10]
 ru:
 - Переработана защита от Omnislash и Swift Slash: при недоступности двойного купола Арк ставит одиночный Magnetic Field перпендикулярно прыжкам Juggernaut и автоматически удерживается на его границе (при включенной опции Оставаться в куполе), временно блокируя лишние перемещения, Blink, Pike, Fallen Sky и Flicker.

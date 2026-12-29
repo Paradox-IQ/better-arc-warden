@@ -4,7 +4,7 @@ Better Arc Warden (Patch 7.42) for Umbrella Dota 2: 4-tab menu with fully indepe
 
 Better Arc Warden (Патч 7.42) для Umbrella (Dota 2): меню на 4 вкладки с полностью раздельными настройками Героя и Клона, гибридный Автофарм и Сплитпуш по TTL, Телохранитель, Авто-притяжка рун, анимированная панель клона с темой Umbrella и встроенное автообновление.
 
-Latest Version: **v1.2.10** (`969829` bytes, SHA-256 `A7BCF2970085C43D3CC20409FA06A84C34CAF4557611CA774E7BFDC146164FA3`)
+Latest Version: **v1.2.11** (`990358` bytes, SHA-256 `CBCAB34C2B1197342354FBBB80355806B0B77242A61535CE9472963BE395162F`)
 
 ---
 
@@ -12,7 +12,7 @@ Latest Version: **v1.2.10** (`969829` bytes, SHA-256 `A7BCF2970085C43D3CC20409FA
 
 | Resource | Link |
 | --- | --- |
-| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.10](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
+| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.2.11](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
 | **Raw Mirror / Зеркало (Raw)** | [GitHub Raw](https://raw.githubusercontent.com/Paradox-IQ/better-arc-warden/main/arc_pro.lua) |
 | **Feature Guide / Описание функций** | [Русский](FEATURES.md) \| [English](FEATURES_EN.md) |
 | **Changelog / История обновлений** | [CHANGELOG.md](CHANGELOG.md) |
@@ -31,7 +31,7 @@ Latest Version: **v1.2.10** (`969829` bytes, SHA-256 `A7BCF2970085C43D3CC20409FA
 > - **RU:** Новые коды `AWP2` в `v1.2.0` включают все 8 списков (в том числе 3 отдельных списка клона). Релиз `v1.1.1` их не прочитает - **сохраните старые коды профилей на случай отката**.
 > - **EN:** New `AWP2` codes in `v1.2.0` include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - **save your old profile codes before upgrading if you may need to roll back**.
 
-> **Beta / Публичный тест (v1.2.10):**
+> **Beta / Публичный тест (v1.2.11):**
 > - **RU:** Скрипт всё ещё активно развивается - баги и странное поведение могут встречаться. Пожалуйста, сообщайте о любых проблемах в тему с клипом и логом (`debug.log` после выхода из Dota 2 или лог подробного режима из меню).
 > - **EN:** The script is still in active development - bugs and quirks may appear. Please report any issues with a clip and your `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 
@@ -48,7 +48,23 @@ Latest Version: **v1.2.10** (`969829` bytes, SHA-256 `A7BCF2970085C43D3CC20409FA
 
 ---
 
-## What's New in v1.2.10 / Что нового в v1.2.10
+## What's New in v1.2.11 / Что нового в v1.2.11
+
+### Русский
+- **Защита от Omnislash и Swift Slash:** разделены текущее прикрытие и точка подхода, убрана зависимость от порядка куполов, добавлена проверка остатка жизни поля и оси прыжка, герой в руте или без **Оставаться в куполе** больше не пропускает собственный Magnetic Field снаружи старого поля.
+- **Клон и удержание комбо:** исправлена защита клона рядом с двойным куполом живого героя, устранен лишний расход двойного купола при удержании комбо на неизвестной цели (по сетевым координатам), а живой клон прикрывает героя при сайленсе, стане, нехватке маны или отказе приказа (автопризыв не расширен).
+- **Отмена фарм-ТП клона:** учитываются талант дальности Flux, сбитие Linken, запрет Flux по союзным крипам и готовые боевые предметы клона, защита ручного ТП сохранена.
+- **Точечные исправления и диагностика:** привязка нажатий `DOWN -> UP` на карточке обновлений, подтверждение кликов по бейджам на `KEY_UP` с проверками `popup` и `Alt`, учёт разворота Spark Wraith по TP/BKB, статус `BLOCK` только после движения, выход из зависшего двойного лагеря, подсказка Blink на фарме, разделитель матчей в логе и новые трассы (`5196` проверок, `0` предупреждений; проверено в Demo Hero, матчи ещё впереди).
+
+### English
+- **Omnislash & Swift Slash Defense:** separated current cover from reachable edge goals, removed field-order bias, validated field lifetime and jump axis, and stopped skipping fresh Magnetic Field when standing outside while rooted or with **Stay in field** off.
+- **Clone & Held Combo:** fixed clone defense outside a living hero's double field, prevented spending double Field while holding combo on ambiguous clone slashes (consistent net-origin check), and allowed a living clone to cover main under silence, stun, low mana, or rejected cast orders without expanding auto-summon.
+- **Clone Farm-TP Cancellation:** synced with real combat casting (Flux talent range, Linken rules, muted Flux check, and ready clone combat items) while keeping manual TP protection.
+- **Targeted Fixes & Diagnostics:** update card `DOWN -> UP` binding, inventory badge `KEY_UP` confirmation with popup/Alt guards, Spark Wraith turn-time for TP/BKB, Blocker `BLOCK` status on actual movement, stuck double-camp exit, farm Blink tooltip, debug buffer match separator, and extra traces (`5196` checks, `0` warnings; checked in Demo Hero, live-match testing pending).
+
+---
+
+## Previous: v1.2.10
 
 ### Русский
 - **Защита от Omnislash и Swift Slash:** при недоступности двойного купола Арк ставит одиночный Magnetic Field перпендикулярно прыжкам Juggernaut и автоматически удерживается на его границе (при включённой опции **Оставаться в куполе**), временно блокируя лишние перемещения, Blink, Pike, Fallen Sky и Flicker.

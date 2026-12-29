@@ -1,5 +1,19 @@
 # Changelog / История обновлений
 
+## v1.2.11
+
+### Русский
+- **Защита от Omnislash и Swift Slash:** разделены текущее прикрытие внутри купола и достижимая точка подхода; выбор края купола больше не зависит от порядка перебора куполов, учитывается оставшееся время жизни поля и двусторонняя ось прыжка, а при руте или выключенном удержании герой снаружи старого поля больше не пропускает собственный Magnetic Field.
+- **Клон рядом с двойным куполом и при удержании комбо:** исправлена защита клона снаружи двойного купола живого героя; выбор жертвы за тик выполняется по сетевым координатам (`GetNetOrigin`), поэтому удержание комбо больше не тратит двойной купол, когда бьют клона (независимая Duel на мейне сохранена); живой клон теперь прикрывает героя и при сайленсе, стане, нехватке маны или отказе `cast_pos` (автопризыв не расширен).
+- **Отмена фарм-ТП клона:** синхронизирована с реальным боем - учитываются талант дальности Flux, правила сбития Linken (`linken_pop` и нейтральные сбивалки), запрет Flux по союзным крипам, BKB/Lotus/Blade Mail и готовые боевые предметы клона (`item_sheepstick`, `item_bloodthorn`, `item_gungir` и др.) с сохранением защиты ручного ТП.
+- **Точечные исправления и диагностика:** привязка нажатий `DOWN -> UP` на карточке обновлений, подтверждение кликов на `KEY_UP` и проверки `popup`/живого `Alt` на бейджах инвентаря, учёт времени разворота Spark Wraith для TP и BKB, статус `BLOCK` в телохранителе только после успешного движения, выход из зависшего двойного лагеря, уточнённая подсказка Blink на фарме, разделитель матчей в отладочном буфере и трассы `farm_tp_keep` / `omni_slash` / `blocker_skip`. Проверено в офлайне (`5196` проверок Lua 5.4, `0` предупреждений статической проверки и `--against v1.2.10`) и в Demo Hero; полная проверка в реальных матчах ещё требуется.
+
+### English
+- **Omnislash & Swift Slash Defense:** separated current cover inside a field from a reachable edge goal; edge selection no longer depends on field iteration order, validates remaining field lifetime and the jump axis on fallback rim points, and rooted units or disabled **Stay in field** no longer skip casting a fresh Magnetic Field when standing outside.
+- **Clone Near Double Field & Held Combo:** fixed clone defense outside a living hero's double field; single per-tick victim resolution uses consistent net-origin positions (`GetNetOrigin`) so holding combo no longer spends double Field when an ambiguous slash targets the clone (independent Duel on main preserved); a living clone now covers main when main is silenced, stunned, low on mana, or rejected by `cast_pos` (auto-summon is not expanded).
+- **Clone Farm-TP Cancellation:** synchronized with real combat casting - includes Flux talent range, Linken breaking rules (`linken_pop` and neutral poppers), muted Flux guard, BKB/Lotus/Blade Mail checks, and ready clone combat items (`item_sheepstick`, `item_bloodthorn`, `item_gungir`, etc.) while preserving manual TP protection.
+- **Targeted Fixes & Diagnostics:** update card `DOWN -> UP` binding, inventory badge `KEY_UP` confirmation with popup and live `Alt` checks, Spark Wraith turn-time for TP and BKB thresholds, Blocker `BLOCK` status updates only after successful movement, stuck double-camp exit, clarified farm Blink tooltip, debug buffer match separator, and `farm_tp_keep` / `omni_slash` / `blocker_skip` traces. Verified offline (`5196` Lua 5.4 checks, `0` static warnings including `--against v1.2.10`) and in Demo Hero; full live-match verification is still pending.
+
 ## v1.2.10
 
 ### Русский
