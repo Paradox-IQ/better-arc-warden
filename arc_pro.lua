@@ -583,9 +583,9 @@ local localization = qLocalization.new({
 		arc_fog_memory = "Fog Search Duration",
 		arc_fog_memory_tip = "Choose how long to pursue a hidden enemy\nand try to reveal them with Spark. At 0,\nthe chase stops, but Lock can still wait\n0.95 seconds for the enemy to reappear.",
 		arc_use_items = "Item Usage",
-		arc_use_items_tip = "Choose the hero's items and drag to reorder.\nThe double, Linken breaking, saving and farming\nhave their own lists.",
+		arc_use_items_tip = "Choose the hero's items and drag to reorder.\nThe double, Linken breaking, saving and farming\nhave their own lists. Heaven's Halberd also\ncovers Skypiercer after upgrading.",
 		arc_linken_pop = "Linken Breaker",
-		arc_linken_pop_tip = "Set the order for breaking Linken's by dragging\nthe icons. Enabled neutral items go first.\nReflection checks and the manual Bloodthorn\nsetting still apply.",
+		arc_linken_pop_tip = "Set the order for breaking Linken's by dragging\nthe icons. Enabled neutral items go first.\nReflection checks and the manual Bloodthorn\nsetting still apply. Halberd covers Skypiercer.",
 		arc_item_rules = "Item conditions",
 		arc_item_rules_tip = "Open the gear to choose when to use BKB,\nSatanic, movement and attack items.\nYou can also set exceptions for Lotus.",
 		arc_gear_items = "Item Conditions",
@@ -647,6 +647,8 @@ local localization = qLocalization.new({
 		arc_bkb_enemies_tip = "Uses BKB when at least this many enemies\nare nearby. Set to 0 to ignore the count.\nBKB can still trigger at low HP.",
 		arc_eblade_sync = "Wait for Ethereal Blade to Hit",
 		arc_eblade_sync_tip = "Dagon and Shiva wait while Ethereal Blade\nis flying to the target. Even with this off,\nthe hero and clone avoid sending a second\nEthereal Blade at the same target.",
+		arc_sedge_chain = "Chain Break",
+		arc_sedge_chain_tip = "Hero and clone take turns applying Silver Edge\nBreak instead of spending both at once.\nThe clone opens first when ready, and the second\ncarrier times its strike as Break ends.",
 		arc_use_neutrals = "Neutral items",
 		arc_use_neutrals_tip = "Uses supported neutral items automatically\nto deal damage, chase, escape, restore mana\nor stay alive.",
 		arc_bt_hex_mode = "Bloodthorn Settings",
@@ -1346,9 +1348,9 @@ local localization = qLocalization.new({
 		arc_fog_memory = "Время поиска в тумане",
 		arc_fog_memory_tip = "Сколько секунд идти за целью в туман\nи искать её с помощью Spark. При 0 погони\nне будет, но захват может продержаться 0,95 с.",
 		arc_use_items = "Использование предметов",
-		arc_use_items_tip = "Выберите предметы героя и их порядок.\nУ клона, сбития Линки, спасения и фарма\nсвои списки.",
+		arc_use_items_tip = "Выберите предметы героя и их порядок.\nУ клона, сбития Линки, спасения и фарма\nсвои списки. Иконка алебарды также\nотвечает за Skypiercer после улучшения.",
 		arc_linken_pop = "Сбитие Линки",
-		arc_linken_pop_tip = "Задайте отдельный порядок сбития Линки.\nВключённые нейтралки идут первыми. Защита\nот отражения и ручной режим Bloodthorn\nпродолжают действовать.",
+		arc_linken_pop_tip = "Задайте отдельный порядок сбития Линки.\nВключённые нейтралки идут первыми. Защита от\nотражения и ручной режим Bloodthorn действуют.\nИконка алебарды включает и Skypiercer.",
 		arc_item_rules = "Условия предметов",
 		arc_item_rules_tip = "В шестерёнке выберите, когда применять BKB,\nSatanic и предметы для движения и атаки.\nЗдесь же можно задать исключения для Lotus.",
 		arc_gear_items = "Условия предметов",
@@ -1410,6 +1412,8 @@ local localization = qLocalization.new({
 		arc_bkb_enemies_tip = "Включает BKB, когда рядом хотя бы столько\nврагов. При 0 остаётся только условие по HP.",
 		arc_eblade_sync = "Дождаться попадания Ethereal Blade",
 		arc_eblade_sync_tip = "Пока Ethereal Blade летит в цель, Dagon\nи Shiva ждут. Даже если отключить эту опцию,\nгерой и клон не отправят второй Ethereal\nв ту же цель.",
+		arc_sedge_chain = "Продлевать истощение",
+		arc_sedge_chain_tip = "Герой и клон по очереди накладывают истощение\nот Silver Edge, а не тратят оба сразу.\nКлон бьёт первым при готовности, а второй\nподгадывает удар к окончанию эффекта.",
 		arc_use_neutrals = "Нейтральные предметы",
 		arc_use_neutrals_tip = "Автоматически применяет подходящие нейтралки,\nчтобы нанести урон, догнать врага, спастись\nили восстановить ману.",
 		arc_bt_hex_mode = "Настройки Bloodthorn",
@@ -1847,17 +1851,38 @@ local K = {
 	SCRIPT_TITLE = "Better Arc Warden",
 	DB_KEY = "arc_pro",
 	FINGERPRINT_KEY = "arc_group_main",
-	VERSION = "v1.3.3",
+	VERSION = "v1.4.0",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"В шестеренку настроек Bloodthorn (для героя и клона отдельно) добавлена опция Давать взорваться в контроле (включена по умолчанию): если враг удерживается в Hex или стане дольше остатка текущего Bloodthorn или Orchid, скрипт не перенакладывает предмет поверх первого, дает ему взорваться и сразу продолжает цепочку без паузы. Вне жесткого контроля (включая обычные корни) безмолвие продлевается без окна.",
+			"Добавлены Heaven's Halberd и Skypiercer (патч 7.42): один общий пункт в списках героя и клона (с автоопределением улучшения), метки на обоих слотах инвентаря, защита от Lotus (вкл. по умолчанию), сбитие Linken (выкл. по умолчанию), отзыв с фарм-ТП и последовательное продление Disarm без наложения (клон жмет первым, старые коды AWP2 сохраняются).",
+			"Добавлена опция Продлевать истощение для Silver Edge (герой и клон бьют по очереди, клон открывает первым, второй подгадывает удар с учетом fade time, разворота, анимации и полета) и упреждение полета для второго Nullifier.",
+			"Согласованы цепочки контроля: ожидание взрыва Bloodthorn и Orchid больше не разрывается долгим кастом Spark (в том числе под станом и чистым салом), авто-двойной купол уступает 0-cp контролю и сбитию канала, корни Atos и Gleipnir отделены от жесткого контроля, а Abyssal и Nullifier не пропускаются в hold_first под BKB.",
+			"Исправлен целый ряд ошибок боя, фарма, перехвата и UI: память цели в тумане и отмена режима переключения цели, клавиша спасения после чата, достройка второго купола в руте, пропуск ссылки клона при ТП, фильтр фарма башен по линиям, порядок подбора рун, двойной лагерь при потере обзора, ручной подбор рун и предметов, защита ручного ТП при выключении фарма, перенос режима Blink при копировании, мгновенный Ctrl+ЛКМ по метке, точки баунти и неизвестные руны, удержание перехвата Hook в Рейдже, добивание Dagon в луже Viper, сброс таймаута Spark, согласование Blink с Hit & Run, барьеры KS, ротация вектора в тумане и расширенные трассы CAST/TIMEOUT.",
 		},
 		en = {
-			"Added a Let Burn Pop in Control option inside the Bloodthorn gear (independently for Hero and Clone, enabled by default): when an enemy is held in Hex or Stun longer than an active Bloodthorn or Orchid debuff, the script avoids refreshing it early so the end damage detonates first, then resumes the chain without pause. Outside hard disable (including roots), silence still chains seamlessly.",
+			"Added Heaven's Halberd and Skypiercer (Patch 7.42): one shared entry in hero and clone lists (auto-detecting the upgrade), inventory badges for both items, Lotus protection (on by default), Linken breaking (off by default), farm-TP recall, and chained Disarm without overlap (clone opens first, legacy AWP2 codes stay valid).",
+			"Added a Chain Break toggle for Silver Edge (hero and clone alternate strikes, clone opens first, second times fade time, turn, windup, and projectile flight) and projectile-lead chaining for Nullifier.",
+			"Synchronized control chains: Bloodthorn and Orchid burn-pop waiting no longer breaks on Spark cast points (including under Stun and pure silence), auto double Magnetic Field yields to instant control and channel interrupts, Atos/Gleipnir roots are separated from hard disables, and Abyssal/Nullifier stay active in hold_first against BKB.",
+			"Fixed multiple combat, farm, blocker, and UI issues: fog target reacquire, Switch Target cancel during combo, save key after chat, rooted second-field completion, clone-gap TP loss, farm TP recall accuracy, lane-filtered tower push, rune pickup ordering, dual-camp blip handling, manual pickup pause, manual TP preservation when toggling farm off, Blink copy mapping, instant Ctrl+LMB badge clicks, bounty spawner and unknown rune TTL, Rage Hook-blocker hold, Viper pool Dagon/attack wait/per-target lock, Spark timeout release, Blink vs Hit & Run distance sync, KS barriers, fog Spark velocity refresh, and CAST/TIMEOUT traces.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.4.0",
+			ru = {
+				"Добавлены Heaven's Halberd и Skypiercer (патч 7.42): один общий пункт в списках героя и клона (с автоопределением улучшения), метки на обоих слотах инвентаря, защита от Lotus (вкл. по умолчанию), сбитие Linken (выкл. по умолчанию), отзыв с фарм-ТП и последовательное продление Disarm без наложения (клон жмет первым, старые коды AWP2 сохраняются).",
+				"Добавлена опция Продлевать истощение для Silver Edge (герой и клон бьют по очереди, клон открывает первым, второй подгадывает удар с учетом fade time, разворота, анимации и полета) и упреждение полета для второго Nullifier.",
+				"Согласованы цепочки контроля: ожидание взрыва Bloodthorn и Orchid больше не разрывается долгим кастом Spark (в том числе под станом и чистым салом), авто-двойной купол уступает 0-cp контролю и сбитию канала, корни Atos и Gleipnir отделены от жесткого контроля, а Abyssal и Nullifier не пропускаются в hold_first под BKB.",
+				"Исправлен целый ряд ошибок боя, фарма, перехвата и UI: память цели в тумане и отмена режима переключения цели, клавиша спасения после чата, достройка второго купола в руте, пропуск ссылки клона при ТП, фильтр фарма башен по линиям, порядок подбора рун, двойной лагерь при потере обзора, ручной подбор рун и предметов, защита ручного ТП при выключении фарма, перенос режима Blink при копировании, мгновенный Ctrl+ЛКМ по метке, точки баунти и неизвестные руны, удержание перехвата Hook в Рейдже, добивание Dagon в луже Viper, сброс таймаута Spark, согласование Blink с Hit & Run, барьеры KS, ротация вектора в тумане и расширенные трассы CAST/TIMEOUT.",
+			},
+			en = {
+				"Added Heaven's Halberd and Skypiercer (Patch 7.42): one shared entry in hero and clone lists (auto-detecting the upgrade), inventory badges for both items, Lotus protection (on by default), Linken breaking (off by default), farm-TP recall, and chained Disarm without overlap (clone opens first, legacy AWP2 codes stay valid).",
+				"Added a Chain Break toggle for Silver Edge (hero and clone alternate strikes, clone opens first, second times fade time, turn, windup, and projectile flight) and projectile-lead chaining for Nullifier.",
+				"Synchronized control chains: Bloodthorn and Orchid burn-pop waiting no longer breaks on Spark cast points (including under Stun and pure silence), auto double Magnetic Field yields to instant control and channel interrupts, Atos/Gleipnir roots are separated from hard disables, and Abyssal/Nullifier stay active in hold_first against BKB.",
+				"Fixed multiple combat, farm, blocker, and UI issues: fog target reacquire, Switch Target cancel during combo, save key after chat, rooted second-field completion, clone-gap TP loss, farm TP recall accuracy, lane-filtered tower push, rune pickup ordering, dual-camp blip handling, manual pickup pause, manual TP preservation when toggling farm off, Blink copy mapping, instant Ctrl+LMB badge clicks, bounty spawner and unknown rune TTL, Rage Hook-blocker hold, Viper pool Dagon/attack wait/per-target lock, Spark timeout release, Blink vs Hit & Run distance sync, KS barriers, fog Spark velocity refresh, and CAST/TIMEOUT traces.",
+			},
+		},
 		{
 			ver = "v1.3.3",
 			ru = {
@@ -2176,6 +2201,7 @@ local K = {
 	UPD_CHECK_SEC = 1800,
 	DAGON_NAMES = { "item_dagon_5", "item_dagon_4", "item_dagon_3", "item_dagon_2", "item_dagon" },
 	BLINK_NAMES = { "item_swift_blink", "item_overwhelming_blink", "item_arcane_blink", "item_blink" },
+	HALBERD_NAMES = { "item_skypiercer", "item_heavens_halberd" },
 	HEX_MODS = {
 		modifier_sheepstick_debuff = true, modifier_lion_voodoo = true, modifier_shadow_shaman_voodoo = true,
 	},
@@ -2183,10 +2209,12 @@ local K = {
 		"modifier_sheepstick_debuff",
 		"modifier_lion_voodoo",
 		"modifier_shadow_shaman_voodoo",
-		"modifier_rod_of_atos_debuff",
-		"modifier_gungnir_debuff",
 		"modifier_bashed",
 		"modifier_stunned",
+	},
+	ROOT_MODS = {
+		"modifier_rod_of_atos_debuff",
+		"modifier_gungnir_debuff",
 	},
 	SILENCE_MODS = {
 		"modifier_bloodthorn_debuff",
@@ -2367,6 +2395,8 @@ local K = {
 		item_force_staff = { w = "save_items", item = "item_force_staff" },
 		item_cyclone = { w = "save_items", item = "item_cyclone" },
 		item_wind_waker = { w = "save_items", item = "item_wind_waker" },
+		item_heavens_halberd = { w = "use_items", item = "item_heavens_halberd" },
+		item_skypiercer = { w = "use_items", item = "item_heavens_halberd" },
 	},
 	LANE_ROUTES = {
 		{ { -5700, -4800 }, { -6250, 5950 }, { 4800, 5700 } },
@@ -2412,6 +2442,7 @@ local K = {
 				{ "item_mask_of_madness", "panorama/images/items/mask_of_madness_png.vtex_c", true },
 				{ "item_solar_crest", "panorama/images/items/solar_crest_png.vtex_c", true },
 				{ "item_lotus_orb", "panorama/images/items/lotus_orb_png.vtex_c", true },
+				{ "item_heavens_halberd", "panorama/images/items/heavens_halberd_png.vtex_c", true },
 			},
 		},
 		lp = {
@@ -2431,6 +2462,7 @@ local K = {
 				{ "item_ethereal_blade", "panorama/images/items/ethereal_blade_png.vtex_c", false },
 				{ "item_dagon_5", "panorama/images/items/dagon_5_png.vtex_c", false },
 				{ "item_sheepstick", "panorama/images/items/sheepstick_png.vtex_c", false },
+				{ "item_heavens_halberd", "panorama/images/items/heavens_halberd_png.vtex_c", false },
 			},
 		},
 		fu = {
@@ -3346,7 +3378,7 @@ do
 	local function item_image(w, name)
 		if type(w.Image) == "function" then w:Image("panorama/images/items/" .. name .. "_png.vtex_c") end
 	end
-	K.lotus_ids = { "item_sheepstick", "item_bloodthorn", "item_orchid", "item_abyssal_blade", "item_nullifier", "item_rod_of_atos", "item_ethereal_blade", "item_dagon_5", "item_diffusal_blade", "item_disperser", "item_harpoon", "item_hurricane_pike", "item_force_staff", "item_cyclone" }
+	K.lotus_ids = { "item_sheepstick", "item_bloodthorn", "item_orchid", "item_abyssal_blade", "item_nullifier", "item_rod_of_atos", "item_ethereal_blade", "item_dagon_5", "item_diffusal_blade", "item_disperser", "item_harpoon", "item_hurricane_pike", "item_force_staff", "item_cyclone", "item_heavens_halberd" }
 	K.lotus_set = {}
 	for _, id in ipairs(K.lotus_ids) do K.lotus_set[id] = true end
 	local function make_items(group, panel, copy)
@@ -3419,6 +3451,9 @@ do
 		panel.eblade_sync = g_ir:Switch("arc_eblade_sync", true)
 		item_image(panel.eblade_sync, "ethereal_blade")
 		panel.eblade_sync:ToolTip("arc_eblade_sync_tip")
+		panel.sedge_chain = g_ir:Switch("arc_sedge_chain", true)
+		item_image(panel.sedge_chain, "silver_edge")
+		panel.sedge_chain:ToolTip("arc_sedge_chain_tip")
 		panel.use_neutrals = g_ir:Switch("arc_use_neutrals", true, "\u{f6d5}")
 		panel.use_neutrals:ToolTip("arc_use_neutrals_tip")
 		panel.cluster_gleipnir = g_ir:Switch("arc_cluster_gleipnir", true)
@@ -4015,6 +4050,8 @@ local state = {
 		target = nil,
 		last_target_idx_main = nil,
 		last_target_idx_clone = nil,
+		last_target_at_main = -999,
+		last_target_at_clone = -999,
 		after_target = nil,
 		after_until = 0,
 		cc_reserve_until = 0,
@@ -4025,6 +4062,16 @@ local state = {
 		sil_reserve_until = 0,
 		sil_reserve_target = nil,
 		sil_reserve_seq = 0,
+		disarm_reserve_until = 0,
+		disarm_reserve_target = nil,
+		disarm_reserve_seq = 0,
+		break_reserve_until = 0,
+		break_reserve_target = nil,
+		break_reserve_actor = nil,
+		break_reserve_at = 0,
+		break_reserve_seq = 0,
+		break_seen_wind = false,
+		break_flight_until = 0,
 		linken_reserve_until = 0,
 		linken_reserve_target = nil,
 		linken_reserve_seq = 0,
@@ -4034,6 +4081,8 @@ local state = {
 		last_spark_at = 0,
 		last_spark_target = nil,
 		last_spark_pos = nil,
+		last_spark_actor = nil,
+		last_spark_seq = 0,
 		last_spark_dir_x = 0,
 		last_spark_dir_y = 0,
 		spent_mp = {},
@@ -4123,6 +4172,9 @@ local state = {
 		cd_cache = {},
 		last_order_at = -999,
 		last_pos = nil,
+		lock_until = 0,
+		lock_key = nil,
+		lock_unit = nil,
 	},
 	hud = {
 		cpanel_x = nil,
@@ -4306,6 +4358,7 @@ local function refresh_disabled()
 		panel.manta_in_field:Disabled(not on)
 		panel.bkb_enemies:Disabled(not on)
 		panel.eblade_sync:Disabled(not on)
+		panel.sedge_chain:Disabled(not on)
 		panel.use_neutrals:Disabled(not on)
 		panel.cluster_gleipnir:Disabled(not on)
 		panel.bt_hex_mode:Disabled(not on)
@@ -4632,6 +4685,12 @@ K.IMMUNE_STATE_SET = {
 	[Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE] = true,
 	[Enum.ModifierState.MODIFIER_STATE_MAGIC_IMMUNE] = true,
 }
+K.DISARM_STATE_SET = {
+	[Enum.ModifierState.MODIFIER_STATE_DISARMED] = true,
+}
+K.BREAK_STATE_SET = {
+	[Enum.ModifierState.MODIFIER_STATE_PASSIVES_DISABLED] = true,
+}
 K.LINKEN_POPPERS = {
 	{ "item_psychic_headband", 650 },
 	{ "item_brick", 600 },
@@ -4645,6 +4704,7 @@ K.FARM_RECALL_ITEMS = {
 	{ "item_bloodthorn", 900, false, true, false },
 	{ "item_orchid", 900, false, true, false },
 	{ "item_nullifier", 900, true, true, false },
+	{ "item_heavens_halberd", 500, false, true, false },
 	{ "item_ethereal_blade", 800, false, true, true },
 	{ "item_dagon_5", 800, false, true, true },
 	{ "item_shivas_guard", 840, false, false, true },
@@ -4659,6 +4719,7 @@ K.CC_CHAIN_ITEMS = {
 	{ nm = "item_gungir", range = 1100, kind = "cc", pierce_bkb = false, check_lotus = false },
 	{ nm = "item_bloodthorn", range = 900, kind = "sil", pierce_bkb = false, check_lotus = true },
 	{ nm = "item_orchid", range = 900, kind = "sil", pierce_bkb = false, check_lotus = true },
+	{ nm = "item_heavens_halberd", range = 500, kind = "disarm", pierce_bkb = false, check_lotus = true },
 }
 K.ALLIED_BIG_CC_SET = {}
 for i = 1, #K.ALLIED_BIG_CC do
@@ -5000,9 +5061,10 @@ function H.apply_farm_toggle_state(me, now, want_on)
 		end
 		return
 	end
-	local own_tp = fm and fm.own_tp and fm.own_tp.unit == cl and cl and NPC.HasModifier(cl, "modifier_teleporting")
+	local is_tp = cl and NPC.HasModifier(cl, "modifier_teleporting")
+	local own_tp = fm and fm.own_tp and fm.own_tp.unit == cl and (is_tp or (tnow - (fm.own_tp.at or 0)) <= 0.70)
 	local mode = state.clone_mode_str
-	local in_farm_act = own_tp or mode == "AUTO FARM" or mode == "SPLIT" or mode == "PUSH" or mode == "RUNE"
+	local in_farm_act = own_tp or ((not is_tp) and (mode == "AUTO FARM" or mode == "SPLIT" or mode == "PUSH" or mode == "RUNE"))
 	if H.farm_reset_ephemeral then H.farm_reset_ephemeral(true) end
 	if cl and in_farm_act and (not state.clone_in_main_combo) and (not state.visual_clone_key) and tnow >= (state.clone_manual_until or 0) then
 		local pl = Players.GetLocal()
@@ -5121,6 +5183,13 @@ function H.find_item(u, name)
 		end
 		return nil
 	end
+	if name == "item_heavens_halberd" or name == "item_skypiercer" then
+		for i = 1, #K.HALBERD_NAMES do
+			local it = NPC.GetItem(u, K.HALBERD_NAMES[i], true)
+			if it then return it end
+		end
+		return nil
+	end
 	return NPC.GetItem(u, name, true)
 end
 
@@ -5232,7 +5301,7 @@ function H.log_dbg(msg)
 	end
 end
 
-function H.trace_decision(u, act, tgt, res, why, now)
+function H.trace_decision(u, act, tgt, res, why, now, role_ov)
 	if not (ui.trace and ui.trace:Get()) then return end
 	local uidx = (u and Entity.IsEntity(u)) and Entity.GetIndex(u) or 0
 	local tidx = (tgt and Entity.IsEntity(tgt)) and Entity.GetIndex(tgt) or 0
@@ -5244,7 +5313,7 @@ function H.trace_decision(u, act, tgt, res, why, now)
 		return
 	end
 	state.trace.last[key] = { sig = sig, at = t_now }
-	local u_lbl = (u == state.clone_ref) and "CLONE" or "MAIN"
+	local u_lbl = role_ov or ((u == state.clone_ref or (u ~= nil and u == state.last_double_ref and u ~= state.local_hero_ref)) and "CLONE" or "MAIN")
 	local t_lbl = (tgt and Entity.IsNPC(tgt)) and (NPC.GetUnitName(tgt) or tostring(tidx)) or tostring(tidx)
 	local msg = string.format("[Arc Pro][TRACE] t=%.2f u=%s act=%s tgt=%s res=%s why=%s", t_now, u_lbl, tostring(act), t_lbl, tostring(res), tostring(why or ""))
 	H.dbg_push(msg)
@@ -5435,6 +5504,27 @@ function H.reset_match_state()
 		end
 		d.last_msg = nil
 		d.last_at = 0
+	end
+	if state.combat then
+		state.combat.last_target_at_main = -999
+		state.combat.last_target_at_clone = -999
+		state.combat.last_spark_actor = nil
+		state.combat.last_spark_seq = 0
+		state.combat.disarm_reserve_until = 0
+		state.combat.disarm_reserve_target = nil
+		state.combat.disarm_reserve_seq = 0
+		state.combat.break_reserve_until = 0
+		state.combat.break_reserve_target = nil
+		state.combat.break_reserve_actor = nil
+		state.combat.break_reserve_at = 0
+		state.combat.break_reserve_seq = 0
+		state.combat.break_seen_wind = false
+		state.combat.break_flight_until = 0
+	end
+	if state.blocker then
+		state.blocker.lock_until = 0
+		state.blocker.lock_key = nil
+		state.blocker.lock_unit = nil
 	end
 	if state.farm then
 		H.farm_reset_ephemeral(false)
@@ -6915,11 +7005,13 @@ function H.cfg_schema()
 		{ k = "aiu", w = "ai_use_ult", t = "b", def = true },
 		{ k = "aif", w = "ai_spells", t = "i", def = 23, min = 0, max = 31 },
 		{ k = "lte", w = "lotus_block", t = "i", def = 16383, min = 0, max = 16383 },
+		{ k = "lth", w = "lotus_block", t = "b", def = true },
 		{ k = "csafe", w = "guard_counter", t = "b", def = true },
 		{ k = "bklo", w = "bkb_low", t = "i", def = 40, min = 0, max = 100 },
 		{ k = "bkr", w = "bkb_radius", t = "i", def = 760, min = 350, max = 1400 },
 		{ k = "sath", w = "sat_low", t = "i", def = 45, min = 0, max = 100 },
 		{ k = "hrmin", w = "harpoon_min", t = "i", def = 320, min = 0, max = 700 },
+		{ k = "sech", w = "sedge_chain", t = "b", def = true },
 		{ k = "tmsty", w = "timer_style", t = "i", def = 0, min = 0, max = 2 },
 		{ k = "tmstk", w = "timer_stack", t = "b", def = true },
 		{ k = "uis", w = "ui_style", t = "i", def = 2, min = 0, max = 2, retired = 4 },
@@ -7005,11 +7097,13 @@ function H.cfg_schema()
 		{ k = "cdeb", from = "eb", w = "cd_eblade_sync", t = "b", def = true },
 		{ k = "cdun", from = "un", w = "cd_use_neutrals", t = "b", def = true },
 		{ k = "cdlte", from = "lte", w = "cd_lotus_block", t = "i", def = 16383, min = 0, max = 16383 },
+		{ k = "cdlth", from = "lth", w = "cd_lotus_block", t = "b", def = true },
 		{ k = "cdcsafe", from = "csafe", w = "cd_guard_counter", t = "b", def = true },
 		{ k = "cdbklo", from = "bklo", w = "cd_bkb_low", t = "i", def = 40, min = 0, max = 100 },
 		{ k = "cdbkr", from = "bkr", w = "cd_bkb_radius", t = "i", def = 760, min = 350, max = 1400 },
 		{ k = "cdsath", from = "sath", w = "cd_sat_low", t = "i", def = 45, min = 0, max = 100 },
 		{ k = "cdhrmin", from = "hrmin", w = "cd_harpoon_min", t = "i", def = 320, min = 0, max = 700 },
+		{ k = "cdsech", from = "sech", w = "cd_sedge_chain", t = "b", def = true },
 		{ k = "cdbthm", from = "bthm", w = "cd_bt_hex_mode", t = "i", def = 0, min = 0, max = 5 },
 		{ k = "cdbttf", from = "bttf", w = "cd_bt_teamfight", t = "i", def = 0, min = 0, max = 2 },
 		{ k = "cdbtrh", from = "btrh", w = "cd_bt_reserve_hex", t = "b", def = true },
@@ -7142,9 +7236,11 @@ function H.cfg_decode_list(lk, raw)
 	local spec = K.MS_DEFAULTS[lk]
 	if not spec or type(raw) ~= "string" then return nil end
 	local n = #spec.rows
+	local legacy_n = (lk == "it" or lk == "ci") and 23 or ((lk == "lp" or lk == "clp") and 13 or nil)
 	local offset = lk == "fu" and 1 or 0
 	local seen = {}
 	local arr = {}
+	local max_id = 0
 	for tok in raw:gmatch("[^,]+") do
 		local sign, num_s = tok:match("^([%+%-])(%d+)$")
 		local idn = num_s and tonumber(num_s) or nil
@@ -7152,12 +7248,20 @@ function H.cfg_decode_list(lk, raw)
 			return nil
 		end
 		seen[idn] = true
+		if idn > max_id then max_id = idn end
 		if idn > offset then
 			arr[#arr + 1] = { id = spec.rows[idn - offset][1], on = (sign == "+") }
 		end
 	end
-	if #arr ~= n or (offset == 1 and not seen[1]) then return nil end
-	return arr
+	if offset == 1 and not seen[1] then return nil end
+	if #arr == n then return arr end
+	if legacy_n and #arr == legacy_n and max_id <= legacy_n then
+		for i = legacy_n + 1, n do
+			arr[#arr + 1] = { id = spec.rows[i][1], on = spec.rows[i][3] == true }
+		end
+		return arr
+	end
+	return nil
 end
 
 function H.cfg_unique_user_name(base_nm)
@@ -7206,10 +7310,13 @@ function H.cfg_capture_current()
 		local ids = (sc.k == "aif" and K.blocker_ids) or ((sc.k == "lte" or sc.k == "cdlte") and K.lotus_ids)
 		if ids and w then
 			local mask = 0
-			for j, id in ipairs(ids) do
-				if w:Get(id) then mask = mask + (sc.k == "aif" and j == 4 and 16 or 2 ^ (j - 1)) end
+			local lim = (sc.k == "aif") and #ids or math.min(14, #ids)
+			for j = 1, lim do
+				if w:Get(ids[j]) then mask = mask + (sc.k == "aif" and j == 4 and 16 or 2 ^ (j - 1)) end
 			end
 			snap[sc.k] = mask
+		elseif (sc.k == "lth" or sc.k == "cdlth") then
+			snap[sc.k] = (K.lotus_ids and w and type(w.Get) == "function") and (w:Get("item_heavens_halberd") == true) or sc.def
 		elseif w and type(w.Get) == "function" then
 			local val = w:Get()
 			if sc.retired and type(val) == "number" and val > sc.max and val <= sc.retired then val = sc.def end
@@ -7238,19 +7345,32 @@ function H.cfg_apply_snapshot(snap, lists, seeding)
 		if val == nil then val = sc.def end
 		if w and type(w.Set) == "function" and val ~= nil then
 			if sc.t == "b" then
-				w:Set(val == true or val == 1 or val == "1")
+				if sc.k == "lth" or sc.k == "cdlth" then
+					if K.lotus_ids then w:Set("item_heavens_halberd", val == true or val == 1 or val == "1") end
+				else
+					w:Set(val == true or val == 1 or val == "1")
+				end
 			elseif sc.t == "i" then
 				local nv = math.floor(tonumber(val) or sc.def)
 				if sc.retired and nv > sc.max and nv <= sc.retired then nv = sc.def end
 				if sc.min and nv < sc.min then nv = sc.min end
 				if sc.max and nv > sc.max then nv = sc.max end
 				if sc.k == "air" then nv = math.max(0, nv - 1) end
+				if sc.k == "cdbm" and (seeding or shared) and nv == 2 then
+					local cur_cdbm = (seeding and ui.clone_seeded and ui.clone_seeded:Get() and w.Get) and w:Get() or nil
+					if cur_cdbm == 0 or cur_cdbm == 1 or cur_cdbm == 2 then
+						nv = cur_cdbm
+					else
+						nv = 0
+					end
+				end
 				local ids = (sc.k == "aif" and K.blocker_ids) or ((sc.k == "lte" or sc.k == "cdlte") and K.lotus_ids)
 				if sc.rgb then
 					w:Set(Color(math.floor(nv / 65536), math.floor(nv / 256) % 256, nv % 256, 255))
 				elseif ids then
-					for j, id in ipairs(ids) do
-						w:Set(id, math.floor(nv / (sc.k == "aif" and j == 4 and 16 or 2 ^ (j - 1))) % 2 == 1)
+					local lim = (sc.k == "aif") and #ids or math.min(14, #ids)
+					for j = 1, lim do
+						w:Set(ids[j], math.floor(nv / (sc.k == "aif" and j == 4 and 16 or 2 ^ (j - 1))) % 2 == 1)
 					end
 				else
 					w:Set(nv)
@@ -7721,6 +7841,23 @@ function H.update_enemies(me, now)
 		end
 	end
 
+	local function capture_fog_vel(e)
+		local fvx = (math.abs(e.vx or 0) > 20 or math.abs(e.vy or 0) > 20) and e.vx or (e.last_move_vx or 0)
+		local fvy = (math.abs(e.vx or 0) > 20 or math.abs(e.vy or 0) > 20) and e.vy or (e.last_move_vy or 0)
+		local flen = math.sqrt(fvx * fvx + fvy * fvy)
+		if flen < 35 and e.running and e.last_fwd_x and e.last_fwd_y then
+			local ms = e.ms or 300
+			fvx, fvy = e.last_fwd_x * ms, e.last_fwd_y * ms
+		elseif flen >= 40 and e.last_fwd_x and e.last_fwd_y then
+			local dot = (fvx * e.last_fwd_x + fvy * e.last_fwd_y) / flen
+			if dot < 0.65 then
+				local fspd = math.min(flen, e.ms or flen)
+				fvx, fvy = e.last_fwd_x * fspd, e.last_fwd_y * fspd
+			end
+		end
+		return fvx, fvy
+	end
+
 	local function record_unit(h, is_summon, is_venge_ghost)
 		local idx = Entity.GetIndex(h)
 		seen[idx] = true
@@ -7856,6 +7993,7 @@ function H.update_enemies(me, now)
 		e.visible = is_vis
 		if is_vis then
 			e.spark_fog_sent = nil
+			e.fog_vx, e.fog_vy = nil, nil
 			e.x, e.y, e.z = x, y, z
 			e.last_seen_x, e.last_seen_y = x, y
 			e.last_seen_at = now
@@ -7925,15 +8063,24 @@ function H.update_enemies(me, now)
 				if type(v) == "number" and v > root_rem then root_rem = v end
 			end
 		end
-		if cc_rem > 0 or root_rem > 0 or st_cc == nil then
+		if cc_rem > 0 or st_cc == nil then
 			for m_i = 1, #K.HARD_CC_MODS do
 				local m_nm = K.HARD_CC_MODS[m_i]
 				local m = NPC.GetModifier(h, m_nm)
 				if m then
 					local rem = (Modifier.GetDieTime(m) or 0) - now
 					if K.HEX_MODS[m_nm] and rem > hex_rem then hex_rem = rem end
-					if m_nm ~= "modifier_rod_of_atos_debuff" and m_nm ~= "modifier_gungnir_debuff" and rem > hard_cc_rem then hard_cc_rem = rem end
+					if rem > hard_cc_rem then hard_cc_rem = rem end
 					if rem > cc_rem then cc_rem = rem end
+				end
+			end
+		end
+		if (root_rem > 0 or st_root == nil) and K.ROOT_MODS then
+			for m_i = 1, #K.ROOT_MODS do
+				local m = NPC.GetModifier(h, K.ROOT_MODS[m_i])
+				if m then
+					local rem = (Modifier.GetDieTime(m) or 0) - now
+					if rem > root_rem then root_rem = rem end
 				end
 			end
 		end
@@ -8029,7 +8176,44 @@ function H.update_enemies(me, now)
 		e.is_duel = roster.has_lc and NPC.HasModifier(h, "modifier_legion_commander_duel") or false
 		e.has_flux = NPC.HasModifier(h, "modifier_arc_warden_flux")
 		e.has_eblade = NPC.HasModifier(h, "modifier_item_ethereal_blade_ethereal")
-		e.has_break = NPC.HasModifier(h, "modifier_silver_edge_debuff")
+		local disarm_rem = 0
+		if K.DISARM_STATE_SET and NPC.GetStatesDuration then
+			local st_dis = NPC.GetStatesDuration(h, K.DISARM_STATE_SET, true)
+			if type(st_dis) == "table" then
+				for _, v in pairs(st_dis) do
+					if type(v) == "number" and v > disarm_rem then disarm_rem = v end
+				end
+			end
+			if disarm_rem > 0 or st_dis == nil then
+				local md = NPC.GetModifier(h, "modifier_heavens_halberd_debuff")
+				if md then
+					local rem = (Modifier.GetDieTime(md) or 0) - now
+					if rem > disarm_rem then disarm_rem = rem end
+				end
+			end
+		else
+			local md = NPC.GetModifier(h, "modifier_heavens_halberd_debuff")
+			if md then disarm_rem = (Modifier.GetDieTime(md) or 0) - now end
+		end
+		e.disarm_rem = math.max(0, disarm_rem)
+		local break_rem = 0
+		local m_se = NPC.GetModifier(h, "modifier_silver_edge_debuff")
+		if m_se then
+			local rem = (Modifier.GetDieTime(m_se) or 0) - now
+			if rem > break_rem then break_rem = rem end
+		end
+		if K.BREAK_STATE_SET and NPC.GetStatesDuration then
+			local st_brk = NPC.GetStatesDuration(h, K.BREAK_STATE_SET, true)
+			if type(st_brk) == "table" then
+				for _, v in pairs(st_brk) do
+					if type(v) == "number" and v > 0 and v <= 20 and v > break_rem then break_rem = v end
+				end
+			end
+		end
+		e.break_rem = math.max(0, break_rem)
+		e.has_break = (m_se ~= nil) or (e.break_rem > 0)
+		local m_nul = NPC.GetModifier(h, "modifier_item_nullifier_mute")
+		e.nullifier_rem = m_nul and math.max(0, (Modifier.GetDieTime(m_nul) or 0) - now) or 0
 
 		local ch = false
 		if NPC.IsChannellingAbility(h) then
@@ -8077,6 +8261,7 @@ function H.update_enemies(me, now)
 						if fog_win > 0.05 and (now - seen_t) <= fog_win then
 							local e = state.enemies[hidx]
 							if (not e) or e.ent ~= h or seen_t > (e.last_seen_at or -99) then
+								local was_dormant = (e ~= nil and e.ent == h and e.dormant == true)
 								local keep_vel = (e ~= nil and e.ent == h and e.x ~= nil and e.y ~= nil and H.dist2d_xy(e.x, e.y, dpos.x, dpos.y) <= 30)
 								e = (e and e.ent == h) and e or { idx = hidx, ent = h, vx = 0, vy = 0, spd = 0, strafe_score = 0, yaw = 0, last_t = seen_t, straight_since = seen_t }
 								e.ent = h
@@ -8090,6 +8275,8 @@ function H.update_enemies(me, now)
 								e.last_seen_at = seen_t
 								if not keep_vel then
 									e.fog_vx, e.fog_vy = 0, 0
+								elseif not was_dormant then
+									e.fog_vx, e.fog_vy = capture_fog_vel(e)
 								end
 								state.enemies[hidx] = e
 								seen[hidx] = true
@@ -8136,21 +8323,7 @@ function H.update_enemies(me, now)
 			local fog_el = now - (e.last_seen_at or 0)
 			if alive and (not e.is_summon) and fog_win > 0.05 and fog_el <= fog_win then
 				if not e.dormant then
-					local fvx = (math.abs(e.vx or 0) > 20 or math.abs(e.vy or 0) > 20) and e.vx or (e.last_move_vx or 0)
-					local fvy = (math.abs(e.vx or 0) > 20 or math.abs(e.vy or 0) > 20) and e.vy or (e.last_move_vy or 0)
-					local flen = math.sqrt(fvx * fvx + fvy * fvy)
-					if flen < 35 and e.running and e.last_fwd_x and e.last_fwd_y then
-						local ms = e.ms or 300
-						fvx, fvy = e.last_fwd_x * ms, e.last_fwd_y * ms
-					elseif flen >= 40 and e.last_fwd_x and e.last_fwd_y then
-						local dot = (fvx * e.last_fwd_x + fvy * e.last_fwd_y) / flen
-						if dot < 0.65 then
-							local fspd = math.min(flen, e.ms or flen)
-							fvx, fvy = e.last_fwd_x * fspd, e.last_fwd_y * fspd
-						end
-					end
-					e.fog_vx = fvx
-					e.fog_vy = fvy
+					e.fog_vx, e.fog_vy = capture_fog_vel(e)
 					e.dormant = true
 				end
 				e.visible = false
@@ -8181,7 +8354,7 @@ function H.prune_thinkers(now)
 					status = gap <= shot.r and "IN_RADIUS" or "OUTSIDE"
 					detail = detail .. string.format(" dist=%.0f r=%.0f target=%.0f,%.0f", gap, shot.r, e.x, e.y)
 				end
-				H.trace_decision(shot.caster, "spark_check", shot.target, status, detail, now)
+				H.trace_decision(shot.caster, "spark_check", shot.target, status, detail, now, shot.role)
 				table.remove(checks, i)
 			end
 		end
@@ -8263,6 +8436,18 @@ function H.release_failed_order(cb, p, u)
 		cb.cc_reserve_until = 0
 	elseif p.tag == "sil" and cb.sil_reserve_target == p.target and cb.sil_reserve_seq == p.seq then
 		cb.sil_reserve_until = 0
+	elseif p.tag == "disarm" and cb.disarm_reserve_target == p.target and cb.disarm_reserve_seq == p.seq then
+		cb.disarm_reserve_until = 0
+	elseif p.tag == "sedge" and cb.break_reserve_target == p.target and cb.break_reserve_seq == p.seq then
+		cb.break_reserve_until = 0
+		cb.break_seen_wind = false
+		cb.break_flight_until = 0
+	elseif p.tag == "spark" and cb.last_spark_actor == u and cb.last_spark_seq == p.seq then
+		cb.last_spark_at = 0
+		cb.last_spark_target = nil
+		cb.last_spark_pos = nil
+		cb.last_spark_actor = nil
+		cb.last_spark_seq = 0
 	elseif p.tag == "linken" and cb.linken_reserve_target == p.target and cb.linken_reserve_seq == p.seq then
 		cb.linken_reserve_until = 0
 	elseif (p.tag == "eblade" or p.tag == "nullifier") and cb.flights then
@@ -8333,6 +8518,10 @@ function H.check_order_ack(u, now)
 	end
 	H.release_failed_order(cb, p, u)
 	if timed_out then
+		if ui.trace and ui.trace:Get() then
+			H.trace_decision(u, p.key or p.tag or "order", p.target, "TIMEOUT",
+				string.format("wait=%.3f phase=%d", now - (p.sent_at or now), p.saw_phase and 1 or 0), now)
+		end
 		if p.key and s.backoff then
 			s.backoff[p.key] = now + (p.saw_phase and 0.12 or 0.25)
 		end
@@ -8575,7 +8764,8 @@ function H.mark_cast_order(u, ab, now, is_imm, tag, target, cast_pos, is_zero_cp
 			local prev_p = s.pending
 			local prev_reserves = prev_p and prev_p.prev_reserves or nil
 			if prev_p and (prev_p.mana or prev_p.tag == "cc" or prev_p.tag == "cc_side" or prev_p.tag == "n_aoe"
-				or prev_p.tag == "sil" or prev_p.tag == "linken" or prev_p.tag == "eblade" or prev_p.tag == "nullifier") then
+				or prev_p.tag == "sil" or prev_p.tag == "disarm" or prev_p.tag == "sedge" or prev_p.tag == "spark"
+				or prev_p.tag == "linken" or prev_p.tag == "eblade" or prev_p.tag == "nullifier") then
 				if not prev_reserves then prev_reserves = {} end
 				prev_p.prev_reserves = nil
 				prev_reserves[#prev_reserves + 1] = prev_p
@@ -8988,7 +9178,7 @@ function H.should_skip_spark_late(u, ab, e, now, combat_attack)
 	if not would_skip then return false, "normal" end
 	if (ui.spark_chase_slow == nil or ui.spark_chase_slow:Get())
 		and dist >= math.max(300, atk_r * 0.52)
-		and (e.cc_rem or 0) < 0.35 and e.running and (e.spd or 0) >= 180
+		and math.max(e.cc_rem or 0, e.root_rem or 0) < 0.35 and e.running and (e.spd or 0) >= 180
 	then
 		if away_spd >= 140 then
 			local recent_sp = (state.combat.last_spark_target == e.ent) and ((now - (state.combat.last_spark_at or 0)) < 1.15)
@@ -9004,7 +9194,7 @@ function H.should_skip_spark_late(u, ab, e, now, combat_attack)
 	return true, dist <= 350 and "attack_close" or (dps_skip and "attack_dps" or "skip_late")
 end
 
-function H.solve_spark_pos(u, ab, e, now, is_clone)
+function H.solve_spark_pos(u, ab, e, now, is_clone, dry)
 	if not u or not ab or not e or not e.ent then return nil end
 	local upos = H.get_pos(u)
 	if not upos then return nil end
@@ -9027,14 +9217,14 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 		local speed = math.min(flen, (e.ms or 300) * 1.02)
 		if fog_el > math.min(0.90, radius * 0.8 / math.max(1, e.ms or speed))
 			or (ui.fog_memory and fog_el > ui.fog_memory:Get()) then
-			H.trace_decision(u, "spark", e.ent, "SKIP", "fog_stale", now)
+			if not dry then H.trace_decision(u, "spark", e.ent, "SKIP", "fog_stale", now) end
 			return nil
 		end
 		px, py = e.last_seen_x or e.x, e.last_seen_y or e.y
 		if smart and ui.spark_anti_strafe and ui.spark_anti_strafe:Get() and e.running
 			and (flen < 40 or (e.spd or 0) < 35 or e.spark_static or now < (e.spark_weave_until or 0)
 				or (e.spark_run_at and e.last_seen_at - e.spark_run_at < 0.10)) then
-			H.trace_decision(u, "spark", e.ent, "SKIP", "fog_uncertain", now)
+			if not dry then H.trace_decision(u, "spark", e.ent, "SKIP", "fog_uncertain", now) end
 			return nil
 		end
 		if speed >= 40 then
@@ -9067,7 +9257,7 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 		local tp_rem = (Modifier.GetDieTime(tp_mod) or 0) - now
 		local tp_turn = math.max(0, NPC.GetTimeToFacePosition(u, H.ground_pos(e.x, e.y)) or 0)
 		if tp_rem <= total_delay + tp_turn + 0.15 then
-			H.trace_decision(u, "spark", e.ent, "SKIP", "tp_leaves_early", now)
+			if not dry then H.trace_decision(u, "spark", e.ent, "SKIP", "tp_leaves_early", now) end
 			return nil
 		end
 		is_trap = true
@@ -9096,7 +9286,7 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 		if not moving_cast then
 			if anti and lead > 0 and e.running and not e.attacking and not e.channeling and e.spark_pause_at
 				and now - e.spark_pause_at < 0.055 and move_t * (e.ms or 0) > radius then
-				H.trace_decision(u, "spark", e.ent, "SKIP", "sample_stop", now)
+				if not dry then H.trace_decision(u, "spark", e.ent, "SKIP", "sample_stop", now) end
 				return nil
 			end
 			move_t = 0
@@ -9140,12 +9330,12 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 				weaving = now < (e.spark_weave_until or 0) and not steady
 				if not weaving and lead > 0 and move_t * math.max(spd, e.ms or 0) > radius then
 					if now - (e.spark_turn_at or -1) < 0.08 then
-						H.trace_decision(u, "spark", e.ent, "SKIP", "sample_turn", now)
+						if not dry then H.trace_decision(u, "spark", e.ent, "SKIP", "sample_turn", now) end
 						return nil
 					end
 					if (run_age and run_age < 0.06 and straight_age < 0.10)
 						or (e.last_t and not run_age and (e.spd or 0) < 35) then
-						H.trace_decision(u, "spark", e.ent, "SKIP", "sample_run", now)
+						if not dry then H.trace_decision(u, "spark", e.ent, "SKIP", "sample_run", now) end
 						return nil
 					end
 				end
@@ -9208,7 +9398,7 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 			end
 			if steady_run and (e.spd or 0) >= 35 and (not weaving) and requested_lead >= 0.65 then
 				if raw_d - disp > radius * 0.85 then
-					H.trace_decision(u, "spark", e.ent, "SKIP", "beyond_prediction", now)
+					if not dry then H.trace_decision(u, "spark", e.ent, "SKIP", "beyond_prediction", now) end
 					return nil
 				end
 				arrival_x, arrival_y = e.x + nx * raw_d, e.y + ny * raw_d
@@ -9230,7 +9420,7 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 			px, py = last_x, last_y
 			if arrival_x and (last_x ~= e.x + dx or last_y ~= e.y + dy)
 				and H.dist2d_xy(px, py, arrival_x, arrival_y) > radius * 0.90 then
-				H.trace_decision(u, "spark", e.ent, "SKIP", "path_cut_short", now)
+				if not dry then H.trace_decision(u, "spark", e.ent, "SKIP", "path_cut_short", now) end
 				return nil
 			end
 		end
@@ -9354,13 +9544,13 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 				if best_blocked and ui.spark_strict_creeps and ui.spark_strict_creeps:Get() then
 					local sdmg = H.spark_damage(u, ab, e.ent)
 					if (e.hp or 9999) > sdmg * 1.1 then
-						H.trace_decision(u, "spark", e.ent, "SKIP", "strict_creeps", now)
+						if not dry then H.trace_decision(u, "spark", e.ent, "SKIP", "strict_creeps", now) end
 						return nil
 					end
 				end
 				px, py = best_x, best_y
 			elseif ui.spark_strict_creeps and ui.spark_strict_creeps:Get() then
-				H.trace_decision(u, "spark", e.ent, "SKIP", "outside_trigger", now)
+				if not dry then H.trace_decision(u, "spark", e.ent, "SKIP", "outside_trigger", now) end
 				return nil
 			end
 		end
@@ -9368,16 +9558,16 @@ function H.solve_spark_pos(u, ab, e, now, is_clone)
 
 	if spread_forward and (not H.is_walkable(px, py)
 		or H.dist2d_xy(px, py, cb.last_spark_pos.x, cb.last_spark_pos.y) < radius * 0.12) then
-		H.trace_decision(u, "spark", e.ent, "SKIP", "duplicate_prediction", now)
+		if not dry then H.trace_decision(u, "spark", e.ent, "SKIP", "duplicate_prediction", now) end
 		return nil
 	end
 	if arrival_x and H.dist2d_xy(px, py, arrival_x, arrival_y) > radius * 0.96 then
-		H.trace_decision(u, "spark", e.ent, "SKIP", "outside_prediction", now)
+		if not dry then H.trace_decision(u, "spark", e.ent, "SKIP", "outside_prediction", now) end
 		return nil
 	end
 	if not is_trap and not moving_cast and (not e.running or e.attacking or e.channeling or hold >= total_delay)
 		and H.dist2d_xy(px, py, e.x, e.y) > radius then
-		H.trace_decision(u, "spark", e.ent, "SKIP", "outside_trigger", now)
+		if not dry then H.trace_decision(u, "spark", e.ent, "SKIP", "outside_trigger", now) end
 		return nil
 	end
 	local pos = H.ground_pos(px, py)
@@ -9527,6 +9717,8 @@ function H.try_spark_wraith(u, e, now, is_clone, combat_attack)
 		state.combat.last_spark_at = now
 		state.combat.last_spark_target = e.ent
 		state.combat.last_spark_pos = pos
+		state.combat.last_spark_actor = u
+		state.combat.last_spark_seq = (H.order_slot and H.order_slot(u).last_seq) or 0
 		if ui.trace and ui.trace:Get() then
 			local p = H.get_pos(u)
 			local d = p and H.dist2d_xy(p.x, p.y, e.x, e.y) or -1
@@ -9541,7 +9733,7 @@ function H.try_spark_wraith(u, e, now, is_clone, combat_attack)
 			if state.trace and e.idx then
 				local checks = state.trace.spark_checks or {}
 				state.trace.spark_checks = checks
-				checks[#checks + 1] = { caster = u, idx = e.idx, target = e.ent, order = now,
+				checks[#checks + 1] = { caster = u, role = (u == state.clone_ref) and "CLONE" or "MAIN", idx = e.idx, target = e.ent, order = now,
 					x = pos.x, y = pos.y, due = now + eta }
 			end
 		end
@@ -10191,8 +10383,9 @@ function H.solve_double_field(me, clone, now)
 	return { c1 = best_c1, c2 = best_c2, anchor = H.ground_pos(ax, ay), r = r1, w_me = w_me, w_cl = w_cl }
 end
 
-function H.solve_second_field(me, partner, pab, f1, now)
+function H.solve_second_field(me, partner, pab, f1, now, can_step)
 	if not me or not partner or not pab or not f1 then return nil end
+	if can_step == nil then can_step = true end
 	local mpos = H.get_pos(me)
 	local ppos = H.get_pos(partner)
 	if not mpos or not ppos then return nil end
@@ -10206,10 +10399,16 @@ function H.solve_second_field(me, partner, pab, f1, now)
 	local ax, ay = mpos.x, mpos.y
 	local walk_dist = 0
 	if d1 > off1 then
-		ax = f1.x + (dx / d1) * off1
-		ay = f1.y + (dy / d1) * off1
-		if not H.is_walkable(ax, ay) then return nil end
-		walk_dist = d1 - off1
+		if not can_step then
+			if d1 > r1 - 0.8 then return nil end
+			ax, ay = mpos.x, mpos.y
+			walk_dist = 0
+		else
+			ax = f1.x + (dx / d1) * off1
+			ay = f1.y + (dy / d1) * off1
+			if not H.is_walkable(ax, ay) then return nil end
+			walk_dist = d1 - off1
+		end
 	end
 	local threats = {}
 	local nt = 0
@@ -10364,6 +10563,88 @@ function H.needs_auto_double_field(me, clone, fields, now, target, main_slash)
 	return close_danger >= min_e, detail
 end
 
+function H.combo_needs_instant_cc(u, partner, e, now, is_clone)
+	if not u or not Entity.IsAlive(u) or not e or not e.ent or not e.visible or e.dormant or e.invuln or e.is_summon then return false end
+	if u == state.clone_ref and now < (state.clone_manual_until or 0) then return false end
+	if H.is_unit_channelling and H.is_unit_channelling(u) then return false end
+	if NPC.IsStunned and NPC.IsStunned(u) then return false end
+	local ms = Enum and Enum.ModifierState
+	if ms and NPC.HasState and (
+		(ms.MODIFIER_STATE_MUTED and NPC.HasState(u, ms.MODIFIER_STATE_MUTED))
+		or (ms.MODIFIER_STATE_STUNNED and NPC.HasState(u, ms.MODIFIER_STATE_STUNNED))
+		or (ms.MODIFIER_STATE_HEXED and NPC.HasState(u, ms.MODIFIER_STATE_HEXED))
+		or (ms.MODIFIER_STATE_NIGHTMARED and NPC.HasState(u, ms.MODIFIER_STATE_NIGHTMARED))
+		or (ms.MODIFIER_STATE_FEARED and NPC.HasState(u, ms.MODIFIER_STATE_FEARED))
+		or (ms.MODIFIER_STATE_TAUNTED and NPC.HasState(u, ms.MODIFIER_STATE_TAUNTED))
+		or (ms.MODIFIER_STATE_COMMAND_RESTRICTED and NPC.HasState(u, ms.MODIFIER_STATE_COMMAND_RESTRICTED))
+	) then return false end
+	if H.can_order and not H.can_order(u, now, false, true) then return false end
+	local rules = H.combat_ui and H.combat_ui(u, is_clone)
+	if not (rules and rules.use_items and H.find_item and H.is_item_ready) then return false end
+	local upos = H.get_pos(u)
+	if not upos then return false end
+	local chain_on = (ui.cc_chain and ui.cc_chain:Get()) == true
+	if chain_on and H.holding_for_cc_chain and H.holding_for_cc_chain(u, partner, e, now, is_clone, 0.30) then
+		return true
+	end
+	if e.linken then return false end
+	if H.is_humanizer_ok and not H.is_humanizer_ok(e.ent) then return false end
+	local cb = state.combat
+	local cc_res = cb and cb.cc_reserve_target == e.ent and now < (cb.cc_reserve_until or 0)
+	local sil_res = cb and cb.sil_reserve_target == e.ent and now < (cb.sil_reserve_until or 0)
+	local dist = H.dist2d_xy(upos.x, upos.y, e.x, e.y)
+	local hard_rem = (e.hard_cc_rem ~= nil) and e.hard_cc_rem or (e.cc_rem or 0)
+	local lock_rem = math.max(e.hex_rem or 0, hard_rem)
+	local check_list = {
+		{ "item_sheepstick", 800, "cc", false },
+		{ "item_abyssal_blade", 175, "cc", true },
+		{ "item_bloodthorn", 900, "sil", false },
+		{ "item_orchid", 900, "sil", false },
+	}
+	for i = 1, #check_list do
+		local spec = check_list[i]
+		local nm, fb, kind, pierce = spec[1], spec[2], spec[3], spec[4]
+		if rules.use_items:Get(nm) then
+			local bt_m = (nm == "item_bloodthorn" and rules.bt_hex_mode and rules.bt_hex_mode:Get()) or 0
+			if not (nm == "item_bloodthorn" and bt_m == 5) then
+				local it = H.find_item(u, nm)
+				if it and H.is_item_ready(u, it, now)
+					and not (H.ability_in_backoff and H.ability_in_backoff(u, it, now))
+					and dist <= (H.ability_range and H.ability_range(u, it, fb) or fb)
+					and (not H.can_target_spell or H.can_target_spell(e, pierce, true, false, u, nil, now, nil, nm))
+				then
+					if e.channeling then
+						return true
+					end
+					if chain_on then
+						local thr = (H.cc_chain_thresh and H.cc_chain_thresh(u, it, nm, e)) or 0.18
+						if kind == "cc" then
+							if (not cc_res) and hard_rem <= thr then
+								return true
+							end
+						elseif (not sil_res) and lock_rem > 0 and lock_rem <= thr then
+							local extend = rules.bt_extend_sil == nil or rules.bt_extend_sil:Get()
+							local pop_wait = (H.bt_waiting_pop and H.bt_waiting_pop(u, it, nm, e, rules)) or false
+							local sil_ok = (e.separate_sil_rem or 0) <= math.max(0.30, thr)
+							local item_ok = (e.item_sil_rem or 0) <= thr
+							local partner_hex = H.actor_hex_ready and H.actor_hex_ready(partner, e, now, true) ~= nil
+							local tf_save = nm == "item_bloodthorn" and rules.bt_teamfight and rules.bt_teamfight:Get() == 2
+								and H.count_enemies_near and H.count_enemies_near(e.x, e.y, 1100, false, true) >= 2
+							if (not pop_wait) and (not partner_hex) and (not tf_save) and sil_ok and item_ok
+								and (extend or ((e.item_sil_rem or 0) <= 0 and now >= (e.bt_pause_until or 0)
+									and not (cb and cb.bt_relay_target == e.ent and now < (cb.bt_relay_until or 0))))
+							then
+								return true
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+	return false
+end
+
 function H.tick_double_field(me, clone, in_combo, now, target, main_slash)
 	local df = state.combat.dfield
 	local trace = ui.trace and ui.trace:Get()
@@ -10390,6 +10671,13 @@ function H.tick_double_field(me, clone, in_combo, now, target, main_slash)
 		if trigger then report("SKIP", trigger) end
 		df.wait_since = nil
 		df.active = false
+		return false
+	end
+	if want_auto and not key_down and not main_slash and target and target.ent
+		and not (ui.dfield_omnislash and ui.dfield_omnislash:Get() and H.has_omnislash_or_duel and H.has_omnislash_or_duel(me, true))
+		and (H.combo_needs_instant_cc(me, clone, target, now, false) or H.combo_needs_instant_cc(clone, me, target, now, true))
+	then
+		report("SKIP", "cc_priority")
 		return false
 	end
 
@@ -10490,31 +10778,36 @@ function H.tick_double_field(me, clone, in_combo, now, target, main_slash)
 				end
 			end
 			if f1 then
+				local ms_st = Enum and Enum.ModifierState
+				local me_rooted = ms_st and NPC.HasState and (
+					(ms_st.MODIFIER_STATE_ROOTED and NPC.HasState(me, ms_st.MODIFIER_STATE_ROOTED))
+					or (ms_st.MODIFIER_STATE_TETHERED and NPC.HasState(me, ms_st.MODIFIER_STATE_TETHERED))
+				)
+				local can_step = (key_down or (ui.dfield_stay and ui.dfield_stay:Get())) and not me_rooted
 				local w_me = NPC.GetAbility(me, "arc_warden_magnetic_field")
 				local w_cl = NPC.GetAbility(clone, "arc_warden_magnetic_field")
 				local partner, pab, sol2
 				if clone_w and H.is_ability_ready(clone, w_cl, now) and H.can_order(clone, now, false)
 					and not (H.ability_in_backoff and H.ability_in_backoff(clone, w_cl, now)) then
-					sol2 = H.solve_second_field(me, clone, w_cl, f1, now)
+					sol2 = H.solve_second_field(me, clone, w_cl, f1, now, can_step)
 					if sol2 then partner, pab = clone, w_cl end
 				end
 				if not sol2 and hero_w and H.is_ability_ready(me, w_me, now) and H.can_order(me, now, false)
 					and not (H.ability_in_backoff and H.ability_in_backoff(me, w_me, now)) then
-					sol2 = H.solve_second_field(me, me, w_me, f1, now)
+					sol2 = H.solve_second_field(me, me, w_me, f1, now, can_step)
 					if sol2 then partner, pab = me, w_me end
 				end
 				if partner and pab and sol2 then
 					if H.cast_pos(partner, pab, sol2.c2, now, "dfield2", nil) then
 						report("ORDER", "complete_second")
-						df.active = true
+						df.active = (sol2.walk_dist <= 1) or can_step
 						df.anchor = sol2.anchor
 						df.pair_sent_at = now
 						df.protect_until = now + 1.2
 						if partner == clone then
 							state.clone_handled_tick = (GlobalVars and GlobalVars.GetServerTick) and GlobalVars.GetServerTick() or -1
 						end
-						if sol2.walk_dist > 1 and partner ~= me
-							and (key_down or (ui.dfield_stay and ui.dfield_stay:Get()))
+						if sol2.walk_dist > 1 and partner ~= me and can_step
 							and (now - (state.last_user_main_at or 0)) >= 0.25 then
 							H.move_unit(me, sol2.anchor, now, false, 0.14, nil, 0.25)
 						end
@@ -10848,27 +11141,44 @@ function H.pick_target(me, ref_pos, cur_target, now, is_clone)
 	if best_e then
 		if is_clone then
 			state.combat.last_target_idx_clone = best_e.idx
+			state.combat.last_target_at_clone = now
 		else
 			state.combat.last_target_idx_main = best_e.idx
+			state.combat.last_target_at_main = now
 		end
 	end
 	return best_e
 end
 
-function H.find_fog_target(me, now, is_clone)
+function H.find_fog_target(me, now, is_clone, fresh_press)
 	local fog_win = ui.fog_memory and ui.fog_memory:Get() or 1.5
 	if fog_win <= 0.05 then return nil end
-	local idx = is_clone and state.combat.last_target_idx_clone or state.combat.last_target_idx_main
-	if idx then
-		local e = state.enemies[idx]
-		if e and e.dormant and (now - (e.last_seen_at or 0)) <= fog_win then
-			return e
+	local ref = (is_clone and state.clone_ref) and state.clone_ref or me
+	local rpos = ref and H.get_pos(ref) or nil
+	if not fresh_press then
+		local idx, at
+		if is_clone then
+			idx = state.combat.last_target_idx_clone
+			at = state.combat.last_target_at_clone
+		else
+			idx = state.combat.last_target_idx_main
+			at = state.combat.last_target_at_main
+		end
+		if idx and at and (now - at) <= fog_win then
+			local e = state.enemies[idx]
+			if e and e.dormant and (now - (e.last_seen_at or 0)) <= fog_win
+				and (not rpos or H.dist2d_xy(rpos.x, rpos.y, e.x, e.y) <= 2200)
+			then
+				return e
+			end
 		end
 	end
 	local cur = Input.GetWorldCursorPos()
 	local best, best_d = nil, 1e9
 	for _, e in pairs(state.enemies) do
-		if e and e.dormant and not e.is_summon and (now - (e.last_seen_at or 0)) <= fog_win then
+		if e and e.dormant and not e.is_summon and (now - (e.last_seen_at or 0)) <= fog_win
+			and (not rpos or H.dist2d_xy(rpos.x, rpos.y, e.x, e.y) <= 2200)
+		then
 			local d = cur and H.dist2d_xy(cur.x, cur.y, e.x, e.y) or 0
 			if d < best_d and d <= 950 then
 				best_d = d
@@ -10983,31 +11293,62 @@ function H.viper_pool_action(u, e, now, upos, rules)
 	local can_attack = not e.ethereal and dist <= H.attack_range(u)
 		and not NPC.HasState(u, Enum.ModifierState.MODIFIER_STATE_DISARMED)
 	local fallback = can_attack and remaining > max_hp * 0.45 and "combo" or nil
-	if now < (slot.zone_finish_until or 0) then return fallback end
+	if now < (slot.zone_finish_until or 0) and slot.zone_finish_idx == e.idx then return fallback end
 	local phys, magic, all = H.get_barriers(e.ent)
 	local hit = can_attack and (NPC.GetTrueDamage(u) or 0) * (NPC.GetArmorDamageMultiplier(e.ent) or 0) >= e.hp + phys + all
 		and H.enemy_evasion(e) <= 0
 	local sp = not e.debuff_immune and not e.magic_immune and rules.abilities_main:Get("arc_warden_spark_wraith")
 		and NPC.GetAbility(u, "arc_warden_spark_wraith")
 	local cast = sp and H.is_ability_ready(u, sp, now) and H.spark_damage(u, sp, e.ent) >= e.hp + magic + all
-	if not hit and not cast then return fallback end
 	local turn = math.max(0, NPC.GetTimeToFacePosition(u, H.ground_pos(e.x, e.y)) or 0)
 	local delay = turn + H.ping_out()
 	local limit = 0.60
 	if hit then
 		local spa = NPC.GetSecondsPerAttack(u, false) or 1
+		local wait = atk and math.max(0, (atk.next_ready_at or 0) - now) or 0
 		local release = delay + math.max(0.06, math.min(spa * 0.65, (NPC.GetAttackAnimPoint(u) or 0.30) * spa))
 		if H.is_winding_up(u, now) and slot.last_atk_idx == e.idx then return "shot" end
-		if release <= limit and (not atk or now >= (atk.next_ready_at or 0)) and H.attack_unit(u, e.ent, now) then
-			slot.zone_shot_until = now + math.min(limit, release + 0.06)
+		if wait + release <= limit and (wait <= 0 or (hp - H.get_incoming_dmg(u, math.max(0.8, wait + release), now)) > max_hp * 0.25) then
+			if wait <= 0 then
+				if H.attack_unit(u, e.ent, now) then
+					slot.zone_shot_until = now + math.min(limit, release + 0.06)
+					slot.zone_finish_until = now + 1.15
+					slot.zone_finish_idx = e.idx
+					H.trace_decision(u, "aoe_escape", e.ent, "ATTACK", "finish_in_range", now)
+					return "shot"
+				end
+			else
+				if ui.trace and ui.trace:Get() then
+					H.trace_decision(u, "aoe_escape", e.ent, "HOLD", string.format("wait_atk=%.2f", wait), now)
+				end
+				return "shot"
+			end
+		end
+	end
+	local dagon = (not e.linken) and (not e.debuff_immune) and (not e.magic_immune)
+		and rules.use_items and type(rules.use_items.Get) == "function" and rules.use_items:Get("item_dagon_5")
+		and H.find_item and H.find_item(u, "item_dagon_5")
+	if dagon and H.is_item_ready and H.is_item_ready(u, dagon, now)
+		and dist <= (H.ability_range and H.ability_range(u, dagon, 800) or 800) and delay <= limit
+		and not (H.ability_in_backoff and H.ability_in_backoff(u, dagon, now))
+	then
+		local dag_dmg = (H.ability_sv and H.ability_sv(dagon, "damage", 400) or 400) * (H.unit_spell_amp and H.unit_spell_amp(u) or 1)
+		local dag_eff = dag_dmg * (NPC.GetMagicalArmorDamageMultiplier(e.ent) or 0.75)
+		if dag_eff >= e.hp + magic + all
+			and (not H.can_target_spell or H.can_target_spell(e, false, true, true, u, dag_dmg, now, dag_eff, "item_dagon_5"))
+			and H.cast_target and H.cast_target(u, dagon, e.ent, now, "dagon")
+		then
 			slot.zone_finish_until = now + 1.15
-			H.trace_decision(u, "aoe_escape", e.ent, "ATTACK", "finish_in_range", now)
+			slot.zone_finish_idx = e.idx
+			H.trace_decision(u, "aoe_escape", e.ent, "CAST", "finish_dagon", now)
 			return "shot"
 		end
 	end
+	if not cast then return fallback end
 	if cast and delay + (Ability.GetCastPoint(sp) or 0.3) <= limit and not H.is_winding_up(u, now)
 		and H.try_spark_wraith(u, e, now, u == state.clone_ref, false) then
 		slot.zone_finish_until = now + 1.15
+		slot.zone_finish_idx = e.idx
 		H.trace_decision(u, "aoe_escape", e.ent, "CAST", "finish_spark", now)
 		return "shot"
 	end
@@ -11821,6 +12162,10 @@ function H.try_blink_gapclose(u, e, now, is_clone, partner)
 		return false
 	end
 	local desired = (bmode == 1) and (atk_r * 0.78) or (atk_r * 0.85)
+	if rules.orbwalk and rules.orbwalk:Get() then
+		local kd = (rules.keep_dist and rules.keep_dist:Get() or 78) * 0.01
+		desired = math.min(atk_r - 30, math.max(desired, atk_r * H.clamp(kd, 0.72, 0.92)))
+	end
 	local dx, dy = e.x - upos.x, e.y - upos.y
 	local step = math.min(cr - 25, math.max(300, dist - desired))
 	if relay_ready and dist > cr + atk_r * 0.55 then
@@ -11927,7 +12272,8 @@ function H.hex_waiting_to_chain(actor, e, now, check_busy)
 	local hex = H.actor_hex_ready(actor, e, now, check_busy)
 	if not hex then return false end
 	local h_thr = H.cc_chain_thresh and H.cc_chain_thresh(actor, hex, "item_sheepstick", e) or 0.18
-	return (e.cc_rem or 0) > h_thr
+	local hard_rem = (e.hard_cc_rem ~= nil) and e.hard_cc_rem or (e.cc_rem or 0)
+	return hard_rem > h_thr
 end
 
 function H.is_landing_safe(u, x, y, ignore_ent)
@@ -12364,7 +12710,7 @@ function H.reserve_flight(tag, actor, e, now, eta)
 end
 
 function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner, run_partner)
-	local is_hold = (name == "item_sheepstick" or name == "item_bloodthorn" or name == "item_orchid" or name == "item_rod_of_atos" or name == "item_gungir" or name == "item_abyssal_blade" or name == "item_nullifier")
+	local is_hold = (name == "item_sheepstick" or name == "item_bloodthorn" or name == "item_orchid" or name == "item_rod_of_atos" or name == "item_gungir" or name == "item_abyssal_blade" or name == "item_nullifier" or (name == "item_heavens_halberd" and not e.channeling))
 	if hold_only and not is_hold then return false end
 
 	local rules = H.combat_ui(u, is_clone)
@@ -12381,12 +12727,17 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner, run_p
 	local ch_override = e.channeling and (name == "item_sheepstick" or name == "item_abyssal_blade" or name == "item_bloodthorn" or name == "item_orchid")
 	local cc_res = (cb.cc_reserve_target == e.ent and now < (cb.cc_reserve_until or 0))
 	local sil_res = (cb.sil_reserve_target == e.ent and now < (cb.sil_reserve_until or 0))
+	local disarm_res = (cb.disarm_reserve_target == e.ent and now < (cb.disarm_reserve_until or 0))
 	if e.channeling and sil_res and ui.cc_chain:Get() and (name == "item_rod_of_atos" or name == "item_gungir") then return false end
-	local cc_busy = ui.cc_chain:Get() and ((cc_res and not (ch_override and cb.cc_reserve_root)) or ((not ch_override) and (e.cc_rem or 0) > cc_thresh))
+	local hard_rem = (e.hard_cc_rem ~= nil) and e.hard_cc_rem or (e.cc_rem or 0)
+	local root_or_cc = math.max(e.cc_rem or 0, e.root_rem or 0)
+	local hard_busy = ui.cc_chain:Get() and ((cc_res and not (ch_override and cb.cc_reserve_root)) or ((not ch_override) and hard_rem > cc_thresh))
+	local root_busy = ui.cc_chain:Get() and (cc_res or root_or_cc > cc_thresh)
+	local cc_busy = hard_busy
 
 
 	if name == "item_sheepstick" then
-		if cc_busy or e.linken or (sil_res and cb.sil_reserve_orchid and ui.cc_chain:Get()) then return false end
+		if hard_busy or e.linken or (sil_res and cb.sil_reserve_orchid and ui.cc_chain:Get()) then return false end
 		if not H.can_target_spell(e, false, true, false, u, nil, now, nil, name) then return false end
 		if dist <= H.ability_range(u, it, 800) then
 			if H.cast_target(u, it, e.ent, now, "cc") then
@@ -12400,10 +12751,11 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner, run_p
 			end
 		end
 	elseif name == "item_abyssal_blade" then
-		if cc_busy or e.linken then return false end
+		if hard_busy or e.linken then return false end
 		if not H.can_target_spell(e, true, true, false, u, nil, now, nil, name) then return false end
 		if dist <= H.ability_range(u, it, 175) then
 			if H.cast_target(u, it, e.ent, now, "cc") then
+				H.trace_decision(u, "abyssal", e.ent, "CAST", "control", now)
 				cb.cc_reserve_target = e.ent
 				cb.cc_reserve_hex = false
 				cb.cc_reserve_root = false
@@ -12413,10 +12765,11 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner, run_p
 			end
 		end
 	elseif name == "item_rod_of_atos" then
-		if cc_busy or e.linken then return false end
+		if root_busy or e.linken then return false end
 		if not H.can_target_spell(e, false, true, false, u, nil, now, nil, name) then return false end
 		if dist <= H.ability_range(u, it, 1100) then
 			if H.cast_target(u, it, e.ent, now, "cc") then
+				H.trace_decision(u, "atos", e.ent, "CAST", "root", now)
 				cb.cc_reserve_target = e.ent
 				cb.cc_reserve_hex = false
 				cb.cc_reserve_root = true
@@ -12426,17 +12779,60 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner, run_p
 			end
 		end
 	elseif name == "item_gungir" then
-		if cc_busy then return false end
+		if root_busy then return false end
 		if not H.can_target_spell(e, false, false, false) then return false end
 		local single = not (rules.cluster_gleipnir and rules.cluster_gleipnir:Get())
 		local px, py = H.solve_gleipnir_cluster(u, it, e, imp_t, single)
 		if px and py then
 			if H.cast_pos(u, it, H.ground_pos(px, py), now, "cc", e.ent) then
+				H.trace_decision(u, "gleipnir", e.ent, "CAST", single and "single" or "cluster", now)
 				cb.cc_reserve_target = e.ent
 				cb.cc_reserve_hex = false
 				cb.cc_reserve_root = true
 				cb.cc_reserve_until = now + math.max(0.45, imp_t + pin + 0.18)
 				cb.cc_reserve_seq = H.order_slot(u).last_seq or 0
+				return true
+			end
+		end
+	elseif name == "item_heavens_halberd" then
+		if e.linken or e.ethereal or e.invuln or disarm_res then return false end
+		if not H.can_target_spell(e, false, true, false, u, nil, now, nil, name) then return false end
+		local chain_on = ui.cc_chain:Get()
+		local disarm_rem = e.disarm_rem or 0
+		local cl_exp = is_clone and H.double_remaining and (H.double_remaining(u, now) <= 0.65) and disarm_rem < 2.2
+		if chain_on and hard_busy then return false end
+		if chain_on and disarm_rem > cc_thresh and not cl_exp then return false end
+		local cr = H.ability_range(u, it, 500)
+		if dist <= cr then
+			if (not is_clone) and partner and partner == state.clone_ref and Entity.IsAlive(partner)
+				and now >= (state.clone_manual_until or 0) and run_partner
+			then
+				local pr = H.combat_ui(partner, true)
+				local pit = pr and pr.use_items and pr.use_items:Get(name) and H.find_item(partner, name)
+				local ppos = pit and H.get_pos(partner)
+				local pms = Enum and Enum.ModifierState
+				local p_bad = pms and NPC.HasState and (
+					(pms.MODIFIER_STATE_STUNNED and NPC.HasState(partner, pms.MODIFIER_STATE_STUNNED))
+					or (pms.MODIFIER_STATE_HEXED and NPC.HasState(partner, pms.MODIFIER_STATE_HEXED))
+					or (pms.MODIFIER_STATE_MUTED and NPC.HasState(partner, pms.MODIFIER_STATE_MUTED))
+				)
+				if pit and ppos and not p_bad and H.is_item_ready(partner, pit, now)
+					and not (H.ability_in_backoff and H.ability_in_backoff(partner, pit, now))
+					and H.dist2d_xy(ppos.x, ppos.y, e.x, e.y) <= H.ability_range(partner, pit, 500)
+				then
+					run_partner()
+					if cb.disarm_reserve_target == e.ent and now < (cb.disarm_reserve_until or 0) then
+						return false
+					end
+				end
+			end
+			if H.cast_target(u, it, e.ent, now, "disarm") then
+				cb.disarm_reserve_target = e.ent
+				cb.disarm_reserve_until = now + math.max(0.38, imp_t + pin + 0.16)
+				cb.disarm_reserve_seq = H.order_slot(u).last_seq or 0
+				if ui.trace and ui.trace:Get() then
+					H.trace_decision(u, (Ability and Ability.GetName and Ability.GetName(it)) or "halberd", e.ent, "CAST", cl_exp and "expire_refresh" or "disarm", now)
+				end
 				return true
 			end
 		end
@@ -12493,20 +12889,24 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner, run_p
 				end
 			end
 			if H.cast_target(u, it, e.ent, now, "sil") then
+				H.trace_decision(u, name == "item_bloodthorn" and "bt" or "orchid", e.ent, "CAST", "silence", now)
 				cb.sil_reserve_target = e.ent
 				cb.sil_reserve_orchid = name == "item_orchid"
 				cb.sil_reserve_until = now + math.max(0.40, imp_t + pin + 0.16)
 				cb.sil_reserve_seq = H.order_slot(u).last_seq or 0
 				if cb.bt_relay_target == e.ent then cb.bt_relay_until = 0 end
+				e.bt_pause_until = 0
 				return true
 			end
 		end
 	elseif name == "item_nullifier" then
 		if e.linken or H.item_in_flight("nullifier", e, now) then return false end
 		if not H.can_target_spell(e, true, true, false, u, nil, now, nil, name) then return false end
-		if dist <= H.ability_range(u, it, 900) and not NPC.HasModifier(e.ent, "modifier_item_nullifier_mute")
+		local nul_ok = (e.nullifier_rem ~= nil) and (e.nullifier_rem <= imp_t + pin + 0.05) or (not NPC.HasModifier(e.ent, "modifier_item_nullifier_mute"))
+		if dist <= H.ability_range(u, it, 900) and nul_ok
 			and H.cast_target(u, it, e.ent, now, "nullifier")
 		then
+			H.trace_decision(u, "nullifier", e.ent, "CAST", "mute", now)
 			H.reserve_flight("nullifier", u, e, now, imp_t)
 			return true
 		end
@@ -12518,6 +12918,7 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner, run_p
 		if not H.can_target_spell(e, false, true, true, u, eb_dmg, now, eb_eff, name) then return false end
 		if dist <= H.ability_range(u, it, 800) then
 			if H.cast_target(u, it, e.ent, now, "eblade") then
+				H.trace_decision(u, "eblade", e.ent, "CAST", "burst", now)
 				H.reserve_flight("eblade", u, e, now, H.impact_time(u, it, name, e))
 				return true
 			end
@@ -12531,7 +12932,10 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner, run_p
 			return false
 		end
 		if dist <= H.ability_range(u, it, 800) then
-			return H.cast_target(u, it, e.ent, now, "dagon")
+			if H.cast_target(u, it, e.ent, now, "dagon") then
+				H.trace_decision(u, "dagon", e.ent, "CAST", "burst", now)
+				return true
+			end
 		end
 	elseif name == "item_shivas_guard" then
 		local sh_dmg = H.ability_sv(it, "blast_damage", 225) * H.unit_spell_amp(u)
@@ -12606,11 +13010,116 @@ function H.try_item_by_name(u, name, e, now, hold_only, is_clone, partner, run_p
 		end
 	elseif name == "item_silver_edge" then
 		if H.bm_blocks_attack(u, e, now) then return false end
-		if (not e.ethereal) and (not e.invuln) and (not e.has_break)
-			and dist <= H.attack_range(u) + 45
-			and not NPC.HasModifier(u, "modifier_item_silver_edge_windwalk")
-		then
-			return H.cast_no_target(u, it, now, "sedge", e.ent)
+		if e.ethereal or e.invuln or dist > H.attack_range(u) + 45 then return false end
+		if NPC.HasModifier(u, "modifier_item_silver_edge_windwalk") then return false end
+		if H.holding_for_cc_chain and H.holding_for_cc_chain(u, partner, e, now, is_clone, 0.30) then return false end
+		local chain_brk = (rules.sedge_chain == nil or rules.sedge_chain:Get())
+		local brk_rem = (e.break_rem ~= nil) and e.break_rem or (e.has_break and 5.0 or 0)
+		local lead_t = 0.9
+		if chain_brk then
+			if ui.respect_bkb and ui.respect_bkb:Get() and (e.debuff_immune or e.magic_immune) then return false end
+			if H.get_incoming_dmg then
+				local confirmed = H.get_incoming_dmg(e.ent, 0.75, now, true)
+				if confirmed >= (e.hp or 9999) * 1.08 then return false end
+			end
+			local brk_actor = cb.break_reserve_actor
+			local brk_active = (cb.break_reserve_target == e.ent and now < (cb.break_reserve_until or 0))
+			if brk_active then
+				local brk_alive = brk_actor and Entity.IsNPC and Entity.IsNPC(brk_actor) and Entity.IsAlive(brk_actor)
+				local brk_ms = Enum and Enum.ModifierState
+				local brk_cc = brk_alive and brk_ms and NPC.HasState and (
+					(brk_ms.MODIFIER_STATE_STUNNED and NPC.HasState(brk_actor, brk_ms.MODIFIER_STATE_STUNNED))
+					or (brk_ms.MODIFIER_STATE_HEXED and NPC.HasState(brk_actor, brk_ms.MODIFIER_STATE_HEXED))
+					or (brk_ms.MODIFIER_STATE_DISARMED and NPC.HasState(brk_actor, brk_ms.MODIFIER_STATE_DISARMED))
+				)
+				local brk_wind = brk_alive and NPC.HasModifier(brk_actor, "modifier_item_silver_edge_windwalk")
+				if brk_wind then cb.break_seen_wind = true end
+				local brk_pos = brk_alive and H.get_pos(brk_actor)
+				if cb.break_seen_wind and (not brk_wind) and (cb.break_flight_until or 0) <= 0 and brk_rem <= 0 then
+					local b_pspd = (brk_alive and NPC.GetAttackProjectileSpeed and NPC.GetAttackProjectileSpeed(brk_actor)) or 900
+					if b_pspd <= 0 then b_pspd = 900 end
+					local b_dist = brk_pos and H.dist2d_xy(brk_pos.x, brk_pos.y, e.x, e.y) or 625
+					cb.break_flight_until = now + math.min(1.40, b_dist / math.max(300, b_pspd) + pin + 0.12)
+					if cb.break_flight_until > (cb.break_reserve_until or 0) then
+						cb.break_reserve_until = cb.break_flight_until
+					end
+				end
+				local brk_manual = (brk_actor == state.clone_ref) and now < (state.clone_manual_until or 0)
+				local brk_far = brk_alive and brk_ms and brk_ms.MODIFIER_STATE_ROOTED and NPC.HasState(brk_actor, brk_ms.MODIFIER_STATE_ROOTED)
+					and brk_pos and H.dist2d_xy(brk_pos.x, brk_pos.y, e.x, e.y) > H.attack_range(brk_actor) + 45
+				local brk_air = (cb.break_flight_until or 0) > now
+				local brk_miss = (not cb.break_seen_wind) and (now - (cb.break_reserve_at or 0)) > 0.35
+				local brk_land_miss = cb.break_seen_wind and (not brk_wind) and (cb.break_flight_until or 0) > 0 and now >= cb.break_flight_until and brk_rem <= 0
+				if (not brk_alive) or ((brk_cc or brk_far or brk_manual) and not brk_air) or brk_miss or brk_land_miss then
+					cb.break_reserve_until = 0
+					cb.break_reserve_actor = nil
+					cb.break_seen_wind = false
+					cb.break_flight_until = 0
+					brk_active = false
+				end
+			end
+			if brk_active and cb.break_reserve_actor ~= u then return false end
+			local fade = H.ability_sv(it, "windwalk_fade_time", 0.30)
+			local turn = math.min(0.25, math.max(0, NPC.GetTimeToFacePosition and NPC.GetTimeToFacePosition(u, H.ground_pos(e.x, e.y)) or 0))
+			local pspd = (NPC.GetAttackProjectileSpeed and NPC.GetAttackProjectileSpeed(u)) or 900
+			if pspd <= 0 then pspd = 900 end
+			local spa = math.max(0.14, (NPC.GetSecondsPerAttack and NPC.GetSecondsPerAttack(u, false)) or 0.5)
+			local atk_pt = math.min(0.25, ((NPC.GetAttackAnimPoint and NPC.GetAttackAnimPoint(u)) or 0.3) * spa)
+			lead_t = math.min(1.20, fade + H.ping_out() + pin + turn + atk_pt + dist / math.max(300, pspd) + 0.08)
+			local cl_exp = is_clone and H.double_remaining and (H.double_remaining(u, now) <= math.min(2.2, brk_rem + 0.9))
+			if brk_rem > lead_t and not cl_exp then return false end
+			if (not cl_exp) and partner and partner ~= u and Entity.IsAlive(partner) and NPC.HasModifier(partner, "modifier_item_silver_edge_windwalk") then
+				local pw_pos = H.get_pos(partner)
+				local pw_ms = Enum and Enum.ModifierState
+				local pw_bad = pw_ms and NPC.HasState and (
+					(pw_ms.MODIFIER_STATE_STUNNED and NPC.HasState(partner, pw_ms.MODIFIER_STATE_STUNNED))
+					or (pw_ms.MODIFIER_STATE_HEXED and NPC.HasState(partner, pw_ms.MODIFIER_STATE_HEXED))
+					or (pw_ms.MODIFIER_STATE_DISARMED and NPC.HasState(partner, pw_ms.MODIFIER_STATE_DISARMED))
+				)
+				if pw_pos and not pw_bad and H.dist2d_xy(pw_pos.x, pw_pos.y, e.x, e.y) <= H.attack_range(partner) + 45
+					and not H.bm_blocks_attack(partner, e, now)
+				then
+					return false
+				end
+			end
+			if (not is_clone) and partner and partner == state.clone_ref and Entity.IsAlive(partner)
+				and now >= (state.clone_manual_until or 0) and run_partner
+			then
+				local pr = H.combat_ui(partner, true)
+				local pit = pr and pr.use_items and pr.use_items:Get(name) and H.find_item(partner, name)
+				local ppos = pit and H.get_pos(partner)
+				local pms = Enum and Enum.ModifierState
+				local p_bad = pms and NPC.HasState and (
+					(pms.MODIFIER_STATE_STUNNED and NPC.HasState(partner, pms.MODIFIER_STATE_STUNNED))
+					or (pms.MODIFIER_STATE_HEXED and NPC.HasState(partner, pms.MODIFIER_STATE_HEXED))
+					or (pms.MODIFIER_STATE_DISARMED and NPC.HasState(partner, pms.MODIFIER_STATE_DISARMED))
+					or (pms.MODIFIER_STATE_MUTED and NPC.HasState(partner, pms.MODIFIER_STATE_MUTED))
+				)
+				if pit and ppos and not p_bad and H.is_item_ready(partner, pit, now)
+					and not (H.ability_in_backoff and H.ability_in_backoff(partner, pit, now))
+					and not NPC.HasModifier(partner, "modifier_item_silver_edge_windwalk")
+					and H.dist2d_xy(ppos.x, ppos.y, e.x, e.y) <= H.attack_range(partner) + 45
+					and not H.bm_blocks_attack(partner, e, now)
+				then
+					run_partner()
+					if cb.break_reserve_target == e.ent and now < (cb.break_reserve_until or 0) then
+						return false
+					end
+				end
+			end
+		end
+		if H.cast_no_target(u, it, now, "sedge", e.ent) then
+			if chain_brk then
+				cb.break_reserve_target = e.ent
+				cb.break_reserve_actor = u
+				cb.break_reserve_at = now
+				cb.break_reserve_until = now + math.max(0.85, lead_t + 0.35)
+				cb.break_reserve_seq = H.order_slot(u).last_seq or 0
+				cb.break_seen_wind = false
+				cb.break_flight_until = 0
+			end
+			H.trace_decision(u, "silver_edge", e.ent, "CAST", chain_brk and (brk_rem > 0 and "chain" or "open") or "burst", now)
+			return true
 		end
 	elseif name == "item_lotus_orb" then
 		if dist <= 900 and not NPC.HasModifier(u, "modifier_item_lotus_orb_active") then
@@ -12715,9 +13224,14 @@ function H.holding_for_cc_chain(u, partner, e, now, is_clone, spell_cp)
 	if not u or not e or not e.ent or e.channeling or e.invuln then return false end
 	local cc_rem = e.cc_rem or 0
 	local hex_rem = e.hex_rem or 0
-	if cc_rem <= 0 and hex_rem <= 0 then return false end
+	local hard_rem = (e.hard_cc_rem ~= nil) and e.hard_cc_rem or cc_rem
+	local root_rem = e.root_rem or 0
+	local item_sil_rem = e.item_sil_rem or 0
+	local disarm_rem = e.disarm_rem or 0
+	if cc_rem <= 0 and hex_rem <= 0 and hard_rem <= 0 and item_sil_rem <= 0 and disarm_rem <= 0 then return false end
 	local cb = state.combat
-	if cb.cc_reserve_target == e.ent and now < (cb.cc_reserve_until or 0) then return false end
+	local cc_res = cb.cc_reserve_target == e.ent and now < (cb.cc_reserve_until or 0)
+	local disarm_res = cb.disarm_reserve_target == e.ent and now < (cb.disarm_reserve_until or 0)
 	local ms = Enum and Enum.ModifierState
 	if NPC.HasState and ms and ms.MODIFIER_STATE_MUTED and NPC.HasState(u, ms.MODIFIER_STATE_MUTED) then return false end
 	local rules = H.combat_ui(u, is_clone)
@@ -12733,9 +13247,98 @@ function H.holding_for_cc_chain(u, partner, e, now, is_clone, spell_cp)
 	local partner_has_hex = nil
 	local hum_ok = nil
 	local dying_skip = nil
+	local is_tf = nil
 	local dbg_on = (ui.trace and ui.trace:Get()) or (ui.debug and ui.debug:Get())
 	local list = K.CC_CHAIN_ITEMS
 	if not list then return false end
+	local function clone_can_hold_spec(actor, spec_kind, is_hard)
+		if not actor or actor ~= state.clone_ref or u == actor or not Entity.IsAlive(actor) then return false end
+		if now < (state.clone_manual_until or 0) then return false end
+		if H.is_unit_channelling and H.is_unit_channelling(actor) then return false end
+		if H.is_umbrella_dodger_busy and H.is_umbrella_dodger_busy(actor, now) then return false end
+		if NPC.IsStunned and NPC.IsStunned(actor) then return false end
+		if NPC.HasState and ms and (
+			(ms.MODIFIER_STATE_STUNNED and NPC.HasState(actor, ms.MODIFIER_STATE_STUNNED))
+			or (ms.MODIFIER_STATE_HEXED and NPC.HasState(actor, ms.MODIFIER_STATE_HEXED))
+			or (ms.MODIFIER_STATE_MUTED and NPC.HasState(actor, ms.MODIFIER_STATE_MUTED))
+			or (ms.MODIFIER_STATE_COMMAND_RESTRICTED and NPC.HasState(actor, ms.MODIFIER_STATE_COMMAND_RESTRICTED))
+			or (ms.MODIFIER_STATE_NIGHTMARED and NPC.HasState(actor, ms.MODIFIER_STATE_NIGHTMARED))
+			or (ms.MODIFIER_STATE_FEARED and NPC.HasState(actor, ms.MODIFIER_STATE_FEARED))
+			or (ms.MODIFIER_STATE_TAUNTED and NPC.HasState(actor, ms.MODIFIER_STATE_TAUNTED))
+			or (ms.MODIFIER_STATE_FROZEN and NPC.HasState(actor, ms.MODIFIER_STATE_FROZEN))
+			or (ms.MODIFIER_STATE_INVULNERABLE and NPC.HasState(actor, ms.MODIFIER_STATE_INVULNERABLE))
+			or (ms.MODIFIER_STATE_OUT_OF_GAME and NPC.HasState(actor, ms.MODIFIER_STATE_OUT_OF_GAME))
+		) then return false end
+		if (H.check_order_ack and H.check_order_ack(actor, now))
+			or (H.is_unit_in_cast_phase and H.is_unit_in_cast_phase(actor)) then return false end
+		local pr = H.combat_ui(actor, true)
+		if not (pr and pr.use_items) then return false end
+		local ppos = H.get_pos(actor)
+		if not ppos then return false end
+		local pd = H.dist2d_xy(ppos.x, ppos.y, e.x, e.y)
+		local p_turn = math.min(0.25, math.max(0, NPC.GetTimeToFacePosition and NPC.GetTimeToFacePosition(actor, H.ground_pos(e.x, e.y)) or 0))
+		local p_pad = cp + math.max(pin, pout) + p_turn + 0.08
+		for j = 1, #list do
+			local ps = list[j]
+			if ps.kind == spec_kind then
+				local pnm = ps.nm
+				local p_hard = (pnm == "item_sheepstick" or pnm == "item_abyssal_blade")
+				if (spec_kind ~= "cc" or p_hard == is_hard) and pr.use_items:Get(pnm) then
+					local pit = H.find_item(actor, pnm)
+					if pit and H.is_item_ready(actor, pit, now)
+						and not (H.ability_in_backoff and H.ability_in_backoff(actor, pit, now))
+						and pd <= H.ability_range(actor, pit, ps.range)
+						and (pnm == "item_gungir" or not e.linken)
+						and H.can_target_spell(e, ps.pierce_bkb, ps.check_lotus, false, actor, nil, now, nil, pnm)
+					then
+						local p_thr = H.cc_chain_thresh(actor, pit, pnm, e)
+						if spec_kind == "cc" then
+							local p_rem = p_hard and hard_rem or math.max(cc_rem, root_rem)
+							if p_rem > p_thr and p_rem <= p_thr + p_pad and not cc_res then
+								return true
+							end
+						elseif spec_kind == "sil" and not (cb.sil_reserve_target == e.ent and now < (cb.sil_reserve_until or 0)) then
+							local p_lock = math.max(hex_rem, hard_rem)
+							local p_ext = pr.bt_extend_sil == nil or pr.bt_extend_sil:Get()
+							local p_btm = pnm == "item_bloodthorn" and (pr.bt_hex_mode and pr.bt_hex_mode:Get() or 0) or 0
+							local p_pop, p_psil = false, 0
+							if H.bt_waiting_pop then p_pop, p_psil = H.bt_waiting_pop(actor, pit, pnm, e, pr) end
+							local p_skip = (pnm == "item_bloodthorn" and (p_btm == 5 or (p_btm == 4 and not p_pop)))
+							if not p_skip and pnm == "item_bloodthorn" and pr.bt_skip_dying and pr.bt_skip_dying:Get() then
+								if dying_skip == nil then
+									local confirmed = H.get_incoming_dmg and H.get_incoming_dmg(e.ent, 0.75, now, true) or 0
+									dying_skip = confirmed >= (e.hp or 9999) * 1.08
+								end
+								p_skip = dying_skip
+							end
+							if not p_skip and pnm == "item_bloodthorn" and pr.bt_teamfight and pr.bt_teamfight:Get() == 2 and p_lock > 0 then
+								if is_tf == nil then is_tf = H.count_enemies_near and H.count_enemies_near(e.x, e.y, 1100, false, true) >= 2 or false end
+								p_skip = is_tf
+							end
+							if not p_skip and (p_ext or (item_sil_rem <= 0 and now >= (e.bt_pause_until or 0)
+								and not (cb.bt_relay_target == e.ent and now < (cb.bt_relay_until or 0))))
+							then
+								local p_sil_ok = (e.separate_sil_rem or 0) <= math.max(0.30, p_thr)
+									or (p_pop and (e.separate_sil_rem or 0) <= (p_psil or 0) + 0.02)
+								local p_item_ok = item_sil_rem <= p_thr or (p_pop and item_sil_rem <= p_pad)
+								local p_pure_ok = math.max(e.separate_sil_rem or 0, e.sil_rem or 0) <= math.max(math.max(0.30, p_thr), item_sil_rem + 0.02)
+								if (p_pop and p_sil_ok and p_lock <= p_thr + p_pad)
+									or (p_lock > 0 and p_sil_ok and p_item_ok and p_lock > p_thr and p_lock <= p_thr + p_pad)
+									or (p_lock <= 0 and p_ext and p_pure_ok and item_sil_rem > p_thr and item_sil_rem <= p_thr + p_pad)
+								then
+									return true
+								end
+							end
+						elseif spec_kind == "disarm" and not disarm_res and not cc_res and not e.ethereal then
+							local p_drem = math.max(hard_rem, disarm_rem)
+							if p_drem > p_thr and p_drem <= p_thr + p_pad then return true end
+						end
+					end
+				end
+			end
+		end
+		return false
+	end
 	for i = 1, #list do
 		local spec = list[i]
 		local nm = spec.nm
@@ -12750,20 +13353,26 @@ function H.holding_for_cc_chain(u, partner, e, now, is_clone, spell_cp)
 				and dist <= H.ability_range(u, it, spec.range)
 			then
 				if spec.kind == "cc" then
-					if cc_rem > 0 and (nm == "item_gungir" or not e.linken)
+					local is_hard = (nm == "item_sheepstick" or nm == "item_abyssal_blade")
+					local rem_cc = is_hard and hard_rem or math.max(cc_rem, root_rem)
+					if rem_cc > 0 and not cc_res
+						and (nm == "item_gungir" or not e.linken)
 						and H.can_target_spell(e, spec.pierce_bkb, spec.check_lotus, false, u, nil, now, nil, nm)
 					then
 						local thr = H.cc_chain_thresh(u, it, nm, e)
-						if cc_rem > thr and cc_rem <= thr + lock_pad then
-							if dbg_on then
-								H.trace_decision(u, "cc_hold", e.ent, "HOLD", string.format("%s rem=%.2f thr=%.2f", nm, cc_rem, thr), now)
+						if rem_cc > thr and rem_cc <= thr + lock_pad then
+							if not clone_can_hold_spec(partner, "cc", is_hard) then
+								if dbg_on then
+									H.trace_decision(u, "cc_hold", e.ent, "HOLD", string.format("%s rem=%.2f thr=%.2f", nm, rem_cc, thr), now)
+								end
+								return true, nm
 							end
-							return true, nm
 						end
 					end
-				elseif hex_rem > 0 and not e.linken
+				elseif spec.kind == "sil" and not e.linken
 					and not (cb.sil_reserve_target == e.ent and now < (cb.sil_reserve_until or 0))
 				then
+					local lock_rem = math.max(hex_rem, hard_rem)
 					local bt_m = nm == "item_bloodthorn" and (rules.bt_hex_mode and rules.bt_hex_mode:Get() or 0) or 0
 					local extend = rules.bt_extend_sil == nil or rules.bt_extend_sil:Get()
 					local pop_wait, pop_sil = false, 0
@@ -12777,26 +13386,46 @@ function H.holding_for_cc_chain(u, partner, e, now, is_clone, spell_cp)
 							dying_skip = confirmed >= (e.hp or 9999) * 1.08
 						end
 						skip_bt = dying_skip
+					elseif nm == "item_bloodthorn" and rules.bt_teamfight and rules.bt_teamfight:Get() == 2 and lock_rem > 0 then
+						if is_tf == nil then is_tf = H.count_enemies_near and H.count_enemies_near(e.x, e.y, 1100, false, true) >= 2 or false end
+						skip_bt = is_tf
 					end
 					if (not skip_bt)
-						and (extend or ((e.item_sil_rem or 0) <= 0 and now >= (e.bt_pause_until or 0)
+						and (extend or (item_sil_rem <= 0 and now >= (e.bt_pause_until or 0)
 							and not (cb.bt_relay_target == e.ent and now < (cb.bt_relay_until or 0))))
 						and H.can_target_spell(e, false, true, false, u, nil, now, nil, nm)
 					then
-						if partner_has_hex == nil then
+						if lock_rem > 0 and partner_has_hex == nil then
 							partner_has_hex = (H.actor_hex_ready and H.actor_hex_ready(partner, e, now, true) ~= nil) or false
 						end
-						if not partner_has_hex then
+						if lock_rem <= 0 or not partner_has_hex then
 							local thr = H.cc_chain_thresh(u, it, nm, e)
 							local sil_ok = (e.separate_sil_rem or 0) <= math.max(0.30, thr)
 								or (pop_wait and (e.separate_sil_rem or 0) <= (pop_sil or 0) + 0.02)
-							local item_ok = (e.item_sil_rem or 0) <= thr or (pop_wait and (e.item_sil_rem or 0) <= lock_pad)
-							if sil_ok and item_ok and hex_rem > thr and hex_rem <= thr + lock_pad then
+							local item_ok = item_sil_rem <= thr or (pop_wait and item_sil_rem <= lock_pad)
+							local pure_sil_ok = math.max(e.separate_sil_rem or 0, e.sil_rem or 0) <= math.max(math.max(0.30, thr), item_sil_rem + 0.02)
+							local hold_it = (pop_wait and sil_ok and lock_rem <= thr + lock_pad)
+								or (lock_rem > 0 and sil_ok and item_ok and lock_rem > thr and lock_rem <= thr + lock_pad)
+								or (lock_rem <= 0 and extend and pure_sil_ok and item_sil_rem > thr and item_sil_rem <= thr + lock_pad)
+							if hold_it and not clone_can_hold_spec(partner, "sil", false) then
 								if dbg_on then
-									H.trace_decision(u, "cc_hold", e.ent, "HOLD", string.format("%s rem=%.2f thr=%.2f", nm, hex_rem, thr), now)
+									H.trace_decision(u, "cc_hold", e.ent, "HOLD", string.format("%s rem=%.2f thr=%.2f", nm, lock_rem > 0 and lock_rem or item_sil_rem, thr), now)
 								end
 								return true, nm
 							end
+						end
+					end
+				elseif spec.kind == "disarm" and not e.linken and not e.ethereal and not disarm_res and not cc_res
+					and H.can_target_spell(e, false, true, false, u, nil, now, nil, nm)
+				then
+					local d_rem = math.max(hard_rem, disarm_rem)
+					if d_rem > 0 then
+						local thr = H.cc_chain_thresh(u, it, nm, e)
+						if d_rem > thr and d_rem <= thr + lock_pad and not clone_can_hold_spec(partner, "disarm", false) then
+							if dbg_on then
+								H.trace_decision(u, "cc_hold", e.ent, "HOLD", string.format("%s rem=%.2f thr=%.2f", nm, d_rem, thr), now)
+							end
+							return true, nm
 						end
 					end
 				end
@@ -12878,7 +13507,7 @@ function H.tick_combat_unit(u, partner, e, now, is_clone, run_partner, paired)
 		if not interrupted and run_partner then run_partner() end
 	end
 
-	if ui.hold_first:Get() and (not e.debuff_immune) and (not e.linken) and (not e.invuln) then
+	if ui.hold_first:Get() and (not e.linken) and (not e.invuln) then
 		for i = 1, #items_enabled do
 			local nm = items_enabled[i]
 			if H.try_item_by_name(u, nm, e, now, true, is_clone, acting_partner, run_partner or false) then
@@ -13976,13 +14605,17 @@ function H.prefer_clone_item(me, clone, e, now, dc, dm)
 		local interrupt = id == "item_sheepstick" or id == "item_abyssal_blade" or id == "item_orchid"
 			or (id == "item_bloodthorn" and rules.bt_hex_mode:Get() ~= 5 and ui.bt_hex_mode:Get() ~= 5)
 		local shared = id == "item_nullifier" or id == "item_ethereal_blade" or id == "item_rod_of_atos" or id == "item_gungir"
+			or id == "item_heavens_halberd" or (id == "item_silver_edge" and (e.break_rem or 0) <= 0 and not e.has_break)
 		if (interrupt or (shared and not e.channeling)) and ui.use_items:Get(id) then
 			local ci = H.find_item(clone, id)
 			local hi = ci and H.find_item(me, id)
 			if ci and hi and H.is_item_ready(clone, ci, now) and H.is_item_ready(me, hi, now)
 				and not H.ability_in_backoff(clone, ci, now) and not H.ability_in_backoff(me, hi, now)
 			then
-				local range = id == "item_abyssal_blade" and 175 or ((id == "item_sheepstick" or id == "item_ethereal_blade") and 800
+				local range = id == "item_abyssal_blade" and 175
+					or (id == "item_heavens_halberd" and 500)
+					or (id == "item_silver_edge" and (H.attack_range(clone) + 45))
+					or ((id == "item_sheepstick" or id == "item_ethereal_blade") and 800
 					or ((id == "item_rod_of_atos" or id == "item_gungir") and 1100 or 900))
 				local cin = dc <= H.ability_range(clone, ci, range)
 				local hin = dm <= H.ability_range(me, hi, range)
@@ -14075,11 +14708,17 @@ function H.tick_combo(me, clone, now)
 	state.combo_press_edge = false
 	local switch_press = state.clone_switch_press
 	state.clone_switch_press = nil
+	local captured = Input.IsInputCaptured() or state.capture_wait_up
+	local switching = ui.clone_key_mode and ui.clone_key_mode:Get() == 2
+	if switch_press and switching and not captured and state.clone_switch ~= nil then
+		state.clone_switch, state.td_window = nil, nil
+		H.clear_clone_target()
+		switch_press = nil
+	end
 	if H.tick_push_chain(me, clone, now) then
 		return true
 	end
 
-	local captured = Input.IsInputCaptured() or state.capture_wait_up
 	local main_alive = Entity.IsAlive(me)
 	local mpos = H.get_pos(me)
 	local cpos_now = clone and H.get_pos(clone) or nil
@@ -14096,7 +14735,6 @@ function H.tick_combo(me, clone, now)
 		state.capture = nil
 		main_down = ui.combo_key and ui.combo_key:IsDown() and not captured
 	end
-	local switching = ui.clone_key_mode and ui.clone_key_mode:Get() == 2
 	local switched
 	if switching and not captured and not main_down and not cap_active then
 		switched = H.switch_clone_target(me, clone, cpos_now or mpos, now, switch_press)
@@ -14257,7 +14895,8 @@ function H.tick_combo(me, clone, now)
 
 	if main_down then
 		state.bg_mode = false
-		if not state.was_in_combo then
+		local prev_in_combo = state.was_in_combo
+		if not prev_in_combo then
 			state.combat.invis_hold_until[Entity.GetIndex(me)] = 0
 		end
 		state.was_in_combo = true
@@ -14274,7 +14913,7 @@ function H.tick_combo(me, clone, now)
 				H.tick_combat_unit(clone, nil, e_inh, now, true)
 				H.tick_manta_block(me, clone, e_inh, now, "clone")
 			elseif not e_inh then
-				local fog_e = H.find_fog_target(me, now, true)
+				local fog_e = H.find_fog_target(clone, now, true, not prev_in_combo)
 				state.manta_free = not fog_e
 				if fog_e and now >= (state.clone_manual_until or 0) and H.dist2d_xy(cpos_now.x, cpos_now.y, fog_e.x, fog_e.y) <= 2100 then
 					state.clone_in_main_combo = true
@@ -14308,7 +14947,7 @@ function H.tick_combo(me, clone, now)
 			H.tick_manta_block(me, clone, e, now, clone_ok and "both" or "main")
 		else
 			local traced = false
-			local fog_e = H.find_fog_target(me, now, false)
+			local fog_e = H.find_fog_target(me, now, false, not prev_in_combo)
 			state.manta_free = not fog_e
 			if fog_e then
 				if main_alive then
@@ -14327,9 +14966,12 @@ function H.tick_combo(me, clone, now)
 						end
 					end
 				end
-				if main_alive and H.dist2d_xy(mpos.x, mpos.y, fog_e.x, fog_e.y) > 220 then
-					H.move_unit(me, H.ground_pos(fog_e.x, fog_e.y), now, false, 0.22)
-					traced = true
+				if main_alive then
+					local d_mf = H.dist2d_xy(mpos.x, mpos.y, fog_e.x, fog_e.y)
+					if d_mf > 220 and d_mf <= 2200 then
+						H.move_unit(me, H.ground_pos(fog_e.x, fog_e.y), now, false, 0.22)
+						traced = true
+					end
 				end
 			end
 			if (not traced) and main_alive and ui.move_cursor_no_target:Get() then
@@ -14350,6 +14992,7 @@ function H.tick_combo(me, clone, now)
 
 	if clone_down then
 		state.bg_mode = false
+		local prev_in_clone = state.was_in_clone_combo
 		state.was_in_clone_combo = true
 		if (not clone) and main_alive and H.td_allowed("ult_cl", now) then
 			local ult = NPC.GetAbility(me, "arc_warden_tempest_double")
@@ -14375,7 +15018,7 @@ function H.tick_combo(me, clone, now)
 				H.tick_combat_unit(clone, main_alive and me or nil, e, now, true)
 				H.tick_manta_block(me, clone, e, now, "clone")
 			else
-				local fog_ce = H.find_fog_target(me, now, true)
+				local fog_ce = H.find_fog_target(clone, now, true, not prev_in_clone)
 				state.manta_free = not fog_ce
 				if fog_ce and cpos and H.dist2d_xy(cpos.x, cpos.y, fog_ce.x, fog_ce.y) <= 2100 then
 					state.clone_handled_tick = tick
@@ -14558,6 +15201,7 @@ function H.farm_reset_ephemeral(keep_empty)
 	fm.tp_eval_at = -999
 	fm.last_no_goal_log, fm.last_goal_debug, fm.tp_reason = nil, nil, nil
 	fm.last_pack_kind, fm.last_pack_time, fm.pair_done, fm.pair_plan = nil, nil, nil, nil
+	fm.pair_aborts, fm.pair_miss_since = nil, nil
 	fm.pair_message, fm.pair_log_at, fm.pair_check_at, fm.pair_attack_until, fm.pair_recheck_at = nil, nil, nil, nil, nil
 	fm.lane_lock = nil
 	fm.stuck_at = 0
@@ -14973,7 +15617,7 @@ function H.farm_enemy_towers(my_team, now)
 			local t = tws[i]
 			if t and Entity.IsAlive(t) and Entity.GetTeamNum(t) ~= my_team then
 				local tnm = tostring(NPC.GetUnitName(t) or ""):lower()
-				if not tnm:find("watch_tower", 1, true) then
+				if not tnm:find("watch_tower", 1, true) and H.farm_lane_enabled(H.get_pos(t), my_team) then
 					local tx, ty = Entity.GetAbsOriginXYZ(t)
 					out[#out + 1] = { ent = t, x = tx, y = ty }
 				end
@@ -15490,7 +16134,7 @@ function H.farm_try_tp(me, clone, rem, wave_pos, now)
 				and (Entity.GetHealth(t) / math.max(1, Entity.GetMaxHealth(t))) >= 0.35
 			then
 				local tnm = tostring(NPC.GetUnitName(t) or ""):lower()
-				if not tnm:find("watch_tower", 1, true) then
+				if not tnm:find("watch_tower", 1, true) and H.farm_lane_enabled(H.get_pos(t), my_team) then
 					local tx, ty = Entity.GetAbsOriginXYZ(t)
 					local st = H.farm_project_lane(tx, ty, nil, nil, my_team)
 					if st and H.farm_lane_allowed(st.lane) and #waves[st.lane] > 0
@@ -16507,11 +17151,13 @@ function H.farm_recall_range(clone, dist, e, now)
 	local function ab_after_stop(ab)
 		return ab and Ability.GetLevel(ab) > 0 and (Ability.GetCooldown(ab) or 0) <= 0
 			and (NPC.GetMana(clone) or 0) >= (Ability.GetManaCost(ab) or 0)
+			and not (H.ability_in_backoff and H.ability_in_backoff(clone, ab, now))
 	end
 	local function it_after_stop(it)
 		return it and (not Item or type(Item.IsItemEnabled) ~= "function" or Item.IsItemEnabled(it))
 			and (Ability.GetCooldown(it) or 0) <= 0
 			and (NPC.GetMana(clone) or 0) >= (Ability.GetManaCost(it) or 0)
+			and not (H.ability_in_backoff and H.ability_in_backoff(clone, it, now))
 	end
 	local disarmed = Enum.ModifierState and Enum.ModifierState.MODIFIER_STATE_DISARMED and NPC.HasState and NPC.HasState(clone, Enum.ModifierState.MODIFIER_STATE_DISARMED)
 	if not e.ethereal and dist <= H.attack_range(clone) and not disarmed
@@ -16532,10 +17178,16 @@ function H.farm_recall_range(clone, dist, e, now)
 		local sp = rules.abilities_main and rules.abilities_main:Get("arc_warden_spark_wraith")
 			and NPC.GetAbility and NPC.GetAbility(clone, "arc_warden_spark_wraith")
 		if ab_after_stop(sp) and dist <= H.ability_range(clone, sp, 2000) then
-			local bkb_ok = (not bkb_on) or ((e.bkb_rem or 0) > 0.05 and (e.bkb_rem or 0) <= 2.15)
+			local sp_cp = Ability.GetCastPoint(sp) or 0.3
+			local sp_act = H.ability_sv(sp, "base_activation_delay", 1.5)
+			local sp_pad = H.ability_sv(sp, "think_interval", 0.2) * 0.5
+			local sp_turn = math.max(0, (NPC.GetTimeToFacePosition and NPC.GetTimeToFacePosition(clone, H.ground_pos(e.x, e.y))) or 0)
+			local sp_eta = sp_cp + sp_act + sp_pad + H.ping_out() + sp_turn
+			local bkb_ok = (not bkb_on) or ((e.bkb_rem or 0) > 0.05 and (e.bkb_rem or 0) <= sp_eta + 0.08)
 			local bm_ok = not (e.blade_mail and ui.respect_bm and ui.respect_bm:Get()
 				and H.bm_safe_to_burst and not H.bm_safe_to_burst(clone, e, H.spark_damage(clone, sp, nil), "magic", now, H.spark_damage(clone, sp, e.ent)))
-			if bkb_ok and bm_ok then
+			local sp_ok = bkb_ok and bm_ok and ((not H.solve_spark_pos) or (H.solve_spark_pos(clone, sp, e, now, true, true) ~= nil))
+			if sp_ok then
 				return true, "spark"
 			end
 		end
@@ -16586,8 +17238,11 @@ function H.farm_recall_range(clone, dist, e, now)
 				local s = specs[i]
 				local nm, fb, pierces, single, burst = s[1], s[2], s[3], s[4], s[5]
 				if rules.use_items:Get(nm) and not (nm == "item_bloodthorn" and rules.bt_hex_mode and rules.bt_hex_mode:Get() == 5)
-					and not (nm == "item_bloodthorn" and (not extend_bt) and (e.item_sil_rem or 0) > 0)
+					and not ((nm == "item_bloodthorn" or nm == "item_orchid") and (not extend_bt)
+						and ((e.item_sil_rem or 0) > 0 or now < (e.bt_pause_until or 0)
+							or (state.combat.bt_relay_target == e.ent and now < (state.combat.bt_relay_until or 0))))
 					and not (single and e.linken)
+					and not (nm == "item_heavens_halberd" and (e.ethereal or (e.disarm_rem or 0) > 0.35))
 					and not (nm == "item_nullifier" and NPC.HasModifier and NPC.HasModifier(e.ent, "modifier_item_nullifier_mute"))
 					and not ((nm == "item_diffusal_blade" or nm == "item_disperser") and NPC.HasModifier and NPC.HasModifier(e.ent, "modifier_item_diffusal_blade_slow"))
 					and not (nm == "item_ethereal_blade" and e.has_eblade)
@@ -16595,14 +17250,18 @@ function H.farm_recall_range(clone, dist, e, now)
 					local it = H.find_item(clone, nm)
 					if it_after_stop(it) then
 						local cr
+						local cluster_ok = true
 						if nm == "item_gungir" then
 							cr = H.ability_range(clone, it, fb) + H.ability_sv(it, "radius", 375) + H.unit_aoe_bonus(clone)
+							if H.solve_gleipnir_cluster then
+								cluster_ok = H.solve_gleipnir_cluster(clone, it, e, H.impact_time(clone, it, nm, e), true) ~= nil
+							end
 						elseif nm == "item_shivas_guard" then
 							cr = H.ability_sv(it, "blast_radius", fb) + H.unit_aoe_bonus(clone)
 						else
 							cr = H.ability_range(clone, it, fb)
 						end
-						if dist <= cr then
+						if dist <= cr and cluster_ok then
 							local exp_d, eff_d
 							if burst then
 								local m_mult = (NPC.GetMagicalArmorDamageMultiplier and NPC.GetMagicalArmorDamageMultiplier(e.ent)) or 0.75
@@ -16696,7 +17355,9 @@ function H.tick_clone_farm(me, clone, now)
 	end
 	H.prune_farm_caches(now)
 	if NPC.HasModifier(clone, "modifier_teleporting") then
-		state.clone_mode_str = "SPLIT"
+		if state.farm.own_tp and state.farm.own_tp.unit == clone then
+			state.clone_mode_str = "SPLIT"
+		end
 		return true
 	end
 	if H.is_unit_channelling(clone) then return true end
@@ -16806,15 +17467,16 @@ function H.tick_clone_farm(me, clone, now)
 					and not NPC.HasModifier(c, "modifier_fountain_glyph")
 				then
 					local bnm = tostring(NPC.GetUnitName(c) or ""):lower()
+					local is_fort = bnm:find("fort", 1, true) ~= nil
 					local pri = nil
-					if bnm:find("fort", 1, true) then
+					if is_fort then
 						pri = 2200
 					elseif bnm:find("tower", 1, true) and not bnm:find("watch_tower", 1, true) then
 						pri = 1400
 					elseif bnm:find("rax", 1, true) then
 						pri = 1100
 					end
-					if pri then
+					if pri and (is_fort or H.farm_lane_enabled(H.get_pos(c), my_team)) then
 						local bx, by = Entity.GetAbsOriginXYZ(c)
 						local bd = H.dist2d_xy(cpos.x, cpos.y, bx, by)
 						local bsc = pri - bd
@@ -16846,7 +17508,7 @@ function H.tick_clone_farm(me, clone, now)
 				and not NPC.HasModifier(t, "modifier_fountain_glyph")
 			then
 				local tnm = tostring(NPC.GetUnitName(t) or ""):lower()
-				if not tnm:find("watch_tower", 1, true) then
+				if not tnm:find("watch_tower", 1, true) and H.farm_lane_enabled(H.get_pos(t), my_team) then
 					local tx, ty = Entity.GetAbsOriginXYZ(t)
 					local td = H.dist2d_xy(cpos.x, cpos.y, tx, ty)
 					if td < open_bldg_d then
@@ -16952,8 +17614,21 @@ function H.tick_clone_farm(me, clone, now)
 		end
 	end
 	if state.farm.pair_plan and (pack ~= neut_creeps or #pack < 2) then
-		state.farm.pair_plan, state.farm.pair_done = nil, true
-		H.farm_pair_event(clone, now, "SKIP", "target_changed")
+		local fm_p = state.farm
+		if not fm_p.pair_miss_since then fm_p.pair_miss_since = now end
+		if (now - fm_p.pair_miss_since) >= 0.25 or (#pack > 0 and pack ~= neut_creeps) then
+			fm_p.pair_plan, fm_p.pair_miss_since = nil, nil
+			fm_p.pair_aborts = (fm_p.pair_aborts or 0) + 1
+			fm_p.pair_check_at = now + 0.35
+			if fm_p.pair_aborts >= 2 then fm_p.pair_done = true end
+			H.farm_pair_event(clone, now, "SKIP", "target_changed")
+		elseif fm_p.pair_plan.mid and not cl_invis and H.dist2d(cpos, fm_p.pair_plan.mid) > 120 then
+			state.clone_mode_str = "AUTO FARM"
+			H.move_unit(clone, fm_p.pair_plan.mid, now, false, 0.25)
+			return true
+		end
+	elseif state.farm.pair_miss_since then
+		state.farm.pair_miss_since = nil
 	end
 	if #pack > 0 then
 		state.clone_mode_str = pack == neut_creeps and "AUTO FARM" or "SPLIT"
@@ -17025,8 +17700,12 @@ function H.tick_clone_farm(me, clone, now)
 				H.farm_pair_event(clone, now, "SKIP", open_bldg_tp and "tower" or has_field_buff and "active_field" or "lane")
 			end
 		end
-		if state.farm.pair_plan then
-			state.farm.pair_done, state.farm.pair_plan = true, nil
+		if state.farm.pair_plan and not state.farm.pair_miss_since then
+			local fm_p = state.farm
+			fm_p.pair_plan = nil
+			fm_p.pair_aborts = (fm_p.pair_aborts or 0) + 1
+			fm_p.pair_check_at = now + 0.35
+			if fm_p.pair_aborts >= 2 then fm_p.pair_done = true end
 		end
 		if is_jungle_pack and (state.farm.pair_attack_until or 0) > now then
 			local opener = state.farm.locked_creep
@@ -17446,7 +18125,8 @@ function H.tick_clone_farm(me, clone, now)
 		local max_pull_step = near_tower and 0 or math.max(0, math.min(cr_w - 30, 300))
 		local best_pull_r, best_pull_pos = nil, nil
 		local recent_pull = (now - (state.farm.pulled_rune_at or -99)) < 2.4
-		local best_walk_r, best_walk_d = nil, recent_pull and 520 or 380
+		local local_walk_r = recent_pull and 520 or 380
+		local best_walk_r, best_walk_d, best_walk_local, best_walk_cost, best_walk_idx = nil, 1e9, false, 1e9, 1e9
 		local route, checked_route
 		local function on_route(rp, distance)
 			if distance > 1450 or distance / math.max(1, NPC.GetMoveSpeed(clone) or 0) + 0.6 >= rem then return false end
@@ -17456,15 +18136,16 @@ function H.tick_clone_farm(me, clone, now)
 			end
 			if not route then return false end
 			local full = H.dist2d(cpos, route)
-			if full < distance - 60 or distance + H.dist2d(rp, route) > full + 240 then return false end
+			local detour = distance + H.dist2d(rp, route) - full
+			if full < distance - 60 or detour > 240 then return false end
 			if H.farm_near_enemy_tower(rp.x, rp.y, 1000, my_team, now)
 				or H.farm_enemies_near_safe(rp.x, rp.y, 1200, now) > 0 then return false end
 			local hx, hy = (rp.x + cpos.x) / 2, (rp.y + cpos.y) / 2
 			if H.farm_near_enemy_tower(hx, hy, 960, my_team, now) or H.farm_enemies_near_safe(hx, hy, 1000, now) > 0 then return false end
 			if GridNav and type(GridNav.IsTraversableFromTo) == "function" then
-				return GridNav.IsTraversableFromTo(cpos, rp, false)
+				if not GridNav.IsTraversableFromTo(cpos, rp, false) then return false end
 			end
-			return true
+			return true, detour
 		end
 		for i = 1, #runes do
 			local rn = runes[i]
@@ -17472,10 +18153,27 @@ function H.tick_clone_farm(me, clone, now)
 				local rp = H.get_pos(rn)
 				if rp and H.count_enemies_near(rp.x, rp.y, 1000) == 0 then
 					local d = H.dist2d(cpos, rp)
-					if (d < best_walk_d or (not best_walk_r and on_route(rp, d))) and not H.farm_near_enemy_tower(rp.x, rp.y, 900, my_team, now) then
+					local is_local = d < local_walk_r
+					local route_ok, detour_cost = false, 0
+					if not is_local then
+						route_ok, detour_cost = on_route(rp, d)
+						detour_cost = detour_cost or 0
+					end
+					if (is_local or route_ok) and not H.farm_near_enemy_tower(rp.x, rp.y, 900, my_team, now) then
 						if recent_pull or not H.is_rune_being_pulled(rp, pull_r, now, true, me, clone) then
-							best_walk_d = d
-							best_walk_r = rn
+							local r_idx = (Entity.GetIndex and Entity.GetIndex(rn)) or 0
+							local better = (not best_walk_r)
+								or (is_local and not best_walk_local)
+								or (is_local == best_walk_local and detour_cost < best_walk_cost)
+								or (is_local == best_walk_local and detour_cost == best_walk_cost and d < best_walk_d)
+								or (is_local == best_walk_local and detour_cost == best_walk_cost and d == best_walk_d and r_idx < best_walk_idx)
+							if better then
+								best_walk_r = rn
+								best_walk_d = d
+								best_walk_local = is_local
+								best_walk_cost = detour_cost
+								best_walk_idx = r_idx
+							end
 						end
 					elseif can_pull and d <= max_pull_step + pull_r - 90 and not best_pull_r then
 						if not H.is_rune_being_pulled(rp, pull_r, now, false, me, clone) then
@@ -17758,30 +18456,35 @@ end
 
 function H.tick_save_me(me, clone, now)
 	if not me or not Entity.IsAlive(me) then return false end
+	local key_down = ui.save_me_key and ui.save_me_key:IsDown() and not state.capture_wait_up and not Input.IsInputCaptured()
+	local midx = Entity.GetIndex(me)
+	if clone and not key_down and now < (state.clone_manual_until or 0) then return false end
+	local hp, max_hp, hp_pct, thr
+	if not key_down then
+		if not (clone and ui.save_auto and ui.save_auto:Get()) then return false end
+		hp = Entity.GetHealth(me) or 0
+		max_hp = math.max(1, Entity.GetMaxHealth(me) or 1)
+		hp_pct = (hp / max_hp) * 100
+		thr = ui.save_hp_pct and ui.save_hp_pct:Get() or 38
+		if hp_pct > thr then return false end
+	end
+	if now < (state.combat.save_pending[midx] or 0) then return false end
 	local mpos = H.get_pos(me)
 	if not mpos then return false end
-	local midx = Entity.GetIndex(me)
-	local hp = Entity.GetHealth(me) or 0
-	local max_hp = math.max(1, Entity.GetMaxHealth(me) or 1)
-	local hp_pct = (hp / max_hp) * 100
 	local inc = H.get_incoming_dmg(me, 1.0, now)
 	local near = H.count_enemies_near(mpos.x, mpos.y, 900)
-	local key_down = ui.save_me_key and ui.save_me_key:IsDown() and not Input.IsInputCaptured()
-	if clone and not key_down and now < (state.clone_manual_until or 0) then return false end
-	local auto_need = false
-	if (not key_down) and ui.save_auto and ui.save_auto:Get() and clone then
-		local thr = ui.save_hp_pct and ui.save_hp_pct:Get() or 38
+	if not key_down then
 		local fpos = H.fountain_pos(me)
 		local in_fountain = NPC.HasModifier(me, "modifier_fountain_aura_buff")
 			and (fpos ~= nil and H.dist2d_xy(mpos.x, mpos.y, fpos.x, fpos.y) <= 1200)
-		if ((not in_fountain) or inc > 0 or near >= 1)
-			and hp_pct <= thr and (inc > 0 or near >= 1 or hp_pct <= thr * 0.65)
-		then
-			auto_need = true
+		if not (((not in_fountain) or inc > 0 or near >= 1) and (inc > 0 or near >= 1 or hp_pct <= thr * 0.65)) then
+			return false
 		end
+	else
+		hp = Entity.GetHealth(me) or 0
+		max_hp = math.max(1, Entity.GetMaxHealth(me) or 1)
+		hp_pct = (hp / max_hp) * 100
 	end
-	if not (key_down or auto_need) then return false end
-	if now < (state.combat.save_pending[midx] or 0) then return false end
 
 	if not clone then
 		if key_down and H.td_allowed("ult_save", now) then
@@ -18105,14 +18808,16 @@ function H.tick_utilities(me, clone, in_combo, now, tick)
 				and not e.debuff_immune and not e.magic_immune and not e.blade_mail
 			then
 				local m_mult = NPC.GetMagicalArmorDamageMultiplier(e.ent) or 0.75
+				local _, mag_b, all_b = H.get_barriers(e.ent)
+				local eff_hp = (e.hp or 9999) + (mag_b or 0) + (all_b or 0)
 				local d_ce = H.dist2d_xy(cpos.x, cpos.y, e.x, e.y)
 				local can_dagon = dag_ready and not e.linken and not e.lotus and not e.counterspell
 					and d_ce <= H.ability_range(clone, dagon, 700)
-					and (e.hp or 9999) <= dag_dmg * m_mult * 0.94
+					and eff_hp <= dag_dmg * m_mult * 0.94
 				local can_spark = sp_ready and d_ce <= H.ability_range(clone, spark, 2000)
-					and ((e.cc_rem or 0) > 0.6 or not e.running or e.attacking)
-					and (e.hp or 9999) <= H.spark_damage(clone, spark, e.ent) * 0.92
-				if (can_dagon or can_spark) and H.get_incoming_dmg(e.ent, 0.35, now, true) < (e.hp or 9999) * 1.08 then
+					and (math.max(e.cc_rem or 0, e.root_rem or 0) > 0.6 or not e.running or e.attacking)
+					and eff_hp <= H.spark_damage(clone, spark, e.ent) * 0.92
+				if (can_dagon or can_spark) and H.get_incoming_dmg(e.ent, 0.35, now, true) < eff_hp * 1.08 then
 					if can_dagon and H.cast_target(clone, dagon, e.ent, now, "ks_dag") then return true end
 					if can_spark then
 						local sp_pos = H.solve_spark_pos(clone, spark, e, now, true)
@@ -18317,7 +19022,29 @@ function H.tick_blocker(me, clone, now)
 	local ult = NPC.GetAbility(me, "arc_warden_tempest_double")
 	local can_ult = (not clone) and H.td_allowed("blk_ult", now) and H.is_ability_ready(me, ult, now)
 	local ult_r = ult and H.ability_range(me, ult, 700) or 700
-	local can_cl = clone ~= nil and now >= (state.clone_manual_until or 0) and Entity.IsAlive(clone) and not NPC.IsStunned(clone)
+	local ms_b = Enum and Enum.ModifierState
+	local cl_immob = clone and ms_b and NPC.HasState and (
+		(ms_b.MODIFIER_STATE_ROOTED and NPC.HasState(clone, ms_b.MODIFIER_STATE_ROOTED))
+		or (ms_b.MODIFIER_STATE_TETHERED and NPC.HasState(clone, ms_b.MODIFIER_STATE_TETHERED))
+		or (ms_b.MODIFIER_STATE_HEXED and NPC.HasState(clone, ms_b.MODIFIER_STATE_HEXED))
+		or (ms_b.MODIFIER_STATE_FEARED and NPC.HasState(clone, ms_b.MODIFIER_STATE_FEARED))
+		or (ms_b.MODIFIER_STATE_TAUNTED and NPC.HasState(clone, ms_b.MODIFIER_STATE_TAUNTED))
+		or (ms_b.MODIFIER_STATE_NIGHTMARED and NPC.HasState(clone, ms_b.MODIFIER_STATE_NIGHTMARED))
+		or (ms_b.MODIFIER_STATE_FROZEN and NPC.HasState(clone, ms_b.MODIFIER_STATE_FROZEN))
+		or (ms_b.MODIFIER_STATE_COMMAND_RESTRICTED and NPC.HasState(clone, ms_b.MODIFIER_STATE_COMMAND_RESTRICTED))
+	)
+	local can_cl = clone ~= nil and now >= (state.clone_manual_until or 0) and Entity.IsAlive(clone) and not NPC.IsStunned(clone) and not cl_immob
+	local tick_now = (GlobalVars and GlobalVars.GetServerTick) and GlobalVars.GetServerTick() or -1
+	if blk.lock_unit and blk.lock_unit == clone and can_cl and now < (blk.lock_until or 0)
+		and blk.lock_key and (blk.shots[blk.lock_key] or blk.rolls[blk.lock_key])
+	then
+		if tick_now >= 0 then state.clone_handled_tick = tick_now end
+		state.clone_mode_str = "BLOCK"
+	else
+		blk.lock_until = 0
+		blk.lock_key = nil
+		blk.lock_unit = nil
+	end
 	local diagnose = (ui.trace and ui.trace:Get()) or (ui.debug and ui.debug:Get())
 	H.observe_hooks(blk, now)
 	if not (can_cl or can_ult) then
@@ -18352,9 +19079,11 @@ function H.tick_blocker(me, clone, now)
 								local done = H.dist2d_xy(p.start_position.x, p.start_position.y, p.position.x, p.position.y)
 								rem_max = math.max(0, limit - done)
 							end
-							local cast = blk.shots["ph_" .. tostring(sidx)]
-							blk.shots["ph_" .. tostring(sidx)] = nil
+							local ph_key = "ph_" .. tostring(sidx)
+							local cast = blk.shots[ph_key]
+							blk.shots[ph_key] = nil
 							local key = "lp_" .. tostring(p.handle or i)
+							if blk.lock_key == ph_key then blk.lock_key = key end
 							local prev = p.handle and blk.shots[key]
 							blk.shots[key] = {
 								kind = kind,
@@ -18413,7 +19142,7 @@ function H.tick_blocker(me, clone, now)
 								H.blocker_trace(sk, sh, now, "unrecognized", lat)
 							elseif can_cl and not can_ult then
 								local cpos_t = H.get_pos(clone)
-								local cms_t = math.max(250, NPC.GetMoveSpeed(clone) or 310)
+								local cms_t = math.max(1, NPC.GetMoveSpeed(clone) or 310)
 								local hi_t = math.min(210, tc - 25)
 								local lead_t = H.clamp(tc * 0.42, math.min(40, hi_t), hi_t)
 								local ix_t, iy_t = cx - sh.dx * lead_t, cy - sh.dy * lead_t
@@ -18431,21 +19160,26 @@ function H.tick_blocker(me, clone, now)
 							if (now - (blk.last_order_at or 0)) >= 0.09 then
 								if can_cl then
 									local cpos = H.get_pos(clone)
-									local cms = math.max(250, NPC.GetMoveSpeed(clone) or 310)
+									local cms = math.max(1, NPC.GetMoveSpeed(clone) or 310)
 									local gap = cpos and H.dist2d_xy(cpos.x, cpos.y, ix, iy)
 									local eta = gap and (gap / cms + H.ping_out())
-									if gap and eta <= H.blocker_time(cur_x, cur_y, ix, iy, sh) + (launched and 0 or 0.16) then
+									local flight = H.blocker_time(cur_x, cur_y, ix, iy, sh)
+									if gap and eta <= flight + (launched and 0 or 0.16) then
 										local prev_bg = state.bg_mode
 										state.bg_mode = false
 										if H.move_unit(clone, H.ground_pos(ix, iy), now, true, 0.08) then
 											state.clone_mode_str = "BLOCK"
+											if tick_now >= 0 then state.clone_handled_tick = tick_now end
 											blk.last_order_at = now
+											blk.lock_unit = clone
+											blk.lock_key = sk
+											blk.lock_until = now + math.min(math.max(0.12, flight), 0.35)
 											H.log_dbg("Blocker Clone intercept: " .. sh.kind)
 											return true
 										end
 										state.bg_mode = prev_bg
 										local skip_why = (state.slash_lock and state.slash_lock[clone]) and "slash_lock" or "clone_move_blocked"
-										if diagnose then H.blocker_trace(sk, sh, now, skip_why, lat, eta, H.blocker_time(cur_x, cur_y, ix, iy, sh)) end
+										if diagnose then H.blocker_trace(sk, sh, now, skip_why, lat, eta, flight) end
 										if ui.trace and ui.trace:Get() then H.trace_decision(clone, "blocker_skip", v.ent, "SKIP", skip_why, now) end
 									end
 								end
@@ -18524,7 +19258,7 @@ function H.tick_blocker(me, clone, now)
 						if (now - (blk.last_order_at or 0)) >= 0.10 then
 							if can_cl then
 								local cpos = H.get_pos(clone)
-								local cms = math.max(250, NPC.GetMoveSpeed(clone) or 310)
+								local cms = math.max(1, NPC.GetMoveSpeed(clone) or 310)
 								local gap = cpos and H.dist2d_xy(cpos.x, cpos.y, bx, by)
 								local walk = gap and math.max(0, gap - radius * 0.75) / cms
 								if walk and walk + H.ping_out() <= arrival and H.is_walkable(bx, by) then
@@ -18532,7 +19266,11 @@ function H.tick_blocker(me, clone, now)
 									state.bg_mode = false
 									if H.move_unit(clone, H.ground_pos(bx, by), now, true, 0.08) then
 										state.clone_mode_str = "BLOCK"
+										if tick_now >= 0 then state.clone_handled_tick = tick_now end
 										blk.last_order_at = now
+										blk.lock_unit = clone
+										blk.lock_key = e.idx
+										blk.lock_until = now + math.min(math.max(0.12, arrival), 0.35)
 										return true
 									end
 									state.bg_mode = prev_bg
@@ -18588,10 +19326,12 @@ function H.tick_background(me, clone, in_combo, now)
 	local tick = (GlobalVars and GlobalVars.GetServerTick) and GlobalVars.GetServerTick() or -1
 	if H.tick_blocker(me, clone, now) then return end
 	if H.tick_save_me(me, clone, now) then return end
+	local clone_done = (tick >= 0 and state.clone_handled_tick == tick)
+		or (clone ~= nil and state.blocker and state.blocker.lock_unit == clone and now < (state.blocker.lock_until or 0))
 	if in_combo then
 		if H.tick_utilities(me, clone, true, now, tick) then return end
 		local guard_cl = false
-		if clone and (not state.clone_in_main_combo) and state.clone_handled_tick ~= tick and now >= (state.clone_manual_until or 0) then
+		if clone and (not state.clone_in_main_combo) and not clone_done and now >= (state.clone_manual_until or 0) then
 			local farm_toggled = ui.farm_key and ui.farm_key:IsToggled()
 			local idle_m = ui.idle_mode and ui.idle_mode:Get() or 1
 			local idle_d = ui.idle_delay and ui.idle_delay:Get() or 3
@@ -18634,7 +19374,7 @@ function H.tick_background(me, clone, in_combo, now)
 				H.try_single_field(me, clone, nil, now)
 			end
 		end
-		local clone_threat = clone and now >= (state.clone_manual_until or 0) and state.clone_handled_tick ~= tick and H.has_omnislash_or_duel(clone)
+		local clone_threat = clone and now >= (state.clone_manual_until or 0) and not clone_done and H.has_omnislash_or_duel(clone)
 		if clone_threat and not clone_threat.is_omnislash then
 			H.try_single_field(clone, me, nil, now)
 		end
@@ -18648,7 +19388,7 @@ function H.tick_background(me, clone, in_combo, now)
 
 	local clone_busy = false
 	if clone then
-		if state.clone_handled_tick == tick then
+		if clone_done then
 			clone_busy = true
 		elseif now < (state.clone_manual_until or 0) then
 			state.clone_mode_str = "MANUAL"
@@ -18740,7 +19480,7 @@ function H.tick_background(me, clone, in_combo, now)
 			end
 			state.bg_mode = false
 		end
-	else
+	elseif not state.clone_missing_at then
 		state.clone_mode_str = "DEAD"
 		H.farm_reset_ephemeral(true)
 	end
@@ -19140,7 +19880,7 @@ function H.refresh_rune_spawners(now)
 			end
 		end
 	end
-	if found > 0 then
+	if #ut.bounty_spawners >= 2 then
 		ut.spawners_scanned_ok = true
 	end
 end
@@ -19221,6 +19961,8 @@ function H.update_rune_memory(me, now)
 				expired = dt >= 360 or rec.cycle ~= math.floor(dt / 120)
 			elseif rec.rtype == rt_bounty then
 				expired = (cur_b_cyc == nil) or (rec.cycle ~= cur_b_cyc)
+			elseif rec.rtype == nil or rec.rtype < 0 then
+				expired = (now - (rec.seen_at or 0)) > 120 or (dt >= 360 and rec.cycle == nil)
 			else
 				expired = (cur_p_cyc ~= nil and rec.cycle ~= nil and rec.cycle ~= cur_p_cyc)
 			end
@@ -20591,7 +21333,7 @@ function H.draw_inventory_badges(me, clone, scr, now, passive)
 			Render.Rect(Vec2(bx, by), Vec2(bx + bw, by + bh), hov and accent or (cl_only and H.panel_alpha(accent, 0.36) or (is_on and H.panel_alpha(accent, 0.58) or th.outline)), 3, Enum.DrawFlags.RoundCornersAll, 1.0)
 			local txt_col = cl_only and H.panel_lerp_col(accent, th.primary_widgets_text, 0.45) or (is_on and accent or th.primary_widgets_text)
 			Render.Text(R.font_b, fsz, draw_lbl, Vec2(bx + math.floor((bw - draw_tsz.x) * 0.5), by + math.floor((bh - draw_tsz.y) * 0.5)), txt_col)
-			if not passive and (not ctrl_req or ctrl_down) then
+			if not passive then
 				hits[#hits + 1] = { x = hx, y = hy, w = hw, h = hh, slot = slot, info = info, unit = hud_u, rules = rules, item_nm = entry.item_nm, clone_only = cl_only }
 			end
 		end
@@ -22502,9 +23244,11 @@ function script.OnLinearProjectileCreate(data)
 	local max_d = data.distance and data.distance > 0 and data.distance or 1600
 	local spd = math.max(600, vlen, data.maxSpeed or 0)
 	local sidx = Entity.GetIndex(src)
-	local cast = state.blocker.shots["ph_" .. tostring(sidx)]
-	state.blocker.shots["ph_" .. tostring(sidx)] = nil
+	local ph_key = "ph_" .. tostring(sidx)
+	local cast = state.blocker.shots[ph_key]
+	state.blocker.shots[ph_key] = nil
 	local key = "lp_" .. tostring(data.handle or 0)
+	if state.blocker.lock_key == ph_key then state.blocker.lock_key = key end
 	state.blocker.shots[key] = {
 		kind = kind,
 		src_idx = sidx,
@@ -22518,7 +23262,13 @@ end
 
 function script.OnLinearProjectileDestroy(data)
 	if not state.is_hero_active or not data or not data.handle then return end
-	state.blocker.shots["lp_" .. tostring(data.handle)] = nil
+	local key = "lp_" .. tostring(data.handle)
+	state.blocker.shots[key] = nil
+	if state.blocker.lock_key == key then
+		state.blocker.lock_until = 0
+		state.blocker.lock_key = nil
+		state.blocker.lock_unit = nil
+	end
 end
 
 function script.OnParticleCreate(data)
@@ -22574,6 +23324,8 @@ function script.OnPrepareUnitOrders(data)
 		or (o == Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_TARGET_TREE)
 		or (o == Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_POSITION)
 		or (o == Enum.UnitOrder.DOTA_UNIT_ORDER_DROP_ITEM)
+		or (o == Enum.UnitOrder.DOTA_UNIT_ORDER_PICKUP_RUNE)
+		or (o == Enum.UnitOrder.DOTA_UNIT_ORDER_PICKUP_ITEM)
 	if not valid_ord then return true end
 	local hit_me = (me ~= nil and data.npc == me)
 	local hit_clone = (cl ~= nil and Entity.IsNPC(cl) and Entity.IsAlive(cl) and data.npc == cl)

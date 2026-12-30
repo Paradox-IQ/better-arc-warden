@@ -4,7 +4,7 @@ Better Arc Warden (Patch 7.42) for Umbrella Dota 2: 4-tab menu with fully indepe
 
 Better Arc Warden (Патч 7.42) для Umbrella (Dota 2): меню на 4 вкладки с полностью раздельными настройками Героя и Клона, гибридный Автофарм и Сплитпуш по TTL, Телохранитель, Авто-притяжка рун, анимированная панель клона с темой Umbrella и встроенное автообновление.
 
-Latest Version: **v1.3.3** (`1015104` bytes, SHA-256 `686DFC5909AD59FE6CD28405DC23A58C3332114646B3E53FA819C5A0A63E6134`)
+Latest Version: **v1.4.0** (`1060771` bytes, SHA-256 `2A18CA93E903EBF7CD17BB15A50E5B3AFC6B5DE7B004785FFB27CA52043BDB59`)
 
 ---
 
@@ -12,7 +12,7 @@ Latest Version: **v1.3.3** (`1015104` bytes, SHA-256 `686DFC5909AD59FE6CD28405DC
 
 | Resource | Link |
 | --- | --- |
-| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.3.3](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
+| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.4.0](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
 | **Raw Mirror / Зеркало (Raw)** | [GitHub Raw](https://raw.githubusercontent.com/Paradox-IQ/better-arc-warden/main/arc_pro.lua) |
 | **Feature Guide / Описание функций** | [Русский](FEATURES.md) \| [English](FEATURES_EN.md) |
 | **Changelog / История обновлений** | [CHANGELOG.md](CHANGELOG.md) |
@@ -31,7 +31,7 @@ Latest Version: **v1.3.3** (`1015104` bytes, SHA-256 `686DFC5909AD59FE6CD28405DC
 > - **RU:** Новые коды `AWP2` в `v1.2.0` включают все 8 списков (в том числе 3 отдельных списка клона). Релиз `v1.1.1` их не прочитает - **сохраните старые коды профилей на случай отката**.
 > - **EN:** New `AWP2` codes in `v1.2.0` include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - **save your old profile codes before upgrading if you may need to roll back**.
 
-> **Beta / Публичный тест (v1.3.3):**
+> **Beta / Публичный тест (v1.4.0):**
 > - **RU:** Скрипт всё ещё активно развивается - баги и странное поведение могут встречаться. Пожалуйста, сообщайте о любых проблемах в тему с клипом и логом (`debug.log` после выхода из Dota 2 или лог подробного режима из меню).
 > - **EN:** The script is still in active development - bugs and quirks may appear. Please report any issues with a clip and your `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 
@@ -48,7 +48,21 @@ Latest Version: **v1.3.3** (`1015104` bytes, SHA-256 `686DFC5909AD59FE6CD28405DC
 
 ---
 
-## What's New in v1.3.3 / Что нового в v1.3.3
+## What's New in v1.4.0 / Что нового в v1.4.0
+
+### Русский
+- **Heaven's Halberd и Skypiercer (Патч 7.42):** один общий пункт в списках героя и клона (автоопределение улучшения), метки на обоих слотах инвентаря, защита от Lotus (вкл. по умолчанию с сохранением совместимости старых `AWP2` кодов и 14-битных масок `v1.3.3`), сбитие Linken (выкл. по умолчанию), отзыв с фарм-ТП и последовательный Disarm (клон открывает первым).
+- **Silver Edge (`Продлевать истощение`) и Nullifier:** новая опция отдельно для героя и клона - бьют по очереди с учётом fade time, разворота, анимации и полёта снаряда (не тратится второй Silver Edge поверх активного инвиза или летящей тычки партнёра), плюс упреждение полёта для второго Nullifier.
+- **Согласованные цепочки контроля и исправления:** ожидание взрыва Bloodthorn/Orchid не рвётся спарком (под Hex, станом и чистым салом), авто-двойной купол уступает 0-cp контролю и сбитию канала, корни Atos/Gleipnir отделены от жёсткого контроля, Abyssal/Nullifier не пропускаются в `hold_first` под BKB; исправлен ряд багов боя, фарма, перехвата Hook в Рейдже, Dagon в луже Viper, подбора рун и UI (`5371` проверок, `0` предупреждений, аудит `PASS`; живая проверка в онлайн-матчах ещё требуется).
+
+### English
+- **Heaven's Halberd & Skypiercer (Patch 7.42):** one shared entry in Hero and Clone lists (auto-detecting the upgrade), badges on both inventory slots, Lotus protection (on by default while preserving legacy `AWP2` codes and 14-bit `v1.3.3` masks), Linken breaking (off by default), farm-TP recall, and chained Disarm (clone opens first).
+- **Silver Edge (`Chain Break`) & Nullifier:** new toggle separate for Hero and Clone - alternate strikes using fade time, turn, windup, and projectile flight (never wastes a second Silver Edge while the partner is already invisible or has a shot in flight), plus projectile-lead chaining for Nullifier.
+- **Control-Chain Sync & Fixes:** Bloodthorn/Orchid burn-pop waiting no longer breaks on Spark cast points (Hex, Stun, and pure silence), auto double Magnetic Field yields to instant CC and channel interrupts, Atos/Gleipnir roots are separated from hard disables, and Abyssal/Nullifier stay active in `hold_first` against BKB; fixed multiple combat, farm, Rage Hook-blocker, Viper pool Dagon, rune, and UI issues (`5371` checks, `0` warnings, audit `PASS`; live online-match verification is still pending).
+
+---
+
+## Previous: v1.3.3
 
 ### Русский
 - **Bloodthorn и Orchid взрываются в контроле:** в шестерёнку настроек Bloodthorn (отдельно для героя и клона) добавлена опция **Давать взорваться в контроле** (включена по умолчанию). Пока враг в Hex или стане (без корней и Nightmare), скрипт не обновляет активный Bloodthorn/Orchid заранее, давая первому взорваться, а повторный каст выпускает с учётом `impact_time` и входящего пинга, чтобы накрыть цель до конца контроля без окна под BKB и диспел (`5319` проверок, `0` предупреждений, аудит `PASS`; живая проверка в онлайн-матчах ещё требуется).
