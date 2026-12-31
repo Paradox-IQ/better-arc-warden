@@ -1,3 +1,14 @@
+[v1.4.1]
+ru:
+- Устранено ложное переключение клона в статус РУЧНОЙ при удержании комбо: при зажатом основном комбо общий приказ мейну и клону (например при автовыборе призванных или ПКМ по обоим) и атака текущей цели комбо больше не ставят ручную паузу; при зажатом комбо клона в режиме Удержание случайный ПКМ также не сбивает комбо. Ручной отвод только клона, сплит-фокус на другого героя или иллюзию и режимы Вкл/выкл и Смена цели сохранены.
+- Исправлено залипание надписи РУЧНОЙ после сброса или истечения паузы (при старте комбо, включении фарма, захвате, смене цели, исчезновении и появлении нового клона).
+- Убрано ложное срабатывание ручной паузы от нажатия самих биндов скрипта (при сохранении стандартных клавиш приказов A, S, H, M и кнопок мыши) и устранена блокировка комбо на выходе из чата или поиска лавки через проверку физического удержания клавиш.
+- Добавлена диагностическая трасса manual_pause под флагом подробного лога и защита трассировки от не-юнитных целей (например деревьев).
+en:
+- Prevented false clone MANUAL pauses while holding combo: during held main combo, shared hero+clone orders (e.g. Auto Select Summoned Units or right-clicking with both selected) and right-clicking the current combo target no longer pause the clone; during held clone combo (Hold mode), stray clicks no longer interrupt it. Single-clone manual micro, split-focus onto another hero or illusion, and Toggle/Switch modes remain preserved.
+- Fixed the stale MANUAL HUD label staying stuck after pause reset or expiry (on combo start, farm toggle, capture, target switch, clone death, and fresh clone spawn).
+- Stopped script bind presses from stamping manual input timestamps (while preserving standard Dota order keys A, S, H, M and mouse buttons), and fixed post-chat/shop combo lockouts by checking physical key state via Buttons() and Input.IsKeyDown.
+- Added a manual_pause debug trace entry under detailed tracing and guarded trace target inspection against non-entity targets (such as trees).
 [v1.4.0]
 ru:
 - Добавлены Heaven's Halberd и Skypiercer (патч 7.42): один общий пункт в списках героя и клона (с автоопределением улучшения), метки на обоих слотах инвентаря, защита от Lotus (вкл. по умолчанию), сбитие Linken (выкл. по умолчанию), отзыв с фарм-ТП и последовательное продление Disarm без наложения (клон жмет первым, старые коды AWP2 сохраняются).

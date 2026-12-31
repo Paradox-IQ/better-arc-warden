@@ -4,7 +4,7 @@ Better Arc Warden (Patch 7.42) for Umbrella Dota 2: 4-tab menu with fully indepe
 
 Better Arc Warden (Патч 7.42) для Umbrella (Dota 2): меню на 4 вкладки с полностью раздельными настройками Героя и Клона, гибридный Автофарм и Сплитпуш по TTL, Телохранитель, Авто-притяжка рун, анимированная панель клона с темой Umbrella и встроенное автообновление.
 
-Latest Version: **v1.4.0** (`1060771` bytes, SHA-256 `2A18CA93E903EBF7CD17BB15A50E5B3AFC6B5DE7B004785FFB27CA52043BDB59`)
+Latest Version: **v1.4.1** (`1066736` bytes, SHA-256 `68C3828A9CD37F466A29C5CA1824603ECCBE9A59DD2F339E8AF9332DE6F84372`)
 
 ---
 
@@ -12,7 +12,7 @@ Latest Version: **v1.4.0** (`1060771` bytes, SHA-256 `2A18CA93E903EBF7CD17BB15A5
 
 | Resource | Link |
 | --- | --- |
-| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.4.0](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
+| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.4.1](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
 | **Raw Mirror / Зеркало (Raw)** | [GitHub Raw](https://raw.githubusercontent.com/Paradox-IQ/better-arc-warden/main/arc_pro.lua) |
 | **Feature Guide / Описание функций** | [Русский](FEATURES.md) \| [English](FEATURES_EN.md) |
 | **Changelog / История обновлений** | [CHANGELOG.md](CHANGELOG.md) |
@@ -31,7 +31,7 @@ Latest Version: **v1.4.0** (`1060771` bytes, SHA-256 `2A18CA93E903EBF7CD17BB15A5
 > - **RU:** Новые коды `AWP2` в `v1.2.0` включают все 8 списков (в том числе 3 отдельных списка клона). Релиз `v1.1.1` их не прочитает - **сохраните старые коды профилей на случай отката**.
 > - **EN:** New `AWP2` codes in `v1.2.0` include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - **save your old profile codes before upgrading if you may need to roll back**.
 
-> **Beta / Публичный тест (v1.4.0):**
+> **Beta / Публичный тест (v1.4.1):**
 > - **RU:** Скрипт всё ещё активно развивается - баги и странное поведение могут встречаться. Пожалуйста, сообщайте о любых проблемах в тему с клипом и логом (`debug.log` после выхода из Dota 2 или лог подробного режима из меню).
 > - **EN:** The script is still in active development - bugs and quirks may appear. Please report any issues with a clip and your `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 
@@ -48,7 +48,19 @@ Latest Version: **v1.4.0** (`1060771` bytes, SHA-256 `2A18CA93E903EBF7CD17BB15A5
 
 ---
 
-## What's New in v1.4.0 / Что нового в v1.4.0
+## What's New in v1.4.1 / Что нового в v1.4.1
+
+### Русский
+- **Убран ложный `РУЧНОЙ` при удержании комбо:** общий приказ мейну и клону (автовыбор призванных / оба выделены) и атака текущей цели комбо больше не ставят ручную паузу на клона при зажатом основном комбо; зажатое комбо клона в режиме **Удержание** тоже не сбивается случайным ПКМ. Ручной отвод только клона, сплит-фокус на другого героя или иллюзию и режимы **Вкл/выкл** и **Смена цели** сохранены.
+- **Сброс залипаний и выход из чата/лавки:** статус `РУЧНОЙ` сбрасывается вместе с таймером паузы (старт комбо, фарм, захват, смена цели, смерть/появление клона); бинды скрипта не ставят ложный ручной ввод (кроме стандартных клавиш приказов `A`, `S`, `H`, `M` и кнопок мыши); `capture_wait_up` проверяет физическое удержание клавиш (`Buttons()` + `Input.IsKeyDown`). Добавлена трасса `manual_pause` и защита от не-entity целей (`5402` проверок, `0` предупреждений, аудит `PASS`; живая проверка в Dota 2 ещё требуется).
+
+### English
+- **No More False `MANUAL` Pauses During Held Combo:** shared hero+clone orders (Auto Select Summoned Units / both selected) and right-clicking the current combo target no longer pause the clone during held main combo, and stray clicks no longer interrupt held clone combo (Hold mode). Single-clone manual micro, split-focus onto another hero or illusion, and Toggle/Switch modes stay preserved.
+- **Stale Status Reset & Post-Chat Fix:** `MANUAL` resets cleanly wherever pause clears or expires (combo start, farm toggle, capture, target switch, clone disappearance/spawn); script binds no longer stamp manual input timestamps (standard `A`, `S`, `H`, `M` and mouse buttons stay preserved); `capture_wait_up` checks physical key state (`Buttons()` + `Input.IsKeyDown`). Added `manual_pause` tracing and non-entity target safety (`5402` checks, `0` warnings, audit `PASS`; live Dota 2 verification is still pending).
+
+---
+
+## Previous: v1.4.0
 
 ### Русский
 - **Heaven's Halberd и Skypiercer (Патч 7.42):** один общий пункт в списках героя и клона (автоопределение улучшения), метки на обоих слотах инвентаря, защита от Lotus (вкл. по умолчанию с сохранением совместимости старых `AWP2` кодов и 14-битных масок `v1.3.3`), сбитие Linken (выкл. по умолчанию), отзыв с фарм-ТП и последовательный Disarm (клон открывает первым).

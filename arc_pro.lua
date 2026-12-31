@@ -1851,23 +1851,38 @@ local K = {
 	SCRIPT_TITLE = "Better Arc Warden",
 	DB_KEY = "arc_pro",
 	FINGERPRINT_KEY = "arc_group_main",
-	VERSION = "v1.4.0",
+	VERSION = "v1.4.1",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Добавлены Heaven's Halberd и Skypiercer (патч 7.42): один общий пункт в списках героя и клона (с автоопределением улучшения), метки на обоих слотах инвентаря, защита от Lotus (вкл. по умолчанию), сбитие Linken (выкл. по умолчанию), отзыв с фарм-ТП и последовательное продление Disarm без наложения (клон жмет первым, старые коды AWP2 сохраняются).",
-			"Добавлена опция Продлевать истощение для Silver Edge (герой и клон бьют по очереди, клон открывает первым, второй подгадывает удар с учетом fade time, разворота, анимации и полета) и упреждение полета для второго Nullifier.",
-			"Согласованы цепочки контроля: ожидание взрыва Bloodthorn и Orchid больше не разрывается долгим кастом Spark (в том числе под станом и чистым салом), авто-двойной купол уступает 0-cp контролю и сбитию канала, корни Atos и Gleipnir отделены от жесткого контроля, а Abyssal и Nullifier не пропускаются в hold_first под BKB.",
-			"Исправлен целый ряд ошибок боя, фарма, перехвата и UI: память цели в тумане и отмена режима переключения цели, клавиша спасения после чата, достройка второго купола в руте, пропуск ссылки клона при ТП, фильтр фарма башен по линиям, порядок подбора рун, двойной лагерь при потере обзора, ручной подбор рун и предметов, защита ручного ТП при выключении фарма, перенос режима Blink при копировании, мгновенный Ctrl+ЛКМ по метке, точки баунти и неизвестные руны, удержание перехвата Hook в Рейдже, добивание Dagon в луже Viper, сброс таймаута Spark, согласование Blink с Hit & Run, барьеры KS, ротация вектора в тумане и расширенные трассы CAST/TIMEOUT.",
+			"Устранено ложное переключение клона в статус РУЧНОЙ при удержании комбо: при зажатом основном комбо общий приказ мейну и клону (например при автовыборе призванных или ПКМ по обоим) и атака текущей цели комбо больше не ставят ручную паузу; при зажатом комбо клона в режиме Удержание случайный ПКМ также не сбивает комбо. Ручной отвод только клона, сплит-фокус на другого героя или иллюзию и режимы Вкл/выкл и Смена цели сохранены.",
+			"Исправлено залипание надписи РУЧНОЙ после сброса или истечения паузы (при старте комбо, включении фарма, захвате, смене цели, исчезновении и появлении нового клона).",
+			"Убрано ложное срабатывание ручной паузы от нажатия самих биндов скрипта (при сохранении стандартных клавиш приказов A, S, H, M и кнопок мыши) и устранена блокировка комбо на выходе из чата или поиска лавки через проверку физического удержания клавиш.",
+			"Добавлена диагностическая трасса manual_pause под флагом подробного лога и защита трассировки от не-юнитных целей (например деревьев).",
 		},
 		en = {
-			"Added Heaven's Halberd and Skypiercer (Patch 7.42): one shared entry in hero and clone lists (auto-detecting the upgrade), inventory badges for both items, Lotus protection (on by default), Linken breaking (off by default), farm-TP recall, and chained Disarm without overlap (clone opens first, legacy AWP2 codes stay valid).",
-			"Added a Chain Break toggle for Silver Edge (hero and clone alternate strikes, clone opens first, second times fade time, turn, windup, and projectile flight) and projectile-lead chaining for Nullifier.",
-			"Synchronized control chains: Bloodthorn and Orchid burn-pop waiting no longer breaks on Spark cast points (including under Stun and pure silence), auto double Magnetic Field yields to instant control and channel interrupts, Atos/Gleipnir roots are separated from hard disables, and Abyssal/Nullifier stay active in hold_first against BKB.",
-			"Fixed multiple combat, farm, blocker, and UI issues: fog target reacquire, Switch Target cancel during combo, save key after chat, rooted second-field completion, clone-gap TP loss, farm TP recall accuracy, lane-filtered tower push, rune pickup ordering, dual-camp blip handling, manual pickup pause, manual TP preservation when toggling farm off, Blink copy mapping, instant Ctrl+LMB badge clicks, bounty spawner and unknown rune TTL, Rage Hook-blocker hold, Viper pool Dagon/attack wait/per-target lock, Spark timeout release, Blink vs Hit & Run distance sync, KS barriers, fog Spark velocity refresh, and CAST/TIMEOUT traces.",
+			"Prevented false clone MANUAL pauses while holding combo: during held main combo, shared hero+clone orders (e.g. Auto Select Summoned Units or right-clicking with both selected) and right-clicking the current combo target no longer pause the clone; during held clone combo (Hold mode), stray clicks no longer interrupt it. Single-clone manual micro, split-focus onto another hero or illusion, and Toggle/Switch modes remain preserved.",
+			"Fixed the stale MANUAL HUD label staying stuck after pause reset or expiry (on combo start, farm toggle, capture, target switch, clone death, and fresh clone spawn).",
+			"Stopped script bind presses from stamping manual input timestamps (while preserving standard Dota order keys A, S, H, M and mouse buttons), and fixed post-chat/shop combo lockouts by checking physical key state via Buttons() and Input.IsKeyDown.",
+			"Added a manual_pause debug trace entry under detailed tracing and guarded trace target inspection against non-entity targets (such as trees).",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.4.1",
+			ru = {
+				"Устранено ложное переключение клона в статус РУЧНОЙ при удержании комбо: при зажатом основном комбо общий приказ мейну и клону (например при автовыборе призванных или ПКМ по обоим) и атака текущей цели комбо больше не ставят ручную паузу; при зажатом комбо клона в режиме Удержание случайный ПКМ также не сбивает комбо. Ручной отвод только клона, сплит-фокус на другого героя или иллюзию и режимы Вкл/выкл и Смена цели сохранены.",
+				"Исправлено залипание надписи РУЧНОЙ после сброса или истечения паузы (при старте комбо, включении фарма, захвате, смене цели, исчезновении и появлении нового клона).",
+				"Убрано ложное срабатывание ручной паузы от нажатия самих биндов скрипта (при сохранении стандартных клавиш приказов A, S, H, M и кнопок мыши) и устранена блокировка комбо на выходе из чата или поиска лавки через проверку физического удержания клавиш.",
+				"Добавлена диагностическая трасса manual_pause под флагом подробного лога и защита трассировки от не-юнитных целей (например деревьев).",
+			},
+			en = {
+				"Prevented false clone MANUAL pauses while holding combo: during held main combo, shared hero+clone orders (e.g. Auto Select Summoned Units or right-clicking with both selected) and right-clicking the current combo target no longer pause the clone; during held clone combo (Hold mode), stray clicks no longer interrupt it. Single-clone manual micro, split-focus onto another hero or illusion, and Toggle/Switch modes remain preserved.",
+				"Fixed the stale MANUAL HUD label staying stuck after pause reset or expiry (on combo start, farm toggle, capture, target switch, clone death, and fresh clone spawn).",
+				"Stopped script bind presses from stamping manual input timestamps (while preserving standard Dota order keys A, S, H, M and mouse buttons), and fixed post-chat/shop combo lockouts by checking physical key state via Buttons() and Input.IsKeyDown.",
+				"Added a manual_pause debug trace entry under detailed tracing and guarded trace target inspection against non-entity targets (such as trees).",
+			},
+		},
 		{
 			ver = "v1.4.0",
 			ru = {
@@ -5052,6 +5067,7 @@ function H.apply_farm_toggle_state(me, now, want_on)
 	local fm = state.farm
 	if want_on then
 		state.clone_manual_until = 0
+		if state.clone_mode_str == "MANUAL" then state.clone_mode_str = "IDLE" end
 		if fm then
 			fm.idle_since = tnow - 99
 			fm.fight_until = 0
@@ -5314,7 +5330,7 @@ function H.trace_decision(u, act, tgt, res, why, now, role_ov)
 	end
 	state.trace.last[key] = { sig = sig, at = t_now }
 	local u_lbl = role_ov or ((u == state.clone_ref or (u ~= nil and u == state.last_double_ref and u ~= state.local_hero_ref)) and "CLONE" or "MAIN")
-	local t_lbl = (tgt and Entity.IsNPC(tgt)) and (NPC.GetUnitName(tgt) or tostring(tidx)) or tostring(tidx)
+	local t_lbl = (tgt and Entity.IsEntity(tgt) and Entity.IsNPC(tgt)) and (NPC.GetUnitName(tgt) or tostring(tidx)) or tostring(tidx)
 	local msg = string.format("[Arc Pro][TRACE] t=%.2f u=%s act=%s tgt=%s res=%s why=%s", t_now, u_lbl, tostring(act), t_lbl, tostring(res), tostring(why or ""))
 	H.dbg_push(msg)
 	if Log and type(Log.Write) == "function" then
@@ -14509,6 +14525,7 @@ function H.eval_capture_state(me, clone, now, cap_edge, ref_pos, main_alive)
 				state.combat.invis_hold_until[Entity.GetIndex(me)] = 0
 			end
 			state.clone_manual_until = 0
+			if state.clone_mode_str == "MANUAL" then state.clone_mode_str = "IDLE" end
 			return e, true
 		end
 		return nil, false
@@ -14693,6 +14710,7 @@ function H.switch_clone_target(me, clone, pos, now, pressed)
 	end
 	if pressed then
 		state.clone_manual_until = 0
+		if state.clone_mode_str == "MANUAL" then state.clone_mode_str = "IDLE" end
 		if not clone then state.td_window = now + 0.60 end
 	end
 	return best
@@ -17301,6 +17319,9 @@ function H.farm_combat_priority(me, clone, now, tick, combo, main_key, clone_key
 		tp.seen = true
 	end
 	if now < (state.clone_manual_until or 0) then return end
+	if state.clone_mode_str == "MANUAL" then
+		state.clone_mode_str = "IDLE"
+	end
 	local used = state.clone_in_main_combo or state.visual_clone or (state.clone_handled_tick == (tick or -1))
 	local engaged = combo and (main_key or clone_key or state.visual_clone_key or state.capture or state.clone_switch)
 	local target = engaged and state.visual_target
@@ -22634,14 +22655,23 @@ function script.OnUpdate()
 	local k_epush = (ui.escape_push_key and ui.escape_push_key:IsDown()) == true
 	local k_save = (ui.save_me_key and ui.save_me_key:IsDown()) == true
 	local k_farm_tog = (ui.farm_key and ui.farm_key:IsToggled()) == true
-	local any_held_raw = k_combo or k_clone_raw or k_dfield or k_epush or k_save
+	local any_held_raw
+	if H.is_bind_phys_down then
+		any_held_raw = H.is_bind_phys_down(ui.combo_key)
+			or H.is_bind_phys_down(ui.clone_combo_key)
+			or H.is_bind_phys_down(ui.dfield_key)
+			or H.is_bind_phys_down(ui.escape_push_key)
+			or H.is_bind_phys_down(ui.save_me_key)
+	else
+		any_held_raw = k_combo or k_clone_raw or k_dfield or k_epush or k_save
+	end
 	local prev = state.was_key_states
 	if not prev then
 		prev = {}
 		state.was_key_states = prev
 	end
 	if captured then
-		state.capture_wait_up = true
+		state.capture_wait_up = any_held_raw
 		state.td_window = nil
 		prev.combo, prev.clone, prev.dfield, prev.epush, prev.save = k_combo, k_clone, k_dfield, k_epush, k_save
 	elseif state.capture_wait_up then
@@ -22713,6 +22743,7 @@ function script.OnUpdate()
 	state.was_any_key_down = any_key_now
 	if clear_locks then
 		state.clone_manual_until = 0
+		if state.clone_mode_str == "MANUAL" then state.clone_mode_str = "IDLE" end
 		state.combat.invis_hold_until[Entity.GetIndex(me)] = 0
 	end
 	if (not just_pressed) and tick and state.last_sim_tick == tick then
@@ -22750,13 +22781,17 @@ function script.OnUpdate()
 	else
 		state.clone_missing_at, state.clone_missing_steps = nil, nil
 	end
-	if not clone and not state.clone_missing_at then state.clone_manual_until = 0 end
+	if not clone and not state.clone_missing_at then
+		state.clone_manual_until = 0
+		if state.clone_mode_str == "MANUAL" then state.clone_mode_str = "IDLE" end
+	end
 	state.clone_ref, state.clone_hud_target = clone, nil
 	if clone then
 		state.last_double_ref = clone
 		local cidx = Entity.GetIndex(clone)
 		if state.clone_born_idx ~= cidx or state.clone_born_ref ~= clone then
 			state.clone_manual_until = 0
+			if state.clone_mode_str == "MANUAL" then state.clone_mode_str = "IDLE" end
 			state.td_window, state.td_pending_until = nil, nil
 			H.clear_clone_target()
 			if last_r and not last_r.seen and last_r.at and now >= last_r.at and now - last_r.at <= 1.5 then
@@ -23014,6 +23049,65 @@ function script.OnUpdateEx()
 	end
 end
 
+function H.is_bind_phys_down(w)
+	if not w then return false end
+	if type(w.Buttons) ~= "function" or not (Input and Input.IsKeyDown) then
+		return type(w.IsDown) == "function" and w:IsDown() == true
+	end
+	local none = Enum and Enum.ButtonCode and Enum.ButtonCode.KEY_NONE or 0
+	local b1, b2 = w:Buttons()
+	local has1 = b1 and b1 > 0 and b1 ~= none
+	local has2 = b2 and b2 > 0 and b2 ~= none and b2 ~= b1
+	if not has1 and not has2 then return false end
+	if has1 and Input.IsKeyDown(b1, true) ~= true then return false end
+	if has2 and Input.IsKeyDown(b2, true) ~= true then return false end
+	return true
+end
+
+function H.script_bind_matches_key(w, key, none)
+	if not w or type(w.Buttons) ~= "function" then return false end
+	local b1, b2 = w:Buttons()
+	local has1 = b1 and b1 > 0 and b1 ~= none
+	local has2 = b2 and b2 > 0 and b2 ~= none and b2 ~= b1
+	if has1 and has2 then
+		if key == b1 then
+			return (Input and Input.IsKeyDown and Input.IsKeyDown(b2, true) == true)
+				or (type(w.IsDown) == "function" and w:IsDown() == true)
+		end
+		if key == b2 then
+			return (Input and Input.IsKeyDown and Input.IsKeyDown(b1, true) == true)
+				or (type(w.IsDown) == "function" and w:IsDown() == true)
+		end
+		return false
+	end
+	return (has1 and key == b1) or (has2 and key == b2)
+end
+
+function H.is_script_bind_key(key)
+	if not key or key <= 0 then return false end
+	local bc = Enum and Enum.ButtonCode
+	if bc then
+		if key == bc.KEY_A or key == bc.KEY_S or key == bc.KEY_H or key == bc.KEY_M
+			or key == bc.KEY_MOUSE1 or key == bc.KEY_MOUSE2
+		then
+			return false
+		end
+		if key == bc.KEY_LSHIFT or key == bc.KEY_RSHIFT
+			or key == bc.KEY_LALT or key == bc.KEY_RALT
+			or key == bc.KEY_LCONTROL or key == bc.KEY_RCONTROL
+		then
+			return true
+		end
+	end
+	local none = bc and bc.KEY_NONE or 0
+	return H.script_bind_matches_key(ui.combo_key, key, none)
+		or H.script_bind_matches_key(ui.clone_combo_key, key, none)
+		or H.script_bind_matches_key(ui.dfield_key, key, none)
+		or H.script_bind_matches_key(ui.escape_push_key, key, none)
+		or H.script_bind_matches_key(ui.farm_key, key, none)
+		or H.script_bind_matches_key(ui.save_me_key, key, none)
+end
+
 function script.OnKeyEvent(data)
 	if H.upd_on_key(data) == false then return false end
 	if state.is_hero_active and ui.enable:Get() then
@@ -23052,6 +23146,7 @@ function script.OnKeyEvent(data)
 		if data and data.event == Enum.EKeyEvent.EKeyEvent_KEY_DOWN
 			and not Input.IsInputCaptured()
 			and not (Menu and Menu.Opened and Menu.Opened())
+			and not (H.is_script_bind_key and H.is_script_bind_key(data.key))
 			and GameRules and type(GameRules.GetGameTime) == "function"
 		then
 			state.last_user_input_at = GameRules.GetGameTime()
@@ -23308,9 +23403,17 @@ function script.OnPrepareUnitOrders(data)
 	if data.identifier == "arc_pro" then return true end
 	local me = Heroes.GetLocal()
 	local cl = state.clone_ref
-	local hard_hold = not state.capture_wait_up and not Input.IsInputCaptured() and ((ui.dfield_key and ui.dfield_key:IsDown())
+	local not_cap = (not state.capture_wait_up) and (not Input.IsInputCaptured())
+	local clone_hold = not_cap
+		and (not ui.clone_key_mode or ui.clone_key_mode:Get() == 0)
+		and ui.clone_combo_key and ui.clone_combo_key:IsDown() == true
+	local main_hold = not_cap
+		and (not ui.combo_key_mode or ui.combo_key_mode:Get() == 0)
+		and ui.combo_key and ui.combo_key:IsDown() == true
+	local hard_hold = not_cap and ((ui.dfield_key and ui.dfield_key:IsDown())
 		or (ui.escape_push_key and ui.escape_push_key:IsDown())
-		or (ui.save_me_key and ui.save_me_key:IsDown()))
+		or (ui.save_me_key and ui.save_me_key:IsDown())
+		or clone_hold)
 	local o = data.order
 	local valid_ord = (o == Enum.UnitOrder.DOTA_UNIT_ORDER_MOVE_TO_POSITION)
 		or (o == Enum.UnitOrder.DOTA_UNIT_ORDER_MOVE_TO_TARGET)
@@ -23390,12 +23493,28 @@ function script.OnPrepareUnitOrders(data)
 	if hit_clone and cl then
 		local s_cl = state.orders[Entity.GetIndex(cl)]
 		if s_cl then s_cl.pending = nil end
-		if not hard_hold then
+		local same_tgt = (data.target == state.combat.target or data.target == state.visual_target)
+		local no_tgt_yet = (state.combat.target == nil and state.visual_target == nil)
+		local hold_atk_tgt = main_hold and o == Enum.UnitOrder.DOTA_UNIT_ORDER_ATTACK_TARGET
+			and data.target ~= nil
+			and (same_tgt or (no_tgt_yet
+				and Entity.IsEntity(data.target) and Entity.IsEntity(me)
+				and Entity.IsNPC(data.target) and Entity.IsAlive(data.target)
+				and not Entity.IsDormant(data.target) and Entity.IsHero(data.target)
+				and not NPC.IsIllusion(data.target)
+				and Entity.GetTeamNum(data.target) ~= Entity.GetTeamNum(me)))
+		local keep_combo_clone = hard_hold or (main_hold and (hit_me or hold_atk_tgt))
+		if not keep_combo_clone then
 			local pause = ui.manual_pause and ui.manual_pause:Get() or 4.0
 			if pause > 0.05 then
 				state.clone_manual_until = now + pause
 				state.combat.after_until = 0
 				state.clone_mode_str = "MANUAL"
+				if ui.trace and ui.trace:Get() then
+					H.trace_decision(cl, "manual_pause", data.target, "PAUSE",
+						string.format("ord=%s me=%d rmb=%d iss=%s dur=%.1f",
+							tostring(o), hit_me and 1 or 0, rmb_held and 1 or 0, tostring(data.orderIssuer), pause), now, "CLONE")
+				end
 			end
 		end
 	end

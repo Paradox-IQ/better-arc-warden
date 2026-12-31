@@ -1,5 +1,21 @@
 # Changelog / История обновлений
 
+## v1.4.1
+
+### Русский
+- **Защита удержания комбо от ложного `РУЧНОЙ`:** при зажатом основном комбо (`combo_key_mode == 0`) общий приказ мейну и клону (например при автовыборе призванных юнитов или выделенных обоих) и `ATTACK_TARGET` по текущей цели комбо (либо по живому не-дормантному вражескому не-иллюзорному герою, пока цель ещё не выбрана) больше не переводят клона в `MANUAL`. При зажатом комбо клона в режиме **Удержание** (`clone_key_mode == 0`) случайные приказы также не сбивают комбо. Ручной отвод только клона, сплит-фокус на другого героя или иллюзию и режимы **Вкл/выкл** и **Смена цели** сохранены.
+- **Сброс залипшей надписи `РУЧНОЙ`:** `clone_mode_str == "MANUAL"` теперь сбрасывается в `"IDLE"` во всех точках обнуления/истечения `clone_manual_until` (старт комбо, переключение фарма, захват, смена цели, исчезновение и появление нового клона).
+- **Бинды скрипта и выход из чата/лавки:** нажатия самих биндов скрипта (single и 2-key chord, без замыканий) больше не обновляют `last_user_input_at`, при этом стандартные командные клавиши (`A`, `S`, `H`, `M`, `MOUSE1`, `MOUSE2`) сохранены, а одиночные модификаторы (`Shift`/`Alt`/`Ctrl`) не создают ложный игровой ввод. Проверка `capture_wait_up` переведена на физическое состояние клавиш через `Buttons()` + `Input.IsKeyDown(code, true)`, что устраняет ложную блокировку комбо после закрытия чата или поиска в лавке.
+- **Трасса `manual_pause` и защита `trace_decision`:** под флагом подробного лога добавлена запись `manual_pause` с ролью `"CLONE"`; в `trace_decision` добавлена проверка `Entity.IsEntity(tgt)` перед `Entity.IsNPC(tgt)`.
+- **Примечание о проверке:** офлайн-проверка пройдена (`5402` проверок Lua 5.4, `0` предупреждений статической проверки и `--against v1.4.0`, `714` RU/EN ключей, `65` top-level locals, аудит `VERDICT: PASS` после раунда 2). Живая проверка в Dota 2 / Demo Hero ещё требуется.
+
+### English
+- **Prevented False `MANUAL` Pauses During Held Combo:** while holding the main combo key (`combo_key_mode == 0`), shared hero+clone orders (e.g. Auto Select Summoned Units or both selected) and `ATTACK_TARGET` on the active combo target (or a live, non-dormant, non-illusion enemy hero when no target is locked yet) no longer pause the clone. While holding the clone combo key in **Hold** mode (`clone_key_mode == 0`), stray orders no longer pause it either. Single-clone manual micro, split-focus onto another hero or illusion, and **Toggle** / **Switch Target** modes remain preserved.
+- **Cleared Stale `MANUAL` HUD State:** `clone_mode_str == "MANUAL"` now resets to `"IDLE"` everywhere `clone_manual_until` is cleared or expires (combo start, farm toggle, capture, target switch, clone disappearance, and fresh clone spawn).
+- **Script Bind Filtering & Post-Chat/Shop Input Handling:** pressing script binds (single and 2-key chords, zero-allocation helper) no longer stamps `last_user_input_at`, while standard Dota order keys (`A`, `S`, `H`, `M`, `MOUSE1`, `MOUSE2`) remain preserved and lone modifiers (`Shift`/`Alt`/`Ctrl`) no longer stamp manual input timestamps. `capture_wait_up` now checks physical key state via `Buttons()` + `Input.IsKeyDown(code, true)`, preventing false combo lockouts after closing chat or shop search.
+- **`manual_pause` Trace & Target Safety:** added a `manual_pause` trace entry under detailed tracing with role `"CLONE"`, and guarded `trace_decision` with `Entity.IsEntity(tgt)` before `Entity.IsNPC(tgt)`.
+- **Verification note:** offline checks passed (`5402` Lua 5.4 checks, `0` static warnings including `--against v1.4.0`, `714` RU/EN keys, `65` top-level locals, Round-2 audit `VERDICT: PASS`). Live verification in Dota 2 / Demo Hero is still pending.
+
 ## v1.4.0
 
 ### Русский
