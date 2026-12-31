@@ -4,7 +4,7 @@ Better Arc Warden (Patch 7.42) for Umbrella Dota 2: 4-tab menu with fully indepe
 
 Better Arc Warden (Патч 7.42) для Umbrella (Dota 2): меню на 4 вкладки с полностью раздельными настройками Героя и Клона, гибридный Автофарм и Сплитпуш по TTL, Телохранитель, Авто-притяжка рун, анимированная панель клона с темой Umbrella и встроенное автообновление.
 
-Latest Version: **v1.4.1** (`1066736` bytes, SHA-256 `68C3828A9CD37F466A29C5CA1824603ECCBE9A59DD2F339E8AF9332DE6F84372`)
+Latest Version: **v1.4.2** (`1097482` bytes, SHA-256 `4BABCF84696E7CA1445C34EA247BC899F48CD229BE0AF2775679ED45163BBBE5`)
 
 ---
 
@@ -12,7 +12,7 @@ Latest Version: **v1.4.1** (`1066736` bytes, SHA-256 `68C3828A9CD37F466A29C5CA18
 
 | Resource | Link |
 | --- | --- |
-| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.4.1](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
+| **Direct Download / Скачать скрипт** | [Better Arc Warden v1.4.2](https://github.com/Paradox-IQ/better-arc-warden/releases/latest/download/arc_pro.lua) |
 | **Raw Mirror / Зеркало (Raw)** | [GitHub Raw](https://raw.githubusercontent.com/Paradox-IQ/better-arc-warden/main/arc_pro.lua) |
 | **Feature Guide / Описание функций** | [Русский](FEATURES.md) \| [English](FEATURES_EN.md) |
 | **Changelog / История обновлений** | [CHANGELOG.md](CHANGELOG.md) |
@@ -31,7 +31,7 @@ Latest Version: **v1.4.1** (`1066736` bytes, SHA-256 `68C3828A9CD37F466A29C5CA18
 > - **RU:** Новые коды `AWP2` в `v1.2.0` включают все 8 списков (в том числе 3 отдельных списка клона). Релиз `v1.1.1` их не прочитает - **сохраните старые коды профилей на случай отката**.
 > - **EN:** New `AWP2` codes in `v1.2.0` include all 8 lists (including 3 separate clone lists). Release `v1.1.1` cannot import them - **save your old profile codes before upgrading if you may need to roll back**.
 
-> **Beta / Публичный тест (v1.4.1):**
+> **Beta / Публичный тест (v1.4.2):**
 > - **RU:** Скрипт всё ещё активно развивается - баги и странное поведение могут встречаться. Пожалуйста, сообщайте о любых проблемах в тему с клипом и логом (`debug.log` после выхода из Dota 2 или лог подробного режима из меню).
 > - **EN:** The script is still in active development - bugs and quirks may appear. Please report any issues with a clip and your `debug.log` (captured after closing Dota 2) or the detailed debug log from the menu.
 
@@ -48,7 +48,21 @@ Latest Version: **v1.4.1** (`1066736` bytes, SHA-256 `68C3828A9CD37F466A29C5CA18
 
 ---
 
-## What's New in v1.4.1 / Что нового в v1.4.1
+## What's New in v1.4.2 / Что нового в v1.4.2
+
+### Русский
+- **Автофарм, память лагерей и двойные кемпы:** усилен приоритет лайновых крипов и подходящих волн перед лесом и ТП (с точной оценкой состава и золота волн), разделена память пустых, невидимых и недоступных лагерей (с проверкой проходимости и сбросом при появлении крипов), доработано подтверждение и повтор Spark при фарме двойных кемпов.
+- **Удержание клона в бою и прерванные касты:** клон дольше удерживается в локальной драке и не уходит раньше времени на фарм, отдельная команда клону сбрасывает возврат к старой цели основного комбо, улучшено сохранение цели при кратковременной потере обзора, а прерванные ручным приказом касты корректно освобождают резервы контроля.
+- **Bloodthorn, Safe Blink, опасные зоны и инвентарь:** уточнён расчёт добивания Bloodthorn по обновлённому прогнозу входящего урона, безопасный Blink требует быстрого добивания и запаса HP для риска под башней/группой (без шага назад сразу после прыжка), двойной купол не мешает выходу из Static Storm (плюс уточнено добивание в луже Viper с руки и Dagon), исправлены ложные клики по бейджам при перетаскивании предметов, обновлены RU/EN подсказки и расширена отладка (`6014` проверок, `0` предупреждений; в реальном матче ещё не проверялось).
+
+### English
+- **Autofarm, Camp Memory & Dual-Camp Pulls:** strengthened lane creep and inbound wave priority over jungle and TP (accurate wave roster and gold checks), separated cleared, unseen, and unreachable camp memory (pathing checks and reset on visible neutrals), and refined Spark order confirmation and retries for dual-camp pulls.
+- **Clone Combat Hold & Interrupted Casts:** keeps the clone committed to local fights instead of leaving early to farm, clears return to the previous main combo target on standalone clone commands, retains the target across brief visibility dips, and releases control reserves cleanly after manual cast interrupts.
+- **Bloodthorn, Safe Blink, Hazards & Badges:** improved Bloodthorn lethal calculation using updated incoming damage prediction, tightened Safe Blink exceptions under towers or enemy groups to check a quick finish and post-jump HP margin (no immediate kite step back right after blinking), stopped double fields from blocking Static Storm escape (plus refined Viper Nethertoxin attack/Dagon finishing), fixed badge toggles during item drags, updated RU/EN tooltips, and expanded debug tracing (`6014` checks, `0` warnings; live match check still pending).
+
+---
+
+## Previous: v1.4.1
 
 ### Русский
 - **Убран ложный `РУЧНОЙ` при удержании комбо:** общий приказ мейну и клону (автовыбор призванных / оба выделены) и атака текущей цели комбо больше не ставят ручную паузу на клона при зажатом основном комбо; зажатое комбо клона в режиме **Удержание** тоже не сбивается случайным ПКМ. Ручной отвод только клона, сплит-фокус на другого героя или иллюзию и режимы **Вкл/выкл** и **Смена цели** сохранены.

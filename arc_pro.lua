@@ -530,7 +530,7 @@ local localization = qLocalization.new({
 		arc_double_first = "Clone priority",
 		arc_double_first_tip = "The faster interrupt goes first. If timing is\nclose, the clone can use its item first when\nit's nearer to the enemy or about to expire.",
 		arc_aoe_escape = "Avoid Dangerous Areas",
-		arc_aoe_escape_tip = "Try to leave hazards like Static Storm even\nwith kiting off. Stay put while rooted,\nimmune to debuffs or in the centre of two\noverlapping fields.",
+		arc_aoe_escape_tip = "Leave hazards even with kiting off. A double\nfield does not block escape from Static Storm.\nIn Nethertoxin, finish a target in reach if\nthere is enough time to land a quick attack.",
 		arc_dfield_key = "Key",
 		arc_dfield_key_tip = "Hold to place two fields that overlap\nunder your hero. With no clone alive, the hero\nsummons one if allowed or casts one field.",
 		arc_bind_dfield_name = "Arc Pro: Double Field",
@@ -617,8 +617,8 @@ local localization = qLocalization.new({
 		arc_ts_min = "Compact",
 		arc_timer_style_tip = "Theme uses Umbrella colours. Graphite uses\na dark background. Both show field and spark\nicons when available. Compact hides the icons.",
 		arc_blink_mode = "Mode",
-		arc_blink_mode_tip = "Safe avoids towers and groups of 3 or more\nunless the target has 35% HP or less.\nClone Only stops the hero from blinking.\nThe double uses its own Blink mode.",
-		arc_clone_blink_tip = "Safe checks towers and nearby enemies.\nAggressive jumps closer. Keep Range aims for\n85% of attack range without safety checks.\nOff disables Blink in the double's combo.",
+		arc_blink_mode_tip = "Safe avoids towers and groups of 3 or more.\nAn exception requires a quick finish at 35% HP\nor less and enough health after the jump.\nClone Only disables Blink for the hero.",
+		arc_clone_blink_tip = "Safe weighs a quick finish against landing risk.\nAggressive jumps closer. Keep Range aims for\n85% of attack range without safety checks.\nOff disables Blink in the double's combo.",
 		arc_bm_range = "Keep Range",
 		arc_bm_safe = "Safe",
 		arc_bm_aggr = "Aggressive",
@@ -1295,7 +1295,7 @@ local localization = qLocalization.new({
 		arc_double_first = "Приоритет клона",
 		arc_double_first_tip = "Первым действует тот, кто быстрее прервёт врага.\nЕсли разница мала, клон может применить предмет\nпервым, когда он ближе или скоро исчезнет.",
 		arc_aoe_escape = "Выходить из опасных зон",
-		arc_aoe_escape_tip = "В бою герой и клон пытаются выйти из зон вроде\nStatic Storm даже без кайта. Они не отступают\nв корнях, под защитой от эффектов или в центре\nпересечения двух куполов.",
+		arc_aoe_escape_tip = "Выход из опасных зон работает и без кайта.\nДва купола не мешают выйти из Static Storm.\nВ луже Вайпера можно добить врага в радиусе\nатаки, если хватает времени на замах.",
 		arc_dfield_key = "Клавиша",
 		arc_dfield_key_tip = "Зажмите клавишу, чтобы поставить два купола.\nОни пересекутся под героем. Если клона нет,\nгерой призовёт его, когда это разрешено.\nИначе поставит один купол.",
 		arc_bind_dfield_name = "Arc Pro: Двойной купол",
@@ -1382,8 +1382,8 @@ local localization = qLocalization.new({
 		arc_ts_min = "Компактный",
 		arc_timer_style_tip = "Тема берёт цвета Umbrella, графит даёт тёмный\nфон. Оба стиля показывают доступные значки\nкупола и спарка. Компактный стиль их скрывает.",
 		arc_blink_mode = "Режим",
-		arc_blink_mode_tip = "Безопасный режим избегает башен и групп\nот трёх врагов, пока у цели больше 35% HP.\nТолько клон отключает прыжок у героя.\nУ клона свой режим прыжка.",
-		arc_clone_blink_tip = "Безопасный режим учитывает башни и врагов.\nВ агрессивном клон прыгает ближе к цели.\nРежим На дистанции оставляет до цели 85%\nдальности атаки без проверки угроз.",
+		arc_blink_mode_tip = "Безопасный режим избегает башен и групп\nот трёх врагов. Для риска нужны запас HP\nи быстрое добивание цели с 35% HP или меньше.\nТолько клон отключает Blink у героя.",
+		arc_clone_blink_tip = "Безопасный режим учитывает риск и добивание.\nВ агрессивном клон прыгает ближе к цели.\nРежим На дистанции оставляет до цели 85%\nдальности атаки без проверки угроз.",
 		arc_bm_range = "На дистанции",
 		arc_bm_safe = "Безопасно",
 		arc_bm_aggr = "Агрессивный",
@@ -1851,23 +1851,38 @@ local K = {
 	SCRIPT_TITLE = "Better Arc Warden",
 	DB_KEY = "arc_pro",
 	FINGERPRINT_KEY = "arc_group_main",
-	VERSION = "v1.4.1",
+	VERSION = "v1.4.2",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Устранено ложное переключение клона в статус РУЧНОЙ при удержании комбо: при зажатом основном комбо общий приказ мейну и клону (например при автовыборе призванных или ПКМ по обоим) и атака текущей цели комбо больше не ставят ручную паузу; при зажатом комбо клона в режиме Удержание случайный ПКМ также не сбивает комбо. Ручной отвод только клона, сплит-фокус на другого героя или иллюзию и режимы Вкл/выкл и Смена цели сохранены.",
-			"Исправлено залипание надписи РУЧНОЙ после сброса или истечения паузы (при старте комбо, включении фарма, захвате, смене цели, исчезновении и появлении нового клона).",
-			"Убрано ложное срабатывание ручной паузы от нажатия самих биндов скрипта (при сохранении стандартных клавиш приказов A, S, H, M и кнопок мыши) и устранена блокировка комбо на выходе из чата или поиска лавки через проверку физического удержания клавиш.",
-			"Добавлена диагностическая трасса manual_pause под флагом подробного лога и защита трассировки от не-юнитных целей (например деревьев).",
+			"Улучшен автофарм: усилен приоритет лайновых крипов и подходящих волн перед лесом и телепортацией (с точной оценкой золота и состава волн), разделена память пустых, невидимых и недоступных лагерей (с проверкой проходимости и сбросом при появлении крипов), доработано подтверждение и повтор Spark при фарме двойных кемпов.",
+			"Улучшена логика боя и удержания цели: клон дольше удерживается в локальной драке и не убегает раньше времени на фарм, отдельная команда клону сбрасывает возврат к старой цели основного комбо, улучшено сохранение цели при кратковременной потере обзора, а прерванные ручным приказом касты корректно освобождают резервы контроля.",
+			"Доработаны добивания и оценка риска: уточнен расчет добивания через Bloodthorn с учетом актуального прогноза входящего урона, в безопасном режиме Blink риск прыжка под башню или группу врагов сверяется с быстрым добиванием и запасом HP (без шага назад сразу после прыжка), а выход из опасных зон переработан под куполами (два купола не мешают выходу из Static Storm, уточнено добивание в луже Viper с руки и Dagon).",
+			"Исправлены ложные переключения меток на слотах инвентаря при перетаскивании предметов, обновлены подсказки RU/EN для выхода из опасных зон и Blink, расширена диагностика (причины задержки спавна, Spark launch, Midas, Bloodthorn и прерванные касты).",
 		},
 		en = {
-			"Prevented false clone MANUAL pauses while holding combo: during held main combo, shared hero+clone orders (e.g. Auto Select Summoned Units or right-clicking with both selected) and right-clicking the current combo target no longer pause the clone; during held clone combo (Hold mode), stray clicks no longer interrupt it. Single-clone manual micro, split-focus onto another hero or illusion, and Toggle/Switch modes remain preserved.",
-			"Fixed the stale MANUAL HUD label staying stuck after pause reset or expiry (on combo start, farm toggle, capture, target switch, clone death, and fresh clone spawn).",
-			"Stopped script bind presses from stamping manual input timestamps (while preserving standard Dota order keys A, S, H, M and mouse buttons), and fixed post-chat/shop combo lockouts by checking physical key state via Buttons() and Input.IsKeyDown.",
-			"Added a manual_pause debug trace entry under detailed tracing and guarded trace target inspection against non-entity targets (such as trees).",
+			"Improved autofarm: strengthened priority of lane creeps and inbound waves over jungle and TP (with accurate wave roster and gold checks), separated empty, unseen, and unreachable camp memory (with pathing checks and reset on visible neutrals), and refined Spark order confirmation and retries for dual-camp pulls.",
+			"Improved combat commitment and target retention: the clone stays committed to local fights instead of leaving early to farm, standalone clone commands clear return to the previous main combo target, brief fog/visibility dips keep the active target during held combo, and casts interrupted by manual orders release control reserves cleanly.",
+			"Refined finishers and risk checks: improved Bloodthorn lethal calculation with updated incoming damage prediction, tightened Safe Blink exceptions under towers or enemy groups to verify a quick finish and post-jump HP margin (avoiding an immediate kite step back right after blinking), and reworked dangerous area escape under Magnetic Fields (double fields no longer block escaping Static Storm; refined Viper Nethertoxin attack/Dagon finishing).",
+			"Prevented inventory badge toggles while dragging items across slots, updated RU/EN tooltips for dangerous area escape and Blink, and expanded debug tracing (spawn gate reasons, Spark launch tracking, Midas charge samples, Bloodthorn skip reasons, and manual interrupts).",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.4.2",
+			ru = {
+				"Улучшен автофарм: усилен приоритет лайновых крипов и подходящих волн перед лесом и телепортацией (с точной оценкой золота и состава волн), разделена память пустых, невидимых и недоступных лагерей (с проверкой проходимости и сбросом при появлении крипов), доработано подтверждение и повтор Spark при фарме двойных кемпов.",
+				"Улучшена логика боя и удержания цели: клон дольше удерживается в локальной драке и не убегает раньше времени на фарм, отдельная команда клону сбрасывает возврат к старой цели основного комбо, улучшено сохранение цели при кратковременной потере обзора, а прерванные ручным приказом касты корректно освобождают резервы контроля.",
+				"Доработаны добивания и оценка риска: уточнен расчет добивания через Bloodthorn с учетом актуального прогноза входящего урона, в безопасном режиме Blink риск прыжка под башню или группу врагов сверяется с быстрым добиванием и запасом HP (без шага назад сразу после прыжка), а выход из опасных зон переработан под куполами (два купола не мешают выходу из Static Storm, уточнено добивание в луже Viper с руки и Dagon).",
+				"Исправлены ложные переключения меток на слотах инвентаря при перетаскивании предметов, обновлены подсказки RU/EN для выхода из опасных зон и Blink, расширена диагностика (причины задержки спавна, Spark launch, Midas, Bloodthorn и прерванные касты).",
+			},
+			en = {
+				"Improved autofarm: strengthened priority of lane creeps and inbound waves over jungle and TP (with accurate wave roster and gold checks), separated empty, unseen, and unreachable camp memory (with pathing checks and reset on visible neutrals), and refined Spark order confirmation and retries for dual-camp pulls.",
+				"Improved combat commitment and target retention: the clone stays committed to local fights instead of leaving early to farm, standalone clone commands clear return to the previous main combo target, brief fog/visibility dips keep the active target during held combo, and casts interrupted by manual orders release control reserves cleanly.",
+				"Refined finishers and risk checks: improved Bloodthorn lethal calculation with updated incoming damage prediction, tightened Safe Blink exceptions under towers or enemy groups to verify a quick finish and post-jump HP margin (avoiding an immediate kite step back right after blinking), and reworked dangerous area escape under Magnetic Fields (double fields no longer block escaping Static Storm; refined Viper Nethertoxin attack/Dagon finishing).",
+				"Prevented inventory badge toggles while dragging items across slots, updated RU/EN tooltips for dangerous area escape and Blink, and expanded debug tracing (spawn gate reasons, Spark launch tracking, Midas charge samples, Bloodthorn skip reasons, and manual interrupts).",
+			},
+		},
 		{
 			ver = "v1.4.1",
 			ru = {
@@ -4971,48 +4986,95 @@ function H.get_barriers(u)
 	return phys, magic, all
 end
 
-function H.get_incoming_dmg(u, horizon_sec, now, confirmed_only)
-	if not u or not Entity.IsNPC(u) or not Entity.IsAlive(u) then return 0, 0, 0 end
-	local t_now = now or state.last_sim_now or ((GameRules and GameRules.GetGameTime) and GameRules.GetGameTime() or 0)
-	local tick = (GlobalVars and GlobalVars.GetServerTick) and GlobalVars.GetServerTick() or math.floor(t_now * 30)
-	local idx = Entity.GetIndex(u)
-	local cache = state.dp_cache
-	local c = cache and cache[idx] or nil
-	if c and c.tick == tick and c.ent == u and math.abs((c.hz or 0) - horizon_sec) < 0.05 and (not confirmed_only or c.hz == horizon_sec) then
-		if confirmed_only then return c.confirmed or 0, c.shots end
-		return c.tot, c.phys, c.mag
+function H.damage_rows(dp, u, now)
+	local hp = Entity.GetHealth(u) or 0
+	local mhp = math.max(1, Entity.GetMaxHealth(u) or 1)
+	local pred
+	if type(dp.predict) == "function" then
+		pred = dp:predict(u, { hp = hp, max_hp = mhp, projectiles = true, ability_projectiles = true, modifiers = true, reflect_damage = true })
 	end
-	local tot, phys, mag, confirmed, shots = 0, 0, 0, 0, nil
-	local dp = _G and _G["LIB_DAMAGE_PREDICTION"]
-	if dp and type(dp.begin_outgoing) == "function" and type(dp.collect_attacks) == "function" then
-		local hp = Entity.GetHealth(u) or 0
-		local mhp = math.max(1, Entity.GetMaxHealth(u) or 1)
+	local ready = type(pred) == "table" and type(pred.attacks) == "table"
+	if not ready then
+		if type(dp.begin_outgoing) ~= "function" or type(dp.collect_attacks) ~= "function" then return nil end
 		dp:begin_outgoing(u, hp, mhp)
 		dp:collect_attacks(u, true)
 		if type(dp.collect_projectiles) == "function" then dp:collect_projectiles(u) end
 		if type(dp.collect_ability_projectiles) == "function" then dp:collect_ability_projectiles(u) end
 		if type(dp.collect_modifiers) == "function" then dp:collect_modifiers(u) end
 		if type(dp.collect_reflected_damage) == "function" then dp:collect_reflected_damage(u) end
-		local pred = dp.targets and dp.targets[u] or nil
-		if pred and type(pred.attacks) == "table" then
-			local lim = t_now + horizon_sec
-			local proj_type = dp.attack_types and dp.attack_types.proj or 5
-			for i = 1, #pred.attacks do
-				local hit = pred.attacks[i]
-				local ttd = hit and tonumber(hit.time_to_damage)
-				local dmg = hit and tonumber(hit.damage) or 0
-				if ttd and ttd > t_now and not hit.is_risk and hit.type == proj_type and hit.attacker then
-					shots = shots or {}
-					shots[#shots + 1] = hit
-				end
-				if dmg > 0 and (not ttd or (ttd > t_now and ttd <= lim)) then
-					if ttd and not hit.is_risk then confirmed = confirmed + dmg end
-					tot = tot + dmg
-					if hit.damage_type == 2 or hit.is_magic then
-						mag = mag + dmg
-					else
-						phys = phys + dmg
-					end
+		pred = dp.targets and dp.targets[u]
+		if not pred or type(pred.attacks) ~= "table" then return nil end
+	end
+	local types = dp.attack_types or {}
+	local clock = ready and GlobalVars and GlobalVars.GetCurTime and GlobalVars.GetCurTime() or now
+	local rows, shots = {}, nil
+	for i = 1, #pred.attacks do
+		local hit = pred.attacks[i]
+		local kind = hit and hit.type
+		if hit and kind ~= (types.heal or 15) and not hit.cancelled then
+			local ttd = tonumber(hit.time_to_damage)
+			local delta = ready and tonumber(hit.delta) or nil
+			local at = delta and now + delta or (ttd and now + (ttd - clock))
+			local dmg = tonumber(hit.damage) or 0
+			local projectile = kind == (types.proj or 5)
+			local flying = projectile or kind == (types.ability_proj or 10)
+			local dot = kind == (types.modifier or 7) or kind == (types.on_attack_dot or 11)
+			local windup = kind == (types.anim or 3) or kind == (types.animproj or 4) or kind == (types.ability_anim or 13)
+			local expected = kind == (types.predict or 1) or kind == (types.predictproj or 2) or kind == (types.predict_move or 6)
+			local committed = flying or dot or kind == (types.external or 9) or kind == (types.reflect or 12) or (not ready and kind == nil)
+			local firm = at and committed and not hit.is_risk and (not hit.attacker_will_die or flying or dot)
+			if projectile and firm and at > now and hit.attacker then
+				shots = shots or {}
+				local anim = tonumber(hit.anim_time)
+				shots[#shots + 1] = { attacker = hit.attacker, time_to_damage = at, anim_time = anim and anim + (now - clock) }
+			end
+			if dmg > 0 and (not at or at > now) then
+				local info = hit.mod_info
+				local school = hit.damage_type or hit.dmg_type or (type(info) == "table" and (info.damage_type or info.dmg_type))
+				if hit.is_magic then school = 2 end
+				if not school and (not kind or projectile or windup or expected) then school = 1 end
+				rows[#rows + 1] = { at = at, dmg = dmg, school = school, firm = firm, flying = flying, dot = dot }
+			end
+		end
+	end
+	return rows, shots
+end
+
+function H.get_incoming_dmg(u, horizon_sec, now, confirmed_only)
+	if not u or not Entity.IsNPC(u) or not Entity.IsAlive(u) then return 0, 0, 0 end
+	local t_now = now or state.last_sim_now or ((GameRules and GameRules.GetGameTime) and GameRules.GetGameTime() or 0)
+	local tick = (GlobalVars and GlobalVars.GetServerTick) and GlobalVars.GetServerTick() or math.floor(t_now * 30)
+	local idx = Entity.GetIndex(u)
+	local dp = LIB_DAMAGE_PREDICTION or (_G and _G["LIB_DAMAGE_PREDICTION"])
+	if type(dp) ~= "table" then dp = nil end
+	local cache = state.dp_cache
+	local c = cache and cache[idx]
+	local target = dp and dp.targets and dp.targets[u]
+	if not c or c.tick ~= tick or c.ent ~= u or c.lib ~= dp or c.frame ~= (dp and dp.frame_seq)
+		or c.target_frame ~= (target and target.frame_seq) or c.now ~= t_now then
+		local rows, shots
+		if dp then rows, shots = H.damage_rows(dp, u, t_now) end
+		target = dp and dp.targets and dp.targets[u]
+		c = { tick = tick, now = t_now, ent = u, lib = dp, frame = dp and dp.frame_seq,
+			target_frame = target and target.frame_seq, rows = rows, shots = shots }
+		if cache then cache[idx] = c end
+	end
+	if c.hz == horizon_sec then
+		if confirmed_only then return c.confirmed, c.shots end
+		return c.tot, c.phys, c.mag
+	end
+	local tot, phys, mag, confirmed, flying, dot = 0, 0, 0, 0, 0, 0
+	if c.rows then
+		local lim = t_now + horizon_sec
+		for i = 1, #c.rows do
+			local row = c.rows[i]
+			if not row.at or row.at <= lim then
+				tot = tot + row.dmg
+				if row.school == 2 then mag = mag + row.dmg
+				elseif row.school == 1 then phys = phys + row.dmg end
+				if row.firm then
+					confirmed = confirmed + row.dmg
+					if row.flying then flying = flying + row.dmg elseif row.dot then dot = dot + row.dmg end
 				end
 			end
 		end
@@ -5038,10 +5100,9 @@ function H.get_incoming_dmg(u, horizon_sec, now, confirmed_only)
 			end
 		end
 	end
-	if cache then
-		cache[idx] = { tick = tick, ent = u, hz = horizon_sec, tot = tot, phys = phys, mag = mag, confirmed = confirmed, shots = shots }
-	end
-	if confirmed_only then return confirmed, shots end
+	c.hz, c.tot, c.phys, c.mag = horizon_sec, tot, phys, mag
+	c.confirmed, c.flying, c.dot = confirmed, flying, dot
+	if confirmed_only then return confirmed, c.shots end
 	return tot, phys, mag
 end
 
@@ -5582,12 +5643,13 @@ function H.reset_match_state()
 	R.inv_hits = {}
 	R.inv_swallow_up = false
 	R.inv_lmb_down = false
-	R.inv_down = nil
+	R.inv_down, R.inv_pass_down = nil, nil
 	R.rune_spot_hits = {}
 	local cb = state.combat
 	cb.target = nil
 	cb.last_target_idx_main = nil
 	cb.last_target_idx_clone = nil
+	cb.last_target_ref_main, cb.last_target_ref_clone, cb.pair_join = nil, nil, nil
 	cb.after_target = nil
 	cb.after_until = 0
 	cb.cc_reserve_until = 0
@@ -8356,7 +8418,8 @@ end
 
 function H.prune_thinkers(now)
 	local checks = state.trace and state.trace.spark_checks
-	if checks and not (ui.trace and ui.trace:Get()) then
+	local tracing = ui.trace and ui.trace:Get()
+	if checks and not tracing then
 		state.trace.spark_checks = nil
 	elseif checks then
 		for i = #checks, 1, -1 do
@@ -8364,7 +8427,7 @@ function H.prune_thinkers(now)
 			if now >= shot.due then
 				local e = state.enemies[shot.idx]
 				local status = shot.r and "UNSEEN" or "UNCONFIRMED"
-				local detail = string.format("order=%.2f id=%d", shot.order, shot.idx)
+				local detail = string.format("order=%.2f id=%d seq=%d ack=%s", shot.order, shot.idx, shot.seq or 0, shot.ack or "?")
 				if shot.r and e and e.ent == shot.target and e.visible and not e.dormant and now - shot.due < 0.15 then
 					local gap = H.dist2d_xy(e.x, e.y, shot.x, shot.y)
 					status = gap <= shot.r and "IN_RADIUS" or "OUTSIDE"
@@ -8384,6 +8447,8 @@ function H.prune_thinkers(now)
 	for k, sp in pairs(state.sparks) do
 		if (not sp) or (sp.die_time and now > sp.die_time + 0.1) or (sp.ent and ((not Entity.IsEntity(sp.ent)) or (not Entity.IsAlive(sp.ent)))) then
 			state.sparks[k] = nil
+		elseif not tracing then
+			sp.trace_shot = nil
 		end
 	end
 end
@@ -8503,14 +8568,21 @@ function H.check_order_ack(u, now)
 	if s.unconfirmed then
 		local waiting = s.unconfirmed
 		local keep = 0
+		s.watch_interrupted = nil
 		for i = 1, #waiting do
 			local r = waiting[i]
 			if not fired(r) then
-				if now <= r.deadline and r.ab and Entity.IsAbility(r.ab) then
+				local live = r.ab and Entity.IsAbility(r.ab)
+				local in_phase = live and now > r.deadline and Ability.IsInAbilityPhase(r.ab)
+				if live and (now <= r.deadline or (in_phase and r.interrupted and now <= r.phase_limit)) then
 					keep = keep + 1
 					waiting[keep] = r
-				elseif not (r.ab and Entity.IsAbility(r.ab) and Ability.IsInAbilityPhase(r.ab)) then
+					if r.interrupted then s.watch_interrupted = true end
+				elseif not in_phase then
 					H.release_failed_order(cb, r, u)
+					if r.interrupted and ui.trace and ui.trace:Get() then
+						H.trace_decision(u, r.key or r.tag or "order", nil, "RELEASE", "manual_interrupt", now)
+					end
 				end
 			end
 		end
@@ -8525,7 +8597,15 @@ function H.check_order_ack(u, now)
 		H.trace_decision(u, "spawn_cast", p.target, accepted and "ACK" or (timed_out and "TIMEOUT" or "INVALID"),
 			string.format("%s r=%.3f wait=%.3f", p.key or "?", birth.at, now - p.sent_at), now)
 	end
+	if p.tag == "farm_pair" then
+		H.farm_pair_finish(u, p, now, accepted and "ACK" or (timed_out and "TIMEOUT" or "INVALID"))
+	elseif p.spark_check then
+		p.spark_check.ack = accepted and "ACK" or (timed_out and "TIMEOUT" or "INVALID")
+	end
 	if accepted then
+		if p.tag == "blink" then
+			s.blink_target, s.blink_at = p.target, now
+		end
 		cb.widen = math.max(0, (cb.widen or 0) - 0.008)
 		if p.key and s.backoff then s.backoff[p.key] = 0 end
 		if p.is_turn_burst then s.next_at = math.min(s.next_at or now, now) end
@@ -8627,9 +8707,20 @@ end
 function H.can_order(u, now, is_imm, is_zero_cp)
 	if not u or not Entity.IsNPC(u) or not Entity.IsAlive(u) then return false end
 	local is_cl = (u == state.clone_ref)
-	if is_cl and now < (state.clone_manual_until or 0) then return false end
-	if H.is_unit_channelling(u) then return false end
+	local birth = is_cl and state.td_last
+	if birth and (birth.first_cast or birth.reported_wait or not birth.seen or birth.seen ~= state.clone_born_at
+		or now - birth.seen > 3 or not (ui.trace and ui.trace:Get())) then birth = nil end
+	if birth then birth.gate_at, birth.gate = now, "open" end
+	if is_cl and now < (state.clone_manual_until or 0) then
+		if birth then birth.gate = "manual" end
+		return false
+	end
+	if H.is_unit_channelling(u) then
+		if birth then birth.gate = "channel" end
+		return false
+	end
 	if H.is_umbrella_dodger_busy(u, now) then
+		if birth then birth.gate = "dodger" end
 		if is_cl then H.log_dbg("Clone blocked: dodger_busy") end
 		return false
 	end
@@ -8643,10 +8734,12 @@ function H.can_order(u, now, is_imm, is_zero_cp)
 		or NPC.HasState(u, Enum.ModifierState.MODIFIER_STATE_FROZEN)
 		or NPC.HasState(u, Enum.ModifierState.MODIFIER_STATE_OUT_OF_GAME)
 	then
+		if birth then birth.gate = "restricted" end
 		return false
 	end
 	local cm = ui.combo_mode and ui.combo_mode:Get() or 0
 	if state.bg_mode and not H.bg_budget_ok(u, now, false) then
+		if birth then birth.gate = "bg_budget" end
 		if is_cl and H.queue_len() >= 6 then
 			H.log_dbg("Clone blocked: bg_queue=" .. tostring(H.queue_len()))
 		end
@@ -8654,6 +8747,7 @@ function H.can_order(u, now, is_imm, is_zero_cp)
 	end
 	local fg_cap = (cm == 2) and 10 or 7
 	if (not state.bg_mode) and H.queue_len() >= fg_cap then
+		if birth then birth.gate = "queue" end
 		if is_cl then H.log_dbg("Clone blocked: fg_queue=" .. tostring(H.queue_len())) end
 		return false
 	end
@@ -8662,9 +8756,12 @@ function H.can_order(u, now, is_imm, is_zero_cp)
 	local max_burst = (cm == 2) and 3 or 2
 	if is_imm then
 		if s.instant_tick == tick and (s.instant_cnt or 0) >= max_burst then
+			if birth then birth.gate = "burst" end
 			return false
 		end
-		return (now - (s.last_imm_at or 0)) >= 0.02
+		local ready = (now - (s.last_imm_at or 0)) >= 0.02
+		if birth and not ready then birth.gate = "gap" end
+		return ready
 	end
 	local fast_burst_ok = is_zero_cp and (not state.bg_mode) and cm ~= 1 and ui.fast_orders and ui.fast_orders:Get()
 		and H.queue_len() < ((cm == 2) and 6 or 4)
@@ -8676,9 +8773,13 @@ function H.can_order(u, now, is_imm, is_zero_cp)
 		then
 			return true
 		end
+		if birth then birth.gate = "pending" end
 		return false
 	end
-	if H.is_unit_in_cast_phase(u) then return false end
+	if H.is_unit_in_cast_phase(u) then
+		if birth then birth.gate = "phase" end
+		return false
+	end
 	if fast_burst_ok then
 		if s.instant_tick ~= tick then
 			s.instant_tick = tick
@@ -8687,9 +8788,12 @@ function H.can_order(u, now, is_imm, is_zero_cp)
 		if s.instant_cnt < max_burst then
 			return true
 		end
+		if birth then birth.gate = "burst" end
 		return false
 	end
-	return now >= (s.next_at or 0)
+	local ready = now >= (s.next_at or 0)
+	if birth and not ready then birth.gate = "gap" end
+	return ready
 end
 
 function H.is_winding_up(u, now)
@@ -9734,7 +9838,8 @@ function H.try_spark_wraith(u, e, now, is_clone, combat_attack)
 		state.combat.last_spark_target = e.ent
 		state.combat.last_spark_pos = pos
 		state.combat.last_spark_actor = u
-		state.combat.last_spark_seq = (H.order_slot and H.order_slot(u).last_seq) or 0
+		local slot = H.order_slot and H.order_slot(u)
+		state.combat.last_spark_seq = (slot and slot.last_seq) or 0
 		if ui.trace and ui.trace:Get() then
 			local p = H.get_pos(u)
 			local d = p and H.dist2d_xy(p.x, p.y, e.x, e.y) or -1
@@ -9749,8 +9854,12 @@ function H.try_spark_wraith(u, e, now, is_clone, combat_attack)
 			if state.trace and e.idx then
 				local checks = state.trace.spark_checks or {}
 				state.trace.spark_checks = checks
-				checks[#checks + 1] = { caster = u, role = (u == state.clone_ref) and "CLONE" or "MAIN", idx = e.idx, target = e.ent, order = now,
-					x = pos.x, y = pos.y, due = now + eta }
+				local shot = { caster = u, role = (u == state.clone_ref) and "CLONE" or "MAIN", idx = e.idx, target = e.ent, order = now,
+					x = pos.x, y = pos.y, due = now + eta, seq = state.combat.last_spark_seq }
+				checks[#checks + 1] = shot
+				if slot and slot.pending and slot.pending.tag == "spark" and slot.pending.seq == shot.seq then
+					slot.pending.spark_check = shot
+				end
 			end
 		end
 		return true
@@ -9938,6 +10047,10 @@ function H.bubble_stay_pos(u, target_pos, atk_r, now, is_clone, force_stay, e)
 	local main_alive_near = (me ~= nil and Entity.IsAlive(me))
 		and (H.dist2d(upos, H.get_pos(me)) <= 1400)
 	local omni = H.has_omnislash_or_duel(u)
+	local order = state.orders and state.orders[Entity.GetIndex(u)]
+	if not omni and not force_stay and order and order.zone_exit_at and now >= order.zone_exit_at and now - order.zone_exit_at < 0.55 then
+		return nil, true, false
+	end
 
 	local lens = H.find_double_lens(fields, upos.x, upos.y, true)
 	if H.double_lens_active(lens, upos.x, upos.y) then
@@ -11103,25 +11216,48 @@ function H.try_single_field(u, partner, e, now)
 	return false
 end
 
-function H.pick_target(me, ref_pos, cur_target, now, is_clone)
+function H.remembered_target(is_clone, now, window)
+	local cb = state.combat
+	local idx, at, target
+	if is_clone then
+		idx, at, target = cb.last_target_idx_clone, cb.last_target_at_clone, cb.last_target_ref_clone
+	else
+		idx, at, target = cb.last_target_idx_main, cb.last_target_at_main, cb.last_target_ref_main
+	end
+	if not idx or not at or not target or window <= 0.05 or now < at or now - at > window then return nil end
+	local e = state.enemies[idx]
+	if e and e.ent == target then return e end
+	return nil
+end
+
+function H.pick_target(me, ref_pos, cur_target, now, is_clone, held)
 	local selection = is_clone and ui.double or ui
 	local mode = selection.target_mode and selection.target_mode:Get() or 0
 	local max_r = selection.target_radius and selection.target_radius:Get() or 700
 	local cursor = Input.GetWorldCursorPos()
 	local elist = state.enemy_list
+	local best_e
+	local cb = state.combat
+	if not cur_target and held == false then
+		if is_clone then cb.last_target_at_clone = nil else cb.last_target_at_main = nil end
+	elseif not cur_target and held and mode == 0 then
+		local recent = H.remembered_target(is_clone, now, ui.fog_memory and ui.fog_memory:Get() or 1.5)
+		if recent and recent.visible and not recent.dormant then cur_target = recent.ent end
+	end
 
 	if mode == 0 and cur_target and Entity.IsNPC(cur_target) and Entity.IsAlive(cur_target) and not Entity.IsDormant(cur_target) then
 		local e = state.enemies[Entity.GetIndex(cur_target)]
-		if e and e.visible and (not e.invuln or (e.trap_rem or 0) > 0) and H.dist2d_xy(ref_pos.x, ref_pos.y, e.x, e.y) <= 2550 then
-			return e
+		if e and e.ent == cur_target and e.visible and not e.dormant and (not e.invuln or (e.trap_rem or 0) > 0)
+			and H.dist2d_xy(ref_pos.x, ref_pos.y, e.x, e.y) <= 2550 then
+			best_e = e
 		end
 	end
 
-	local best_e = nil
 	local best_score = -1e12
-	for i = 1, #elist do
+	local candidates = best_e and 0 or #elist
+	for i = 1, candidates do
 		local e = elist[i]
-		if e and e.ent and e.visible and (not e.invuln or (e.trap_rem or 0) > 0) then
+		if e and e.ent and e.visible and not e.dormant and (not e.invuln or (e.trap_rem or 0) > 0) then
 			local dc = cursor and H.dist2d_xy(cursor.x, cursor.y, e.x, e.y) or 99999
 			local du = H.dist2d_xy(ref_pos.x, ref_pos.y, e.x, e.y)
 			local ok = false
@@ -11156,11 +11292,9 @@ function H.pick_target(me, ref_pos, cur_target, now, is_clone)
 	end
 	if best_e then
 		if is_clone then
-			state.combat.last_target_idx_clone = best_e.idx
-			state.combat.last_target_at_clone = now
+			cb.last_target_idx_clone, cb.last_target_ref_clone, cb.last_target_at_clone = best_e.idx, best_e.ent, now
 		else
-			state.combat.last_target_idx_main = best_e.idx
-			state.combat.last_target_at_main = now
+			cb.last_target_idx_main, cb.last_target_ref_main, cb.last_target_at_main = best_e.idx, best_e.ent, now
 		end
 	end
 	return best_e
@@ -11172,30 +11306,21 @@ function H.find_fog_target(me, now, is_clone, fresh_press)
 	local ref = (is_clone and state.clone_ref) and state.clone_ref or me
 	local rpos = ref and H.get_pos(ref) or nil
 	if not fresh_press then
-		local idx, at
-		if is_clone then
-			idx = state.combat.last_target_idx_clone
-			at = state.combat.last_target_at_clone
-		else
-			idx = state.combat.last_target_idx_main
-			at = state.combat.last_target_at_main
-		end
-		if idx and at and (now - at) <= fog_win then
-			local e = state.enemies[idx]
-			if e and e.dormant and (now - (e.last_seen_at or 0)) <= fog_win
-				and (not rpos or H.dist2d_xy(rpos.x, rpos.y, e.x, e.y) <= 2200)
-			then
-				return e
-			end
+		local e = H.remembered_target(is_clone, now, fog_win)
+		if e and e.dormant and (now - (e.last_seen_at or 0)) <= fog_win
+			and (not rpos or H.dist2d_xy(rpos.x, rpos.y, e.x, e.y) <= 2200)
+		then
+			return e
 		end
 	end
 	local cur = Input.GetWorldCursorPos()
+	if not cur then return nil end
 	local best, best_d = nil, 1e9
 	for _, e in pairs(state.enemies) do
 		if e and e.dormant and not e.is_summon and (now - (e.last_seen_at or 0)) <= fog_win
 			and (not rpos or H.dist2d_xy(rpos.x, rpos.y, e.x, e.y) <= 2200)
 		then
-			local d = cur and H.dist2d_xy(cur.x, cur.y, e.x, e.y) or 0
+			local d = H.dist2d_xy(cur.x, cur.y, e.x, e.y)
 			if d < best_d and d <= 950 then
 				best_d = d
 				best = e
@@ -11293,29 +11418,49 @@ function H.can_target_spell(e, pierces_bkb, is_single_target, is_burst, u, exp_d
 	return true
 end
 
+function H.finish_dagon(u, e, rules, dist, now, need)
+	if e.linken or e.debuff_immune or e.magic_immune or not rules.use_items
+		or type(rules.use_items.Get) ~= "function" or not rules.use_items:Get("item_dagon_5") then return nil end
+	local item = H.find_item(u, "item_dagon_5")
+	if not item or not H.is_item_ready(u, item, now) or H.ability_in_backoff(u, item, now)
+		or dist > H.ability_range(u, item, 800) or (rules.eblade_sync and rules.eblade_sync:Get() and H.item_in_flight("eblade", e, now)) then
+		return nil
+	end
+	local raw = H.ability_sv(item, "damage", 400) * H.unit_spell_amp(u)
+	local effective = raw * (NPC.GetMagicalArmorDamageMultiplier(e.ent) or 0.75)
+	if effective >= need and H.can_target_spell(e, false, true, true, u, raw, now, effective, "item_dagon_5") then return item end
+	return nil
+end
+
 function H.viper_pool_action(u, e, now, upos, rules)
 	if state.bg_mode or not e or state.visual_target ~= e.ent or not e.visible or e.dormant or not e.ent or not e.killable or e.invuln or e.is_summon
 		or e.blade_mail or not e.hp or e.hp <= 0 or not Entity.IsAlive(e.ent) then return nil end
 	local hp, max_hp = Entity.GetHealth(u), Entity.GetMaxHealth(u)
-	if not hp or not max_hp or max_hp <= 0 or hp <= max_hp * 0.35 then return nil end
+	if not hp or not max_hp or max_hp <= 0 or hp <= 0 then return nil end
 	local remaining = hp - H.get_incoming_dmg(u, 0.8, now)
-	if remaining <= max_hp * 0.25 then return nil end
+	local healthy = hp > max_hp * 0.35 and remaining > max_hp * 0.25
 	local slot = H.order_slot(u)
-	local idx = Entity.GetIndex(u)
-	local atk = state.atk[idx]
-	if now < (slot.zone_shot_until or 0) and slot.last_atk_idx == e.idx
-		and (not atk or not atk.released) then return "shot" end
+	local atk = state.atk[Entity.GetIndex(u)]
 	local dist = H.dist2d_xy(upos.x, upos.y, e.x, e.y)
 	local can_attack = not e.ethereal and dist <= H.attack_range(u)
 		and not NPC.HasState(u, Enum.ModifierState.MODIFIER_STATE_DISARMED)
 	local fallback = can_attack and remaining > max_hp * 0.45 and "combo" or nil
-	if now < (slot.zone_finish_until or 0) and slot.zone_finish_idx == e.idx then return fallback end
+	local function release_safe(eta)
+		if healthy then return eta <= 0.60 end
+		local window = remaining > max_hp * 0.25 and 0.48 or 0.34
+		if eta > window or remaining <= max_hp * 0.05 then return false end
+		return hp - H.get_incoming_dmg(u, eta + 0.10, now) > math.max(75, max_hp * 0.12)
+	end
+	if can_attack and now < (slot.zone_shot_until or 0) and slot.zone_finish_target == e.ent and slot.last_atk_idx == e.idx then
+		local fired = atk and atk.released and (atk.start_at or 0) >= (slot.zone_shot_at or 0)
+		if not fired and release_safe(math.max(0, slot.zone_shot_until - now - 0.06)) then return "shot" end
+	end
+	if now < (slot.zone_finish_until or 0) and slot.zone_finish_target == e.ent then return fallback end
+	if not healthy and not can_attack then return nil end
 	local phys, magic, all = H.get_barriers(e.ent)
 	local hit = can_attack and (NPC.GetTrueDamage(u) or 0) * (NPC.GetArmorDamageMultiplier(e.ent) or 0) >= e.hp + phys + all
 		and H.enemy_evasion(e) <= 0
-	local sp = not e.debuff_immune and not e.magic_immune and rules.abilities_main:Get("arc_warden_spark_wraith")
-		and NPC.GetAbility(u, "arc_warden_spark_wraith")
-	local cast = sp and H.is_ability_ready(u, sp, now) and H.spark_damage(u, sp, e.ent) >= e.hp + magic + all
+	if not hit and not healthy then return nil end
 	local turn = math.max(0, NPC.GetTimeToFacePosition(u, H.ground_pos(e.x, e.y)) or 0)
 	local delay = turn + H.ping_out()
 	local limit = 0.60
@@ -11323,13 +11468,17 @@ function H.viper_pool_action(u, e, now, upos, rules)
 		local spa = NPC.GetSecondsPerAttack(u, false) or 1
 		local wait = atk and math.max(0, (atk.next_ready_at or 0) - now) or 0
 		local release = delay + math.max(0.06, math.min(spa * 0.65, (NPC.GetAttackAnimPoint(u) or 0.30) * spa))
-		if H.is_winding_up(u, now) and slot.last_atk_idx == e.idx then return "shot" end
-		if wait + release <= limit and (wait <= 0 or (hp - H.get_incoming_dmg(u, math.max(0.8, wait + release), now)) > max_hp * 0.25) then
+		if H.is_winding_up(u, now) and slot.last_atk_idx == e.idx then
+			if not release_safe(atk.release_at - now) then return nil end
+			slot.zone_shot_at, slot.zone_shot_until = atk.start_at, atk.release_at + 0.06
+			slot.zone_finish_until, slot.zone_finish_target = now + 1.15, e.ent
+			return "shot"
+		end
+		if (healthy or wait <= 0.04) and release_safe(wait + release) then
 			if wait <= 0 then
 				if H.attack_unit(u, e.ent, now) then
-					slot.zone_shot_until = now + math.min(limit, release + 0.06)
-					slot.zone_finish_until = now + 1.15
-					slot.zone_finish_idx = e.idx
+					slot.zone_shot_at, slot.zone_shot_until = now, now + math.min(limit, release + 0.06)
+					slot.zone_finish_until, slot.zone_finish_target = now + 1.15, e.ent
 					H.trace_decision(u, "aoe_escape", e.ent, "ATTACK", "finish_in_range", now)
 					return "shot"
 				end
@@ -11341,30 +11490,19 @@ function H.viper_pool_action(u, e, now, upos, rules)
 			end
 		end
 	end
-	local dagon = (not e.linken) and (not e.debuff_immune) and (not e.magic_immune)
-		and rules.use_items and type(rules.use_items.Get) == "function" and rules.use_items:Get("item_dagon_5")
-		and H.find_item and H.find_item(u, "item_dagon_5")
-	if dagon and H.is_item_ready and H.is_item_ready(u, dagon, now)
-		and dist <= (H.ability_range and H.ability_range(u, dagon, 800) or 800) and delay <= limit
-		and not (H.ability_in_backoff and H.ability_in_backoff(u, dagon, now))
-	then
-		local dag_dmg = (H.ability_sv and H.ability_sv(dagon, "damage", 400) or 400) * (H.unit_spell_amp and H.unit_spell_amp(u) or 1)
-		local dag_eff = dag_dmg * (NPC.GetMagicalArmorDamageMultiplier(e.ent) or 0.75)
-		if dag_eff >= e.hp + magic + all
-			and (not H.can_target_spell or H.can_target_spell(e, false, true, true, u, dag_dmg, now, dag_eff, "item_dagon_5"))
-			and H.cast_target and H.cast_target(u, dagon, e.ent, now, "dagon")
-		then
-			slot.zone_finish_until = now + 1.15
-			slot.zone_finish_idx = e.idx
-			H.trace_decision(u, "aoe_escape", e.ent, "CAST", "finish_dagon", now)
-			return "shot"
-		end
+	if not healthy then return nil end
+	local dagon = delay <= limit and H.finish_dagon(u, e, rules, dist, now, e.hp + magic + all)
+	if dagon and H.cast_target(u, dagon, e.ent, now, "dagon") then
+		slot.zone_finish_until, slot.zone_finish_target = now + 1.15, e.ent
+		H.trace_decision(u, "aoe_escape", e.ent, "CAST", "finish_dagon", now)
+		return "shot"
 	end
-	if not cast then return fallback end
-	if cast and delay + (Ability.GetCastPoint(sp) or 0.3) <= limit and not H.is_winding_up(u, now)
+	local sp = not e.debuff_immune and not e.magic_immune and rules.abilities_main:Get("arc_warden_spark_wraith")
+		and NPC.GetAbility(u, "arc_warden_spark_wraith")
+	if sp and H.is_ability_ready(u, sp, now) and H.spark_damage(u, sp, e.ent) >= e.hp + magic + all
+		and delay + (Ability.GetCastPoint(sp) or 0.3) <= limit and not H.is_winding_up(u, now)
 		and H.try_spark_wraith(u, e, now, u == state.clone_ref, false) then
-		slot.zone_finish_until = now + 1.15
-		slot.zone_finish_idx = e.idx
+		slot.zone_finish_until, slot.zone_finish_target = now + 1.15, e.ent
 		H.trace_decision(u, "aoe_escape", e.ent, "CAST", "finish_spark", now)
 		return "shot"
 	end
@@ -11383,25 +11521,32 @@ function H.try_aoe_danger_escape(u, now, e)
 	if H.has_omnislash_or_duel(u) then return false end
 	local upos = H.get_pos(u)
 	if not upos then return false end
-	local fields = H.active_fields_list(now)
-	if #fields >= 2 then
-		local lens = H.find_double_lens(fields, upos.x, upos.y)
-		if lens and H.dist2d_xy(upos.x, upos.y, lens.mx, lens.my) <= 80 then
-			return false
-		end
-	end
 	if not NPC.HasAnyModifier(u, K.DANGER_AOE_SET) then
 		return false
 	end
-	local zone
+	local zone, mixed
 	for i = 1, #K.DANGER_AOE_MODS do
 		local name = K.DANGER_AOE_MODS[i]
 		if NPC.HasModifier(u, name) then
+			if zone then
+				mixed = true
+				if name ~= "modifier_viper_nethertoxin" then zone = name end
+				break
+			end
 			zone = name
-			if zone ~= "modifier_viper_nethertoxin" then break end
+			if name ~= "modifier_viper_nethertoxin" and name ~= "modifier_alchemist_acid_spray"
+				and name ~= "modifier_ancient_apparition_ice_vortex" then break end
 		end
 	end
-	if zone == "modifier_viper_nethertoxin" then
+	local single_soft = not mixed and (zone == "modifier_alchemist_acid_spray" or zone == "modifier_ancient_apparition_ice_vortex")
+	local fields = H.active_fields_list(now)
+	local lens = #fields >= 2 and H.find_double_lens(fields, upos.x, upos.y)
+	if single_soft and lens and H.dist2d_xy(upos.x, upos.y, lens.f1.x, lens.f1.y) <= (lens.f1.r or 300)
+		and H.dist2d_xy(upos.x, upos.y, lens.f2.x, lens.f2.y) <= (lens.f2.r or 300) then
+		local safe = Entity.GetHealth(u) - H.get_incoming_dmg(u, 0.8, now)
+		if safe > Entity.GetMaxHealth(u) * 0.45 then return false end
+	end
+	if not mixed and zone == "modifier_viper_nethertoxin" then
 		local action = H.viper_pool_action(u, e, now, upos, rules)
 		if action == "shot" then return true end
 		if action == "combo" then
@@ -11417,7 +11562,7 @@ function H.try_aoe_danger_escape(u, now, e)
 	local best_e, best_d = nil, 900
 	for i = 1, #elist do
 		local en = elist[i]
-		if en and not en.is_summon then
+		if en and en.visible and not en.dormant and not en.is_summon then
 			local d = H.dist2d_xy(upos.x, upos.y, en.x, en.y)
 			if d < best_d then
 				best_d = d
@@ -11434,8 +11579,31 @@ function H.try_aoe_danger_escape(u, now, e)
 		end
 	end
 	local wx, wy = H.nearest_walkable_pos(upos.x + dx * 280, upos.y + dy * 280, 140)
+	if lens then
+		local function covered(x, y)
+			return x and (H.dist2d_xy(x, y, lens.f1.x, lens.f1.y) < (lens.f1.r or 300) - 6
+				or H.dist2d_xy(x, y, lens.f2.x, lens.f2.y) < (lens.f2.r or 300) - 6)
+		end
+		if not covered(wx, wy) and H.dist2d_xy(upos.x, upos.y, lens.mx, lens.my) <= 95 then
+			for turn = -1, 1, 2 do
+				local tx, ty = upos.x + dx * 224 - turn * dy * 168, upos.y + dy * 224 + turn * dx * 168
+				if covered(tx, ty) and H.is_walkable(tx, ty)
+					and (not best_e or H.dist2d_xy(tx, ty, best_e.x, best_e.y) >= best_d) then
+					wx, wy = tx, ty
+					break
+				end
+			end
+		end
+	end
 	if wx then
-		if H.move_unit(u, H.ground_pos(wx, wy), now, false, 0.14) then
+		local abort_swing = false
+		if H.is_winding_up(u, now) then
+			local swing = state.atk[Entity.GetIndex(u)]
+			abort_swing = H.get_incoming_dmg(u, math.max(0, swing.release_at - now) + 0.10, now) >= Entity.GetHealth(u)
+			if not abort_swing then return true end
+		end
+		if H.move_unit(u, H.ground_pos(wx, wy), now, abort_swing, 0.14) then
+			H.order_slot(u).zone_exit_at = now
 			H.trace_decision(u, "aoe_escape", e and e.ent, "MOVE", zone or "danger_aoe", now)
 			return true
 		end
@@ -12144,6 +12312,41 @@ function H.try_linken_break(u, e, now)
 	return false
 end
 
+function H.blink_finish_allowed(u, e, now, is_clone, rules, x, y, threats, tower)
+	if not e.visible or e.dormant or not e.killable or e.is_summon or e.invuln or e.blade_mail or not e.hp or e.hp <= 0
+		or (e.hp_pct or 1) > 0.35 or threats > 3 or (tower and threats >= 3)
+		or NPC.HasModifier(e.ent, "modifier_item_aeon_disk_buff") then return false end
+	local hp, cap = Entity.GetHealth(u), Entity.GetMaxHealth(u)
+	if not hp or not cap or cap <= 0 or hp <= 0 then return false end
+	local ping = H.ping_out()
+	local turn = math.max(0, NPC.GetTimeToFacePosition(u, H.ground_pos(x, y)) or 0)
+	local start = turn + 2 * ping + 0.08
+	if start > 0.55 then return false end
+	local phys, magic, all = H.get_barriers(e.ent)
+	local range = H.dist2d_xy(x, y, e.x, e.y)
+	local away = math.max(0, ((e.x - x) * (e.vx or 0) + (e.y - y) * (e.vy or 0)) / math.max(1, range))
+	local delay
+	if H.finish_dagon(u, e, rules, range + away * start, now, (e.hp + magic + all) * 1.05) then
+		delay = start
+	elseif not e.ethereal and not NPC.HasState(u, Enum.ModifierState.MODIFIER_STATE_DISARMED)
+		and (NPC.GetTrueDamage(u) or 0) * (NPC.GetArmorDamageMultiplier(e.ent) or 0) >= (e.hp + phys + all) * 1.10
+		and H.enemy_evasion(e) <= 0 then
+		local atk = state.atk[Entity.GetIndex(u)]
+		local spa = NPC.GetSecondsPerAttack(u, false) or 1
+		local windup = math.max(0.06, math.min(spa * 0.65, (NPC.GetAttackAnimPoint(u) or 0.30) * spa))
+		delay = math.max(start, (atk and atk.next_ready_at or 0) - now) + windup
+		if delay > 0.60 or range + away * delay > H.attack_range(u) then return false end
+	end
+	if not delay or H.get_incoming_dmg(e.ent, delay, now, true) >= e.hp * 1.08 then return false end
+	local margin = 0.50
+	if is_clone then
+		local life = H.double_remaining(u, now)
+		if life > 0 and life < delay + 0.15 then return false end
+		margin = life > 0 and life <= 3 and 0.16 or 0.35
+	end
+	return hp - H.get_incoming_dmg(u, delay + 0.40, now) > cap * margin
+end
+
 function H.try_blink_gapclose(u, e, now, is_clone, partner)
 	if state.slash_lock and state.slash_lock[u] then return false end
 	local rules = H.combat_ui(u, is_clone)
@@ -12194,12 +12397,9 @@ function H.try_blink_gapclose(u, e, now, is_clone, partner)
 		H.trace_decision(u, "blink", e.ent, "SKIP", "unwalkable", now)
 		return false
 	end
-	if bmode == 0 and (e.hp_pct or 1) > 0.35 then
+	if bmode == 0 then
 		local enemies_at_land = H.count_enemies_near(wx, wy, 650)
-		if enemies_at_land >= 3 then
-			H.trace_decision(u, "blink", e.ent, "SKIP", "crowded", now)
-			return false
-		end
+		local tower = false
 		if Towers and type(Towers.GetAll) == "function" then
 			local my_team = Entity.GetTeamNum(u)
 			local towers = Towers.GetAll()
@@ -12208,11 +12408,15 @@ function H.try_blink_gapclose(u, e, now, is_clone, partner)
 				if t and Entity.IsAlive(t) and Entity.GetTeamNum(t) ~= my_team then
 					local tx, ty = Entity.GetAbsOriginXYZ(t)
 					if H.dist2d_xy(wx, wy, tx, ty) <= 840 then
-						H.trace_decision(u, "blink", e.ent, "SKIP", "enemy_tower", now)
-						return false
+						tower = true
+						break
 					end
 				end
 			end
+		end
+		if (tower or enemies_at_land >= 3) and not H.blink_finish_allowed(u, e, now, is_clone, rules, wx, wy, enemies_at_land, tower) then
+			H.trace_decision(u, "blink", e.ent, "SKIP", tower and "enemy_tower" or "crowded", now)
+			return false, nil, true
 		end
 	end
 	if H.cast_pos(u, blink, H.ground_pos(wx, wy), now, "blink", e.ent) then
@@ -12435,7 +12639,8 @@ function H.bt_window_hits(actor, e, now, win, opens, ping, owner, shots)
 	local speed = NPC.GetAttackProjectileSpeed and NPC.GetAttackProjectileSpeed(actor)
 	local flight = dist / (speed and speed > 0 and speed or 900)
 	if flight >= win then return hits, early end
-	local dp = _G and _G["LIB_DAMAGE_PREDICTION"]
+	local dp = LIB_DAMAGE_PREDICTION or (_G and _G["LIB_DAMAGE_PREDICTION"])
+	if type(dp) ~= "table" then dp = nil end
 	local info = dp and dp.my_units_info and dp.my_units_info[actor]
 	local point = info and info.attack_point
 	if not (type(point) == "number" and point > 0 and point < spa
@@ -12508,7 +12713,12 @@ function H.should_cast_bloodthorn(u, partner, e, now, is_clone, scheduling)
 	if rules.bt_skip_dying and rules.bt_skip_dying:Get() then
 		confirmed, shots = H.get_incoming_dmg(e.ent, 0.75, now, true)
 		if confirmed >= (e.hp or 9999) * 1.08 then
-			H.trace_decision(u, "bt", e.ent, "SKIP", "dying", now)
+			local reason = "dying"
+			if ui.trace and ui.trace:Get() then
+				local row = state.dp_cache and state.dp_cache[Entity.GetIndex(e.ent)]
+				if row then reason = string.format("dying hp=%.0f firm=%.0f flight=%.0f dot=%.0f", e.hp or 9999, confirmed, row.flying or 0, row.dot or 0) end
+			end
+			H.trace_decision(u, "bt", e.ent, "SKIP", reason, now)
 			return false
 		end
 	end
@@ -13485,11 +13695,11 @@ function H.tick_combat_unit(u, partner, e, now, is_clone, run_partner, paired)
 		or NPC.HasModifier(u, "modifier_item_hurricane_pike_range")
 
 	if H.try_pike_combat(u, e, now) then return end
-	local blink_reach
+	local blink_reach, unsafe_landing
 	if not volley_active then
-		local jumped, approach = H.try_blink_gapclose(u, e, now, is_clone, partner)
+		local jumped
+		jumped, blink_reach, unsafe_landing = H.try_blink_gapclose(u, e, now, is_clone, partner)
 		if jumped then return end
-		blink_reach = approach
 	end
 
 	if e.linken then
@@ -13646,6 +13856,7 @@ function H.tick_combat_unit(u, partner, e, now, is_clone, run_partner, paired)
 		return
 	end
 
+	if unsafe_landing and dist > atk_r and not (stay_pos and stay_urgent) then return end
 	if e.invuln or e.ethereal then
 		if stay_pos then
 			H.move_unit(u, stay_pos, now, false, 0.18, nil, step_min)
@@ -13690,6 +13901,13 @@ function H.tick_combat_unit(u, partner, e, now, is_clone, run_partner, paired)
 		local dl = math.max(1, dist)
 		local mx, my = nil, nil
 		if dist < keep_d - 60 then
+			local order = state.orders and state.orders[idx]
+			if order and order.blink_target == e.ent and now - order.blink_at <= 0.20
+				and a and (a.next_ready_at or 0) - now <= 0.12 and dist <= atk_r
+				and not NPC.HasState(u, Enum.ModifierState.MODIFIER_STATE_DISARMED) then
+				H.attack_unit(u, e.ent, now)
+				return
+			end
 			mx = upos.x + (dx / dl) * 145
 			my = upos.y + (dy / dl) * 145
 		elseif dist > keep_d + 80 then
@@ -14589,7 +14807,8 @@ function H.clear_clone_target()
 	state.clone_in_main_combo, state.visual_clone = false, false
 	if not state.visual_main then state.visual_target = nil end
 	state.combat.after_target, state.combat.after_until = nil, 0
-	state.combat.last_target_idx_clone = nil
+	state.combat.last_target_idx_clone, state.combat.last_target_ref_clone = nil, nil
+	state.combat.last_target_at_clone, state.combat.pair_join = nil, nil
 end
 
 function H.combo_marker(me, clone)
@@ -14717,6 +14936,12 @@ function H.switch_clone_target(me, clone, pos, now, pressed)
 end
 
 function H.tick_combo(me, clone, now)
+	if state.orders then
+		local main_order = me and state.orders[Entity.GetIndex(me)]
+		local clone_order = clone and state.orders[Entity.GetIndex(clone)]
+		if main_order and main_order.watch_interrupted then H.check_order_ack(me, now) end
+		if clone_order and clone_order.watch_interrupted then H.check_order_ack(clone, now) end
+	end
 	state.slash_lock = nil
 	state.clone_in_main_combo = false
 	state.manta_free = false
@@ -14759,10 +14984,14 @@ function H.tick_combo(me, clone, now)
 	end
 	local clone_down = switched ~= nil or (not switching and H.is_clone_combo_active(captured))
 
+	local cb = state.combat
+	if not (main_down or cap_active) or not main_alive or not clone or now < (state.clone_manual_until or 0) then
+		cb.pair_join = nil
+	end
 	local chosen = cap_e
 	local picked = main_down and main_alive and ref_pos and clone and ui.dfield_auto and ui.dfield_auto:Get()
 		and ui.dfield_trigger and ui.dfield_trigger:Get() == 1
-	if picked then chosen = H.pick_target(me, ref_pos, state.combat.target, now, false) end
+	if picked then chosen = H.pick_target(me, ref_pos, state.combat.target, now, false, state.was_in_combo == true) end
 	local main_slash, clone_slash
 	local slash_checked = false
 	if not captured and ui.dfield_omnislash and ui.dfield_omnislash:Get()
@@ -14801,6 +15030,11 @@ function H.tick_combo(me, clone, now)
 
 	local tick = (GlobalVars and GlobalVars.GetServerTick) and GlobalVars.GetServerTick() or -1
 	local spark_assist = false
+	local function recent_clone_target(e)
+		return (cb.after_target == e.ent and now < (cb.after_until or 0))
+			or (cb.last_target_ref_clone == e.ent and cb.last_target_idx_clone == e.idx
+				and now >= (cb.last_target_at_clone or 0) and now - (cb.last_target_at_clone or -999) <= 1.5)
+	end
 	local function clone_can_join(tgt_e)
 		if not clone or now < (state.clone_manual_until or 0) then return false end
 		if not cpos_now then return true end
@@ -14810,7 +15044,7 @@ function H.tick_combo(me, clone, now)
 		local cl_blink = rules.use_items:Get("item_blink") and rules.blink_mode:Get() ~= 3 and H.is_item_ready(clone, H.find_item(clone, "item_blink"), now)
 		local cl_sp = NPC.GetAbility(clone, "arc_warden_spark_wraith")
 		local cl_sp_rdy = rules.abilities_main:Get("arc_warden_spark_wraith") and H.is_ability_ready(clone, cl_sp, now)
-		local sticky = (state.combat.after_target == tgt_e.ent and now < (state.combat.after_until or 0)) or (state.combat.last_target_idx_clone == tgt_e.idx)
+		local sticky = recent_clone_target(tgt_e)
 		local separation = mpos and H.dist2d_xy(mpos.x, mpos.y, cpos_now.x, cpos_now.y) or math.huge
 		local remote_farm = farm_on and separation > 2200
 		local approach = separation <= 900 and H.dist2d_xy(mpos.x, mpos.y, tgt_e.x, tgt_e.y) <= 1850
@@ -14820,7 +15054,37 @@ function H.tick_combo(me, clone, now)
 		elseif remote_farm then
 			max_join = cl_blink and 1650 or 1250
 		end
-		if d_cl_e <= max_join then return true end
+		local local_fight = farm_on and not remote_farm and tgt_e.visible and not tgt_e.dormant
+			and not tgt_e.invuln and not tgt_e.is_summon and H.dist2d_xy(mpos.x, mpos.y, tgt_e.x, tgt_e.y) <= 1850
+		local prior = cb.pair_join
+		if not local_fight or (prior and (prior.unit ~= clone or prior.target ~= tgt_e.ent or now < prior.at)) then
+			cb.pair_join, prior = nil, nil
+		end
+		if d_cl_e <= max_join then
+			if local_fight then
+				prior = prior or {unit = clone, target = tgt_e.ent}
+				prior.at, prior.dist, prior.edge = now, d_cl_e, false
+				cb.pair_join = prior
+			end
+			return true
+		end
+		if prior then
+			local limit = math.min(2550, math.max(2100, max_join) + 300)
+			local expires = state.clone_expires_at or (state.clone_born_at and state.clone_born_at + (state.clone_dur or 18))
+			if now - prior.at <= 1.6 and d_cl_e <= limit and (not expires or expires - now > 0.6 or cl_sp_rdy or cl_blink) then
+				if not prior.edge then
+					prior.dist = d_cl_e
+				elseif prior.dist - d_cl_e >= 64 then
+					prior.at, prior.dist = now, d_cl_e
+				end
+				if not prior.edge and ui.trace and ui.trace:Get() then
+					H.trace_decision(clone, "pair_join", tgt_e.ent, "HOLD", string.format("dist=%.0f limit=%.0f", d_cl_e, limit), now)
+				end
+				prior.edge = true
+				return true
+			end
+			cb.pair_join = nil
+		end
 		spark_assist = farm_on and cl_sp_rdy and tgt_e.visible and not tgt_e.dormant and not tgt_e.invuln
 			and not tgt_e.is_summon and d_cl_e <= H.ability_range(clone, cl_sp, 2000)
 			and not H.has_invis_or_fade(clone, now)
@@ -14919,7 +15183,7 @@ function H.tick_combo(me, clone, now)
 		end
 		state.was_in_combo = true
 		if (not main_alive) and clone and cpos_now then
-			local e_inh = H.pick_target(me, cpos_now, state.combat.target, now, true)
+			local e_inh = H.pick_target(me, cpos_now, state.combat.target, now, true, prev_in_combo == true)
 			state.combat.target = e_inh and e_inh.ent or nil
 			if e_inh and now >= (state.clone_manual_until or 0) then
 				state.clone_in_main_combo = true
@@ -14950,7 +15214,7 @@ function H.tick_combo(me, clone, now)
 			return true
 		end
 		local e = chosen
-		if not picked then e = H.pick_target(me, ref_pos, state.combat.target, now, false) end
+		if not picked then e = H.pick_target(me, ref_pos, state.combat.target, now, false, prev_in_combo == true) end
 		state.combat.target = e and e.ent or nil
 		if e then
 			local clone_ok = clone_can_join(e)
@@ -14973,7 +15237,7 @@ function H.tick_combo(me, clone, now)
 				end
 				if clone and now >= (state.clone_manual_until or 0) and cpos_now then
 					local d_cf = H.dist2d_xy(cpos_now.x, cpos_now.y, fog_e.x, fog_e.y)
-					local f_sticky = (state.combat.after_target == fog_e.ent) or (state.combat.last_target_idx_clone == fog_e.idx)
+					local f_sticky = recent_clone_target(fog_e)
 					if d_cf <= (f_sticky and 2250 or 1950) then
 						state.clone_in_main_combo = true
 						state.clone_handled_tick = tick
@@ -15027,8 +15291,15 @@ function H.tick_combo(me, clone, now)
 		end
 		if clone and now >= (state.clone_manual_until or 0) then
 			local cpos = H.get_pos(clone)
-			local e = switched or H.pick_target(me, cpos or mpos, state.clone_toggle_target, now, true)
+			local e = switched or H.pick_target(me, cpos or mpos, state.clone_toggle_target, now, true, prev_in_clone == true)
 			state.clone_toggle_target = e and e.ent or nil
+			local fog_ce
+			if not e then fog_ce = H.find_fog_target(clone, now, true, not prev_in_clone) end
+			local fog_ok = fog_ce and cpos and H.dist2d_xy(cpos.x, cpos.y, fog_ce.x, fog_ce.y) <= 2100
+			local command = e or (fog_ok and fog_ce)
+			if command and cb.after_target and cb.after_target ~= command.ent then
+				cb.after_target, cb.after_until = nil, 0
+			end
 			if e then
 				state.visual_target, state.visual_clone, state.visual_clone_key = e.ent, true, true
 				state.clone_handled_tick = tick
@@ -15036,9 +15307,8 @@ function H.tick_combo(me, clone, now)
 				H.tick_combat_unit(clone, main_alive and me or nil, e, now, true)
 				H.tick_manta_block(me, clone, e, now, "clone")
 			else
-				local fog_ce = H.find_fog_target(clone, now, true, not prev_in_clone)
 				state.manta_free = not fog_ce
-				if fog_ce and cpos and H.dist2d_xy(cpos.x, cpos.y, fog_ce.x, fog_ce.y) <= 2100 then
+				if fog_ok then
 					state.clone_handled_tick = tick
 					state.clone_mode_str = "COMBO"
 					H.try_spark_wraith(clone, fog_ce, now, true)
@@ -15220,6 +15490,7 @@ function H.farm_reset_ephemeral(keep_empty)
 	fm.last_no_goal_log, fm.last_goal_debug, fm.tp_reason = nil, nil, nil
 	fm.last_pack_kind, fm.last_pack_time, fm.pair_done, fm.pair_plan = nil, nil, nil, nil
 	fm.pair_aborts, fm.pair_miss_since = nil, nil
+	fm.pair_pending, fm.pair_retry_used = nil, nil
 	fm.pair_message, fm.pair_log_at, fm.pair_check_at, fm.pair_attack_until, fm.pair_recheck_at = nil, nil, nil, nil, nil
 	fm.lane_lock = nil
 	fm.stuck_at = 0
@@ -15672,29 +15943,34 @@ function H.farm_enemies_near_safe(x, y, rad, now)
 	return n
 end
 
-function H.farm_mark_empty(x, y, dur, now)
+function H.farm_mark_empty(x, y, dur, now, reason)
 	local list = state.farm.empty_camps
 	local until_t = now + dur
 	for i = 1, #list do
-		if H.dist2d_xy(x, y, list[i].x, list[i].y) <= 320 then
+		if list[i].reason == reason and H.dist2d_xy(x, y, list[i].x, list[i].y) <= 320 then
 			list[i].until_t = math.max(list[i].until_t, until_t)
 			return
 		end
 	end
-	list[#list + 1] = { x = x, y = y, until_t = until_t }
+	list[#list + 1] = { x = x, y = y, until_t = until_t, reason = reason }
 end
 
-function H.farm_is_empty(x, y, now)
+function H.farm_is_empty(x, y, now, visible_neutral)
 	local list = state.farm.empty_camps
+	local skip = false
 	for i = #list, 1, -1 do
 		local rec = list[i]
 		if now >= (rec.until_t or 0) then
 			table.remove(list, i)
 		elseif H.dist2d_xy(x, y, rec.x, rec.y) <= 340 then
-			return true
+			if visible_neutral and rec.reason ~= "path" then
+				table.remove(list, i)
+			else
+				skip = true
+			end
 		end
 	end
-	return false
+	return skip
 end
 
 function H.prune_farm_caches(now)
@@ -15793,8 +16069,114 @@ function H.farm_lane_forward_pos(x, y, my_team, lock_lane)
 	return H.ground_pos(gx, gy)
 end
 
+function H.farm_wave_groups()
+	local lgm = LaneGroupsManager
+	if type(lgm) ~= "table" then lgm = _G and _G["LaneGroupsManager"] end
+	if type(lgm) ~= "table" then return nil end
+	local result, seen = {}, {}
+	local function index(w)
+		if w.index_ then return w.index_ end
+		if type(w.index) == "function" then return w:index() end
+	end
+	local function mark(w, id)
+		seen[w] = true
+		if id then seen[id] = true end
+	end
+	local function add(w, fog, future, visible, hidden)
+		if not w or seen[w] then return end
+		local pos = (visible and visible.position_) or w.position_
+		if not pos or not pos.x or not pos.y then return end
+		local id = index(w)
+		if id and seen[id] then return end
+		if visible then
+			local a, b = index(visible), index(hidden)
+			if seen[visible] or seen[hidden] or (a and seen[a]) or (b and seen[b]) then return end
+			mark(visible, a)
+			mark(hidden, b)
+		end
+		mark(w, id)
+		result[#result + 1] = { wave = w, pos = pos, fog = fog, future = future }
+	end
+	local function append(list, fog, future, exclude)
+		if type(list) ~= "table" then return end
+		for i = 1, #list do
+			if not exclude or not exclude[list[i]] then add(list[i], fog, future) end
+		end
+	end
+	local groups = lgm.groups_enemy
+	if type(groups) == "table" then
+		for i = 1, #groups do
+			local w = groups[i]
+			if w and type(w.visible) == "table" and type(w.invisible) == "table" and w.visible.position_ then
+				add(w, false, false, w.visible, w.invisible)
+			end
+		end
+	end
+	append(lgm.visible_enemy, false, false)
+	append(lgm.invisible_enemy, true, false)
+	append(lgm.groups_invisible_enemy, true, false)
+	local future, predicted = lgm.w2s_enemy, nil
+	if type(future) == "table" and #future > 0 and type(groups) == "table" then
+		predicted = {}
+		for i = 1, #future do
+			if future[i] then predicted[future[i]] = true end
+		end
+	end
+	append(groups, false, false, predicted)
+	append(future, true, true)
+	return result
+end
+
+function H.farm_wave_gold(entry)
+	local w = entry.wave
+	local function roster(g)
+		local a, b = g.creeps, g.creeps_refs
+		if type(a) ~= "table" and type(b) ~= "table" then return nil end
+		local n, m = 0, 0
+		if type(a) == "table" then
+			for _, c in pairs(a) do if c then n = n + 1 end end
+		end
+		if type(b) == "table" then
+			for _, c in pairs(b) do if c then m = m + 1 end end
+		end
+		return math.max(n, m)
+	end
+	local count = roster(w)
+	if type(w.visible) == "table" and type(w.invisible) == "table" then
+		local a, b = roster(w.visible), roster(w.invisible)
+		if a and b then count = a + b
+		elseif (a or b or 0) > 0 then count = a or b end
+	end
+	if count == 0 then return nil end
+	local value
+	if type(w.get_gold_bounty) == "function" then
+		value = w:get_gold_bounty()
+	else
+		local cache = w.get_gold_bounty_cache
+		if cache and (not count or not cache.creeps_count or cache.creeps_count == count) then value = cache.value end
+	end
+	if type(value) == "number" and value > 0 and value < math.huge then return value end
+	if count and count > 0 then return count * 40 end
+	if value == 0 or entry.future then return nil end
+	return 160
+end
+
 function H.farm_tp_waves(creeps, wave_pos, my_team, now)
 	local waves, points, enemies = { {}, {}, {} }, {}, {}
+	local tracked = H.farm_wave_groups()
+	local by_creep = {}
+	if tracked and #creeps > 0 then
+		for i = 1, #tracked do
+			local entry = tracked[i]
+			local w = entry.wave
+			local refs = type(w.visible) == "table" and w.visible.creeps_refs or w.creeps_refs
+			if not entry.fog and type(refs) == "table" then
+				for k, ref in pairs(refs) do
+					if ref then by_creep[ref == true and k or ref] = entry end
+				end
+			end
+		end
+	end
 	for i = 1, #creeps do
 		local c = creeps[i]
 		if c and Entity.IsAlive(c) and not Entity.IsDormant(c) and Entity.GetTeamNum(c) ~= my_team then
@@ -15803,7 +16185,7 @@ function H.farm_tp_waves(creeps, wave_pos, my_team, now)
 			enemies[#enemies + 1] = p
 			local st = H.farm_project_lane(x, y, nil, nil, my_team)
 			if st and st.gap <= 1450 and H.farm_enemies_near_safe(x, y, 1450, now) == 0 then
-				p.lane, p.prog = st.lane, st.prog
+				p.lane, p.prog, p.entry = st.lane, st.prog, by_creep[c]
 				p.gold = H.is_siege_lane_creep(c) and 75 or (H.is_ranged_lane_creep(c) and 55 or 40)
 				points[#points + 1] = p
 			end
@@ -15817,14 +16199,23 @@ function H.farm_tp_waves(creeps, wave_pos, my_team, now)
 	end)
 
 	local spread = 900
-	local first, group
+	local first, loose
 	for i = 1, #points do
 		local p = points[i]
-		if not first or p.lane ~= first.lane or H.dist2d_xy(first.x, first.y, p.x, p.y) > spread then
-			first, group = p, { x = 0, y = 0, gold = 0, members = {} }
+		local entry = p.entry
+		local group
+		if entry then
+			if entry.lane == p.lane then group = entry.group end
+		elseif first and p.lane == first.lane and H.dist2d_xy(first.x, first.y, p.x, p.y) <= spread then
+			group = loose
+		end
+		if not group then
+			group = { x = 0, y = 0, gold = 0, members = {}, tracked = entry ~= nil }
+			if entry then entry.lane, entry.group = p.lane, group else first, loose = p, group end
 			local line = waves[p.lane]
 			line[#line + 1] = group
 		end
+		p.entry = nil
 		local count = #group.members + 1
 		group.members[count] = p
 		group.x = group.x + (p.x - group.x) / count
@@ -15832,34 +16223,26 @@ function H.farm_tp_waves(creeps, wave_pos, my_team, now)
 		group.gold = group.gold + p.gold
 	end
 
-	local lgm = _G and _G["LaneGroupsManager"]
-	if type(lgm) == "table" then
-		local seen = {}
-		local lists = { lgm.visible_enemy, lgm.invisible_enemy, lgm.groups_enemy, lgm.w2s_enemy }
-		for li = 1, 4 do
-			local arr = lists[li]
-			if type(arr) == "table" then
-				for i = 1, #arr do
-					local w = arr[i]
-					local wp, id = w and w.position_, w and w.index_
-					if wp and (not id or not seen[id]) and not H.farm_is_wave_empty(wp.x, wp.y, now)
-						and H.farm_enemies_near_safe(wp.x, wp.y, 1450, now) == 0 then
-						local st = H.farm_project_lane(wp.x, wp.y, nil, nil, my_team)
-						if st and st.gap <= 1450 then
-							if id then seen[id] = true end
-							local line = waves[st.lane]
-							local gold = (w.get_gold_bounty_cache and w.get_gold_bounty_cache.value) or 160
-							local nearest, gap = nil, spread
-							for j = 1, #line do
-								local d = H.dist2d_xy(wp.x, wp.y, line[j].x, line[j].y)
-								if line[j].members and d <= gap then nearest, gap = line[j], d end
-							end
-							if nearest then
-								nearest.gold = math.max(nearest.gold, gold)
-							else
-								line[#line + 1] = { x = wp.x, y = wp.y, gold = gold }
-							end
+	if tracked then
+		for i = 1, #tracked do
+			local entry = tracked[i]
+			local wp = entry.pos
+			if not H.farm_is_wave_empty(wp.x, wp.y, now) and H.farm_enemies_near_safe(wp.x, wp.y, 1450, now) == 0 then
+				local st = H.farm_project_lane(wp.x, wp.y, nil, nil, my_team)
+				local gold = st and st.gap <= 1450 and H.farm_wave_gold(entry)
+				if gold then
+					local line = waves[st.lane]
+					local nearest, gap = entry.group, spread
+					if not nearest then
+						for j = 1, #line do
+							local d = H.dist2d_xy(wp.x, wp.y, line[j].x, line[j].y)
+							if line[j].members and not line[j].tracked and d <= gap then nearest, gap = line[j], d end
 						end
+					end
+					if nearest then
+						nearest.gold = math.max(nearest.gold, gold)
+					else
+						line[#line + 1] = { x = wp.x, y = wp.y, gold = gold }
 					end
 				end
 			end
@@ -16333,7 +16716,7 @@ function H.farm_pick_macro_goal(me, clone, rem, now, skip_tower)
 			end
 			local w_bad = (mk == "lane") and H.farm_is_wave_empty(mg.x, mg.y, now)
 			if (mk ~= "lane" or local_walk(mg_st, dmg_g, false)) and (not tw_bad) and (not route_bad) and (not w_bad) and dmg_g > stop_d and ((dmg_g / ms) + 1.5) < rem
-				and (not H.farm_is_empty(mg.x, mg.y, now))
+				and (mk ~= "jungle" or not H.farm_is_empty(mg.x, mg.y, now))
 				and H.farm_enemies_near_safe(mg.x, mg.y, 1250, now) == 0
 			then
 				return mg, mk
@@ -16359,45 +16742,33 @@ function H.farm_pick_macro_goal(me, clone, rem, now, skip_tower)
 	local best_wave, best_wave_sc, best_wave_dist = nil, -1e12, 1e9
 	local best_wave_x, best_wave_y = nil, nil
 	if any_lane_allowed then
-		local lgm = _G and _G["LaneGroupsManager"]
+		local tracked = H.farm_wave_groups()
 		local waves_checked = 0
-		if type(lgm) == "table" then
-			local seen_w = {}
-			local lists = { lgm.visible_enemy, lgm.invisible_enemy, lgm.groups_enemy, lgm.w2s_enemy }
-			for li = 1, 4 do
-				local arr = lists[li]
-				local is_fog_wave = (li == 2 or li == 4)
-				if type(arr) == "table" then
-					for i = 1, #arr do
-						local w = arr[i]
-						local wp = w and w.position_
-						local wid = w and w.index_
-						if wp and (not wid or not seen_w[wid]) then
-							if wid then seen_w[wid] = true end
-							local d_cl = H.dist2d_xy(cpos.x, cpos.y, wp.x, wp.y)
-							if (not (is_fog_wave and d_cl <= 360))
-								and (not H.farm_is_wave_empty(wp.x, wp.y, now))
-								and (is_fog_wave and (d_cl / ms) + 2.0 < rem or not is_fog_wave and first_hit(d_cl) < rem)
-								and H.farm_enemies_near_safe(wp.x, wp.y, 1350, now) == 0
-							then
-								local st = H.farm_project_lane(wp.x, wp.y, cur_lane, nil, my_team)
-								if local_walk(st, d_cl, is_fog_wave) and (auto_lanes or (st and H.farm_lane_allowed(st.lane))) and not wave_blocked_by_skip(wp.x, wp.y, st) then
-									if not is_fog_wave then
-										waves_checked = waves_checked + 1
-									end
-									local same_l = (st and cur_lane and st.lane == cur_lane) and 750 or 0
-									local hyst = (prev_kind == "lane" and prev_goal and H.dist2d_xy(wp.x, wp.y, prev_goal.x, prev_goal.y) <= 750) and 600 or 0
-									local gold = (w.get_gold_bounty_cache and w.get_gold_bounty_cache.value) or 160
-									local sc = same_l + hyst - d_cl * 0.45 + gold * 2.2
-									if lmode == 1 and st then sc = sc + st.prog * 1200
-									elseif lmode == 2 and st then sc = sc + (1.0 - st.prog) * 900
-									elseif lmode == 3 and st then sc = sc + (1.0 - st.prog) * 1400 end
-									if sc > best_wave_sc then
-										best_wave_sc = sc
-										best_wave_x, best_wave_y = wp.x, wp.y
-										best_wave_dist = d_cl
-									end
-								end
+		if tracked then
+			for i = 1, #tracked do
+				local entry = tracked[i]
+				local wp, is_fog_wave = entry.pos, entry.fog
+				local d_cl = H.dist2d_xy(cpos.x, cpos.y, wp.x, wp.y)
+				if (not (is_fog_wave and d_cl <= 360))
+					and (not H.farm_is_wave_empty(wp.x, wp.y, now))
+					and (is_fog_wave and (d_cl / ms) + 2.0 < rem or not is_fog_wave and first_hit(d_cl) < rem)
+					and H.farm_enemies_near_safe(wp.x, wp.y, 1350, now) == 0
+				then
+					local st = H.farm_project_lane(wp.x, wp.y, cur_lane, nil, my_team)
+					if local_walk(st, d_cl, is_fog_wave) and (auto_lanes or (st and H.farm_lane_allowed(st.lane))) and not wave_blocked_by_skip(wp.x, wp.y, st) then
+						local gold = H.farm_wave_gold(entry)
+						if gold then
+							if not is_fog_wave then waves_checked = waves_checked + 1 end
+							local same_l = (st and cur_lane and st.lane == cur_lane) and 750 or 0
+							local hyst = (prev_kind == "lane" and prev_goal and H.dist2d_xy(wp.x, wp.y, prev_goal.x, prev_goal.y) <= 750) and 600 or 0
+							local sc = same_l + hyst - d_cl * 0.45 + gold * 2.2
+							if lmode == 1 and st then sc = sc + st.prog * 1200
+							elseif lmode == 2 and st then sc = sc + (1.0 - st.prog) * 900
+							elseif lmode == 3 and st then sc = sc + (1.0 - st.prog) * 1400 end
+							if sc > best_wave_sc or (sc == best_wave_sc and (d_cl < best_wave_dist or (d_cl == best_wave_dist and (wp.x < best_wave_x or (wp.x == best_wave_x and wp.y < best_wave_y))))) then
+								best_wave_sc = sc
+								best_wave_x, best_wave_y = wp.x, wp.y
+								best_wave_dist = d_cl
 							end
 						end
 					end
@@ -16508,7 +16879,7 @@ function H.farm_pick_macro_goal(me, clone, rem, now, skip_tower)
 		local function eval_camp_cand(cx, cy, vis_bonus)
 			local d_cl = H.dist2d_xy(cpos.x, cpos.y, cx, cy)
 			if d_cl <= 2400 and ((vis_bonus > 0 and first_hit(d_cl) < rem) or (rem >= 3.8 and (d_cl / ms) + 2.2 < rem))
-				and not H.farm_is_empty(cx, cy, now)
+				and not H.farm_is_empty(cx, cy, now, vis_bonus > 0)
 				and H.farm_enemies_near_safe(cx, cy, 1250, now) == 0
 				and not H.farm_near_enemy_tower(cx, cy, 920, my_team, now)
 			then
@@ -16823,6 +17194,15 @@ function H.farm_group_neutrals(cpos, pack, focus)
 	return near
 end
 
+function H.farm_pair_finish(clone, p, now, status)
+	local fm = state.farm
+	local sent = fm and fm.pair_pending
+	if not sent or sent.actor ~= clone or sent.born ~= state.clone_born_at or sent.seq ~= p.seq then return end
+	fm.pair_pending, fm.pair_done = nil, true
+	if status ~= "ACK" then fm.pair_attack_until = nil end
+	H.farm_pair_event(clone, now, status, "seq=" .. tostring(p.seq), p.target)
+end
+
 function H.farm_pair_event(clone, now, status, reason, target)
 	if not ((ui.debug and ui.debug:Get()) or (ui.trace and ui.trace:Get())) then return end
 	local fm = state.farm
@@ -16928,7 +17308,7 @@ end
 function H.farm_pull_second(clone, cpos, team, now, rem, reach, dmg, near)
 	local fm = state.farm
 	local plan = fm.pair_plan
-	if fm.pair_done or (not plan and (fm.pair_check_at or 0) > now) then return false end
+	if fm.pair_pending or fm.pair_done or (not plan and (fm.pair_check_at or 0) > now) then return false end
 	local function reject(reason)
 		H.farm_pair_event(clone, now, "SKIP", reason)
 		fm.pair_check_at = now + 0.3
@@ -17044,15 +17424,25 @@ function H.farm_pull_second(clone, cpos, team, now, rem, reach, dmg, near)
 	end
 	if scout or nearest > reach then return reject("no_pull_angle") end
 	if H.cast_pos(clone, sp, b, now, "farm_pair", far[1]) then
-		fm.pair_done, fm.pair_plan, fm.locked_creep = true, nil, opener
+		local slot = state.orders and state.orders[Entity.GetIndex(clone)]
+		local p = slot and slot.pending
+		if p and p.tag == "farm_pair" and p.ab == sp and p.sent_at == now and p.seq == slot.last_seq then
+			fm.pair_pending = { actor = clone, born = state.clone_born_at, seq = p.seq }
+		else
+			fm.pair_done = true
+		end
+		fm.pair_plan, fm.locked_creep = nil, opener
 		fm.pair_attack_until = now + cast + 0.9
-		H.farm_pair_event(clone, now, "CAST", string.format("near=%d far=%d need=%.1f rem=%.1f xy=%.0f,%.0f", #near, #far, need, rem, b.x, b.y), far[1])
+		H.farm_pair_event(clone, now, "ORDER", string.format("seq=%s near=%d far=%d need=%.1f rem=%.1f xy=%.0f,%.0f", tostring(fm.pair_pending and fm.pair_pending.seq or "?"), #near, #far, need, rem, b.x, b.y), far[1])
 		return true
 	end
+	if H.ability_in_backoff and H.ability_in_backoff(clone, sp, now) then return true end
 	if not H.can_order or H.can_order(clone, now, false) then
 		plan.fails = (plan.fails or 0) + 1
-		if plan.fails >= 3 then
+		if fm.pair_retry_used or plan.fails >= 3 then
 			fm.pair_plan = nil
+			if fm.pair_retry_used then fm.pair_done = true end
+			fm.pair_retry_used = true
 			return reject("order_failed")
 		end
 	end
@@ -17063,7 +17453,7 @@ function H.farm_transfer_aggro(clone, cpos, team, now)
 	local fm = state.farm
 	local towers = Towers.InRadius(cpos, 960, team, Enum.TeamType.TEAM_ENEMY)
 	local tower, possible, best_d = nil, nil, 1e9
-	local dp = _G and _G["LIB_DAMAGE_PREDICTION"]
+	local dp = LIB_DAMAGE_PREDICTION or (_G and _G["LIB_DAMAGE_PREDICTION"])
 	local incoming = type(dp) == "table" and type(dp.attacked_by_tower) == "table" and dp.attacked_by_tower[clone]
 	for i = 1, #towers do
 		local tw = towers[i]
@@ -17122,18 +17512,85 @@ function H.farm_lane_enabled(pos, team)
 	return st and H.farm_lane_allowed(st.lane)
 end
 
+function H.farm_inbound_wave(creeps, cpos, team, now, rem, reach, ms, local_wave)
+	if (not local_wave and #creeps < 3) or rem <= 0.9 or not Entity.GetRotationPYR then return nil end
+	local fm = state.farm
+	local dt = math.min(1, rem - 0.9)
+	local function closing(c, outside)
+		if not c or not Entity.IsAlive(c) or Entity.IsDormant(c) or not NPC.IsLaneCreep(c)
+			or NPC.HasState(c, Enum.ModifierState.MODIFIER_STATE_INVULNERABLE)
+			or (NPC.IsVisible and not NPC.IsVisible(c)) or not NPC.IsRunning(c) or NPC.IsAttacking(c) then return end
+		local p = H.get_pos(c)
+		local d = p and H.dist2d(cpos, p)
+		if not d or d <= reach or (outside and d <= 1380) then return end
+		local _, deg = Entity.GetRotationPYR(c)
+		local speed = NPC.GetMoveSpeed(c) or 0
+		if not deg or speed <= 0 then return end
+		local yaw = deg * (math.pi / 180)
+		local x, y = p.x + math.cos(yaw) * speed * dt, p.y + math.sin(yaw) * speed * dt
+		local next_d = H.dist2d_xy(cpos.x, cpos.y, x, y)
+		if next_d > 2100 or d - next_d < speed * dt * 0.75
+			or math.max(0, next_d - reach + 65) / ms + 0.9 >= rem then return end
+		local st = H.farm_project_lane(p.x, p.y, nil, nil, team)
+		if not st or st.gap > 1450 or not H.farm_lane_allowed(st.lane)
+			or H.farm_enemies_near_safe(p.x, p.y, 1350, now) > 0 or H.farm_enemies_near_safe(x, y, 1350, now) > 0
+			or H.farm_near_enemy_tower(p.x, p.y, 900, team, now) or H.farm_near_enemy_tower(x, y, 900, team, now) then return end
+		if fm.avoid_tw_pos and now < (fm.avoid_tw_until or 0) and (H.dist2d(p, fm.avoid_tw_pos) <= 1050
+			or H.dist2d_xy(x, y, fm.avoid_tw_pos.x, fm.avoid_tw_pos.y) <= 1050) then return end
+		local step = math.max(0, next_d - reach + 65) / math.max(1, next_d)
+		return { unit = c, pos = p, d = d, lane = st.lane,
+			attack_x = cpos.x + (x - cpos.x) * step, attack_y = cpos.y + (y - cpos.y) * step }
+	end
+	local group = {}
+	for i = 1, #creeps do
+		local row = closing(creeps[i], not local_wave)
+		if row then group[#group + 1] = row end
+	end
+	local anchors = #group
+	if anchors == 0 then return nil end
+	if local_wave and anchors < 3 then
+		local tail = NPCs.InRadius(cpos, 2280, team, Enum.TeamType.TEAM_ENEMY)
+		for i = 1, #tail do
+			local row = closing(tail[i], true)
+			if row then group[#group + 1] = row end
+		end
+	end
+	if #group < 3 then return nil end
+	local best
+	for i = 1, anchors do
+		local a = group[i]
+		if not best or a.d < best.d then
+			local count = 0
+			for j = 1, #group do
+				local b = group[j]
+				if a.lane == b.lane and H.dist2d(a.pos, b.pos) <= 900 then
+					count = count + 1
+					if count >= 3 then best = a break end
+				end
+			end
+		end
+	end
+	if not best then return nil end
+	if H.farm_enemies_near_safe(best.attack_x, best.attack_y, 1250, now) > 0
+		or H.farm_near_enemy_tower(best.attack_x, best.attack_y, 900, team, now) then return nil end
+	if GridNav and type(GridNav.IsTraversableFromTo) == "function"
+		and not GridNav.IsTraversableFromTo(cpos, H.ground_pos(best.attack_x, best.attack_y), false) then return nil end
+	return best.unit
+end
+
 function H.farm_wave_before_camp(clone, cpos, team, now, rem, reach, local_wave)
 	local fm = state.farm
 	local ms = math.max(1, NPC.GetMoveSpeed(clone) or 0)
-	local creeps = local_wave or NPCs.InRadius(cpos, 2100, team, Enum.TeamType.TEAM_ENEMY)
-	local wave, nearest, best = {}, nil, 2101
+	local creeps = local_wave or NPCs.InRadius(cpos, 2450, team, Enum.TeamType.TEAM_ENEMY)
+	local wave, nearest, best, candidates = {}, nil, 2101, 0
 	for i = 1, #creeps do
 		local c = creeps[i]
 		if local_wave or (c and Entity.IsAlive(c) and not Entity.IsDormant(c) and NPC.IsLaneCreep(c)
 			and not NPC.HasState(c, Enum.ModifierState.MODIFIER_STATE_INVULNERABLE)) then
 			local p = H.get_pos(c)
 			local d = p and H.dist2d(cpos, p) or 1e9
-			if (local_wave or (d > 1380 and d < best and H.farm_lane_enabled(p, team)))
+			if d > reach and (local_wave or d > 1380) then candidates = candidates + 1 end
+			if (local_wave or (d > 1380 and d <= 2100 and d < best and H.farm_lane_enabled(p, team)))
 				and (d <= reach or (math.max(0, d - reach + 65) / ms + 0.9 < rem
 				and H.farm_enemies_near_safe(p.x, p.y, 1350, now) == 0
 				and not H.farm_near_enemy_tower(p.x, p.y, 900, team, now)
@@ -17141,6 +17598,13 @@ function H.farm_wave_before_camp(clone, cpos, team, now, rem, reach, local_wave)
 				if local_wave then wave[#wave + 1] = c end
 				if d < best then nearest, best = p, d end
 			end
+		end
+	end
+	if not nearest and (candidates >= 3 or (local_wave and candidates > 0)) then
+		local c = H.farm_inbound_wave(creeps, cpos, team, now, rem, reach, ms, local_wave)
+		if c then
+			nearest = H.get_pos(c)
+			if local_wave then wave[1] = c end
 		end
 	end
 	return nearest, wave
@@ -17369,6 +17833,7 @@ end
 
 function H.tick_clone_farm(me, clone, now)
 	if not clone or not Entity.IsAlive(clone) then return false end
+	if state.farm.pair_pending then H.check_order_ack(clone, now) end
 	if now < (state.farm.fight_until or 0) then return true end
 	if state.farm.own_tp and state.farm.own_tp.unit == clone and now - state.farm.own_tp.at <= 0.70 then
 		state.clone_mode_str = "SPLIT"
@@ -17513,7 +17978,16 @@ function H.tick_clone_farm(me, clone, now)
 			elseif ui.farm_jungle:Get() and NPC.IsNeutral(c) and ((not NPC.IsAncient(c)) or allow_anc) then
 				local nm = tostring(NPC.GetUnitName(c) or ""):lower()
 				if not nm:find("roshan", 1, true) and not nm:find("miniboss", 1, true) then
-					neut_creeps[#neut_creeps + 1] = c
+					local reachable = true
+					if state.farm.empty_camps and #state.farm.empty_camps > 0 then
+						local nx, ny = Entity.GetAbsOriginXYZ(c)
+						if H.farm_is_empty(nx, ny, now, true) and H.dist2d_xy(cpos.x, cpos.y, nx, ny) > atk_r + 5 then
+							local dest = H.farm_standoff_pos(cpos, H.get_pos(c), math.max(220, atk_r - 85))
+							reachable = dest and GridNav and type(GridNav.IsTraversableFromTo) == "function"
+								and GridNav.IsTraversableFromTo(cpos, dest, false)
+						end
+					end
+					if reachable then neut_creeps[#neut_creeps + 1] = c end
 				end
 			end
 		end
@@ -17637,7 +18111,7 @@ function H.tick_clone_farm(me, clone, now)
 	if state.farm.pair_plan and (pack ~= neut_creeps or #pack < 2) then
 		local fm_p = state.farm
 		if not fm_p.pair_miss_since then fm_p.pair_miss_since = now end
-		if (now - fm_p.pair_miss_since) >= 0.25 or (#pack > 0 and pack ~= neut_creeps) then
+		if approach_wave or (now - fm_p.pair_miss_since) >= 0.25 or (#pack > 0 and pack ~= neut_creeps) then
 			fm_p.pair_plan, fm_p.pair_miss_since = nil, nil
 			fm_p.pair_aborts = (fm_p.pair_aborts or 0) + 1
 			fm_p.pair_check_at = now + 0.35
@@ -17982,8 +18456,8 @@ function H.tick_clone_farm(me, clone, now)
 			and H.dist2d_xy(cpos.x, cpos.y, fm.clearing_neut_x, fm.clearing_neut_y) <= math.max(420, atk_r + 60)
 		then
 			local npos_g = H.ground_pos(fm.clearing_neut_x, fm.clearing_neut_y)
-			local vis_ok = (not (FogOfWar and type(FogOfWar.IsPointVisible) == "function")) or FogOfWar.IsPointVisible(npos_g)
-			if not vis_ok and Camps and type(Camps.InRadius) == "function" and type(Camp.IsKnownClear) == "function" then
+			local vis_ok = FogOfWar and type(FogOfWar.IsPointVisible) == "function" and FogOfWar.IsPointVisible(npos_g)
+			if not vis_ok and Camps and type(Camps.InRadius) == "function" and Camp and type(Camp.IsKnownClear) == "function" then
 				local nc_l = Camps.InRadius(npos_g, 300)
 				for ci = 1, #nc_l do
 					if Camp.IsKnownClear(nc_l[ci]) == true then
@@ -18294,8 +18768,10 @@ function H.tick_clone_farm(me, clone, now)
 					fm.stuck_at = now
 				end
 				if arrived_empty or stuck_j then
-					local wait_s = arrived_empty and H.clamp(60 - (H.dota_time() % 60) + 1.5, 2.0, 61.0) or 12.0
-					H.farm_mark_empty(goal.x, goal.y, wait_s, now)
+					local seen_clear = arrived_empty and j_goal_vis and FogOfWar and type(FogOfWar.IsPointVisible) == "function"
+					local wait_s = seen_clear and H.clamp(60 - (H.dota_time() % 60) + 1.5, 2.0, 61.0) or 12.0
+					local reason = not seen_clear and (stuck_j and "path" or "unseen") or nil
+					H.farm_mark_empty(goal.x, goal.y, wait_s, now, reason)
 					fm.macro_goal = nil
 					fm.macro_kind = nil
 					fm.macro_ent = nil
@@ -21273,7 +21749,7 @@ function H.draw_inventory_badges(me, clone, scr, now, passive)
 					local is_on, clone_only = H.inv_badge_state(info, rules, is_clone_hud)
 					local sp = R.inv_panels and R.inv_panels[slot]
 					local sp_vis = (sp ~= nil) and sp:IsValid() and sp:IsVisible()
-					nc[slot] = { info = info, on = is_on, clone_only = clone_only, item_nm = inm, vis = sp_vis }
+					nc[slot] = { info = info, on = is_on, clone_only = clone_only, item_nm = inm, item_ref = it, vis = sp_vis }
 				end
 			end
 		end
@@ -21355,7 +21831,7 @@ function H.draw_inventory_badges(me, clone, scr, now, passive)
 			local txt_col = cl_only and H.panel_lerp_col(accent, th.primary_widgets_text, 0.45) or (is_on and accent or th.primary_widgets_text)
 			Render.Text(R.font_b, fsz, draw_lbl, Vec2(bx + math.floor((bw - draw_tsz.x) * 0.5), by + math.floor((bh - draw_tsz.y) * 0.5)), txt_col)
 			if not passive then
-				hits[#hits + 1] = { x = hx, y = hy, w = hw, h = hh, slot = slot, info = info, unit = hud_u, rules = rules, item_nm = entry.item_nm, clone_only = cl_only }
+				hits[#hits + 1] = { x = hx, y = hy, w = hw, h = hh, slot = slot, info = info, unit = hud_u, rules = rules, item_nm = entry.item_nm, item_ref = entry.item_ref, clone_only = cl_only }
 			end
 		end
 	end
@@ -21388,10 +21864,32 @@ function H.toggle_blink_badge(mode, rules)
 	return items:Get(id) == true and mode:Get() ~= 3
 end
 
+function H.inv_press_valid(press, in_menu, mx, my)
+	if press.cancelled or not press.item_ref or press.menu ~= (in_menu == true) then return false end
+	if not ui.inv_badges:Get() or Input.IsInputCaptured() or (Input.IsPopupOpen and Input.IsPopupOpen()) then return false end
+	local lalt, ralt = Enum.ButtonCode.KEY_LALT, Enum.ButtonCode.KEY_RALT
+	if Input.IsKeyDown and ((lalt and Input.IsKeyDown(lalt, true)) or (ralt and Input.IsKeyDown(ralt, true))) then return false end
+	local ctrl = ui.inv_ctrl and ui.inv_ctrl:Get() == true
+	if ctrl ~= press.ctrl or (ctrl and not H.ctrl_held()) then return false end
+	if in_menu and (ui.hide_under_menu:Get() or H.hud_editing() or not H.hud_menu_area(mx, my)) then return false end
+	local dx, dy = mx - press.mx, my - press.my
+	local hit = press.hit
+	if dx * dx + dy * dy > 36 or mx < hit.x or mx > hit.x + hit.w or my < hit.y or my > hit.y + hit.h then return false end
+	local me = Heroes.GetLocal()
+	local cl = (state.clone_ref and Entity.IsNPC(state.clone_ref) and Entity.IsAlive(state.clone_ref)) and state.clone_ref or nil
+	local unit = H.selected_hud_unit(me, cl)
+	if not unit or unit ~= press.unit then return false end
+	local item = NPC.GetItemByIndex(unit, press.slot)
+	if not item or item ~= press.item_ref or Ability.GetName(item) ~= press.item_nm then return false end
+	local rules = H.combat_ui(unit)
+	if press.rules and press.rules ~= rules then return false end
+	return true, unit, cl, rules
+end
+
 function H.inv_badges_on_key(data, in_menu)
 	if not state.is_hero_active or not data then return true end
 	if not (ui.inv_badges and ui.inv_badges:Get()) then
-		R.inv_press = nil
+		R.inv_press, R.inv_pass_down = nil, nil
 		R.inv_swallow_up = false
 		return true
 	end
@@ -21401,12 +21899,15 @@ function H.inv_badges_on_key(data, in_menu)
 	local popup = Input.IsPopupOpen and Input.IsPopupOpen()
 	if data.event == Enum.EKeyEvent.EKeyEvent_KEY_DOWN then
 		if R.inv_press then
-			if (os.clock() - (R.inv_press.at or 0)) <= 1.0 and (not Input.IsKeyDown or Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true)) then
+			if (os.clock() - (R.inv_press.at or 0)) <= 1.0 or (Input.IsKeyDown and Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true)) then
+				if not H.inv_press_valid(R.inv_press, in_menu, Input.GetCursorPos()) then R.inv_press.cancelled = true end
 				return false
 			end
 			R.inv_press = nil
 			R.inv_swallow_up = false
 		end
+		if R.inv_pass_down and Input.IsKeyDown and Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true) then return true end
+		R.inv_pass_down = true
 		if alt_now or Input.IsInputCaptured() or popup then return true end
 		if not in_menu and Menu and type(Menu.Opened) == "function" and Menu.Opened() then return true end
 		if ui.inv_ctrl and ui.inv_ctrl:Get() and not H.ctrl_held() then return true end
@@ -21423,14 +21924,16 @@ function H.inv_badges_on_key(data, in_menu)
 				local cur_it = (cur_u and h.slot ~= nil) and NPC.GetItemByIndex(cur_u, h.slot) or nil
 				local cur_nm = cur_it and (Ability.GetName(cur_it) or "") or ""
 				local rules = H.combat_ui(cur_u)
-				if cur_u ~= nil and cur_u == h.unit and cur_nm == h.item_nm then
+				if cur_u ~= nil and cur_u == h.unit and cur_nm == h.item_nm and (not h.item_ref or h.item_ref == cur_it) then
+					R.inv_pass_down = nil
 					R.inv_swallow_up = true
 					if h.rules and rules ~= h.rules then
 						R.inv_press = nil
 						R.inv_badge_cache_at = -999
 						return false
 					end
-					R.inv_press = { slot = h.slot, unit = h.unit, item_nm = h.item_nm, rules = h.rules, info = h.info, at = os.clock() }
+					R.inv_press = { slot = h.slot, unit = h.unit, item_nm = h.item_nm, rules = h.rules, item_ref = cur_it,
+						at = os.clock(), hit = h, mx = mx, my = my, menu = in_menu == true, ctrl = ui.inv_ctrl and ui.inv_ctrl:Get() == true }
 					return false
 				end
 			end
@@ -21438,6 +21941,7 @@ function H.inv_badges_on_key(data, in_menu)
 		return true
 	end
 	if data.event ~= Enum.EKeyEvent.EKeyEvent_KEY_UP then return true end
+	R.inv_pass_down = nil
 	if not R.inv_press and not R.inv_swallow_up then
 		R.inv_badge_cache_at = -999
 		return true
@@ -21446,23 +21950,20 @@ function H.inv_badges_on_key(data, in_menu)
 	R.inv_press = nil
 	R.inv_swallow_up = false
 	if not press then return false end
-	if alt_now or Input.IsInputCaptured() or popup then return false end
 	if not in_menu and Menu and type(Menu.Opened) == "function" and Menu.Opened() then return false end
-	if ui.inv_ctrl and ui.inv_ctrl:Get() and not H.ctrl_held() then return false end
 	local hits = R.inv_hits or {}
 	local mx, my = Input.GetCursorPos()
+	local valid, cur_u, cl, rules = H.inv_press_valid(press, in_menu, mx, my)
+	if not valid then
+		R.inv_badge_cache_at = -999
+		return false
+	end
 	for i = 1, #hits do
 		local h = hits[i]
 		local hx, hy, hw, hh = h.x, h.y, h.w, h.h
 		if h.slot == press.slot and h.unit == press.unit and h.item_nm == press.item_nm and h.rules == press.rules
 			and mx >= hx and mx <= hx + hw and my >= hy and my <= hy + hh then
-			local me = Heroes.GetLocal()
-			local cl = (state.clone_ref and Entity.IsNPC(state.clone_ref) and Entity.IsAlive(state.clone_ref)) and state.clone_ref or nil
-			local cur_u = H.selected_hud_unit(me, cl)
-			local cur_it = (cur_u and h.slot ~= nil) and NPC.GetItemByIndex(cur_u, h.slot) or nil
-			local cur_nm = cur_it and (Ability.GetName(cur_it) or "") or ""
-			local rules = H.combat_ui(cur_u)
-			if cur_u ~= nil and cur_u == press.unit and cur_nm == press.item_nm and (not press.rules or rules == press.rules) then
+			if not h.item_ref or h.item_ref == press.item_ref then
 				local clk = os.clock()
 				local wkey = h.info.item or h.info.w
 				local same_w = (R.inv_last_w == wkey and R.inv_last_rules == rules)
@@ -21608,9 +22109,16 @@ end
 
 function H.poll_panel_input(open)
 	local hud = state.hud
+	local down = Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true)
+	if not down then R.inv_pass_down = nil end
+	local press = R.inv_press
+	if press and not press.cancelled and not H.inv_press_valid(press, open, Input.GetCursorPos()) then
+		press.cancelled = true
+		R.inv_badge_cache_at = -999
+	end
 	if not open then
 		hud.menu_lmb = nil
-		if not Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true) then
+		if not down then
 			local had_menu_press = hud.menu_press ~= nil
 			if had_menu_press then hud.menu_press, hud.cpanel_btn_down = nil, false end
 			if (R.inv_swallow_up or R.inv_press)
@@ -21620,7 +22128,6 @@ function H.poll_panel_input(open)
 		end
 		return
 	end
-	local down = Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true)
 	if down and hud.menu_lmb == false and not hud.menu_press then
 		local data = { key = Enum.ButtonCode.KEY_MOUSE1, event = Enum.EKeyEvent.EKeyEvent_KEY_DOWN }
 		hud.menu_press = H.hud_menu_drag(data) == false
@@ -21661,7 +22168,20 @@ function H.clone_item_slots(clone, now)
 				end
 				rec.ready = now + (Ability.GetCooldown(it) or 0)
 				rec.ch = (Item and Item.GetCurrentCharges and Item.GetCurrentCharges(it)) or 0
-				if nm == "item_hand_of_midas" then rec.ch = math.max(rec.ch, (Ability.GetCurrentCharges and Ability.GetCurrentCharges(it)) or 0) end
+				if nm == "item_hand_of_midas" then
+					local item_ch = rec.ch
+					local ab_ch = (Ability.GetCurrentCharges and Ability.GetCurrentCharges(it)) or 0
+					rec.ch = math.max(item_ch, ab_ch)
+					if ui.trace and ui.trace:Get() and type(Ability.ChargeRestoreTimeRemaining) == "function" then
+						local left = Ability.ChargeRestoreTimeRemaining(it)
+						local charging = type(left) == "number" and left > 0
+						if rec.mid_it ~= it or rec.mid_ch ~= rec.ch or rec.charging ~= charging then
+							rec.mid_it, rec.mid_ch, rec.charging = it, rec.ch, charging
+							H.trace_decision(clone, "midas", nil, "SAMPLE",
+								string.format("item=%d ability=%d cd=%.2f next=%.2f", item_ch, ab_ch, rec.ready - now, type(left) == "number" and left or -1), now)
+						end
+					else rec.mid_it = nil end
+				else rec.mid_it = nil end
 				cache.slots[slot], cache.any = rec, true
 			else
 				cache.slots[slot] = nil
@@ -22879,8 +23399,9 @@ function script.OnUpdate()
 		local action = pending and "pending" or slot and (slot.last_atk_at or -1) >= last_r.seen and "attack"
 			or slot and (slot.last_move_at or -1) >= last_r.seen and "move" or "none"
 		H.trace_decision(clone, "spawn", state.clone_hud_target, "WAIT",
-			string.format("r=%.3f elapsed=%.3f mode=%s action=%s queue=%d", last_r.at, now - last_r.seen,
-				state.clone_mode_str or "?", action, H.queue_len()), now)
+			string.format("r=%.3f elapsed=%.3f mode=%s action=%s queue=%d gate=%s focus=%d", last_r.at, now - last_r.seen,
+				state.clone_mode_str or "?", action, H.queue_len(), last_r.gate_at == now and last_r.gate or "unchecked",
+				state.clone_hud_target and 1 or 0), now)
 	end
 	if prof_t0 then H.perf_spike("OnUpdate", prof_t0, now) end
 end
@@ -23192,18 +23713,20 @@ function script.OnModifierCreate(entity, mod)
 			local act = H.ability_sv(ab, "base_activation_delay", 1.5)
 			local idx = Entity.GetIndex(entity)
 			local checks = state.trace and state.trace.spark_checks
-			if checks and caster then
+			local match
+			if checks and caster and ui.trace and ui.trace:Get() then
 				for i = #checks, 1, -1 do
 					local shot = checks[i]
-					if not shot.r and shot.caster == caster and now - shot.order <= 1.2
+					if not shot.r and shot.caster == caster and now >= shot.order and now - shot.order <= 1.2
 						and H.dist2d_xy(shot.x, shot.y, x, y) <= 64 then
-						shot.x, shot.y, shot.r, shot.due = x, y, r, now + act
-						break
+						if match then match = nil break end
+						match = shot
 					end
 				end
+				if match then match.x, match.y, match.r, match.due = x, y, r, now + act end
 			end
 			state.sparks[idx] = {
-				ent = entity,
+				ent = entity, trace_shot = match,
 				x = x, y = y, z = z,
 				r = r,
 				activate_at = now + act,
@@ -23287,8 +23810,23 @@ function script.OnUnitAnimationEnd(data)
 end
 
 function script.OnProjectile(data)
-	if not state.is_hero_active or not data or not data.isAttack or not data.source then return end
+	if not state.is_hero_active or not data or not data.source then return end
 	local u = data.source
+	if not data.isAttack then
+		if data.isAttack == false and data.target and ui.trace and ui.trace:Get() and ui.enable:Get()
+			and Entity.IsEntity(u) and Entity.IsEntity(data.target) then
+			local sp = state.sparks[Entity.GetIndex(u)]
+			local shot = sp and sp.ent == u and sp.trace_shot
+			if shot then
+				sp.trace_shot = nil
+				local id = Entity.GetIndex(data.target)
+				local expected = data.target == shot.target and id == shot.idx
+				H.trace_decision(shot.caster, "spark_launch", data.target, expected and "TARGET" or "OTHER",
+					string.format("order=%.2f id=%d seq=%d actual=%d", shot.order, shot.idx, shot.seq, id), GameRules.GetGameTime(), shot.role)
+			end
+		end
+		return
+	end
 	local me = state.local_hero_ref or Heroes.GetLocal()
 	if not me then return end
 	local cl = state.clone_ref
@@ -23485,14 +24023,48 @@ function script.OnPrepareUnitOrders(data)
 			H.clear_capture(true)
 		end
 	end
+	local function interrupt(actor)
+		if data.queue then return end
+		local order = state.orders[Entity.GetIndex(actor)]
+		if not order then return end
+		order.blink_target, order.blink_at = nil, nil
+		order.zone_shot_at, order.zone_shot_until, order.zone_exit_at = nil, nil, nil
+		local pending = order.pending
+		local waiting = order.unconfirmed
+		if pending then
+			if pending.tag == "farm_pair" then H.farm_pair_finish(actor, pending, now, "INTERRUPTED") end
+			if pending.spark_check then pending.spark_check.ack = "INTERRUPTED" end
+			order.pending = nil
+			if pending.seq and pending.ab then
+				waiting = waiting or {}
+				if pending.prev_reserves then
+					for i = 1, #pending.prev_reserves do
+						waiting[#waiting + 1] = pending.prev_reserves[i]
+					end
+					pending.prev_reserves = nil
+				end
+				waiting[#waiting + 1] = pending
+			end
+		end
+		if not waiting then return end
+		local deadline = now + math.max(0.07, H.ping_out() + H.ping_in() + 0.035)
+		for i = 1, #waiting do
+			local r = waiting[i]
+			if not r.interrupted then
+				r.interrupted = true
+				r.phase_limit = math.max(deadline, r.deadline or deadline)
+				r.deadline = math.min(r.deadline or deadline, deadline)
+			end
+		end
+		order.unconfirmed = waiting
+		order.watch_interrupted = true
+	end
 	if hit_me and me then
 		state.last_user_main_at = now
-		local s_me = state.orders[Entity.GetIndex(me)]
-		if s_me then s_me.pending = nil end
+		interrupt(me)
 	end
 	if hit_clone and cl then
-		local s_cl = state.orders[Entity.GetIndex(cl)]
-		if s_cl then s_cl.pending = nil end
+		interrupt(cl)
 		local same_tgt = (data.target == state.combat.target or data.target == state.visual_target)
 		local no_tgt_yet = (state.combat.target == nil and state.visual_target == nil)
 		local hold_atk_tgt = main_hold and o == Enum.UnitOrder.DOTA_UNIT_ORDER_ATTACK_TARGET
